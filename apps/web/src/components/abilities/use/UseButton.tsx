@@ -1,54 +1,52 @@
 /**
- * Prototype for #164, stories only: the one button by which any ability is used. It has one place (the end of the
- * name's row) and one size in every view and state: ready, on, resting, to be kept up. A click either does the thing
- * or asks one question; the two designs differ only in where the question shows: the button parts in place, or a
- * bubble grows out of it. One button is one action: an ability with several has a button at the words about each.
+ * Why: the one button by which any ability is used. It has one place (the end of the name's row) and one size in every
+ * view and state: ready, on, resting, to be kept up. A click either does the thing or parts the button into the answers
+ * to one question, in place. One button is one action: an ability with several has a button at the words about each.
  * It never rolls for the player and never tells them to roll.
+ * Use in: AbilityCard, on the player's own sheet.
+ * Keep out: prices, limits and time (domain/abilities/use) and saving (useTable.ts).
  */
+import { BonesSelect } from "@/components/companions/IdentityFields";
 import {
   RESOURCE_VISUALS,
   type ResourceKey,
 } from "@/components/shared/resourceVisuals";
+import {
+  type UseResult,
+  fullPrice,
+  priceAfter,
+  shortOf,
+  timesPrice,
+} from "@/domain/abilities/use/applyUse";
+import { type UseStatus, statusOf } from "@/domain/abilities/use/useStatus";
+import type { OwnUse, Price } from "@/domain/abilities/use/uses";
+import { UNDEAD_MOUNT_ID } from "@/domain/companions/creatureCatalog";
 import { lessMotion } from "@/lib/lessMotion";
 import { plural } from "@/lib/plural";
-import { PlainButton, Tooltip, toneVar } from "@/ui";
-import {
-  FloatingPortal,
-  autoUpdate,
-  flip,
-  offset,
-  shift,
-  useFloating,
-} from "@floating-ui/react";
+import { PlainButton, Select, Tooltip, toneVar } from "@/ui";
 import { Check, Hourglass, Minus, Plus, Undo2, X } from "lucide-react";
 import {
   type CSSProperties,
   type ReactNode,
-  type RefObject,
   useEffect,
   useRef,
   useState,
 } from "react";
 import s from "./Use.module.css";
-import {
-  type Act,
-  type DemoTable,
-  type Result,
-  type Status,
-  priceOf,
-} from "./demoTable";
 import { flyBack, flyPrice } from "./flights";
-
-export type Place = "split" | "bubble";
+import type { Called, UseTable } from "./useTable";
 
 const CLOSING = 170;
 const TOLD_FOR = 900;
+/** More than any rule gives; a longer row of creatures is a slip of the finger. */
+const MOST_CREATURES = 12;
+const MOST_TIMES = 30;
 
 interface Choice {
   key: string;
   label: string;
   tone: "success" | "danger" | "accent" | "info" | "neutral";
-  price?: { resource: ResourceKey; amount: number };
+  prices?: Price[];
   isMissing?: boolean;
   /** Pale until the number is given. */
   isWaiting?: boolean;
@@ -64,39 +62,15 @@ interface Stepper {
   onChange: (value: number | null) => void;
 }
 
-interface Question {
-  key: string;
-  title: string;
-  stepper?: Stepper;
-  choices: Choice[];
-}
-
-export interface UseButtonProps {
-  name: string;
-  act: Act;
-  table: DemoTable;
-  place: Place;
-}
-
-function Price({
-  resource,
-  amount,
-}: { resource: ResourceKey; amount: number }) {
-  const { icon: Icon, tone } = RESOURCE_VISUALS[resource];
-  if (!amount) return null;
-  return (
-    <span
-      className={s.price}
-      style={{ "--tone": toneVar(tone) } as CSSProperties}
-    >
-      <Swap id={String(amount)}>−{amount}</Swap>
-      <Icon size={13} aria-hidden />
-    </span>
-  );
-}
+const visualOf = (resource: Price["resource"]) =>
+  RESOURCE_VISUALS[
+    Object.hasOwn(RESOURCE_VISUALS, resource)
+      ? (resource as ResourceKey)
+      : "other"
+  ];
 
 /** Its content rolls over when `id` changes; the box keeps its place. */
-export function Swap({ id, children }: { id: string; children: ReactNode }) {
+function Swap({ id, children }: { id: string; children: ReactNode }) {
   const [shown, setShown] = useState<{ id: string; children: ReactNode }>({
     id,
     children,
@@ -125,23 +99,28 @@ export function Swap({ id, children }: { id: string; children: ReactNode }) {
   );
 }
 
-/** Keeps the last value for the time of its way out. */
-function useLeaving<T>(value: T | undefined): [T | undefined, boolean] {
-  const [kept, setKept] = useState(value);
-  if (value !== undefined && value !== kept) setKept(value);
-  const isLeaving = value === undefined && kept !== undefined;
-  useEffect(() => {
-    if (!isLeaving) return;
-    const timer = setTimeout(() => setKept(undefined), CLOSING);
-    return () => clearTimeout(timer);
-  }, [isLeaving]);
-  return [value ?? kept, isLeaving];
+function PriceTag({ resource, amount }: Price) {
+  const { icon: Icon, tone } = visualOf(resource);
+  if (!amount) return null;
+  return (
+    <span
+      className={s.price}
+      style={{ "--tone": toneVar(tone) } as CSSProperties}
+    >
+      <Swap id={String(amount)}>−{amount}</Swap>
+      <Icon size={13} aria-hidden />
+    </span>
+  );
 }
 
 /** How many. It may start empty: then the first "+" or a typed number says it. */
 function Count({ label, value, min, max, onChange }: Stepper) {
   const nudge = (by: number) =>
-    onChange(value === null ? min : Math.min(max, Math.max(min, value + by)));
+    onChange(
+      value === null
+        ? Math.max(1, min)
+        : Math.min(max, Math.max(min, value + by)),
+    );
   return (
     <span className={s.count} data-empty={value === null || undefined}>
       <PlainButton
@@ -182,117 +161,145 @@ const askForCount = (from: Element) => {
     ?.querySelector<HTMLElement>("[data-empty]");
   field?.querySelector("input")?.focus();
   if (!lessMotion())
-    field?.animate(
+    field?.animate?.(
       [0, -6, 5, -3, 2, 0].map((x) => ({ translate: `${x}px 0` })),
       { duration: 340, easing: "ease-out" },
     );
 };
 
-function Choices({
-  question,
-  isWide,
-}: { question: Question; isWide?: boolean }) {
-  const { stepper, choices } = question;
+function Choices({ choices }: { choices: Choice[] }) {
   return (
-    <>
-      {stepper ? (
-        <span className={s.stepper}>
-          {isWide ? stepper.label : null}
-          <Count {...stepper} />
-        </span>
-      ) : null}
-      <span className={s.choices} data-wide={isWide || undefined}>
-        {choices.map((choice, i) => (
-          <PlainButton
-            key={choice.key}
-            className={s.choice}
-            data-tone={choice.tone}
-            disabled={choice.isMissing}
-            data-waiting={choice.isWaiting || undefined}
-            style={{ "--i": i } as CSSProperties}
-            onClick={(event) => choice.onPick(event.currentTarget)}
-          >
-            <span className={s.choiceText}>{choice.label}</span>
-            {choice.price ? <Price {...choice.price} /> : null}
-          </PlainButton>
-        ))}
-      </span>
-    </>
-  );
-}
-
-interface AskProps {
-  question: Question;
-  isLeaving: boolean;
-  slot: RefObject<HTMLElement | null>;
-  panel: RefObject<HTMLDivElement | null>;
-}
-
-/** B: a bubble over the card. */
-function Bubble({ question, isLeaving, slot, panel }: AskProps) {
-  const { refs, floatingStyles, placement } = useFloating({
-    placement: "bottom-end",
-    whileElementsMounted: autoUpdate,
-    elements: { reference: slot.current },
-    middleware: [offset(8), flip({ padding: 8 }), shift({ padding: 8 })],
-  });
-  return (
-    <FloatingPortal>
-      <div
-        ref={(el) => {
-          refs.setFloating(el);
-          panel.current = el;
-        }}
-        className={s.bubblePlace}
-        style={floatingStyles}
-      >
-        <section
-          className={s.bubble}
-          data-leaving={isLeaving || undefined}
-          data-side={placement.startsWith("top") ? "top" : "bottom"}
-          data-ask
-          aria-label={question.title}
+    <span className={s.choices}>
+      {choices.map((choice, i) => (
+        <PlainButton
+          key={choice.key}
+          className={s.choice}
+          data-tone={choice.tone}
+          disabled={choice.isMissing}
+          data-waiting={choice.isWaiting || undefined}
+          style={{ "--i": i } as CSSProperties}
+          onClick={(event) => choice.onPick(event.currentTarget)}
         >
-          <Choices question={question} isWide />
-        </section>
-      </div>
-    </FloatingPortal>
+          {choice.label}
+          {choice.prices?.map((price) => (
+            <PriceTag key={price.resource} {...price} />
+          ))}
+        </PlainButton>
+      ))}
+    </span>
   );
 }
+
+/** What is asked for each phrase of the rule that calls creatures. */
+interface Calling {
+  creatureId: string;
+  count: number | null;
+  bones?: string;
+}
+
+const usualCalling = ({ calls = [], isTogether }: OwnUse): Calling[] =>
+  calls.map(({ creatures, usual }, i) => ({
+    creatureId: creatures[0]?.id ?? "",
+    count: i && !isTogether ? 0 : usual,
+  }));
+
+/** One row a phrase: which creature, when there is a choice, and how many. */
+function Callings({
+  use: { calls = [], per },
+  value,
+  onChange,
+}: { use: OwnUse; value: Calling[]; onChange: (value: Calling[]) => void }) {
+  const isMany = calls.length > 1;
+  return calls.map(({ creatures }, i) => {
+    const now = value[i];
+    if (!now) return null;
+    const set = (change: Partial<Calling>) =>
+      onChange(value.map((it, j) => (i === j ? { ...it, ...change } : it)));
+    const [only] = creatures;
+    return (
+      <div key={i} className={s.calling}>
+        {creatures.length > 1 ? (
+          <Select
+            size="sm"
+            className={s.creature}
+            aria-label="Kto ma przybyć"
+            value={now.creatureId}
+            onChange={(creatureId) => set({ creatureId })}
+            options={creatures.map(({ id, name }) => ({
+              value: id,
+              label: name,
+            }))}
+          />
+        ) : isMany ? (
+          <span className={s.creature}>{only?.name}</span>
+        ) : null}
+        {now.creatureId === UNDEAD_MOUNT_ID ? (
+          <BonesSelect value={now.bones} onChange={(bones) => set({ bones })} />
+        ) : null}
+        <Count
+          label={isMany ? `Ile istot: ${only?.name}` : "Ile istot"}
+          value={now.count}
+          min={isMany ? 0 : 1}
+          max={per?.max ?? MOST_CREATURES}
+          onChange={(count) => set({ count })}
+        />
+      </div>
+    );
+  });
+}
+
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+const inTurns = (turns: number) =>
+  turns === 1
+    ? "Za turę"
+    : `Za ${turns} ${plural(turns, "turę", "tury", "tur")}`;
 
 /** What the button says and how it looks when nothing is asked. */
-const faceOf = (act: Act, status: Status, verb: string) => {
-  if (status.kind === "rest")
-    return {
-      kind: "rest",
-      label:
-        status.until ??
-        (status.left === 1
-          ? "Za turę"
-          : `Za ${status.left} ${plural(status.left ?? 0, "turę", "tury", "tur")}`),
-    };
-  if (status.kind === "on")
-    return status.isDue
-      ? { kind: "due", label: "Podtrzymaj" }
-      : {
-          kind: "on",
-          label: status.left
-            ? `Trwa ${status.left}`
-            : act.stays?.isStance
-              ? "Aktywny"
-              : "Działa",
-        };
-  return { kind: "ready", label: verb };
+const faceOf = (
+  { verb = "Użyj", isStance }: OwnUse,
+  status: UseStatus,
+): { kind: string; label: string } => {
+  switch (status.kind) {
+    case "rest":
+      return { kind: "rest", label: status.until ?? inTurns(status.left ?? 1) };
+    case "casting":
+      return {
+        kind: "casting",
+        label: status.left ? `Rzucasz ${status.left}` : "Rzucone",
+      };
+    case "on":
+      if (status.isDue) return { kind: "due", label: "Podtrzymaj" };
+      return {
+        kind: "on",
+        label: status.left
+          ? `Trwa ${status.left}`
+          : isStance
+            ? "Aktywny"
+            : "Działa",
+      };
+    case "ready":
+      return {
+        kind: "ready",
+        label: status.of ? `${verb} ${status.left}/${status.of}` : verb,
+      };
+  }
 };
 
-export function UseButton({ name, act, table, place }: UseButtonProps) {
+const shareOf = (status: UseStatus): number | undefined => {
+  if (status.kind === "ready" || !status.of) return undefined;
+  const left = (status.left ?? 0) / status.of;
+  return status.kind === "on" ? left : 1 - left;
+};
+
+export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
+  const { character, now } = table;
   const slot = useRef<HTMLDivElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
-  const [asked, ask] = useState(false);
-  const usual = act.calls ? act.calls.usual : 1;
-  const [count, setCount] = useState<number | null>(usual);
+  const [isAsked, ask] = useState(false);
+  const [option, pickOption] = useState<string>();
+  const [times, setTimes] = useState<number | null>(1);
+  const [callings, setCallings] = useState(() => usualCalling(use));
   const [told, tell] = useState<{ label: string; isFailed: boolean }>();
-  const close = () => ask(false);
 
   useEffect(() => {
     if (!told) return;
@@ -301,11 +308,9 @@ export function UseButton({ name, act, table, place }: UseButtonProps) {
   }, [told]);
 
   useEffect(() => {
-    if (!asked) return;
+    if (!isAsked) return;
     const onDown = (event: PointerEvent) => {
-      const target = event.target as Node;
-      if (!slot.current?.contains(target) && !panel.current?.contains(target))
-        ask(false);
+      if (!slot.current?.contains(event.target as Node)) ask(false);
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") ask(false);
@@ -316,166 +321,253 @@ export function UseButton({ name, act, table, place }: UseButtonProps) {
       document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("keydown", onKey);
     };
-  }, [asked]);
+  }, [isAsked]);
 
-  const use = (result: Result, price: number, from: Element | null) => {
-    const paid = table.use(act, result, price);
-    flyPrice(from, act.resource, paid);
-    close();
-    setCount(usual);
+  const status = statusOf(
+    use,
+    character.uses?.[use.key],
+    now,
+    character.activeStanceId,
+  );
+  const { stays, calls, per } = use;
+  const verb = use.verb ?? (calls && use.certain ? "Przywołaj" : "Użyj");
+  const creatures = callings.reduce((sum, { count }) => sum + (count ?? 0), 0);
+
+  const press = (result: UseResult, prices: Price[], from: Element | null) => {
+    const called =
+      result === "success"
+        ? callings.flatMap(({ creatureId, count, bones }, i): Called[] => {
+            const creature = calls?.[i]?.creatures.find(
+              ({ id }) => id === creatureId,
+            );
+            return creature && count
+              ? [{ creature, count, ...(bones ? { bones } : {}) }]
+              : [];
+          })
+        : [];
+    const paid = priceAfter(use, prices, result).flatMap(({ pool, amount }) =>
+      pool && amount ? [{ pool, amount }] : [],
+    );
+    flyPrice(from, paid);
+    ask(false);
+    table.press({ use, result, prices, called, from });
     // What stays on or rests says so by itself.
     if (result === "failure") tell({ label: "Nieudane", isFailed: true });
-    else if (!act.stays && result !== "ended")
+    else if (result === "success" && !stays && !use.isStance)
       tell({
-        label:
-          act.calls && count
-            ? `+${count} ${count === 1 ? "istota" : plural(count, "istota", "istoty", "istot")}`
-            : (act.done ?? (result === "success" ? "Udane" : "Użyte")),
+        label: called.length
+          ? `+${creatures} ${plural(creatures, "istota", "istoty", "istot")}`
+          : use.certain
+            ? "Użyte"
+            : "Udane",
         isFailed: false,
       });
   };
 
-  const missing = (price: number) => price > (table.pools[act.resource] ?? 0);
+  const picked = use.options?.find(({ id }) => id === option);
+  // "za 1 ożywione zwłoki": what is paid for are the creatures that come.
+  const each = (per && calls ? creatures : times) ?? 0;
+  const prices = fullPrice(picked ?? use, per ? each : 1);
 
   /** Does it at once when there is nothing to ask. */
-  const status = table.statusOf(act.id);
   const start = (from: Element | null) => {
-    if (status.kind === "on" && !status.isDue) return use("ended", 0, from);
-    const isPlain =
-      status.kind === "ready" &&
-      act.isCertain &&
-      !act.options &&
-      !act.per &&
-      !act.calls &&
-      act.cost !== null;
-    if (isPlain) return use("certain", act.cost ?? 0, from);
+    if (
+      status.kind === "on" &&
+      !status.isDue &&
+      !status.isAgain &&
+      !stays?.each
+    )
+      return press("ended", [], from);
+    if (status.kind === "ready") {
+      if (use.castTurns && now.fight !== undefined)
+        return press("begun", [], from);
+      if (use.certain && !use.options && !per && !calls)
+        return press("success", prices, from);
+    }
+    pickOption(undefined);
+    setTimes(1);
+    setCallings(usualCalling(use));
     ask(true);
   };
 
-  const questionNow = (): Question => {
-    const one = (
-      result: Result,
-      label: string,
-      tone: Choice["tone"],
-      price: number,
-      extra?: Partial<Choice>,
-    ): Choice => ({
-      key: label,
+  const one = (
+    result: UseResult,
+    label: string,
+    tone: Choice["tone"],
+    full: Price[] = [],
+    extra?: Partial<Choice>,
+  ): Choice => {
+    const own = priceAfter(use, full, result);
+    return {
+      key: result,
       label,
       tone,
-      price: { resource: act.resource, amount: priceOf(act, price, result) },
-      isMissing: missing(price),
-      onPick: (from) => use(result, price, from),
+      prices: own,
+      isMissing: Boolean(shortOf(character, own)),
+      onPick: (from) => press(result, full, from),
       ...extra,
-    });
-    if (status.kind === "on")
-      return {
-        key: "due",
-        title: name,
-        choices: [
-          one("upkeep", "Podtrzymaj", "info", act.stays?.upkeep ?? 0),
-          one("ended", "Zakończ", "neutral", 0),
-        ],
-      };
-    if (act.options)
-      return {
-        key: "options",
-        title: name,
-        choices: act.options.map(({ label, cost }) =>
-          one("certain", label, "accent", cost),
-        ),
-      };
-    const number = count ?? 0;
-    const price =
-      act.cost === null ? number : act.cost * (act.per ? number : 1);
-    const counted = act.calls ?? act.per;
-    return {
-      key: "result",
-      title: name,
-      stepper:
-        counted || act.cost === null
-          ? {
-              label: counted?.label ?? "Koszt",
-              value: count,
-              min: 1,
-              max: counted?.max ?? 30,
-              onChange: setCount,
-            }
-          : undefined,
-      choices: [
-        one(
-          act.isCertain ? "certain" : "success",
-          act.isCertain ? (act.verb ?? "Użyj") : "Udane",
-          "success",
-          price,
-          {
-            isWaiting: count === null,
-            onPick: (from) =>
-              count === null
-                ? askForCount(from)
-                : use(act.isCertain ? "certain" : "success", price, from),
-          },
-        ),
-        ...(act.isCertain ? [] : [one("failure", "Nieudane", "danger", price)]),
-      ],
     };
   };
+  const end = one("ended", "Zakończ", "neutral");
 
-  const question = asked ? questionNow() : undefined;
-  // The way out needs what was asked, not what it would say now.
-  const lastQuestion = useRef<Question>(undefined);
-  if (question) lastQuestion.current = question;
-  const [isShown, isLeaving] = useLeaving(question ? true : undefined);
-  const visible = question ?? (isShown ? lastQuestion.current : undefined);
+  const choicesNow = (): Choice[] => {
+    if (status.kind === "rest")
+      return [one("rested", "Gotowa już teraz", "neutral")];
+    if (status.kind === "on") {
+      if (status.isDue) {
+        return [one("upkeep", "Podtrzymaj", "info", stays?.upkeep), end];
+      }
+      if (stays?.each)
+        return [
+          one(
+            "upkeep",
+            "Zapłać",
+            "info",
+            timesPrice(stays.upkeep ?? [], each),
+            {
+              isWaiting: times === null,
+              ...(times === null ? { onPick: askForCount } : {}),
+            },
+          ),
+          end,
+        ];
+    }
+    if (use.options && !picked)
+      return use.options.map((it) => {
+        const { id, label } = it;
+        return one("success", capital(label), "accent", fullPrice(it, 1), {
+          key: id,
+          ...(use.certain && !per && !calls
+            ? {}
+            : { onPick: () => pickOption(id) }),
+        });
+      });
+    const isWaiting =
+      (per && !calls && times === null) ||
+      (calls && (!creatures || callings.some(({ count }) => count === null)));
+    return [
+      one("success", use.certain ? verb : "Udane", "success", prices, {
+        isWaiting: Boolean(isWaiting),
+        ...(isWaiting ? { onPick: askForCount } : {}),
+      }),
+      ...(use.certain ? [] : [one("failure", "Nieudane", "danger", prices)]),
+      ...(status.kind === "on" ? [end] : []),
+      ...(status.kind === "casting"
+        ? [one("ended", "Przerwij", "neutral")]
+        : []),
+    ];
+  };
 
-  const face = faceOf(act, status, act.verb ?? "Użyj");
-  const canUndo = act.id === table.last?.act.id;
-  const cheapest =
-    act.cost === null
-      ? 1
-      : Math.min(act.cost, ...(act.options ?? []).map(({ cost }) => cost));
-  const isShort = face.kind === "ready" && missing(cheapest);
-  const isOff = status.kind === "rest" || isShort;
+  const isPaying = status.kind === "on" && !status.isDue && stays?.each;
+  const isResult =
+    (status.kind === "ready" ||
+      status.kind === "casting" ||
+      (status.kind === "on" && status.isAgain && !stays?.each)) &&
+    (!use.options || picked);
+  const counted = isPaying
+    ? { label: stays?.each ?? "", max: MOST_TIMES }
+    : isResult && per && !calls
+      ? { label: per.label, max: per.max ?? MOST_TIMES }
+      : undefined;
+  const isCalling = Boolean(isResult && calls);
+  // On a phone these do not fit in the row of the name.
+  const isWide = Boolean(counted || isCalling || (use.options && !picked));
+  const isTall = Boolean(
+    isCalling &&
+      calls?.some((call) => calls.length > 1 || call.creatures.length > 1),
+  );
+  const question = isAsked ? (
+    <>
+      {counted ? (
+        <span className={s.stepper}>
+          <span>{counted.label}</span>
+          <Count {...counted} value={times} min={1} onChange={setTimes} />
+        </span>
+      ) : null}
+      {isCalling ? (
+        <Callings use={use} value={callings} onChange={setCallings} />
+      ) : null}
+      <Choices key={option} choices={choicesNow()} />
+    </>
+  ) : null;
+
+  // The way out shows what was asked, not what it would say now.
+  const [kept, keep] = useState<ReactNode>(null);
+  const leaving = useRef<ReactNode>(null);
+  if (question) leaving.current = question;
+  useEffect(() => {
+    if (isAsked) {
+      keep(true);
+      return;
+    }
+    const timer = setTimeout(() => keep(null), CLOSING);
+    return () => clearTimeout(timer);
+  }, [isAsked]);
+  const visible = question ?? (kept ? leaving.current : null);
+
+  const face = faceOf({ ...use, verb }, status);
+  const canUndo = table.last?.undo.key === use.key;
+  const isShort =
+    status.kind === "ready" &&
+    (use.options ?? [use]).every((it) => shortOf(character, fullPrice(it, 1)));
+  const isMuted = status.kind === "rest" || isShort;
+  const endsAtOnce =
+    face.kind === "on" &&
+    status.kind === "on" &&
+    !status.isAgain &&
+    !stays?.each;
+  const byHand = [
+    ...(use.byHand ?? []),
+    ...[use, ...(use.options ?? [])]
+      .flatMap(({ prices: own, once = [] }) => [...own, ...once])
+      .filter(({ pool, amount }) => !pool && amount)
+      .map(
+        ({ resource, amount }) => `${amount} × ${UNKEPT[resource] ?? "zasób"}`,
+      ),
+  ];
+  const hint = isShort
+    ? "Za mało na koszt"
+    : status.kind === "ready" && byHand.length
+      ? `Odejmij sam(a): ${byHand.join(", ")}`
+      : undefined;
+  const share = shareOf(status);
+
   const undo = () => {
     if (!table.last) return;
-    flyBack(slot.current, table.last.act.resource, table.last.paid);
+    flyBack(slot.current, table.last.undo.paid);
     tell(undefined);
-    table.undo();
-  };
-  const askProps = visible && {
-    question: visible,
-    isLeaving,
-    slot,
-    panel,
+    ask(false);
+    table.takeBack();
   };
   const main = (
     <PlainButton
       className={s.main}
       aria-pressed={face.kind === "on" || undefined}
-      aria-expanded={question ? true : undefined}
-      aria-label={`${face.label}: ${name}`}
-      aria-disabled={isOff || undefined}
+      aria-expanded={isAsked || undefined}
+      aria-label={`${face.label}: ${use.name}`}
+      aria-disabled={isShort || undefined}
       onClick={() => {
-        if (isOff) return;
+        if (isShort) return;
         tell(undefined);
-        if (question) return close();
+        if (isAsked) return ask(false);
         start(slot.current);
       }}
     >
       <Swap id={told ? `told-${told.label}` : `${face.kind}-${face.label}`}>
-        {told ? (
-          <span className={s.face}>
-            {told.isFailed ? <X size={14} /> : <Check size={14} />}
-            {told.label}
-          </span>
-        ) : (
-          <span className={s.face}>
-            {face.kind === "rest" ? <Hourglass size={13} /> : null}
-            {face.label}
-          </span>
-        )}
+        <span className={s.face}>
+          {told ? (
+            told.isFailed ? (
+              <X size={14} />
+            ) : (
+              <Check size={14} />
+            )
+          ) : face.kind === "rest" || face.kind === "casting" ? (
+            <Hourglass size={13} className={s.wait} />
+          ) : null}
+          <span className={s.words}>{told?.label ?? face.label}</span>
+        </span>
       </Swap>
-      {face.kind === "on" ? <span className={s.end}>Zakończ</span> : null}
+      {endsAtOnce ? <span className={s.end}>Zakończ</span> : null}
     </PlainButton>
   );
 
@@ -484,29 +576,19 @@ export function UseButton({ name, act, table, place }: UseButtonProps) {
       ref={slot}
       className={s.slot}
       data-face={told ? (told.isFailed ? "failed" : "done") : face.kind}
-      data-open={question ? true : undefined}
-      data-off={isOff || undefined}
+      data-open={isAsked || undefined}
+      data-off={isMuted || undefined}
+      data-ends={endsAtOnce || undefined}
     >
       <div className={s.button} data-undo={(canUndo && !told) || undefined}>
-        {status.kind !== "ready" && status.of ? (
-          <i
-            className={s.time}
-            style={
-              {
-                "--of": status.of,
-                "--share":
-                  status.kind === "rest"
-                    ? (status.of - (status.left ?? 0)) / status.of
-                    : (status.left ?? 0) / status.of,
-              } as CSSProperties
-            }
-          />
-        ) : null}
-        {isShort ? <Tooltip label="Za mało na koszt">{main}</Tooltip> : main}
+        {share === undefined ? null : (
+          <i className={s.time} style={{ "--share": share } as CSSProperties} />
+        )}
+        {hint ? <Tooltip label={hint}>{main}</Tooltip> : main}
         <Tooltip label="Cofnij">
           <PlainButton
             className={s.undo}
-            aria-label={`Cofnij: ${name}`}
+            aria-label={`Cofnij: ${use.name}`}
             inert={!canUndo || !!told}
             onClick={undo}
           >
@@ -514,19 +596,34 @@ export function UseButton({ name, act, table, place }: UseButtonProps) {
           </PlainButton>
         </Tooltip>
       </div>
-      {place === "split" && visible ? (
+      {visible ? (
         <section
-          ref={panel}
-          key={visible.key}
           className={s.split}
-          data-leaving={isLeaving || undefined}
+          data-leaving={!isAsked || undefined}
+          data-tall={isTall || undefined}
+          data-wide={isWide || undefined}
           data-ask
-          aria-label={visible.title}
+          aria-label={use.name}
         >
-          <Choices question={visible} />
+          {visible}
         </section>
       ) : null}
-      {place === "bubble" && askProps ? <Bubble {...askProps} /> : null}
     </div>
   );
 }
+
+/** Resources of the handbook the sheet keeps only when the player adds one of that name. */
+const UNKEPT: Partial<Record<Price["resource"], string>> = {
+  energy: "Energia",
+  rage: "Gniew",
+  vengeance: "Moc Pomsty",
+  scrap: "Złom",
+  soulShard: "Fragment Duszy",
+  comboPoints: "Ładunek Zabójczej Kombinacji",
+  patronFavor: "SP",
+  cosmicPower: "KM",
+  voltage: "Ładunek „Napięcia”",
+  agilityCharge: "Ładunek Zwinności",
+  triumph: "Triumf",
+  runicPower: "Moc Runiczna",
+};

@@ -118,6 +118,10 @@ export interface CampaignState {
   lastTimePassed?: TimePassed;
   /** Minutes the GM has passed in all, so short rests add up. Absent until then. */
   clock?: number;
+  /** New days the GM has passed in all. Absent until the first. */
+  days?: number;
+  /** Fights begun so far: tells one from the next ("raz na walkę"). Absent until the first. */
+  fights?: number;
   /** Absent when nobody hands anything over. */
   offers?: CompanionOffer[];
 }

@@ -328,8 +328,11 @@
   padding: 10px 12px 12px;
 }
 
-.stance {
-  margin-top: 6px;
+.looseAction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 /* A temporary bonus counts in it now. */

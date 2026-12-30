@@ -6,6 +6,7 @@
  * Keep out: the rules themselves (packages/campaign › renewal.ts).
  */
 import { withResourceValues } from "@/campaign/resourceValues";
+import { usesAfterTime } from "@/domain/abilities/use/useStatus";
 import { extraPools } from "@/domain/character/extraPools";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { useCharacterStore } from "@/store/characterStore";
@@ -57,9 +58,12 @@ export const withTimePassed = (
     elapsed,
     clock,
   );
-  return Object.keys(values).length
+  const rested = Object.keys(values).length
     ? withResourceValues(character, values)
     : character;
+  return rested.uses
+    ? { ...rested, uses: usesAfterTime(rested.uses, elapsed) }
+    : rested;
 };
 
 /** Passes time on the open sheet and shows it. False when nothing needed renewing. */
@@ -81,8 +85,7 @@ export const passTimeOnSheet = (elapsed: Elapsed, clock?: number): boolean => {
       ),
       true,
     );
-  if (!renewal) return false;
-  replaceCharacter(next);
-  announceRenewal(renewal);
-  return true;
+  if (next !== character) replaceCharacter(next);
+  if (renewal) announceRenewal(renewal);
+  return next !== character;
 };

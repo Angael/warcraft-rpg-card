@@ -253,6 +253,10 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   const deathThreshold = Math.floor(10 + health.max / 2);
 
   const handleResourcesReset = () => {
+    const { character: rested, replaceCharacter } =
+      useCharacterStore.getState();
+    // Everything is as after a long rest: nothing is on, nothing waits.
+    if (rested.uses) replaceCharacter({ ...rested, uses: undefined });
     updateResource("health", restedHealth({ health }));
     const { custom, ...known } = restingPools(character.resources);
     for (const key of ["energy", "rage", "triumph", "runicPower"] as const) {

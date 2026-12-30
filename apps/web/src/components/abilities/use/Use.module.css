@@ -1,7 +1,7 @@
 /* One footprint in every view and every state: whatever the button says, nothing around it moves. */
 .slot {
   --tone: var(--tone-accent);
-  --w: 118px;
+  --w: 132px;
   --h: 36px;
   --spring: linear(
     0,
@@ -21,6 +21,9 @@
 .slot[data-face="on"],
 .slot[data-face="due"] {
   --tone: var(--tone-info);
+}
+.slot[data-face="casting"] {
+  --tone: var(--tone-magic);
 }
 .slot[data-face="done"] {
   --tone: var(--tone-success);
@@ -121,6 +124,7 @@
   min-width: 0;
   display: grid;
   place-items: center;
+  padding: 0 10px;
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -138,6 +142,15 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+}
+.face svg {
+  flex: none;
+}
+.words {
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -153,11 +166,11 @@
   transition: opacity 180ms ease, translate 260ms var(--ease-out);
 }
 @media (hover: hover) {
-  .slot[data-face="on"] .main:hover .end {
+  .slot[data-ends] .main:hover .end {
     opacity: 1;
     translate: 0 0;
   }
-  .slot[data-face="on"] .main:hover > .swap {
+  .slot[data-ends] .main:hover > .swap {
     opacity: 0;
     translate: 0 -70%;
   }
@@ -176,7 +189,8 @@
   opacity: 0.6;
   transition: scale 600ms var(--ease-out);
 }
-.slot[data-face="rest"] .time {
+.slot[data-face="rest"] .time,
+.slot[data-face="casting"] .time {
   height: 100%;
   background: var(--tone);
   opacity: 0.16;
@@ -198,8 +212,9 @@
   transition: width 340ms var(--spring), opacity 200ms ease, background-color
     var(--dur-fast);
 }
+/* The arrow takes its room from the words: the hourglass gives way to it. */
 .button[data-undo] .undo {
-  width: 36px;
+  width: 32px;
   opacity: 1;
 }
 .undo svg {
@@ -215,17 +230,24 @@
 .undo:hover svg {
   rotate: -28deg;
 }
-.button[data-undo] .face {
-  font-size: 13px;
-  gap: 3px;
+.button[data-undo] .main {
+  padding: 0 6px 0 8px;
+}
+.button[data-undo] .wait {
+  display: none;
 }
 
 /* ---------- Words that roll over ---------- */
 .swap {
   display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
+  min-width: 0;
+  max-width: 100%;
 }
 .swap > * {
+  display: grid;
+  max-width: 100%;
   grid-area: 1 / 1;
 }
 .swapIn {
@@ -252,8 +274,10 @@
 /* ---------- The question ---------- */
 .choices {
   display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 4px;
-  height: 100%;
 }
 .choice {
   --tone: var(--tone-accent);
@@ -261,8 +285,9 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
+  flex: 1 0 auto;
   min-width: 0;
-  height: 100%;
+  height: var(--h);
   padding: 0 12px;
   border-radius: 10px;
   background: color-mix(in srgb, var(--tone) 14%, var(--bg-solid));
@@ -304,16 +329,10 @@
     scale: 0.8;
   }
 }
-.choiceText {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 1.2;
-}
 .price {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
   font-variant-numeric: tabular-nums;
 }
 .price svg {
@@ -373,27 +392,58 @@
   font-weight: 600;
 }
 
-/* A: the button parts, over the name's row and no further. */
+/* The button parts, over the name's row; on a narrow card what does not fit goes under it. */
 .split {
   position: absolute;
   z-index: 3;
   top: 0;
   right: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 6px;
-  height: var(--h);
+  width: max-content;
+  max-width: min(420px, 100vw - 64px);
+  min-height: var(--h);
   padding-left: 10px;
   border-radius: 10px;
   background: var(--bg-solid);
   box-shadow: -14px 0 14px -4px var(--bg-solid);
   animation: part 320ms var(--ease-out);
 }
-.split .choices {
-  height: 100%;
+/* Creatures to choose: one under another, so it needs an edge of its own. */
+.split[data-tall] {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: min(300px, 100vw - 64px);
+  padding: 10px;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-float);
 }
-.split[data-leaving],
-.bubble[data-leaving] {
+@media (max-width: 600px) {
+  .split[data-wide] {
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-float);
+  }
+}
+.calling {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.creature {
+  flex: 1 1 120px;
+  min-width: 0;
+}
+.split[data-leaving] {
   pointer-events: none;
 }
 .split[data-leaving] {
@@ -401,7 +451,7 @@
 }
 @keyframes part {
   from {
-    clip-path: inset(0 0 0 calc(100% - 118px) round 10px);
+    clip-path: inset(0 0 0 calc(100% - 132px) round 10px);
   }
   to {
     clip-path: inset(0 0 0 -20px round 10px);
@@ -412,57 +462,9 @@
     clip-path: inset(0 0 0 0 round 10px);
   }
   to {
-    clip-path: inset(0 0 0 calc(100% - 118px) round 10px);
+    clip-path: inset(0 0 0 calc(100% - 132px) round 10px);
     opacity: 0;
   }
-}
-
-/* B: a bubble that grows out of the button and goes back into it. */
-.bubblePlace {
-  z-index: var(--z-float);
-  width: min(320px, calc(100vw - 16px));
-}
-.bubble {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 10px;
-  border: 1px solid var(--border-strong);
-  border-radius: 16px;
-  background: var(--bg-float);
-  box-shadow: var(--shadow-float);
-  color: var(--text);
-  transform-origin: calc(100% - 59px) -8px;
-  animation: grow 380ms
-    linear(0, 0.35 12%, 0.82 27%, 1.03 40%, 1.05 48%, 1.01 65%, 1);
-}
-.bubble[data-side="top"] {
-  transform-origin: calc(100% - 59px) calc(100% + 8px);
-}
-.bubble[data-leaving] {
-  animation: shrink 170ms ease-in forwards;
-}
-@keyframes grow {
-  from {
-    opacity: 0;
-    scale: 0.35;
-  }
-}
-@keyframes shrink {
-  to {
-    opacity: 0;
-    scale: 0.35;
-  }
-}
-.bubble .stepper {
-  justify-content: space-between;
-}
-.choices[data-wide] {
-  height: 52px;
-}
-.choices[data-wide] .choice {
-  flex: 1 1 0;
-  justify-content: space-between;
 }
 
 /* ---------- Things in flight ---------- */
@@ -482,8 +484,6 @@
   gap: 3px;
   white-space: nowrap;
   font-weight: 700;
-}
-.flyingPrice {
   padding: 4px 9px;
   border-radius: var(--r-pill);
   background: var(--tone);
@@ -496,87 +496,10 @@
   width: 15px;
   height: 15px;
 }
-/* ---------- The stories' own page ---------- */
-.page {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-bottom: 90px;
-}
-.bar {
-  position: sticky;
-  z-index: 100;
-  top: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 18px;
-  padding: 8px 14px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--bg-float);
-  box-shadow: var(--shadow-sm);
-}
-.bar > :last-child {
-  margin-left: auto;
-}
-.pool {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--tone);
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.views {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 20px;
-  align-items: start;
-}
-.view {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-}
-.view h3 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-}
-.tabs {
-  display: none;
-}
-@media (max-width: 1100px) {
-  .tabs {
-    display: block;
-  }
-  .views {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .view:not([data-current]) {
-    display: none;
-  }
-}
-.faces {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 18px;
-}
-.faces > div {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: var(--fs-sm);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .slot,
   .slot *,
   .split,
-  .bubble,
   .choice {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;

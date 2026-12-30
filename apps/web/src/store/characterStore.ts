@@ -96,6 +96,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 import { clearSoloTurns } from "../campaign/renewal/soloStore";
+import { clearLastUse } from "../components/abilities/use/lastUse";
 
 // The rank the sheet shows (engine, handbook grants, #35).
 export interface ImportOptions {
@@ -256,6 +257,7 @@ export const useCharacterStore = create<CharacterState>()(
         options?: Parameters<typeof syncCharacterImmediately>[1],
       ) => {
         clearSoloTurns();
+        clearLastUse();
         set((state) => {
           state.character = nextCharacter;
         });

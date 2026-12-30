@@ -37,6 +37,23 @@ const isFreeFromOpenBook = (
       derived.unlockedSchools[catalog.schoolId],
   );
 
+/** The engine's view of one ability for its card. */
+export const derivedViewOf = (
+  ability: DerivedAbility,
+  derived: CharacterDerived,
+  lasting: CharacterDerived,
+) => ({
+  ...derivedAbilityView(
+    ability,
+    derived.modifierLabels,
+    abilityMentions(derived, ability.handbookId),
+  ),
+  missingGear: derived.missingGear[ability.handbookId],
+  chanceChanged:
+    ability.chanceBonus.total !==
+    lasting.abilities[ability.handbookId]?.chanceBonus.total,
+});
+
 export const buildAbilityItems = (
   abilities: readonly Ability[],
   derived: CharacterDerived,
@@ -56,17 +73,8 @@ export const buildAbilityItems = (
     return key;
   };
 
-  const viewOf = (ability: DerivedAbility) => ({
-    ...derivedAbilityView(
-      ability,
-      derived.modifierLabels,
-      abilityMentions(derived, ability.handbookId),
-    ),
-    missingGear: derived.missingGear[ability.handbookId],
-    chanceChanged:
-      ability.chanceBonus.total !==
-      lasting.abilities[ability.handbookId]?.chanceBonus.total,
-  });
+  const viewOf = (ability: DerivedAbility) =>
+    derivedViewOf(ability, derived, lasting);
 
   const questOf = (id: string | undefined) => {
     const quest = id ? derived.quests[id] : undefined;
@@ -121,7 +129,7 @@ export const buildAbilityItems = (
         !ability.legacy &&
         ability.grantedBy.length > 0 &&
         handbookAbility(ability.handbookId) !== undefined &&
-        // Path options and talents show in the class tab, not as abilities.
+        // Path options and talents show in the class tab; those with something to use: ./pickedItems.ts.
         !ability.handbookId.startsWith("pathOption:") &&
         !ability.handbookId.startsWith("talent:"),
     )

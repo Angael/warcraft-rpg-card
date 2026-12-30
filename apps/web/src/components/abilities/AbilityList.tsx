@@ -1,11 +1,15 @@
 import { AbilityCard } from "@/components/abilities/AbilityCard";
 import { isSpellAbility } from "@/components/abilities/abilitySpellStats";
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
+import {
+  type UseTable,
+  useUseTable,
+} from "@/components/abilities/use/useTable";
 import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
 import type { QuestState } from "@/domain/quests/quests";
 import type { FormulaValues } from "@/lib/formula";
 import { Stack, Text } from "@/ui";
-import { type ComponentProps, memo, useMemo } from "react";
+import { memo, useMemo } from "react";
 import s from "./AbilityList.module.css";
 
 export interface AbilityListItem {
@@ -18,6 +22,8 @@ export interface AbilityListItem {
   grantedOnly?: boolean;
   /** Engine view (#35): effective name, mechanics, modifications, legacy mark. */
   derived?: DerivedAbilityView;
+  /** A talent or path option (./pickedItems.ts): used here, but not noted on. */
+  isPicked?: boolean;
   /** A quest ability's progress. */
   quest?: QuestState;
 }
@@ -28,11 +34,6 @@ export interface AbilityListGroup {
   items: AbilityListItem[];
 }
 
-type UseOfAbility = Pick<
-  ComponentProps<typeof AbilityCard>,
-  "use" | "useActions"
->;
-
 interface AbilityListProps {
   groups: AbilityListGroup[];
   mode?: "manage" | "battle";
@@ -41,10 +42,8 @@ interface AbilityListProps {
   onEdit?: (index: number) => void;
   /** Override the character's formula values (stories). */
   values?: FormulaValues | null;
-  /** Off for another player's abilities: notes are then only shown. */
+  /** Off for another player's abilities: notes are then only shown and nothing can be used. */
   notesEditable?: boolean;
-  /** Prototype (#164): the "use" button of each ability. */
-  renderUse?: (item: AbilityListItem) => UseOfAbility;
 }
 
 /** Spell cards in a grid, then the passive inscriptions under them. */
@@ -55,7 +54,7 @@ function AbilityGroupItems({
   onEdit,
   values,
   notesEditable,
-  renderUse,
+  table,
 }: {
   items: AbilityListItem[];
   battle: boolean;
@@ -63,7 +62,7 @@ function AbilityGroupItems({
   onEdit?: (index: number) => void;
   values?: FormulaValues | null;
   notesEditable: boolean;
-  renderUse?: (item: AbilityListItem) => UseOfAbility;
+  table?: UseTable;
 }) {
   const [spells, passives] = useMemo(() => {
     const spell = (item: AbilityListItem) =>
@@ -83,13 +82,13 @@ function AbilityGroupItems({
       derived={item.derived}
       quest={item.quest}
       readOnly={battle || item.index < 0}
-      noteEditable={notesEditable}
+      noteEditable={notesEditable && !item.isPicked}
       isCustom={item.isCustom}
       grantedOnly={item.grantedOnly}
       onEdit={onEdit}
       variant={battle ? "battle" : "default"}
       values={values}
-      {...renderUse?.(item)}
+      table={table}
     />
   );
   return (
@@ -117,9 +116,10 @@ export const AbilityList = memo(function AbilityList({
   onEdit,
   values,
   notesEditable = true,
-  renderUse,
 }: AbilityListProps) {
   const isBattleMode = mode === "battle";
+  const ownTable = useUseTable();
+  const table = notesEditable ? ownTable : undefined;
 
   if (groups.every((group) => group.items.length === 0)) {
     return (
@@ -162,7 +162,7 @@ export const AbilityList = memo(function AbilityList({
               onEdit={onEdit}
               values={values}
               notesEditable={notesEditable}
-              renderUse={renderUse}
+              table={table}
             />
           </Stack>
         );

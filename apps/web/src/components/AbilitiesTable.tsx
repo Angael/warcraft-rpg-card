@@ -15,6 +15,7 @@ import {
   readGroupByCircle,
   saveGroupByCircle,
 } from "@/components/abilities/groupByCirclePreference";
+import { pickedItems } from "@/components/abilities/pickedItems";
 import type { SourceCategory } from "@/domain/abilities/handbookAbilities";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
@@ -44,9 +45,8 @@ const SOURCE_CATEGORY_LABELS: Record<SourceCategory, string> = {
 };
 
 export const AbilitiesTable = memo(function AbilitiesTable() {
-  const abilities = useCharacterStore(
-    (state) => state.character.abilities.abilities,
-  );
+  const character = useCharacterStore((state) => state.character);
+  const { abilities } = character.abilities;
 
   const [query, setQuery] = useState("");
   const [groupByCircle, setGroupByCircle] = useState(readGroupByCircle);
@@ -57,10 +57,10 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   // from the handbook; abilities it grants but the save lacks show read-only.
   const derived = useDerivedCharacter();
   const lasting = useLastingCharacter();
-  const items = useMemo(
-    () => buildAbilityItems(abilities, derived, lasting),
-    [abilities, derived, lasting],
-  );
+  const items = useMemo(() => {
+    const own = buildAbilityItems(abilities, derived, lasting);
+    return [...own, ...pickedItems(character, own)];
+  }, [character, abilities, derived, lasting]);
 
   const filtered = useMemo(() => {
     return fuzzySearch(

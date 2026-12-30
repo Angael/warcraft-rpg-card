@@ -11,7 +11,7 @@ import { AbilityModifications } from "@/components/abilities/AbilityModification
 import { AbilityNote } from "@/components/abilities/AbilityNote";
 import {
   AbilityProse,
-  type ProseAction,
+  placeActions,
 } from "@/components/abilities/AbilityProse";
 import { AbilityQuest } from "@/components/abilities/AbilityQuest";
 import {
@@ -44,14 +44,16 @@ import {
   repeatsName,
 } from "@/components/abilities/abilityText";
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
+import { UseButton } from "@/components/abilities/use/UseButton";
+import type { UseTable } from "@/components/abilities/use/useTable";
 import {
   FormulaBreakdown,
   FormulaText,
   useFormulaValues,
 } from "@/components/shared/FormulaText";
 import { RESOURCE_VISUALS } from "@/components/shared/resourceVisuals";
-import { isStance } from "@/domain/abilities/abilityTypes";
 import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
+import { usesOf } from "@/domain/abilities/use/uses";
 import type { QuestState } from "@/domain/quests/quests";
 import {
   type ChanceBonus,
@@ -63,7 +65,7 @@ import {
 import { lessMotion } from "@/lib/lessMotion";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
-import { Button, Group, IconButton, Tooltip, cx } from "@/ui";
+import { Group, IconButton, Tooltip, cx } from "@/ui";
 import {
   Crosshair,
   Edit3,
@@ -85,24 +87,6 @@ import {
 } from "react";
 import s from "./AbilityCard.module.css";
 
-function StanceToggle({ id }: { id: string }) {
-  const active = useCharacterStore(
-    (state) => state.character.activeStanceId === id,
-  );
-  const setStance = useCharacterStore((state) => state.setStance);
-  return (
-    <Button
-      tone="info"
-      variant={active ? "filled" : "light"}
-      size="sm"
-      aria-pressed={active}
-      onClick={() => setStance(active ? undefined : id)}
-    >
-      {active ? "Zakończ stan" : "Aktywuj"}
-    </Button>
-  );
-}
-
 interface AbilityCardProps {
   abilityIndex: number;
   ability: ResolvedAbility;
@@ -122,10 +106,8 @@ interface AbilityCardProps {
   noteEditable?: boolean;
   /** Override the character's formula values (stories). */
   values?: FormulaValues | null;
-  /** Prototype (#164): the "use" button, always the last thing in the name's row. Replaces the stance button. */
-  use?: ReactNode;
-  /** Prototype (#164): an ability with several actions has a button at the words about each, and none by its name. */
-  useActions?: readonly ProseAction[];
+  /** The player's own sheet: what the "use" buttons work on. Without it there are none. */
+  table?: UseTable;
 }
 
 const FIELD_ICONS: Record<Exclude<SideField, "cost">, LucideIcon> = {
@@ -427,8 +409,7 @@ export function AbilityCard({
   readOnly = false,
   noteEditable = false,
   values: valuesOverride,
-  use,
-  useActions,
+  table,
 }: AbilityCardProps) {
   const setAbilityNote = useCharacterStore((state) => state.setAbilityNote);
   const removeAbility = useCharacterStore((state) => state.removeAbility);
@@ -446,7 +427,6 @@ export function AbilityCard({
   );
   const stats = useMemo(() => splitSpellStats(text.stats), [text.stats]);
   const note = ability.helperNote ?? "";
-  const hasUse = Boolean(use || useActions);
   const isBattle = variant === "battle";
   const isPhone = useMediaQuery("(max-width: 640px)");
   const isSpell = !ability.isPassive || hasSpellStats(stats);
@@ -514,6 +494,25 @@ export function AbilityCard({
   // "+2 wybrane mikstury pierwszego poziomu": the name is the whole rule, so it is printed once.
   const prose = repeatsName(text.prose, ability.name) ? "" : text.prose;
 
+  // Nothing to use in an ability a path took away, or one of a circle that is closed now.
+  const isUsable = !derived?.lostBy && !derived?.closedCircle;
+  const uses = useMemo(
+    () =>
+      table && ability.abilityId && isUsable
+        ? usesOf(table.character, ability.abilityId)
+        : [],
+    [table, ability.abilityId, isUsable],
+  );
+  const buttons = table
+    ? uses.map((own) => ({
+        at: own.at ?? "",
+        button: <UseButton key={own.key} use={own} table={table} />,
+      }))
+    : [];
+  const use = buttons.filter(({ at }) => !at).map(({ button }) => button);
+  const useActions = buttons.filter(({ at }) => at);
+  const placed = new Set([...placeActions(prose, useActions).values()].flat());
+
   const body = (
     <>
       <header className={s.head}>
@@ -542,20 +541,14 @@ export function AbilityCard({
               lead=" · "
             />
           </span>
-          {!hasUse &&
-          noteEditable &&
-          ability.abilityId &&
-          isStance(ability.abilityId) &&
-          !derived?.lostBy &&
-          !derived?.closedCircle ? (
-            <div className={s.stance}>
-              <StanceToggle id={ability.abilityId} />
-            </div>
-          ) : null}
         </div>
-        {actions.length || use ? (
-          <Group gap={2} wrap="nowrap">
-            {actions}
+        {actions.length || use.length ? (
+          <Group gap="xs" wrap="nowrap">
+            {actions.length ? (
+              <Group gap={2} wrap="nowrap">
+                {actions}
+              </Group>
+            ) : null}
             {use}
           </Group>
         ) : null}
@@ -572,7 +565,6 @@ export function AbilityCard({
           chanceBonuses={derived?.chanceBonuses}
           values={values}
           summons={ability.summons}
-          canSummon={noteEditable && !hasUse && !derived?.lostBy}
           actions={useActions}
           className={s.prose}
         />
@@ -580,12 +572,20 @@ export function AbilityCard({
         <p className={s.prose}>Brak opisu.</p>
       )}
 
+      {useActions
+        .filter((action) => !placed.has(action))
+        .map(({ at, button }) => (
+          <div key={at} className={s.looseAction}>
+            <strong>{at}</strong>
+            {button}
+          </div>
+        ))}
+
       {ability.quest ? (
         <AbilityQuest
           quest={ability.quest}
           compact={isBattle}
           summons={ability.summons}
-          canSummon={noteEditable && !hasUse && !derived?.lostBy}
         >
           {!quest || !ability.abilityId ? null : noteEditable ? (
             <SheetQuestTracker

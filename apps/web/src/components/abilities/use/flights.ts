@@ -1,16 +1,18 @@
 /**
- * Prototype for #164, stories only: small things that fly from what was pressed to where it shows, on copies above the
- * page, so nothing is laid out again. The price flies to its resource (and back on undo).
+ * Why: the price flies from what was pressed to its resource (and back on undo), on a copy above the page, so nothing
+ * is laid out again.
+ * Use in: UseButton.
  * Keep out: how the button itself changes (Use.module.css).
  */
 import { RESOURCE_VISUALS } from "@/components/shared/resourceVisuals";
 import type { ResourceKey } from "@/components/shared/resourceVisuals";
+import type { Paid } from "@/domain/abilities/use/applyUse";
 import { lessMotion } from "@/lib/lessMotion";
 import { toneVar } from "@/ui";
+import type { ResourceField } from "@wrpg/campaign";
 import s from "./Use.module.css";
 
-/** The price lands after this long; the pool's number waits for it. */
-export const FLIGHT = 520;
+const FLIGHT = 520;
 
 const middle = (el: Element) => {
   const box = el.getBoundingClientRect();
@@ -51,33 +53,44 @@ const fly = (
     .finished.finally(() => outer.remove());
 };
 
-const poolOf = (resource: ResourceKey) =>
-  document.querySelector(`[data-pool="${resource}"]`);
+/** The pool's own place on the screen: the sidebar, or the strip on a phone. */
+const placeOf = (pool: ResourceField) =>
+  [
+    ...document.querySelectorAll(`[data-renewal-pool="${CSS.escape(pool)}"]`),
+  ].find((el) => el.getClientRects().length);
 
-const priceTag = (resource: ResourceKey, text: string) => {
+const VISUALS: Partial<Record<ResourceField, ResourceKey>> = {
+  health: "health",
+  energy: "energy",
+  rage: "rage",
+  stamina: "stamina",
+  triumph: "triumph",
+  runicPower: "runicPower",
+  preparationPoints: "preparation",
+};
+
+const priceTag = (pool: ResourceField, text: string) => {
   const tag = document.createElement("span");
   tag.className = s.flyingPrice ?? "";
-  tag.style.setProperty("--tone", toneVar(RESOURCE_VISUALS[resource].tone));
+  const { tone } = RESOURCE_VISUALS[VISUALS[pool] ?? "other"];
+  tag.style.setProperty("--tone", toneVar(tone));
   tag.textContent = text;
-  const icon = poolOf(resource)?.querySelector("svg")?.cloneNode(true);
-  if (icon) tag.append(icon);
   return tag;
 };
 
-export const flyPrice = (
-  from: Element | null,
-  resource: ResourceKey,
-  amount: number,
+const flyEach = (
+  paid: readonly Paid[],
+  sign: string,
+  ends: (pool: Element) => [Element, Element],
 ) => {
-  const pool = poolOf(resource);
-  if (from && pool && amount) fly(priceTag(resource, `−${amount}`), from, pool);
+  for (const { pool, amount } of paid) {
+    const place = placeOf(pool);
+    if (place) fly(priceTag(pool, `${sign}${amount}`), ...ends(place));
+  }
 };
 
-export const flyBack = (
-  to: Element | null,
-  resource: ResourceKey,
-  amount: number,
-) => {
-  const pool = poolOf(resource);
-  if (to && pool && amount) fly(priceTag(resource, `+${amount}`), pool, to);
-};
+export const flyPrice = (from: Element | null, paid: readonly Paid[]) =>
+  from && flyEach(paid, "−", (pool) => [from, pool]);
+
+export const flyBack = (to: Element | null, paid: readonly Paid[]) =>
+  to && flyEach(paid, "+", (pool) => [pool, to]);

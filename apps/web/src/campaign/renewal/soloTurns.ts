@@ -19,7 +19,11 @@ import { announceRenewal } from "./renewalStore";
 import { useSoloTurns } from "./soloStore";
 
 const ID = "solo";
-export const soloTable = syncCharacters(EMPTY_CAMPAIGN_STATE, [ID]);
+/** Fights count from the moment the page was opened: one before a reload is never taken for one after it. */
+export const soloTable = syncCharacters(
+  { ...EMPTY_CAMPAIGN_STATE, fights: Date.now() },
+  [ID],
+);
 export type SoloAction = Extract<
   CampaignAction,
   {

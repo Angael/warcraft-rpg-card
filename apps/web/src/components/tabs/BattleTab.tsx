@@ -4,6 +4,7 @@ import {
   type AbilityListGroup,
 } from "@/components/abilities/AbilityList";
 import { buildAbilityItems } from "@/components/abilities/abilityItems";
+import { pickedItems } from "@/components/abilities/pickedItems";
 import { AttackTile } from "@/components/stats/AttackTile";
 
 import { BattleCompanions } from "@/components/companions/BattleCompanions";
@@ -41,11 +42,12 @@ export function BattleTab() {
   const lasting = useLastingCharacter();
 
   const battleAbilityGroups = useMemo<AbilityListGroup[]>(() => {
-    const resolved = buildAbilityItems(
+    const own = buildAbilityItems(
       character.abilities.abilities,
       derived,
       lasting,
     );
+    const resolved = [...own, ...pickedItems(character, own)];
 
     const active = resolved.filter((entry) => !entry.ability.isPassive);
     const passive = resolved.filter((entry) => entry.ability.isPassive);
@@ -54,7 +56,7 @@ export function BattleTab() {
       { key: "active", label: "Aktywne", items: active },
       { key: "passive", label: "Pasywne", items: passive },
     ];
-  }, [character.abilities.abilities, derived, lasting]);
+  }, [character, derived, lasting]);
 
   const setAbilityQuery = (query: string) =>
     setAbilitySearch({
@@ -126,7 +128,7 @@ export function BattleTab() {
             }
           >
             <Stack gap="md">
-              {character.abilities.abilities.length > 0 ? (
+              {battleAbilityGroups.some(({ items }) => items.length) ? (
                 <div className={classes.abilitiesScroll}>
                   <AbilityList
                     groups={filteredBattleAbilityGroups}

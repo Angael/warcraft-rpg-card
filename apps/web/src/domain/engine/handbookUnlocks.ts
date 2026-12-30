@@ -17,6 +17,7 @@ import {
   ENGINE_ABILITY_INDEX,
   type ModifyAbilityGrant,
   type ModifySchoolGrant,
+  type ResourceId,
 } from "@wrpg/handbook";
 import { changedFormula } from "./abilityFormula";
 import type { ReachedGrant } from "./handbookGrants";
@@ -293,6 +294,20 @@ const applyOp = (
     case "setValue":
       return true; // changedValues()
   }
+};
+
+/**
+ * The changes of an ability's price on a price read elsewhere: one the engine cannot parse, or one of several to pick
+ * from. Same order as below: set, convert, add.
+ */
+export const applyCostOps = <R extends string>(
+  cost: readonly { resource: R; amount: number }[],
+  ops: readonly AbilityMechanicsOp[],
+): { resource: R | ResourceId; amount: number }[] => {
+  const mechanics = { cost: [...cost] } as AbilityMechanics;
+  for (const kind of ["setCost", "convertCost", "addCost"])
+    for (const op of ops) if (op.op === kind) applyOp(mechanics, op);
+  return mechanics.cost ?? [];
 };
 
 /** Handbook book of an ability. Some ids use a shared slug across several books. */

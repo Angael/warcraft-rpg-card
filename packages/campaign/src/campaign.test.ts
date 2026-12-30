@@ -633,6 +633,9 @@ test("only the owner answers a rule that asks; the day's answer lasts until the 
   });
   assert.equal(of(morning, "a").renewal, undefined);
   assert.equal(morning.clock, 480);
+  assert.equal(morning.days, 1);
+  assert.equal(morning.fights, 1);
+  assert.equal(run(morning, { type: "startCombat" }).fights, 2);
 });
 
 test("a corrected round neither repeats the turn being played nor skips the next", () => {

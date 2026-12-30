@@ -434,6 +434,7 @@ export const applyAction = (
         ...state,
         lastTimePassed: passed,
         clock: (state.clock ?? 0) + passed.minutes,
+        ...(passed.newDay ? { days: (state.days ?? 0) + 1 } : {}),
         participants: passed.newDay
           ? participants.map((p) =>
               p.renewal ? withRenewal(p, renewalOnNewDay(p.renewal)) : p,
@@ -538,6 +539,7 @@ export const applyAction = (
           ...withRenewal(p, renewalOutsideFight(p.renewal)),
           ended: [],
         })),
+        fights: (state.fights ?? 0) + 1,
         combat: { round: 1, activeId: first.id },
       };
     }

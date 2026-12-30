@@ -20,6 +20,7 @@ import { migrateV13ToV14 } from "./migrations/v13ToV14";
 import { migrateV14ToV15 } from "./migrations/v14ToV15";
 import { migrateV15ToV16 } from "./migrations/v15ToV16";
 import { migrateV16ToV17 } from "./migrations/v16ToV17";
+import { migrateV17ToV18 } from "./migrations/v17ToV18";
 import type { ParseOptions } from "./persist";
 import {
   characterFromSave,
@@ -39,6 +40,7 @@ import {
   isSaveV14,
   isSaveV15,
   isSaveV16,
+  isSaveV17,
 } from "./saveV2";
 import { recordOf } from "./storedCharacterRecord";
 import { parseV1Character } from "./v1/persistence";
@@ -73,9 +75,10 @@ export const migrateLegacySave = (
   const v14 = isSaveV13(v13) ? migrateV13ToV14(v13) : v13;
   const v15 = isSaveV14(v14) ? migrateV14ToV15(v14) : v14;
   const v16 = isSaveV15(v15) ? migrateV15ToV16(v15) : v15;
-  if (isSaveV16(v16)) {
+  const v17 = isSaveV16(v16) ? migrateV16ToV17(v16) : v16;
+  if (isSaveV17(v17)) {
     return {
-      character: characterFromSave(migrateV16ToV17(v16)),
+      character: characterFromSave(migrateV17ToV18(v17)),
       migratedV1: false,
     };
   }
@@ -88,6 +91,7 @@ export const migrateLegacySave = (
   if (
     mirrorSave &&
     (isSave(mirrorSave) ||
+      isSaveV17(mirrorSave) ||
       isSaveV16(mirrorSave) ||
       isSaveV15(mirrorSave) ||
       isSaveV14(mirrorSave) ||

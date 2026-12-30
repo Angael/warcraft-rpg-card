@@ -11,8 +11,12 @@ import { withSummons } from "@/components/companions/summoning/SummonPhrase";
 import { FormulaText } from "@/components/shared/FormulaText";
 import type { ChanceBonus, FormulaValues } from "@/lib/formula";
 import { Table, cx } from "@/ui";
-import type { AbilitySummon, AbilityTable } from "@wrpg/handbook";
-import type { ReactNode } from "react";
+import {
+  type AbilitySummon,
+  type AbilityTable,
+  stripLinks,
+} from "@wrpg/handbook";
+import { Fragment, type ReactNode } from "react";
 import s from "./AbilityProse.module.css";
 import { renderRuleText } from "./KeywordText";
 import { parseProse } from "./proseBlocks";
@@ -22,16 +26,43 @@ export interface ProseAction {
   button: ReactNode;
 }
 
+/** The block of the text each action belongs to. An action whose words a path has replaced is left out. */
+export const placeActions = <A extends { at: string }>(
+  text: string,
+  actions: readonly A[],
+): ReadonlyMap<string, A[]> => {
+  const placed = new Map<string, A[]>();
+  if (!actions.length) return placed;
+  const blocks = parseProse(text);
+  const starts = blocks.flatMap((block) =>
+    block.kind === "heading"
+      ? [block.text]
+      : block.kind === "paragraph"
+        ? []
+        : block.items,
+  );
+  const paragraphs = blocks.flatMap((block) =>
+    block.kind === "paragraph" ? [block.text] : [],
+  );
+  for (const action of actions) {
+    const block =
+      starts.find((words) => stripLinks(words).startsWith(action.at)) ??
+      paragraphs.find((words) => stripLinks(words).includes(action.at));
+    if (block !== undefined)
+      placed.set(block, [...(placed.get(block) ?? []), action]);
+  }
+  return placed;
+};
+
 interface AbilityProseProps {
   text: string;
   tables?: readonly AbilityTable[];
   chanceBonuses?: readonly ChanceBonus[];
   /** Override the character's values (stories); null shows the formulas. */
   values?: FormulaValues | null;
-  /** Phrases that call creatures: each opens the creature, and the sheet's owner calls it from there. */
+  /** Phrases that call creatures: each opens the creature. */
   summons?: readonly AbilitySummon[];
-  canSummon?: boolean;
-  /** Prototype (#164): a button at the heading or list item that starts with these words. */
+  /** A button at the heading or list item that starts with these words, or at the paragraph that has them. */
   actions?: readonly ProseAction[];
   className?: string;
 }
@@ -42,11 +73,10 @@ export function AbilityProse({
   chanceBonuses,
   values,
   summons,
-  canSummon,
   actions = [],
   className,
 }: AbilityProseProps) {
-  const rule = withSummons(summons, canSummon, (value) => (
+  const rule = withSummons(summons, (value) => (
     <FormulaText
       text={value}
       chanceBonuses={chanceBonuses}
@@ -54,12 +84,17 @@ export function AbilityProse({
       renderText={renderRuleText}
     />
   ));
-  const withAction = (words: string, content: ReactNode) => {
-    const action = actions.find(({ at }) => words.startsWith(at));
-    return action ? (
+  const placed = placeActions(text, actions);
+  const withAction = (block: string, content: ReactNode) => {
+    const here = placed.get(block);
+    return here ? (
       <div className={s.withAction}>
         <div>{content}</div>
-        {action.button}
+        <div className={s.actions}>
+          {here.map(({ at, button }) => (
+            <Fragment key={at}>{button}</Fragment>
+          ))}
+        </div>
       </div>
     ) : (
       content
@@ -74,7 +109,11 @@ export function AbilityProse({
           </h5>
         );
       if (block.kind === "paragraph")
-        return (
+        return placed.has(block.text) ? (
+          <div key={i} className={s.paragraph}>
+            {withAction(block.text, rule(block.text))}
+          </div>
+        ) : (
           <p key={i} className={s.paragraph}>
             {rule(block.text)}
           </p>

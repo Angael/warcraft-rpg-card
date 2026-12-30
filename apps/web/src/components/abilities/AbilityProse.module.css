@@ -33,6 +33,12 @@
   font-weight: 600;
 }
 
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 /* The button stands at the card's edge, in one line with those of the other cards. */
 .withAction {
   display: flex;

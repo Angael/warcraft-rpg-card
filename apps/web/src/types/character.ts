@@ -1,3 +1,4 @@
+import type { UseRecords } from "@/domain/abilities/use/useStatus";
 import { createId } from "@/lib/createId";
 import { createDefaultSkillsByKey } from "@/lib/skillReferenceData";
 import {
@@ -210,6 +211,8 @@ export interface Character {
   talentIds: string[];
   /** The one stance the player has activated, by handbook ability id. */
   activeStanceId?: string;
+  /** When abilities were used and what is on now (domain/abilities/use/useStatus), by `OwnUse.key`. */
+  uses?: UseRecords;
   /**
    * Creation, path and talent grant picks, stored by `choiceKey(entryId, choiceId)`.
    * Older saves can supply creation picks through the legacy summary fields.
