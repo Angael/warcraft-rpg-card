@@ -14,7 +14,10 @@ import { DerivedStats } from "@/components/stats/DerivedStatsTile";
 import { SkillRows } from "@/components/stats/SkillList";
 import { WeaponRack, battleGear } from "@/components/weapons/WeaponsTile";
 import { formulaValuesOf } from "@/domain/character/formulaValues";
-import { deriveCharacter } from "@/domain/engine/characterDerived";
+import {
+  deriveCharacter,
+  deriveLasting,
+} from "@/domain/engine/characterDerived";
 import type { Character } from "@/types/character";
 import { Segmented, Stack, Text, Title } from "@/ui";
 import type { ResourceValues } from "@wrpg/campaign";
@@ -121,6 +124,7 @@ function AbilitiesView({ character }: { character: Character }) {
     const items = buildAbilityItems(
       character.abilities.abilities,
       deriveCharacter(character),
+      deriveLasting(character),
     );
     return [
       {

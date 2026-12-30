@@ -20,7 +20,10 @@ import { signedOrZero, withMinus } from "@/lib/signed";
 import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { statBreakdowns } from "@/lib/statBreakdowns";
 import { useCharacterStore } from "@/store/characterStore";
-import { useDerivedCharacter } from "@/store/useDerivedCharacter";
+import {
+  useDerivedCharacter,
+  useLastingCharacter,
+} from "@/store/useDerivedCharacter";
 /**
  * Why: centralize battle attack math and universal attack reminders outside the weapon loadout tile.
  * Use in: battle tab quick-reference where attack mode rules should stay visible even without a weapon selected.
@@ -169,6 +172,11 @@ export function AttackTile() {
   const per = getCharacteristicTotal("PER");
   const character = useCharacterStore((state) => state.character);
   const derived = useDerivedCharacter();
+  const lasting = useLastingCharacter();
+  /** A temporary bonus counts in it now. */
+  const isModified = (stat: "meleeHit" | "shotHit" | "throwHit") =>
+    derived.derivedStats[stat].bonus.total !==
+    lasting.derivedStats[stat].bonus.total;
   const { skillRanks } = derived;
   const explained = statBreakdowns(character, derived);
   const mbbRank = getSkillRankByKey(
@@ -227,7 +235,7 @@ export function AttackTile() {
               {
                 label: "Trafienie",
                 value: meleeHit.totalChanceLabel,
-                modified: derived.derivedStats.meleeHit.bonus.total !== 0,
+                modified: isModified("meleeHit"),
                 tooltip: hitTooltip(meleeHit),
               },
             ],
@@ -258,7 +266,7 @@ export function AttackTile() {
                 {
                   label: "Trafienie",
                   value: shotHit.totalChanceLabel,
-                  modified: derived.derivedStats.shotHit.bonus.total !== 0,
+                  modified: isModified("shotHit"),
                   tooltip: hitTooltip(shotHit),
                 },
                 {
@@ -307,7 +315,7 @@ export function AttackTile() {
                   {
                     label: "Trafienie",
                     value: throwHit.totalChanceLabel,
-                    modified: derived.derivedStats.throwHit.bonus.total !== 0,
+                    modified: isModified("throwHit"),
                     tooltip: hitTooltip(throwHit),
                   },
                   {

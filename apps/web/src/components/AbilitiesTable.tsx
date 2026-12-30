@@ -18,7 +18,10 @@ import {
 import type { SourceCategory } from "@/domain/abilities/handbookAbilities";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
-import { useDerivedCharacter } from "@/store/useDerivedCharacter";
+import {
+  useDerivedCharacter,
+  useLastingCharacter,
+} from "@/store/useDerivedCharacter";
 import { Stack, Text } from "@/ui";
 import { memo, useMemo, useState } from "react";
 
@@ -53,9 +56,10 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   // Rows join the save with the engine (#35): names, mechanics and notes come
   // from the handbook; abilities it grants but the save lacks show read-only.
   const derived = useDerivedCharacter();
+  const lasting = useLastingCharacter();
   const items = useMemo(
-    () => buildAbilityItems(abilities, derived),
-    [abilities, derived],
+    () => buildAbilityItems(abilities, derived, lasting),
+    [abilities, derived, lasting],
   );
 
   const filtered = useMemo(() => {

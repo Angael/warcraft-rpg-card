@@ -14,7 +14,11 @@ import {
 import { formulaValuesOf } from "@/domain/character/formulaValues";
 import { boostTerms } from "@/domain/companions/companionModifications";
 import { statNumber } from "@/domain/companions/companionStats";
-import { deriveCharacter } from "@/domain/engine/characterDerived";
+import {
+  type CharacterDerived,
+  deriveCharacter,
+  deriveLasting,
+} from "@/domain/engine/characterDerived";
 import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByKey } from "@/lib/skillReferenceData";
@@ -27,6 +31,7 @@ import type { ReactNode } from "react";
 import s from "./DerivedStatsTile.module.css";
 
 type StatLine = {
+  /** A temporary bonus counts in it now. */
   modified?: boolean;
   id?: string;
   label: string;
@@ -38,6 +43,9 @@ type StatLine = {
 
 export function DerivedStats({ character }: { character: Character }) {
   const derived = deriveCharacter(character);
+  const lasting = deriveLasting(character);
+  const changed = (read: (sheet: CharacterDerived) => number) =>
+    read(derived) !== read(lasting);
   const { characteristics, movement, skillRanks } = derived;
   const explained = statBreakdowns(character, derived);
   const athleticsRank = getSkillRankByKey(skillRanks, "skill:atletyka");
@@ -54,8 +62,9 @@ export function DerivedStats({ character }: { character: Character }) {
     if (!ridden)
       return {
         label,
-        modified:
-          movement.bonus[stat === "move" ? "movement" : stat].total !== 0,
+        modified: changed(
+          (sheet) => sheet.movement[stat === "move" ? "movement" : stat],
+        ),
         value: own,
         unit: "j",
         breakdown,
@@ -97,7 +106,7 @@ export function DerivedStats({ character }: { character: Character }) {
       lines: [
         {
           label: "Pancerz",
-          modified: derived.armorBonus.total !== 0,
+          modified: changed((sheet) => sheet.armorBonus.total),
           value: characterArmor(character),
           breakdown: explained.armor,
           hint: GAME_TOOLTIPS.pancerz,
@@ -108,14 +117,16 @@ export function DerivedStats({ character }: { character: Character }) {
             explained.blocks.length === 1
               ? "Blok"
               : `Blok · ${name || "Tarcza"}`,
-          modified: derived.derivedStats.blockChance.bonus.total !== 0,
+          modified: changed(
+            (sheet) => sheet.derivedStats.blockChance.bonus.total,
+          ),
           value: breakdown.result,
           unit: "%",
           breakdown,
         })),
         {
           label: "Odporność na magię",
-          modified: derived.resistanceBonus.total !== 0,
+          modified: changed((sheet) => sheet.resistanceBonus.total),
           value:
             character.combatStats.resistance + derived.resistanceBonus.total,
           breakdown: explained.resistance,
@@ -142,7 +153,9 @@ export function DerivedStats({ character }: { character: Character }) {
           label: "Na turę",
           value: explained.reactions.result,
           breakdown: explained.reactions,
-          modified: derived.derivedStats.reactions.bonus.total !== 0,
+          modified: changed(
+            (sheet) => sheet.derivedStats.reactions.bonus.total,
+          ),
         },
         ...(
           [
@@ -153,7 +166,7 @@ export function DerivedStats({ character }: { character: Character }) {
           ] as const
         ).map(([label, key, stat]) => ({
           label,
-          modified: !!derived.skills[key]?.chanceBonus.total,
+          modified: changed((sheet) => sheet.skills[key]?.chances[0] ?? 0),
           value: derived.skills[key]?.chances[0] ?? 0,
           unit: "%",
           breakdown: explained[stat],
