@@ -6,6 +6,7 @@
  * Keep out: the rules themselves (packages/campaign › renewal.ts).
  */
 import { withResourceValues } from "@/campaign/resourceValues";
+import { chargesAfterTime } from "@/domain/abilities/charges/charges";
 import { usesAfterTime } from "@/domain/abilities/use/useStatus";
 import { extraPools } from "@/domain/character/extraPools";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
@@ -58,9 +59,12 @@ export const withTimePassed = (
     elapsed,
     clock,
   );
-  const rested = Object.keys(values).length
-    ? withResourceValues(character, values)
-    : character;
+  const rested = chargesAfterTime(
+    Object.keys(values).length
+      ? withResourceValues(character, values)
+      : character,
+    elapsed,
+  );
   return rested.uses
     ? { ...rested, uses: usesAfterTime(rested.uses, elapsed) }
     : rested;

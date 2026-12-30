@@ -6,10 +6,10 @@
  */
 import { RESOURCE_VISUALS } from "@/components/shared/resourceVisuals";
 import type { ResourceKey } from "@/components/shared/resourceVisuals";
+import type { Pool } from "@/domain/abilities/things/things";
 import type { Paid } from "@/domain/abilities/use/applyUse";
 import { lessMotion } from "@/lib/lessMotion";
 import { toneVar } from "@/ui";
-import type { ResourceField } from "@wrpg/campaign";
 import s from "./Use.module.css";
 
 const FLIGHT = 520;
@@ -54,12 +54,12 @@ const fly = (
 };
 
 /** The pool's own place on the screen: the sidebar, or the strip on a phone. */
-const placeOf = (pool: ResourceField) =>
+const placeOf = (pool: Pool) =>
   [
     ...document.querySelectorAll(`[data-renewal-pool="${CSS.escape(pool)}"]`),
   ].find((el) => el.getClientRects().length);
 
-const VISUALS: Partial<Record<ResourceField, ResourceKey>> = {
+const VISUALS: Partial<Record<Pool, ResourceKey>> = {
   health: "health",
   energy: "energy",
   rage: "rage",
@@ -69,7 +69,7 @@ const VISUALS: Partial<Record<ResourceField, ResourceKey>> = {
   preparationPoints: "preparation",
 };
 
-const priceTag = (pool: ResourceField, text: string) => {
+const priceTag = (pool: Pool, text: string) => {
   const tag = document.createElement("span");
   tag.className = s.flyingPrice ?? "";
   const { tone } = RESOURCE_VISUALS[VISUALS[pool] ?? "other"];
@@ -84,7 +84,7 @@ const flyEach = (
   ends: (pool: Element) => [Element, Element],
 ) => {
   for (const { pool, amount } of paid) {
-    const place = placeOf(pool);
+    const place = amount > 0 && placeOf(pool);
     if (place) fly(priceTag(pool, `${sign}${amount}`), ...ends(place));
   }
 };

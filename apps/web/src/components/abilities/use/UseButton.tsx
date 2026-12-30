@@ -1,3 +1,4 @@
+import { POOL_NAMES } from "@/campaign/renewal/renewal";
 /**
  * Why: the one button by which any ability is used. It has one place (the end of the name's row) and one size in every
  * view and state: ready, on, resting, to be kept up. A click either does the thing or parts the button into the answers
@@ -10,25 +11,54 @@ import { BonesSelect } from "@/components/companions/IdentityFields";
 import {
   RESOURCE_VISUALS,
   type ResourceKey,
+  resourceVisual,
 } from "@/components/shared/resourceVisuals";
+import {
+  askedAfterUse,
+  isAttackCounted,
+} from "@/domain/abilities/charges/charges";
+import {
+  COIN_NAMES,
+  type Coin,
+  type Pool,
+  countOf,
+  itemsOf,
+  kindsOf,
+  thingOf,
+} from "@/domain/abilities/things/things";
 import {
   type UseResult,
   fullPrice,
+  isShortOf,
   priceAfter,
-  shortOf,
+  shortagesOf,
   timesPrice,
 } from "@/domain/abilities/use/applyUse";
 import { type UseStatus, statusOf } from "@/domain/abilities/use/useStatus";
 import {
   type OwnUse,
   type Price,
+  chargeOf,
+  inPool,
   withOption,
 } from "@/domain/abilities/use/uses";
+import { customPools } from "@/domain/character/extraPools";
 import { UNDEAD_MOUNT_ID } from "@/domain/companions/creatureCatalog";
 import { lessMotion } from "@/lib/lessMotion";
 import { plural } from "@/lib/plural";
+import type { Character } from "@/types/character";
 import { PlainButton, Select, Tooltip, toneVar } from "@/ui";
-import { Check, Hourglass, Minus, Plus, Undo2, X } from "lucide-react";
+import { CHARGE_RULES, THING_RULES, isThingId } from "@wrpg/handbook";
+import {
+  Check,
+  Coins,
+  Hourglass,
+  Minus,
+  Package,
+  Plus,
+  Undo2,
+  X,
+} from "lucide-react";
 import {
   type CSSProperties,
   type ReactNode,
@@ -45,6 +75,7 @@ const TOLD_FOR = 900;
 /** More than any rule gives; a longer row of creatures is a slip of the finger. */
 const MOST_CREATURES = 12;
 const MOST_TIMES = 30;
+const MOST_DAMAGE = 999;
 
 interface Choice {
   key: string;
@@ -66,12 +97,17 @@ interface Stepper {
   onChange: (value: number | null) => void;
 }
 
-const visualOf = (resource: Price["resource"]) =>
-  RESOURCE_VISUALS[
+const visualOf = (resource: Price["resource"]) => {
+  if (isThingId(resource)) return { icon: Package, tone: "neutral" as const };
+  if (isCoin(resource)) return { icon: Coins, tone: "warning" as const };
+  const charge = chargeOf(resource);
+  if (charge) return resourceVisual(CHARGE_RULES[charge]);
+  return RESOURCE_VISUALS[
     Object.hasOwn(RESOURCE_VISUALS, resource)
       ? (resource as ResourceKey)
       : "other"
   ];
+};
 
 /** Its content rolls over when `id` changes; the box keeps its place. */
 function Swap({ id, children }: { id: string; children: ReactNode }) {
@@ -104,12 +140,17 @@ function Swap({ id, children }: { id: string; children: ReactNode }) {
 }
 
 function PriceTag({ resource, amount }: Price) {
-  const { icon: Icon, tone } = visualOf(resource);
+  const visual = visualOf(resource);
+  const { icon: Icon, tone } = visual;
   if (!amount) return null;
   return (
     <span
       className={s.price}
-      style={{ "--tone": toneVar(tone) } as CSSProperties}
+      style={
+        {
+          "--tone": ("color" in visual && visual.color) || toneVar(tone),
+        } as CSSProperties
+      }
     >
       <Swap id={String(amount)}>−{amount}</Swap>
       <Icon size={13} aria-hidden />
@@ -292,6 +333,68 @@ function Callings({
   });
 }
 
+/** How much of what the action takes is in the backpack, or how many hits are left of what it put on. */
+const stockOf = (use: OwnUse, hits: number | undefined, table: UseTable) => {
+  if (hits)
+    return (
+      <span className={s.stock} data-hits>
+        <span>
+          Zostało <Swap id={String(hits)}>{hits}</Swap>
+        </span>
+        <Tooltip label="Trafienie zatrutą bronią">
+          <PlainButton
+            aria-label={`${use.name}: jedno trafienie mniej`}
+            onClick={() => table.wear(use.key)}
+          >
+            <Minus size={14} />
+          </PlainButton>
+        </Tooltip>
+      </span>
+    );
+  const things = thingsOf(use).filter(
+    (thing) => THING_RULES[thing].isMade || countOf(table.character, thing),
+  );
+  if (!things.length) return null;
+  return (
+    <span className={s.stocks}>
+      {things.map((thing) => {
+        const count = countOf(table.character, thing);
+        const names = itemsOf(table.character, thing)
+          .map((item) => `${item.name} × ${item.count}`)
+          .join(", ");
+        const chip = (
+          <span key={thing} className={s.stock} data-none={!count || undefined}>
+            <span>
+              {use.makes || things.length > 1
+                ? THING_RULES[thing].name
+                : "W plecaku"}{" "}
+              <Swap id={String(count)}>{count}</Swap>
+            </span>
+          </span>
+        );
+        return names ? (
+          <Tooltip key={thing} label={names}>
+            {chip}
+          </Tooltip>
+        ) : (
+          chip
+        );
+      })}
+    </span>
+  );
+};
+
+/** Things of the backpack the action takes. */
+const thingsOf = ({ prices, once = [], options = [] }: OwnUse) => [
+  ...new Set(
+    [
+      ...prices,
+      ...once,
+      ...options.flatMap((it) => [...it.prices, ...(it.once ?? [])]),
+    ].flatMap(({ resource }) => (isThingId(resource) ? [resource] : [])),
+  ),
+];
+
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 const inTurns = (turns: number) =>
@@ -342,7 +445,11 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
   const [isAsked, ask] = useState(false);
   const [option, pickOption] = useState<string>();
   const [times, setTimes] = useState<number | null>(1);
+  /** What a charge has to know about a success: the damage dealt, the healed. */
+  const [said, setSaid] = useState<number | null>(null);
   const [callings, setCallings] = useState(() => usualCalling(use));
+  const [kindName, setKindName] = useState<string>();
+  const [itemId, setItemId] = useState<string>();
   const [told, tell] = useState<{ label: string; isFailed: boolean }>();
 
   useEffect(() => {
@@ -378,6 +485,18 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
     use,
     status.kind === "on" ? character.uses?.[use.key]?.on?.option : undefined,
   );
+  const asked = use.attack
+    ? isAttackCounted(character)
+      ? "damage"
+      : undefined
+    : askedAfterUse(character, use.abilityId);
+  const kinds = use.makes ? kindsOf(use.makes.thing) : [];
+  const kind = kinds.find(({ name }) => name === kindName) ?? kinds[0];
+  const [items] = thingsOf(use)
+    .map((thing) => itemsOf(character, thing))
+    .filter((all) => new Set(all.map(({ name }) => name)).size > 1);
+  const item = items?.find(({ id }) => id === itemId) ?? items?.[0];
+  const isWhichAsked = kinds.length > 1 || !!item;
   const verb = use.verb ?? (calls && use.certain ? "Przywołaj" : "Użyj");
   const creatures = callings.reduce((sum, { count }) => sum + (count ?? 0), 0);
 
@@ -396,6 +515,14 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
     const paid = priceAfter(use, prices, result).flatMap(({ pool, amount }) =>
       pool && amount ? [{ pool, amount }] : [],
     );
+    const made =
+      result === "success" && use.makes && kind
+        ? {
+            thing: use.makes.thing,
+            name: kind.name,
+            count: use.makes.count * (per ? each : 1),
+          }
+        : undefined;
     flyPrice(from, paid);
     ask(false);
     table.press({
@@ -403,18 +530,29 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
       result,
       prices,
       called,
+      said: {
+        ...(item ? { itemId: item.id } : {}),
+        ...(made ? { made } : {}),
+        ...(result === "success" && asked && said !== null
+          ? asked === "damage"
+            ? { damage: said }
+            : { times: said }
+          : {}),
+      },
       from,
     });
     // What stays on or rests says so by itself.
     if (result === "failure" || result === "dropped")
       tell({ label: "Nieudane", isFailed: true });
-    else if (result === "success" && !stays && !use.isStance)
+    else if (result === "success" && (made || !stays) && !use.isStance)
       tell({
-        label: called.length
-          ? `+${creatures} ${plural(creatures, "istota", "istoty", "istot")}`
-          : use.certain
-            ? "Użyte"
-            : "Udane",
+        label: made
+          ? `+${made.count} do plecaka`
+          : called.length
+            ? `+${creatures} ${plural(creatures, "istota", "istoty", "istot")}`
+            : use.certain
+              ? "Użyte"
+              : "Udane",
         isFailed: false,
       });
   };
@@ -438,11 +576,12 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
       if (use.castTurns && now.fight !== undefined)
         return press("begun", [], from);
       const isPlain = calls ? isOnlyOne(use) && !isWhoAsked(use) : !per;
-      if (use.certain && !use.options && isPlain)
+      if (use.certain && !use.options && isPlain && !asked && !isWhichAsked)
         return press("success", fullPrice(use, 1), from);
     }
     pickOption(undefined);
     setTimes(per?.min ?? 1);
+    setSaid(null);
     setCallings(usualCalling(use));
     ask(true);
   };
@@ -460,7 +599,7 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
       label,
       tone,
       prices: own,
-      isMissing: Boolean(shortOf(character, own)),
+      isMissing: isShortOf(character, own),
       onPick: (from) => press(result, full, from),
       ...extra,
     };
@@ -500,12 +639,13 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
         const { id, label } = it;
         return one("success", capital(label), "accent", fullPrice(it, 1), {
           key: id,
-          ...(use.certain && !per && !calls
+          ...(use.certain && !per && !calls && !asked && !isWhichAsked
             ? {}
             : { onPick: () => pickOption(id) }),
         });
       });
     const isWaiting =
+      (asked && said === null) ||
       (per && !calls && times === null) ||
       (calls && (!creatures || callings.some(({ count }) => count === null)));
     return [
@@ -532,13 +672,19 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
     : isResult && per && !calls
       ? { label: per.label, min: per.min, max: per.max ?? MOST_TIMES }
       : undefined;
+  const isAsking = Boolean(isResult && asked);
   const isCalling = Boolean(
     isResult && calls && (!isOnlyOne(use) || isWhoAsked(use)),
   );
   const variants = isResult && usual && use.options?.filter((it) => !it.usual);
   // On a phone these do not fit in the row of the name.
   const isWide = Boolean(
-    counted || isCalling || variants || (use.options && !picked),
+    counted ||
+      isAsking ||
+      isCalling ||
+      (isResult && isWhichAsked) ||
+      variants ||
+      (use.options && !picked),
   );
   const isTall = Boolean(
     isCalling &&
@@ -548,6 +694,29 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
     <>
       {variants ? (
         <Variants options={variants} picked={option} onPick={pickOption} />
+      ) : null}
+      {isResult && kinds.length > 1 && kind ? (
+        <Select
+          size="sm"
+          className={s.which}
+          aria-label="Co wytworzyć"
+          value={kind.name}
+          onChange={setKindName}
+          options={kinds.map(({ name, label }) => ({ value: name, label }))}
+        />
+      ) : null}
+      {isResult && item && items ? (
+        <Select
+          size="sm"
+          className={s.which}
+          aria-label="Co zużyć"
+          value={item.id}
+          onChange={setItemId}
+          options={items.map(({ id, name, count }) => ({
+            value: id,
+            label: `${name} × ${count}`,
+          }))}
+        />
       ) : null}
       {counted ? (
         <span className={s.stepper}>
@@ -562,6 +731,18 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
       ) : null}
       {isCalling ? (
         <Callings use={use} value={callings} onChange={setCallings} />
+      ) : null}
+      {isAsking ? (
+        <span className={s.stepper}>
+          <span>{asked === "damage" ? "Obrażenia" : asked?.label}</span>
+          <Count
+            label={asked === "damage" ? "Obrażenia" : (asked?.label ?? "")}
+            min={0}
+            max={MOST_DAMAGE}
+            value={said}
+            onChange={setSaid}
+          />
+        </span>
       ) : null}
       <Choices key={usual ? undefined : option} choices={choicesNow()} />
     </>
@@ -587,9 +768,10 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
     status.kind === "ready" &&
     // A counted thing may make it cheaper, so the fewest and the most of them are both tried.
     (use.options ?? [use]).every((it) =>
-      [1, ...(per?.min === 0 ? [0, per.max ?? MOST_TIMES] : [])].every((many) =>
-        shortOf(character, fullPrice(it, many)),
-      ),
+      [
+        Math.max(1, per?.min ?? 1),
+        ...(per?.min === 0 ? [0, per.max ?? MOST_TIMES] : []),
+      ].every((many) => isShortOf(character, fullPrice(it, many))),
     );
   const isMuted = status.kind === "rest" || isShort;
   const endsAtOnce =
@@ -602,12 +784,18 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
     ...[use, ...(use.options ?? [])]
       .flatMap(({ prices: own, once = [] }) => [...own, ...once])
       .filter(({ pool, amount }) => !pool && amount)
-      .map(
-        ({ resource, amount }) => `${amount} × ${UNKEPT[resource] ?? "zasób"}`,
-      ),
+      .map(({ resource, amount }) => `${amount} × ${unkeptName(resource)}`),
   ];
   const hint = isShort
-    ? "Za mało na koszt"
+    ? shortagesOf(
+        character,
+        fullPrice(usual ?? use.options?.[0] ?? use, Math.max(1, per?.min ?? 1)),
+      )
+        .map(
+          ({ pool, amount }) =>
+            `${poolName(character, pool)}: potrzeba ${amount}, masz ${inPool(character, pool)}`,
+        )
+        .join(", ") || "Za mało na koszt"
     : status.kind === "ready" && byHand.length
       ? `Odejmij sam(a): ${byHand.join(", ")}`
       : undefined;
@@ -652,7 +840,7 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
     </PlainButton>
   );
 
-  return (
+  const button = (
     <div
       ref={slot}
       className={s.slot}
@@ -691,20 +879,40 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
       ) : null}
     </div>
   );
+  const stock = stockOf(
+    use,
+    status.kind === "on" ? character.uses?.[use.key]?.on?.hits : undefined,
+    table,
+  );
+  return stock ? (
+    <div className={s.withStock}>
+      {stock}
+      {button}
+    </div>
+  ) : (
+    button
+  );
 }
 
-/** Resources of the handbook the sheet keeps only when the player adds one of that name. */
-const UNKEPT: Partial<Record<Price["resource"], string>> = {
-  energy: "Energia",
-  rage: "Gniew",
-  vengeance: "Moc Pomsty",
-  scrap: "Złom",
-  soulShard: "Fragment Duszy",
-  comboPoints: "Ładunek Zabójczej Kombinacji",
-  patronFavor: "SP",
-  cosmicPower: "KM",
-  voltage: "Ładunek „Napięcia”",
-  agilityCharge: "Ładunek Zwinności",
-  triumph: "Triumf",
-  runicPower: "Moc Runiczna",
+const isCoin = (resource: Price["resource"]): resource is Coin =>
+  resource === "silver" || resource === "gold";
+
+/** What the sheet cannot take because the character does not have it: „2 × Lodowe Sople”. */
+const unkeptName = (resource: Price["resource"]) => {
+  if (isThingId(resource)) return THING_RULES[resource].name;
+  if (isCoin(resource)) return COIN_NAMES[resource];
+  const charge = chargeOf(resource);
+  if (charge) return CHARGE_RULES[charge].name;
+  return resource in POOL_NAMES
+    ? POOL_NAMES[resource as keyof typeof POOL_NAMES]
+    : "zasób";
+};
+
+const poolName = (character: Character, pool: Pool) => {
+  const thing = thingOf(pool);
+  if (thing) return THING_RULES[thing].name;
+  return (
+    customPools(character).find(({ field }) => field === pool)?.label ??
+    POOL_NAMES[pool as keyof typeof POOL_NAMES]
+  );
 };

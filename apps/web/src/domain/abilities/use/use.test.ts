@@ -89,8 +89,20 @@ describe("the price", () => {
   it("a portal: its opening once, the rest for each creature that passes", () => {
     const { options = [] } = useOf("ability:ksiega_mocy_tajemnych:portal");
     expect(
-      options.map((option) => fullPrice(option, 3).map((it) => it.amount)),
-    ).toEqual([[7], [13], [19]]);
+      options.map((option) =>
+        fullPrice(option, 3).map((it) => [it.resource, it.amount]),
+      ),
+    ).toEqual([
+      [["energy", 7]],
+      [
+        ["energy", 13],
+        ["pyl-magiczny", 1],
+      ],
+      [
+        ["energy", 19],
+        ["krysztal-magiczny", 1],
+      ],
+    ]);
   });
 
   it("hits before it make it cheaper, never below zero", () => {

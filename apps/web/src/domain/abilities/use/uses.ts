@@ -1,3 +1,5 @@
+import { type AttackKind, chargeNow } from "@/domain/abilities/charges/charges";
+import { type Pool, inStore, storeFor } from "@/domain/abilities/things/things";
 import { formulaValuesOf } from "@/domain/character/formulaValues";
 import { hasHealth } from "@/domain/character/vital";
 /**
@@ -23,10 +25,14 @@ import {
   ABILITY_TEXT_INDEX,
   type AbilityUse,
   type Amount,
+  CHARGE_RULES,
+  type ChargeId,
   ENGINE_ABILITY_INDEX,
   type LimitUnit,
+  type ThingId,
   type UseCost,
   type UseStay,
+  isChargeId,
   readAbilityUses,
 } from "@wrpg/handbook";
 
@@ -34,7 +40,7 @@ export interface Price {
   resource: UseCost["resource"];
   amount: number;
   /** Where it is paid from. Absent when the sheet does not keep this resource: then nothing is taken. */
-  pool?: ResourceField;
+  pool?: Pool;
 }
 
 export interface OwnStay {
@@ -44,6 +50,7 @@ export interface OwnStay {
   each?: string;
   rolled?: true;
   single?: true;
+  hits?: number;
 }
 
 export interface OwnUse
@@ -75,7 +82,9 @@ export interface OwnUse
   }[];
   /** Which of `options` was picked, once it was. */
   option?: string;
-  per?: { label: string; min?: 0; max?: number };
+  per?: { label: string; min?: number; max?: number };
+  /** `count`: for each of `per`. */
+  makes?: { thing: ThingId; count: number };
   limits: { times: number; every: number; unit: LimitUnit }[];
   stays?: OwnStay;
   isStance?: boolean;
@@ -83,19 +92,35 @@ export interface OwnUse
   calls?: { creatures: CatalogCreature[]; usual: number | null }[];
   /** Every phrase of `calls` comes, not one of them. */
   isTogether?: true;
+  /** A basic attack, no ability: `basicAttack`. */
+  attack?: AttackKind;
 }
 
-/** The player's own resource that keeps a handbook one the app has no field for, by its name. */
-const OWN_NAMES: Partial<Record<UseCost["resource"], RegExp>> = {
-  vengeance: /pomst/i,
-  scrap: /złom/i,
-  soulShard: /fragment\p{L}* dusz/iu,
-  comboPoints: /kombinacj/i,
-  patronFavor: /^sp$|przychylno|siła paktu/i,
-  cosmicPower: /^km$|kosmiczn/i,
-  voltage: /napięci/i,
-  agilityCharge: /ładun\p{L}* zwinno/iu,
+/** A basic attack as a use: it costs nothing, but its damage counts for charges. */
+export const basicAttack = (attack: AttackKind, name: string): OwnUse => ({
+  key: `attack:${attack}:${name}`,
+  abilityId: `attack:${attack}`,
+  name,
+  verb: "Atakuj",
+  certain: false,
+  prices: [],
+  limits: [],
+  attack,
+});
+
+/** The charge a printed cost is about. */
+const CHARGE_OF: Partial<Record<UseCost["resource"], ChargeId>> = {
+  vengeance: "moc-pomsty",
+  scrap: "zlom",
+  soulShard: "fragmenty-duszy",
+  comboPoints: "zabojcza-kombinacja",
+  patronFavor: "szczodrosc-pracodawcy",
+  cosmicPower: "kosmiczna-moc",
+  voltage: "napiecie",
+  agilityCharge: "zwinnosc",
 };
+export const chargeOf = (resource: UseCost["resource"]) =>
+  isChargeId(resource) ? resource : CHARGE_OF[resource];
 
 const FIELDS: Partial<Record<UseCost["resource"], ResourceField>> = {
   energy: "energy",
@@ -109,9 +134,13 @@ const FIELDS: Partial<Record<UseCost["resource"], ResourceField>> = {
 };
 
 const poolOf = (
-  { resources }: Character,
+  character: Character,
   resource: UseCost["resource"],
-): ResourceField | undefined => {
+  amount: number,
+): Pool | undefined => {
+  const store = storeFor(character, resource, amount);
+  if (store) return store;
+  const { resources } = character;
   const field = FIELDS[resource];
   // A Constellar has no Życie: what would be paid with it goes from Energia (character/vital).
   if (field === "health" && !hasHealth(resources))
@@ -120,16 +149,22 @@ const poolOf = (
   if (field === "triumph" || field === "runicPower")
     return resources[field] && field;
   if (field) return field;
-  const own = OWN_NAMES[resource];
-  const custom = resources.custom.find(({ name }) => own?.test(name));
+  const charge = chargeOf(resource);
+  if (!charge) return undefined;
+  // Without the entry that gives it, the player may keep it by hand under its name.
+  const custom =
+    resources.custom.find(({ id }) => id === charge) ??
+    resources.custom.find(({ name }) =>
+      CHARGE_RULES[charge].known?.test(name.trim()),
+    );
   return custom && customField(custom.id);
 };
 
 /** Points left in a pool now. */
-export const inPool = (
-  { resources }: Character,
-  pool: ResourceField,
-): number => {
+export const inPool = (character: Character, pool: Pool): number => {
+  const stored = inStore(character, pool);
+  if (stored !== undefined) return stored;
+  const { resources } = character;
   switch (pool) {
     case "destinyPoints":
     case "preparationPoints":
@@ -172,6 +207,11 @@ export const numberOf = (
 
 /** Which printed price applies, when the character makes it plain. */
 const isOption = (id: string, character: Character): boolean | undefined => {
+  // „Tajemny Wybuch” costs twice as much for each „Przeładowanie”.
+  const overload = /^charge(\d)$/.exec(id)?.[1];
+  const overloads = chargeNow(character, "przeladowanie");
+  if (overload && overloads !== undefined)
+    return Number(overload) === overloads;
   if (id === "warrior" || id === "otherClass")
     return (id === "warrior") === (character.classId === "class:wojownik");
   if (id === "energy" || id === "rage") return Boolean(character.resources[id]);
@@ -224,23 +264,37 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
   const ops = (derived.abilities[abilityId]?.modifications ?? []).flatMap(
     (part) => part.ops,
   );
+  const cheaper = character.resources.custom.reduce(
+    (sum, { id, current }) =>
+      isChargeId(id) &&
+      CHARGE_RULES[id].cheapens?.some((it) => abilityId.startsWith(it))
+        ? sum + current
+        : sum,
+    0,
+  );
+  if (cheaper)
+    ops.push({ op: "addCost", resource: "energy", amount: -cheaper });
   const pricesOf = (cost: UseCost[]): Price[] => {
     const known = cost.map(({ resource, amount }) => ({
       resource,
       amount: numberOf(amount, values) ?? 0,
     }));
     return applyCostOps(known, ops).map(({ resource, amount }) => {
-      const pool = poolOf(character, resource);
+      const pool = poolOf(character, resource, amount);
       return { resource, amount, ...(pool ? { pool } : {}) };
     });
   };
   /** What price changes of paths and talents do not touch. */
   const plainPricesOf = (cost: UseCost[]): Price[] =>
-    cost.map(({ resource, amount }) => {
-      const pool = poolOf(character, resource);
+    cost.map(({ resource, amount, least = 1 }) => {
+      const number = amount === "all" ? least : (numberOf(amount, values) ?? 0);
+      const pool = poolOf(character, resource, number);
       return {
         resource,
-        amount: numberOf(amount, values) ?? 0,
+        amount:
+          amount === "all"
+            ? Math.max(least, pool ? inPool(character, pool) : 0)
+            : number,
         ...(pool ? { pool } : {}),
       };
     });
@@ -257,7 +311,19 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
   });
 
   return actionsOf(abilityId, derived).map((use): OwnUse => {
-    const { cost, once, options, per, limits, stays, calls, at, ...rest } = use;
+    const {
+      cost,
+      takes = [],
+      makes,
+      once,
+      options,
+      per,
+      limits,
+      stays,
+      calls,
+      at,
+      ...rest
+    } = use;
     const matching = options?.filter(
       ({ id }) => isOption(id, character) !== false,
     );
@@ -265,15 +331,17 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
     const [only] = left ?? [];
     // Held up by stopping one's own Energia (campaign › ENERGY_HOLDS): it lasts even where no duration is printed.
     const isHeld = ENERGY_HOLDS.get(abilityId) === "effect" && !stays;
+    const parts = partsOf(
+      left?.length === 1 && only ? only : { cost, ...(once ? { once } : {}) },
+    );
     return {
       ...rest,
       ...(at ? { at } : {}),
       key: at ? `${abilityId}#${at}` : abilityId,
       abilityId,
       name: at ?? entry?.name ?? "",
-      ...partsOf(
-        left?.length === 1 && only ? only : { cost, ...(once ? { once } : {}) },
-      ),
+      ...parts,
+      prices: [...parts.prices, ...plainPricesOf(takes)],
       ...(left && left.length > 1
         ? {
             options: left.map(({ id, label, usual, stays, ...part }) => ({
@@ -289,10 +357,18 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
         ? {
             per: {
               label: per.label,
-              ...(per.min === 0 ? { min: 0 as const } : {}),
+              ...(per.min === undefined ? {} : { min: per.min }),
               ...(per.max === undefined
                 ? {}
                 : { max: Math.max(1, numberOf(per.max, values) ?? 30) }),
+            },
+          }
+        : {}),
+      ...(makes
+        ? {
+            makes: {
+              thing: makes.thing,
+              count: numberOf(makes.amount ?? 1, values) ?? 1,
             },
           }
         : {}),

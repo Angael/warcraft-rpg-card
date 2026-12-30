@@ -543,3 +543,51 @@
     transition-duration: 1ms !important;
   }
 }
+
+/* What is left of the things it takes, under the button: beside it there is no room for the words. */
+.withStock {
+  display: flex;
+  flex: none;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 2px;
+}
+.stocks {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stock[data-none] {
+  color: var(--text-faint);
+}
+.stock[data-hits] {
+  color: color-mix(in srgb, var(--tone-info) 80%, #000);
+}
+.stock > button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.stock > button:hover {
+  background: var(--bg-field);
+}
+.which {
+  flex: 1 1 150px;
+  min-width: 0;
+}

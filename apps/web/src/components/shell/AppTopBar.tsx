@@ -1,3 +1,14 @@
+import { useCampaign, useCampaignList } from "@/campaign/campaignStore";
+import { XpAward } from "@/campaign/components/XpAward";
+import { setGmPlace, useGmCampaign } from "@/campaign/gmPlace";
+import {
+  OwnCampaignSync,
+  turnStateOf,
+  useOwnCampaign,
+  useOwnPlace,
+} from "@/campaign/ownCampaign";
+import { participantName } from "@/campaign/participantName";
+import { PLAYER_VIEW, usePlayerView } from "@/campaign/playerView";
 /**
  * Why: the one top bar for every route, mounted once in App so it never remounts between sections. It shows the
  * place you are in and nothing of the others: on the sheet its tabs, in the handbook and in campaigns only their
@@ -15,17 +26,7 @@
  * Use in: App only.
  * Keep out: handbook imports (initial bundle) and other per-page actions.
  */
-import { useCampaign, useCampaignList } from "@/campaign/campaignStore";
-import { XpAward } from "@/campaign/components/XpAward";
-import { setGmPlace, useGmCampaign } from "@/campaign/gmPlace";
-import {
-  OwnCampaignSync,
-  turnStateOf,
-  useOwnCampaign,
-  useOwnPlace,
-} from "@/campaign/ownCampaign";
-import { participantName } from "@/campaign/participantName";
-import { PLAYER_VIEW, usePlayerView } from "@/campaign/playerView";
+import { ChargeKeeper } from "@/campaign/renewal/ChargeKeeper";
 import { RenewalOverlay } from "@/campaign/renewal/RenewalOverlay";
 import { RenewalQuestion } from "@/campaign/renewal/RenewalQuestion";
 import { HelpersButton } from "@/components/helpers/HelpersButton";
@@ -229,6 +230,7 @@ export function AppTopBar() {
   return (
     <>
       <OwnCampaignSync />
+      <ChargeKeeper />
       <XpAward />
       <RenewalOverlay />
       <RenewalQuestion />

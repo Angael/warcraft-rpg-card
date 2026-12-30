@@ -29,7 +29,7 @@ it("keeps Triumf beside two own resources, also after a reload", async () => {
 
   let dialog = await openDialog(user);
   for (const [index, name, max] of [
-    [1, "Determinacja", "7"],
+    [1, "Honor", "7"],
     [2, "Totemy", "3"],
   ] as const) {
     await user.click(dialog.getByRole("button", { name: "Dodaj zasób" }));
@@ -44,21 +44,23 @@ it("keeps Triumf beside two own resources, also after a reload", async () => {
   expect((await bar(/Totemy/)).getAttribute("aria-valuemax")).toBe("3");
 
   const { custom } = readSave().character.resources;
-  expect(custom[1]).toMatchObject({ icon: "leaf", color: "teal" });
-  expect(new Set(custom.map(({ id }: { id: string }) => id)).size).toBe(2);
+  expect(
+    custom.find(({ name }: { name: string }) => name === "Totemy"),
+  ).toMatchObject({ icon: "leaf", color: "teal" });
+  expect(new Set(custom.map(({ id }: { id: string }) => id)).size).toBe(3);
 
   user = await openApp("/stats");
   expect((await bar(/Triumf/)).getAttribute("aria-valuenow")).toBe(triumph);
-  expect((await bar(/Determinacja/)).getAttribute("aria-valuemax")).toBe("7");
+  expect((await bar(/Honor/)).getAttribute("aria-valuemax")).toBe("7");
 
   dialog = await openDialog(user);
   await user.click(dialog.getAllByRole("button", { name: "Usuń zasób" })[0]!);
   await save(user, dialog);
-  expect(readSave().character.resources.custom[0]).toMatchObject({
+  expect(readSave().character.resources.custom[1]).toMatchObject({
     icon: "leaf",
     color: "teal",
   });
-  expect(screen.queryByRole("slider", { name: /Determinacja/ })).toBeNull();
+  expect(screen.queryByRole("slider", { name: /Honor/ })).toBeNull();
   expect((await bar(/Totemy/)).getAttribute("aria-valuemax")).toBe("3");
   expect((await bar(/Triumf/)).getAttribute("aria-valuenow")).toBe(triumph);
 });

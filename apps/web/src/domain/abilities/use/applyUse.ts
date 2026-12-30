@@ -5,13 +5,30 @@
  * Use in: the "use" button (components/abilities/use/useTable). Pure. It never rolls: the player says how it went.
  */
 import { withResourceValues } from "@/campaign/resourceValues";
+import { afterEvent, hasCharges } from "@/domain/abilities/charges/charges";
+import {
+  type Made,
+  type Moved,
+  type Pool,
+  giveCoinsBack,
+  putBack,
+  putIntoPack,
+  takeFromStore,
+  thingOf,
+} from "@/domain/abilities/things/things";
 import type { Character } from "@/types/character";
-import type { ResourceField, ResourceValues } from "@wrpg/campaign";
+import {
+  type ResourceField,
+  type ResourceValues,
+  customField,
+  customIdOf,
+} from "@wrpg/campaign";
 import {
   type Moment,
   type UseRecord,
   type UseRecords,
   tidyRecord,
+  usesAfterHit,
 } from "./useStatus";
 import { type OwnUse, type Price, inPool } from "./uses";
 
@@ -30,7 +47,7 @@ export type UseResult =
   | "rested";
 
 export interface Paid {
-  pool: ResourceField;
+  pool: Pool;
   amount: number;
 }
 
@@ -70,18 +87,23 @@ export const priceAfter = (
 
 /** What each pool gives: two prices may come from the same one. */
 const paidFrom = (prices: readonly Price[]): Paid[] => {
-  const pools = new Map<ResourceField, number>();
+  const pools = new Map<Pool, number>();
   for (const { pool, amount } of prices)
     if (pool && amount) pools.set(pool, (pools.get(pool) ?? 0) + amount);
   return [...pools].map(([pool, amount]) => ({ pool, amount }));
 };
 
-/** The first price the character cannot pay. */
-export const shortOf = (
+/** The prices the character cannot pay. */
+export const shortagesOf = (
   character: Character,
   prices: readonly Price[],
-): Paid | undefined =>
-  paidFrom(prices).find(({ pool, amount }) => amount > inPool(character, pool));
+): Paid[] =>
+  paidFrom(prices).filter(
+    ({ pool, amount }) => amount > inPool(character, pool),
+  );
+
+export const isShortOf = (character: Character, prices: readonly Price[]) =>
+  shortagesOf(character, prices).length > 0;
 
 const withRecord = (
   character: Character,
@@ -126,6 +148,7 @@ const recordAfter = (
                 paid: now,
                 ...(stays.turns ? { turns: stays.turns } : {}),
                 ...(stays.minutes ? { minutes: stays.minutes } : {}),
+                ...(stays.hits ? { hits: stays.hits } : {}),
                 ...(option ? { option } : {}),
               },
             }
@@ -137,9 +160,24 @@ const recordAfter = (
 /** What has to be known to take one use back. */
 export interface Undo {
   key: string;
+  /** Below zero: charges the use gave. */
   paid: Paid[];
   record?: UseRecord;
   stanceId?: string;
+  tally?: Character["tally"];
+  /** Things of the backpack taken and made. */
+  moved?: Moved[];
+  /** What a hit wore off, all the records as they were. */
+  uses?: UseRecords;
+}
+
+/** What the player said about a use. After a success: the damage dealt, or how many times the thing asked happened. */
+export interface Said {
+  /** The item to take first, when several would do. */
+  itemId?: string;
+  made?: Made;
+  damage?: number;
+  times?: number;
 }
 
 /** `prices`: the full price of this use, already times the targets. */
@@ -149,6 +187,7 @@ export const applyUse = (
   result: UseResult,
   prices: readonly Price[],
   now: Moment,
+  said: Said = {},
 ): { character: Character; undo: Undo } => {
   const paid = paidFrom(priceAfter(use, prices, result));
   const record = character.uses?.[use.key];
@@ -157,6 +196,7 @@ export const applyUse = (
     paid,
     ...(record ? { record } : {}),
     ...(character.activeStanceId ? { stanceId: character.activeStanceId } : {}),
+    ...(character.tally ? { tally: character.tally } : {}),
   };
   const next = withRecord(
     character,
@@ -170,24 +210,102 @@ export const applyUse = (
           activeStanceId: result === "success" ? use.abilityId : undefined,
         }
       : next;
-  return { character: withPoints(turned, paid, -1), undo };
+  const store = takeFromStore(turned, paid, said.itemId);
+  const pack =
+    result === "success" && said.made
+      ? putIntoPack(store.character, said.made)
+      : undefined;
+  const moved = [...store.moved, ...(pack?.moved ?? [])];
+  if (moved.length) undo.moved = moved;
+  // A shot is lost with its poison even when it misses; a blade keeps it for the next hit.
+  const isWorn =
+    use.attack &&
+    character.uses &&
+    (result === "success" || (result === "failure" && use.attack === "shot"));
+  if (isWorn) undo.uses = character.uses;
+  const spent = withPoints(pack?.character ?? store.character, paid, -1);
+  const done = isWorn ? { ...spent, uses: usesAfterHit(spent.uses) } : spent;
+  const isUse = result === "success" || result === "failure";
+  if (!isUse && result !== "upkeep" && result !== "dropped")
+    return { character: done, undo };
+  const counted = afterEvent(
+    seenAt(done, now),
+    use.attack
+      ? {
+          kind: "attack",
+          with: use.attack,
+          damage: result === "success" ? (said.damage ?? 0) : 0,
+        }
+      : {
+          kind: "use",
+          // Keeping something up is no use of it: only its price counts.
+          abilityId: isUse ? use.abilityId : "",
+          isSuccess: result === "success",
+          damage: said.damage,
+          times: said.times,
+          spent: paid.reduce(
+            (sum, { pool, amount }) =>
+              pool === "energy" || pool === "rage" ? sum + amount : sum,
+            0,
+          ),
+          isLifePaid: paid.some(({ pool }) => pool === "health"),
+          takes: paid.flatMap(({ pool }) => customIdOf(pool) ?? []),
+        },
+  );
+  return {
+    character: counted,
+    undo: { ...undo, paid: [...paid, ...chargesPaid(done, counted)] },
+  };
 };
+
+/** Out of a fight the save learns the moment from uses, or a day's points would come back twice after a reload. */
+const seenAt = (character: Character, { fight, clock, day }: Moment) =>
+  fight === undefined && hasCharges(character)
+    ? {
+        ...character,
+        tally: {
+          ...character.tally,
+          at: { ...character.tally?.at, clock, day },
+        },
+      }
+    : character;
+
+/** What the charges changed by, as if paid. */
+const chargesPaid = (before: Character, after: Character): Paid[] =>
+  after.resources.custom.flatMap(({ id, current }) => {
+    const was = before.resources.custom.find((it) => it.id === id)?.current;
+    return was === undefined || was === current
+      ? []
+      : [{ pool: customField(id), amount: was - current }];
+  });
+
+const isResource = (pool: Pool): pool is ResourceField =>
+  !thingOf(pool) && !pool.startsWith("coin:");
 
 const withPoints = (character: Character, paid: Paid[], sign: 1 | -1) => {
   if (!paid.length) return character;
   const values: ResourceValues = {};
   for (const { pool, amount } of paid)
-    values[pool] = inPool(character, pool) + sign * amount;
+    if (isResource(pool))
+      values[pool] = (values[pool] ?? inPool(character, pool)) + sign * amount;
   return withResourceValues(character, values);
 };
 
 /** Gives back what was paid, whatever else has changed in the pools since. */
 export const undoUse = (
   character: Character,
-  { key, paid, record, stanceId }: Undo,
+  { key, paid, record, stanceId, tally, moved = [], uses }: Undo,
 ): Character =>
   withPoints(
-    { ...withRecord(character, key, record), activeStanceId: stanceId },
+    {
+      ...giveCoinsBack(
+        putBack(withRecord(character, key, record), moved),
+        paid,
+      ),
+      ...(uses ? { uses } : {}),
+      activeStanceId: stanceId,
+      ...(tally || character.tally ? { tally } : {}),
+    },
     paid,
     1,
   );

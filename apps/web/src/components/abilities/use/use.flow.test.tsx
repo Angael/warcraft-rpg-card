@@ -76,7 +76,7 @@ it("a stance is on after a reload, and ends with a click", async () => {
 it("what rests today waits for a new day passed on the sheet", async () => {
   seedSave(dalinar);
   await openApp("/abilities");
-  await waitFor(() => expect(readSave().character.schemaVersion).toBe(18));
+  await waitFor(() => expect(readSave().character.schemaVersion).toBe(19));
   const save = readSave();
   save.character.abilities.push({
     abilityId: "ability:draenei_draenei_z_exodaru:dar_naaru",

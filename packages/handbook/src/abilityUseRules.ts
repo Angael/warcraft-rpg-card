@@ -6,7 +6,9 @@ import type { UseEntry } from "./abilityUses.ts";
 
 export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   // Races and origins
-  "ability:ludzie:determinacja": { byHand: ["wszystkie ładunki Determinacji"] },
+  "ability:ludzie:determinacja": {
+    takes: [{ resource: "determinacja", amount: "all" }],
+  },
   "ability:gnomy:mistrzowie_ucieczki": {
     options: [
       {
@@ -28,7 +30,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     ],
   },
   "ability:krolestwo_gilneas_ludzie_z_gilneas:determinacja": {
-    byHand: ["wszystkie ładunki Determinacji"],
+    takes: [{ resource: "determinacja", amount: "all" }],
   },
   "ability:draenei_zlamani:sciezka_przez_cienie": {
     stays: { single: true, minutes: 10 },
@@ -37,7 +39,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     limits: [{ times: 1, every: 1, unit: "hour" }],
   },
   "ability:nieumarli_porzuceni_mieszkancy_lordaeronu:determinacja": {
-    byHand: ["wszystkie ładunki Determinacji"],
+    takes: [{ resource: "determinacja", amount: "all" }],
   },
   "ability:trolle_mrocznej_wloczni:patroni_lowcow_cieni": {
     actions: [
@@ -56,7 +58,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     ],
   },
   "ability:tortollanie:pancerna_skorupa": {
-    byHand: ["6 ładunków Utwardzenia"],
+    takes: [{ resource: "utwardzenie", amount: 6 }],
   },
   "ability:plemiona_trolli_trolle_zandalari:kraina_bogow": {
     actions: [
@@ -268,7 +270,8 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         verb: "Zbuduj",
         certain: true,
         cost: [{ resource: "preparation", amount: 2 }],
-        byHand: ["10 żelaza", "części o wartości 6 złota"],
+        takes: [{ resource: "zelazo", amount: 10 }],
+        byHand: ["części o wartości 6 złota"],
       },
       {
         at: "Naprawa wymaga",
@@ -418,6 +421,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       {
         at: "Załadowanie specjalnego specyfiku",
         verb: "Załaduj",
+        makes: { thing: "specyfik", amount: "1/10 INT" },
         cost: [{ resource: "preparation", amount: 1 }],
         byHand: ["składniki za 5 srebra"],
       },
@@ -425,7 +429,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         at: "Możesz użyć jej w sposób alternatywny",
         verb: "Strzel",
         certain: false,
-        byHand: ["1 porcję z 1/10 INT użyć"],
+        takes: [{ resource: "specyfik", amount: 1 }],
       },
     ],
   },
@@ -561,13 +565,13 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     verb: "Zyskaj reakcję",
     certain: true,
     limits: [{ unit: "day", times: 1, every: 1 }],
-    byHand: ["1 użycie Sztuczek Kuglarza"],
+    takes: [{ resource: "sztuczki-kuglarza", amount: 1 }],
   },
   "pathOption:lotr:blazen:1:sztuczki_kuglarza": {
     verb: "Użyj",
     certain: true,
     limits: [],
-    byHand: ["1 użycie Sztuczek Kuglarza"],
+    takes: [{ resource: "sztuczki-kuglarza", amount: 1 }],
   },
   "pathOption:lotr:blazen:1:mistrzostwo_zonglowania": {
     actions: [
@@ -610,18 +614,24 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     certain: false,
   },
   "pathOption:lotr:szybkostrzelny:14:rozstrzelanie": {
+    takes: [],
     cost: [],
-    byHand: ["6 ekscytacji (broń jednoręczna) albo 9 (dwuręczna)"],
     options: [
       {
         id: "oneHanded",
         label: "Jednoręczna",
-        cost: [{ resource: "energy", amount: 4 }],
+        cost: [
+          { resource: "energy", amount: 4 },
+          { resource: "ekscytacja", amount: 6 },
+        ],
       },
       {
         id: "twoHanded",
         label: "Dwuręczna",
-        cost: [{ resource: "energy", amount: 6 }],
+        cost: [
+          { resource: "energy", amount: 6 },
+          { resource: "ekscytacja", amount: 9 },
+        ],
       },
     ],
   },
@@ -629,32 +639,48 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     stays: {
       single: true,
       turns: 3,
-      upkeep: [{ resource: "energy", amount: 2 }],
+      upkeep: [
+        { resource: "energy", amount: 2 },
+        { resource: "ekscytacja", amount: 3 },
+      ],
     },
-    byHand: ["6 Ekscytacji, potem 3 za podtrzymanie"],
+    takes: [{ resource: "ekscytacja", amount: 6 }],
   },
   // Own interpretation: half of 9 Energii is 4, rounded down as every half on p. 10.
   "pathOption:lotr:szybkostrzelny:22:taniec_smierci": {
+    takes: [],
     certain: false,
-    byHand: [
-      "9 ekscytacji (broń jednoręczna) albo 12 (dwuręczna), potem połowa za podtrzymanie",
-    ],
     stays: {
       single: true,
       turns: 3,
-      upkeep: [{ resource: "energy", amount: 3 }],
+      upkeep: [
+        { resource: "energy", amount: 3 },
+        { resource: "ekscytacja", amount: 4 },
+      ],
     },
     options: [
       {
         id: "oneHanded",
         label: "Jednoręczna",
-        cost: [{ resource: "energy", amount: 6 }],
+        cost: [
+          { resource: "energy", amount: 6 },
+          { resource: "ekscytacja", amount: 9 },
+        ],
       },
       {
         id: "twoHanded",
         label: "Dwuręczna",
-        cost: [{ resource: "energy", amount: 9 }],
-        stays: { turns: 3, upkeep: [{ resource: "energy", amount: 4 }] },
+        cost: [
+          { resource: "energy", amount: 9 },
+          { resource: "ekscytacja", amount: 12 },
+        ],
+        stays: {
+          turns: 3,
+          upkeep: [
+            { resource: "energy", amount: 4 },
+            { resource: "ekscytacja", amount: 6 },
+          ],
+        },
       },
     ],
   },
@@ -671,7 +697,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     certain: false,
   },
   "pathOption:lotr:przedsiebiorca:9:filia": {
-    byHand: ["40 srebra"],
+    takes: [{ resource: "silver", amount: 40 }],
     verb: "Zbuduj",
   },
   "pathOption:lotr:przedsiebiorca:17:koneksje_z_silami_porzadku": {
@@ -690,11 +716,12 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         at: "możesz postawić Beczkę Prochu",
         verb: "Postaw",
         certain: true,
-        byHand: ["1 Beczka Prochu"],
+        takes: [{ resource: "beczka-prochu", amount: 1 }],
       },
       {
         at: "Do wykonania 2 beczek",
         verb: "Wytwórz",
+        makes: { thing: "beczka-prochu", amount: 2 },
         certain: true,
         cost: [{ resource: "preparation", amount: 1 }],
         byHand: ["naczynie i proch"],
@@ -735,15 +762,30 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   "pathOption:kaplan:kaplan_tytanow:23:moc_opiekunow": { calls: null },
   "pathOption:kaplan:kaplan_dzikich_bogow:1:opieka_bogow": {
     actions: [
-      { at: "Przerzut", verb: "Ponów", certain: true, byHand: ["2 PO"] },
+      {
+        at: "Przerzut",
+        verb: "Ponów",
+        certain: true,
+        takes: [{ resource: "punkty-opieki", amount: 2 }],
+      },
       {
         at: "Zadanie obrażeń",
         verb: "Wzmocnij",
         certain: true,
-        byHand: ["1 PO"],
+        takes: [{ resource: "punkty-opieki", amount: 1 }],
       },
-      { at: "Regeneracja", verb: "Odnów", certain: true, byHand: ["1 PO"] },
-      { at: "Powstanie", verb: "Powstań", certain: true, byHand: ["2 PO"] },
+      {
+        at: "Regeneracja",
+        verb: "Odnów",
+        certain: true,
+        takes: [{ resource: "punkty-opieki", amount: 1 }],
+      },
+      {
+        at: "Powstanie",
+        verb: "Powstań",
+        certain: true,
+        takes: [{ resource: "punkty-opieki", amount: 2 }],
+      },
     ],
   },
   "pathOption:kaplan:kaplan_dzikich_bogow:21:boski_opiekun": {
@@ -777,9 +819,20 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     cost: [{ resource: "preparation", amount: 2 }],
   },
   "pathOption:kaplan:lowca_cieni:4:strzaly_urokow": {
-    cost: [{ resource: "preparation", amount: 1 }],
-    byHand: ["1 sztuka amunicji"],
-    verb: "Zaklnij",
+    actions: [
+      {
+        at: "możesz wytworzyć wzmocnione magicznie strzały",
+        verb: "Zaklnij",
+        cost: [{ resource: "preparation", amount: 1 }],
+        takes: [{ resource: "amunicja", amount: 1 }],
+        makes: { thing: "strzala-urokow" },
+      },
+      {
+        at: "Kiedy wystrzeliwujesz strzał podstawowy",
+        verb: "Wystrzel",
+        takes: [{ resource: "strzala-urokow", amount: 1 }],
+      },
+    ],
   },
   "pathOption:kaplan:lowca_cieni:13:mojo_mysliwych": {
     limits: [{ times: 1, every: 1, unit: "turn" }],
@@ -788,8 +841,9 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "pathOption:kaplan:lowca_cieni:19:strzaly_wiekszych_urokow": {
     cost: [{ resource: "preparation", amount: 2 }],
-    byHand: ["1 strzała"],
+    takes: [{ resource: "amunicja", amount: 1 }],
     verb: "Zaklnij",
+    makes: { thing: "strzala-urokow" },
   },
   "pathOption:kaplan:prorok:1:jasnowidzenie": {
     limits: [{ times: 1, every: 1, unit: "turn" }],
@@ -839,11 +893,11 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "pathOption:kaplan:dziedzic_starozytnych:22:tytaniczny_kolos": {
     cost: [{ resource: "preparation", amount: 2 }],
-    byHand: ["1 Kryształ Magiczny"],
+    takes: [{ resource: "krysztal-magiczny", amount: 1 }],
     stays: { single: true, minutes: 1440 },
   },
   "pathOption:kaplan:mentalista:3:uleczona_jazn": {
-    byHand: ["1 j. Pyłu Magicznego"],
+    takes: [{ resource: "pyl-magiczny", amount: 1 }],
   },
   "pathOption:kaplan:mentalista:12:manipulacja_emocji": {
     cost: [
@@ -881,13 +935,13 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         at: "Postać może użyć 4 ładunków",
         verb: "Wyssij",
         certain: true,
-        byHand: ["4 ładunki Wyzysku"],
+        takes: [{ resource: "wyzysk", amount: 4 }],
       },
       {
         at: "Postać może poświęcić 6 ładunków",
         verb: "Odnów",
         certain: true,
-        byHand: ["6 ładunków Wyzysku"],
+        takes: [{ resource: "wyzysk", amount: 6 }],
         limits: [{ times: 1, every: 1, unit: "day" }],
       },
     ],
@@ -999,19 +1053,19 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         at: "„Regeneracja”",
         verb: "Uzdrów",
         certain: true,
-        byHand: ["3 ładunki Fali"],
+        takes: [{ resource: "fala", amount: 3 }],
       },
       {
         at: "„Uderzenie”",
         verb: "Atakuj",
         certain: false,
-        byHand: ["3 ładunki Fali"],
+        takes: [{ resource: "fala", amount: 3 }],
       },
       {
         at: "„Olśnienie”",
         verb: "Odnów",
         certain: true,
-        byHand: ["3 ładunki Fali"],
+        takes: [{ resource: "fala", amount: 3 }],
       },
     ],
   },
@@ -1156,14 +1210,25 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     stays: { single: true },
   },
   "pathOption:druid:druid_plomieni:16:portal_krainy_ognia": {
-    byHand: ["7 Kryształów Magicznych"],
+    takes: [{ resource: "krysztal-magiczny", amount: 7 }],
   },
   "pathOption:druid:adept_astromancji:1:materia_miedzygwiezdna": {
-    byHand: ["2 GP lub 4 GP za Punkt Przeznaczenia"],
+    options: [
+      {
+        id: "effect",
+        label: "Leczenie lub obrażenia",
+        cost: [{ resource: "gwiezdny-pyl", amount: 2 }],
+      },
+      {
+        id: "destiny",
+        label: "Punkt Przeznaczenia",
+        cost: [{ resource: "gwiezdny-pyl", amount: 4 }],
+      },
+    ],
     limits: [{ times: 1, every: 1, unit: "turn" }],
   },
   "pathOption:druid:adept_astromancji:15:wyladowanie": {
-    byHand: ["wszystkie posiadane GP"],
+    takes: [{ resource: "gwiezdny-pyl", amount: "all" }],
   },
   "pathOption:druid:druid_kla:22:oczyszczony_druid_kla": {
     calls: "together",
@@ -1217,9 +1282,14 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       {
         at: "Możesz zużyć zdobyte punkty PE",
         verb: "Wykup",
-        byHand: ["PE według tabeli"],
+        takes: [{ resource: "punkty-ewolucji", amount: 1 }],
+        per: { label: "Punkty Ewolucji", max: 25 },
       },
-      { at: "Możesz też zużyć 6 PE", verb: "Losuj", byHand: ["6 PE"] },
+      {
+        at: "Możesz też zużyć 6 PE",
+        verb: "Losuj",
+        takes: [{ resource: "punkty-ewolucji", amount: 6 }],
+      },
     ],
   },
   "pathOption:szaman:kultysta_mlota_zmierzchu:9:niejasne_wizje": {
@@ -1249,12 +1319,20 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "pathOption:szaman:szaman_bitewny:3:furia_przodkow": {
     actions: [
-      { at: "Przelanie", verb: "Odnów", byHand: ["4 Furii"] },
-      { at: "Przyspieszenie", verb: "Przyspiesz", byHand: ["4 Furii"] },
+      {
+        at: "Przelanie",
+        verb: "Odnów",
+        takes: [{ resource: "furia", amount: 4 }],
+      },
+      {
+        at: "Przyspieszenie",
+        verb: "Przyspiesz",
+        takes: [{ resource: "furia", amount: 4 }],
+      },
       {
         at: "Naładowanie",
         verb: "Wzmocnij",
-        byHand: ["6 Furii"],
+        takes: [{ resource: "furia", amount: 6 }],
         stays: { turns: 1 },
       },
     ],
@@ -1276,7 +1354,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   "pathOption:szaman:mroczny_szaman:7:ewolucyjny_odrzut": "none",
   "pathOption:szaman:mroczny_szaman:19:koszmarny_szlam": {
     cost: [{ resource: "energy", amount: 5 }],
-    byHand: ["2 PE"],
+    takes: [{ resource: "punkty-ewolucji", amount: 2 }],
     stays: { minutes: 10 },
   },
   "pathOption:szaman:mroczny_szaman:19:nova_pustki_i_zepsucia_wywolujesz_wybuch":
@@ -1286,6 +1364,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       {
         at: "możesz uwarzyć dawkę",
         verb: "Uwarz",
+        makes: { thing: "sok-wroga" },
         certain: true,
         cost: [{ resource: "preparation", amount: 1 }],
         byHand: ["pozostałości pokonanego wroga"],
@@ -1294,7 +1373,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         at: "Wypicie innego eliksiru",
         verb: "Wypij",
         certain: true,
-        byHand: ["1 dawka eliksiru"],
+        takes: [{ resource: "sok-wroga", amount: 1 }],
         stays: { single: true, minutes: 1440 },
       },
     ],
@@ -1304,6 +1383,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       {
         at: "możesz uwarzyć dawkę",
         verb: "Uwarz",
+        makes: { thing: "sok-przyjaciela" },
         cost: [{ resource: "preparation", amount: 1 }],
         limits: [{ times: 1, every: 1, unit: "day" }],
         byHand: ["krew sojusznika"],
@@ -1313,7 +1393,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         verb: "Wypij",
         cost: [],
         limits: null,
-        byHand: ["1 dawka eliksiru"],
+        takes: [{ resource: "sok-przyjaciela", amount: 1 }],
         stays: { minutes: 1440 },
       },
     ],
@@ -1359,32 +1439,32 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         at: "Kiedy rzucisz z sukcesem zdolność leczącą",
         verb: "Wzmocnij",
         certain: true,
-        byHand: ["2 WD"],
+        takes: [{ resource: "wir-duchow", amount: 2 }],
       },
       {
         at: "Kiedy rzucisz z sukcesem zdolność zadającą",
         verb: "Wzmocnij",
         certain: true,
-        byHand: ["2 WD"],
+        takes: [{ resource: "wir-duchow", amount: 2 }],
       },
       {
         at: "Możesz wykonać dodatkowy",
         verb: "Atakuj",
         certain: false,
         limits: [{ times: 1, every: 1, unit: "turn" }],
-        byHand: ["4 WD"],
+        takes: [{ resource: "wir-duchow", amount: 4 }],
       },
       {
         at: "Regenerujesz 1 Punkt Przeznaczenia",
         verb: "Odnów",
         certain: true,
-        byHand: ["3 WD"],
+        takes: [{ resource: "wir-duchow", amount: 3 }],
       },
       {
         at: "Kiedy otrzymujesz obrażenia",
         verb: "Osłoń",
         certain: true,
-        byHand: ["4 WD"],
+        takes: [{ resource: "wir-duchow", amount: 4 }],
       },
     ],
   },
@@ -1409,22 +1489,22 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     stays: {},
   },
   "pathOption:szaman:zaklinacz_bojowy:9:pieczec_ognia": {
-    byHand: ["5 Pieczęci"],
+    takes: [{ resource: "pieczecie", amount: 5 }],
   },
   "pathOption:szaman:zaklinacz_bojowy:9:pieczec_wody": {
-    byHand: ["5 Pieczęci"],
+    takes: [{ resource: "pieczecie", amount: 5 }],
   },
   "pathOption:szaman:zaklinacz_bojowy:9:pieczec_wiatru": {
-    byHand: ["5 Pieczęci"],
+    takes: [{ resource: "pieczecie", amount: 5 }],
   },
   "pathOption:szaman:zaklinacz_bojowy:9:pieczec_ziemi": {
-    byHand: ["5 Pieczęci"],
+    takes: [{ resource: "pieczecie", amount: 5 }],
   },
   "pathOption:szaman:zaklinacz_bojowy:16:transmogryfikacja": {
     byHand: ["pył lub kryształy magiczne według tabeli"],
   },
   "pathOption:szaman:zaklinacz_bojowy:16:przekuwanie": {
-    byHand: ["1 j. Pyłu Magicznego"],
+    takes: [{ resource: "pyl-magiczny", amount: 1 }],
   },
   "pathOption:szaman:bagienny_pustelnik:1:zywiolak_moczarow": {
     certain: false,
@@ -1445,7 +1525,8 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   "pathOption:czarnoksieznik:nekrolita:17:infuzja": {
     verb: "Wzmocnij",
     certain: true,
-    byHand: ["ładunki Infuzji według tabeli"],
+    takes: [{ resource: "infuzja", amount: 1 }],
+    per: { label: "Ładunki", max: 10 },
   },
   "pathOption:czarnoksieznik:lowca_demonow:8:kopyta": {
     verb: "Wzmocnij",
@@ -1550,31 +1631,31 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         at: "Zwiększasz swój zasięg",
         verb: "Przyspiesz",
         certain: true,
-        byHand: ["2 ładunki"],
+        takes: [{ resource: "zasilenie", amount: 2 }],
       },
       {
         at: "Kolejna istota przywołana",
         verb: "Wzmocnij",
         certain: true,
-        byHand: ["3 ładunki"],
+        takes: [{ resource: "zasilenie", amount: 3 }],
       },
       {
         at: "Twoja kolejna zdolność",
         verb: "Uzdrów",
         certain: true,
-        byHand: ["5 ładunków"],
+        takes: [{ resource: "zasilenie", amount: 5 }],
       },
       {
         at: "Zadajesz wszystkim",
         verb: "Zrań",
         certain: true,
-        byHand: ["7 ładunków"],
+        takes: [{ resource: "zasilenie", amount: 7 }],
       },
       {
         at: "Do początku kolejnej tury",
         verb: "Aktywuj",
         certain: true,
-        byHand: ["10 ładunków"],
+        takes: [{ resource: "zasilenie", amount: 10 }],
       },
     ],
   },
@@ -1640,15 +1721,15 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     verb: "Dopłać",
   },
   "pathOption:mag:wedrujacy_w_czasie:3:wejrzenie_w_linie_czasu": {
-    byHand: ["1 PC"],
+    takes: [{ resource: "piaski-czasu", amount: 1 }],
     certain: true,
   },
   "pathOption:mag:wedrujacy_w_czasie:1:skradziony_czas": {
-    byHand: ["4 PC"],
+    takes: [{ resource: "piaski-czasu", amount: 4 }],
     certain: true,
   },
   "pathOption:mag:wedrujacy_w_czasie:17:zatrzymanie": {
-    byHand: ["4 PC"],
+    takes: [{ resource: "piaski-czasu", amount: 4 }],
     certain: false,
   },
   "pathOption:mag:technomag:4:wzmocniony_lancuch": {
@@ -1673,7 +1754,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "pathOption:mag:mag_starszej_drogi:13:wygnanie": { stays: { turns: 1 } },
   "pathOption:mag:dziedzic_tytanow:8:cialo_z_platyny": {
-    byHand: ["1 turę Formy Wykutej przez Tytanów"],
+    takes: [{ resource: "forma-tytanow", amount: 1 }],
   },
   "pathOption:mag:arkaniczny_animator:21:burza_materii": {
     stays: { turns: 3 },
@@ -1742,31 +1823,34 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         at: "Regenerujesz 1d4 Energii",
         verb: "Odnów",
         certain: true,
-        byHand: ["3 ładunki"],
+        takes: [{ resource: "piromanta", amount: 3 }],
       },
       {
         at: "Regenerujesz 2d4 Życia",
         verb: "Uzdrów",
         certain: true,
-        byHand: ["3 ładunki"],
+        takes: [{ resource: "piromanta", amount: 3 }],
       },
       {
         at: "Zwiększasz zasięg",
         verb: "Przyspiesz",
         certain: true,
-        byHand: ["3 ładunki"],
+        takes: [{ resource: "piromanta", amount: 3 }],
       },
       {
         at: "Regenerujesz 1 Punkt Przygotowania",
         verb: "Przygotuj",
         certain: true,
-        byHand: ["8 ładunków"],
+        takes: [{ resource: "piromanta", amount: 8 }],
       },
     ],
   },
   "pathOption:mag:dziedzic_tytanow:1:forma_wykuta_przez_tytanow": {
-    stays: { single: true },
-    byHand: ["1 turę z puli 2+poziom na początku każdej kolejnej tury"],
+    // The first turn in it is free: "minione tury nalicza się na początku każdej kolejnej tury".
+    stays: {
+      single: true,
+      upkeep: [{ resource: "forma-tytanow", amount: 1 }],
+    },
   },
   "pathOption:mag:magiczne_ostrze:22:wachlarz_mieczy": {
     actions: [
@@ -1794,7 +1878,11 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     per: { label: "Istoty", max: 1 },
     verb: "Zbuduj",
     cost: [{ resource: "preparation", amount: 3 }],
-    byHand: ["15 żelaza", "części za 10 złota", "3 Kryształy Magiczne"],
+    takes: [
+      { resource: "zelazo", amount: 15 },
+      { resource: "krysztal-magiczny", amount: 3 },
+    ],
+    byHand: ["części za 10 złota"],
   },
   "pathOption:mag:technomag:4:wzmocnione_rekawice": {
     cost: [{ resource: "energy", amount: 1 }],
@@ -1827,17 +1915,21 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     limits: [{ times: 1, every: 1, unit: "fight" }],
     stays: {},
   },
-  "pathOption:mag:zaklinacz_bojowy:9:pieczec_lodu": { byHand: ["5 Pieczęci"] },
+  "pathOption:mag:zaklinacz_bojowy:9:pieczec_lodu": {
+    takes: [{ resource: "pieczecie", amount: 5 }],
+  },
   "pathOption:mag:zaklinacz_bojowy:9:pieczec_tajemna": {
-    byHand: ["5 Pieczęci"],
+    takes: [{ resource: "pieczecie", amount: 5 }],
   },
   "pathOption:mag:zaklinacz_bojowy:16:transmogryfikacja": {
     byHand: ["pył lub kryształy magiczne według tabeli"],
   },
   "pathOption:mag:zaklinacz_bojowy:16:przekuwanie": {
-    byHand: ["1 j. Pyłu Magicznego"],
+    takes: [{ resource: "pyl-magiczny", amount: 1 }],
   },
-  "pathOption:mag:zaklinacz_bojowy:9:pieczec_ognia": { byHand: ["5 Pieczęci"] },
+  "pathOption:mag:zaklinacz_bojowy:9:pieczec_ognia": {
+    takes: [{ resource: "pieczecie", amount: 5 }],
+  },
   "pathOption:mag:wedrujacy_w_czasie:17:nieoznaczonosc": {
     limits: [{ times: 1, every: 1, unit: "turn" }],
   },
@@ -1868,7 +1960,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "pathOption:majster:tytaniczna_inzynieria:12:rzadkie_materialy": {
     verb: "Wzmocnij",
-    byHand: ["1 Lepszego Złomu"],
+    takes: [{ resource: "lepszy-zlom", amount: 1 }],
     certain: true,
   },
   "pathOption:majster:inzynieria_saperska:3:sabotazysta": {
@@ -1914,10 +2006,10 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     verb: "Dopłać",
     certain: true,
     cost: [{ resource: "energy", amount: 2 }],
-    byHand: ["1 ładunek Perfekcjonizmu"],
+    takes: [{ resource: "perfekcjonizm", amount: 1 }],
   },
   "pathOption:majster:gnomia_inzynieria:4:perfekcjonizm": {
-    byHand: ["wszystkie ładunki Perfekcjonizmu"],
+    takes: [{ resource: "perfekcjonizm", amount: "all" }],
   },
   "pathOption:majster:gnomia_inzynieria:17:gadzet_na_kazda_okazje": {
     limits: [{ times: 1, every: 1, unit: "turn" }],
@@ -1957,11 +2049,12 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         at: "Możesz użyć jej",
         verb: "Strzel",
         certain: false,
-        byHand: ["1 ładunek specyfiku"],
+        takes: [{ resource: "specyfik", amount: 1 }],
       },
       {
         at: "Załadowanie specjalnego specyfiku",
         verb: "Załaduj",
+        makes: { thing: "specyfik", amount: "1/10 INT" },
         certain: true,
         cost: [{ resource: "preparation", amount: 1 }],
         byHand: ["składniki za 5 srebra"],
@@ -1974,7 +2067,8 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     byHand: ["przyzwany nieumarły"],
   },
   "pathOption:majster:inzynieria_plagi:12:rzeznia_na_kolach": {
-    byHand: ["części za 10 złota", "1 Kryształ Magiczny"],
+    takes: [{ resource: "krysztal-magiczny", amount: 1 }],
+    byHand: ["części za 10 złota"],
     verb: "Zbuduj",
   },
   "pathOption:majster:inzynieria_plagi:22:amalgamacja_zwlok": {
@@ -1989,12 +2083,11 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "pathOption:majster:inzynieria_plonacego_legionu:22:technologiczny_szczyt_legionu":
     {
-      byHand: [
-        "20 żelaza",
-        "części za 15 złota",
-        "Serce Magii",
-        "−10 maksymalnej Energii",
+      takes: [
+        { resource: "zelazo", amount: 20 },
+        { resource: "serce-magii", amount: 1 },
       ],
+      byHand: ["części za 15 złota", "−10 maksymalnej Energii"],
       stays: { single: true },
       verb: "Zbuduj",
     },
@@ -2014,9 +2107,9 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     stays: { single: true, minutes: 1440 },
   },
   "pathOption:majster:inzynieria_mogu:21:golem_animy": {
+    takes: [{ resource: "krysztal-magiczny", amount: 1 }],
     byHand: [
       "surowce za 10 złotych monet",
-      "1 Kryształ Magiczny",
       "5 maksymalnego Życia",
       "10 litrów krwi",
     ],
@@ -2030,7 +2123,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   "ability:istoty_przywolane:furiat_pocisk_gniewu": "none",
   "ability:istoty_przywolane:zywiolak_pieniadza_pieniadz_czyni_cuda": {
     certain: true,
-    byHand: ["1 złota moneta"],
+    takes: [{ resource: "gold", amount: 1 }],
     limits: [{ times: 1, every: 1, unit: "turn" }],
   },
   "ability:istoty_przywolane:grzybowy_olbrzym_nova_rozkladu": "none",
@@ -2081,7 +2174,9 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     limits: [{ times: 1, every: 1, unit: "turn" }],
     verb: "Atakuj",
   },
-  "ability:furia:pragnienie_juchy": { byHand: ["7 ładunków Juchy"] },
+  "ability:furia:pragnienie_juchy": {
+    takes: [{ resource: "jucha", amount: 7 }],
+  },
   "ability:orez:heroiczny_cios": { fullOnFail: true },
   "ability:orez:kontratak": {
     cost: [{ resource: "stamina", amount: 1 }],
@@ -2108,14 +2203,14 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         verb: "Wskrześ",
         certain: true,
         cost: [{ resource: "energy", amount: 8 }],
-        byHand: ["1 Kryształ Magiczny"],
+        takes: [{ resource: "krysztal-magiczny", amount: 1 }],
       },
       {
         at: "Uświęcenie",
         verb: "Uświęć",
         certain: false,
         cost: [{ resource: "energy", amount: 8 }],
-        byHand: ["1 Pył Magiczny"],
+        takes: [{ resource: "pyl-magiczny", amount: 1 }],
         castTurns: 3,
       },
     ],
@@ -2124,7 +2219,9 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     limits: [{ times: 1, every: 1, unit: "hour" }],
     stays: { turns: 6 },
   },
-  "ability:swiatlo:oczyszczajaca_laska": { byHand: ["2 j. Pyłu Magicznego"] },
+  "ability:swiatlo:oczyszczajaca_laska": {
+    takes: [{ resource: "pyl-magiczny", amount: 2 }],
+  },
   "ability:swiatlo:swiete_uniesienie": {
     limits: [{ times: 1, every: 1, unit: "hour" }],
     stays: { turns: 3, single: true },
@@ -2137,7 +2234,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   "ability:ochrona:niezachwiana_wiara": { stays: { turns: "2+1/15 SPT" } },
   "ability:ochrona:niezachwiany_obronca": {
     stays: { turns: 1 },
-    byHand: ["3 ładunki Niezachwianego obrońcy"],
+    takes: [{ resource: "niezachwiany-obronca", amount: 3 }],
   },
   "ability:pomsta:kontratak": {
     cost: [{ resource: "stamina", amount: 1 }],
@@ -2161,7 +2258,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   // Books and talents · łowca
   "ability:strzelectwo:staly_grunt": {
     certain: false,
-    byHand: ["5 ładunków Stałego Gruntu"],
+    takes: [{ resource: "staly-grunt", amount: 5 }],
   },
   "ability:strzelectwo:wybuchowy_pocisk": {
     actions: [
@@ -2170,13 +2267,17 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         verb: "Wystrzel",
         certain: false,
         cost: [{ resource: "energy", amount: 4 }],
-        byHand: ["1 wybuchowy pocisk"],
+        takes: [{ resource: "wybuchowy-pocisk", amount: 1 }],
       },
       {
         at: "Wytworzenie wybuchowego pocisku",
         verb: "Wytwórz",
+        makes: { thing: "wybuchowy-pocisk" },
         certain: true,
-        byHand: ["1 Żółty Proch", "1 strzała, bełt lub pocisk do broni palnej"],
+        takes: [
+          { resource: "zolty-proch", amount: 1 },
+          { resource: "amunicja", amount: 1 },
+        ],
       },
     ],
   },
@@ -2191,32 +2292,36 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         at: "Umieszczasz na polu",
         verb: "Połóż",
         certain: true,
-        byHand: ["1 pułapka"],
+        takes: [{ resource: "ognista-pulapka", amount: 1 }],
         stays: {},
       },
       {
         at: "Każda pułapka waży",
         verb: "Wytwórz",
+        makes: { thing: "ognista-pulapka" },
         certain: true,
-        byHand: ["2 sztuki Żółtego Prochu"],
+        takes: [{ resource: "zolty-proch", amount: 2 }],
       },
     ],
   },
-  "ability:przetrwanie:pokrojenie": { byHand: ["4 ładunki Pokrojenia"] },
+  "ability:przetrwanie:pokrojenie": {
+    takes: [{ resource: "pokrojenie", amount: 4 }],
+  },
   "ability:przetrwanie:zamrazajaca_pulapka": {
     actions: [
       {
         at: "Umieszczasz na polu",
         verb: "Połóż",
         certain: true,
-        byHand: ["1 pułapka"],
+        takes: [{ resource: "zamrazajaca-pulapka", amount: 1 }],
         stays: {},
       },
       {
         at: "Każda pułapka waży",
         verb: "Wytwórz",
+        makes: { thing: "zamrazajaca-pulapka" },
         certain: true,
-        byHand: ["2 sztuki Żółtego Prochu"],
+        takes: [{ resource: "zolty-proch", amount: 2 }],
       },
     ],
   },
@@ -2226,14 +2331,15 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         at: "Umieszczasz na polu",
         verb: "Połóż",
         certain: true,
-        byHand: ["1 pułapka"],
+        takes: [{ resource: "jadowita-pulapka", amount: 1 }],
         stays: {},
       },
       {
         at: "Każda pułapka waży",
         verb: "Wytwórz",
+        makes: { thing: "jadowita-pulapka" },
         certain: true,
-        byHand: ["4 sztuki Żółtego Prochu"],
+        takes: [{ resource: "zolty-proch", amount: 4 }],
       },
     ],
   },
@@ -2251,22 +2357,23 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   "talent:lotr:15:szybka_trutka": {
     verb: "Zatruj broń",
     certain: true,
-    byHand: ["1 dawka Trucizny"],
+    takes: [{ resource: "trucizna", amount: 1 }],
     limits: [{ unit: "minute", times: 3, every: 1 }],
-    stays: { minutes: 1 },
+    stays: { minutes: 1, hits: 6 },
   },
   "ability:zabojstwo:trucizny_na_bronie": {
     actions: [
       {
         at: "Wytworzenie Trucizny",
         verb: "Wytwórz",
+        makes: { thing: "trucizna" },
         cost: [{ resource: "preparation", amount: 1 }],
       },
       {
         at: "Użycie Trucizny",
         verb: "Zatruj broń",
-        byHand: ["1 dawka Trucizny"],
-        stays: { single: true, minutes: 1 },
+        takes: [{ resource: "trucizna", amount: 1 }],
+        stays: { single: true, minutes: 1, hits: 6 },
       },
     ],
   },
@@ -2343,7 +2450,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     ],
   },
   "ability:swiatlo_kaplana:oczyszczajaca_swiatlosc": {
-    byHand: ["2 j. Pyłu Magicznego"],
+    takes: [{ resource: "pyl-magiczny", amount: 2 }],
   },
   "ability:swiatlo_kaplana:swietlista_studnia": {
     per: { label: "Istoty", max: 1 },
@@ -2356,28 +2463,28 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         verb: "Wskrześ",
         certain: true,
         cost: [{ resource: "energy", amount: 8 }],
-        byHand: ["1 Kryształ Magiczny"],
+        takes: [{ resource: "krysztal-magiczny", amount: 1 }],
       },
       {
         at: "Uświęcenie",
         verb: "Uświęć",
         certain: false,
         cost: [{ resource: "energy", amount: 8 }],
-        byHand: ["1 Pył Magiczny"],
+        takes: [{ resource: "pyl-magiczny", amount: 1 }],
         castTurns: 3,
       },
     ],
   },
   "ability:swiatlo_kaplana:prawdziwe_wskrzeszenie": {
-    byHand: [
-      "co najmniej 3 Kryształy Magiczne",
-      "−1/4 maksymalnej Energii na następny dzień",
-    ],
+    takes: [{ resource: "krysztal-magiczny", amount: 3 }],
+    byHand: ["−1/4 maksymalnej Energii na następny dzień"],
   },
   "ability:dyscyplina:slowo_mocy_tarcza": { stays: { turns: 4 } },
   "ability:dyscyplina:slowo_mocy_bariera": { stays: { turns: 4 } },
   "ability:dyscyplina:slowo_mocy_hart": { stays: { minutes: 10 } },
-  "ability:dyscyplina:kontrola_nad_soba": { byHand: ["5 ładunków Kontroli"] },
+  "ability:dyscyplina:kontrola_nad_soba": {
+    takes: [{ resource: "kontrola", amount: 5 }],
+  },
   "ability:cien:cisza": { stays: { turns: 11 } },
   "ability:cien:kontrola_cieni": { stays: { single: true } },
   "ability:cien:wejrzenie_w_cienie": { stays: { single: true, minutes: 10 } },
@@ -2429,14 +2536,14 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         verb: "Wskrześ",
         certain: true,
         cost: [{ resource: "energy", amount: 8 }],
-        byHand: ["1 Kryształ Magiczny"],
+        takes: [{ resource: "krysztal-magiczny", amount: 1 }],
       },
       {
         at: "Rytuał Większego Oczyszczenia",
         verb: "Oczyść",
         certain: false,
         cost: [{ resource: "energy", amount: 8 }],
-        byHand: ["1 Pył Magiczny"],
+        takes: [{ resource: "pyl-magiczny", amount: 1 }],
       },
     ],
   },
@@ -2494,14 +2601,14 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         verb: "Wskrześ",
         certain: true,
         cost: [{ resource: "energy", amount: 8 }],
-        byHand: ["1 Kryształ Magiczny"],
+        takes: [{ resource: "krysztal-magiczny", amount: 1 }],
       },
       {
         at: "Przebudzenie natury",
         verb: "Przebudź",
         certain: false,
         cost: [{ resource: "energy", amount: 8 }],
-        byHand: ["1 Pył Magiczny"],
+        takes: [{ resource: "pyl-magiczny", amount: 1 }],
         castTurns: 3,
       },
     ],
@@ -2531,19 +2638,19 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         verb: "Wskrześ",
         certain: true,
         cost: [{ resource: "energy", amount: 8 }],
-        byHand: ["1 Kryształ Magiczny"],
+        takes: [{ resource: "krysztal-magiczny", amount: 1 }],
       },
       {
         at: "Wezwanie Czcigodnego Przodka",
         verb: "Wezwij",
         certain: true,
         cost: [{ resource: "energy", amount: 8 }],
-        byHand: ["1 Pył Magiczny"],
+        takes: [{ resource: "pyl-magiczny", amount: 1 }],
       },
     ],
   },
   "ability:powietrze:pomniejszy_duch_powietrza": {
-    byHand: ["1 j. Pyłu Magicznego przy rytuale"],
+    takes: [{ resource: "pyl-magiczny", amount: 1 }],
   },
   "ability:powietrze:furia_burzy": {
     options: [
@@ -2585,7 +2692,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "ability:ogien:pomniejszy_duch_ognia": {
     per: { label: "Istoty", max: 1 },
-    byHand: ["1 j. Pyłu Magicznego przy rytuale"],
+    takes: [{ resource: "pyl-magiczny", amount: 1 }],
   },
   "ability:ogien:runa_ognia": { stays: { turns: 11 } },
   "ability:ogien:ogniokol": {
@@ -2614,7 +2721,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     ],
   },
   "ability:ziemia:pomniejszy_duch_ziemi": {
-    byHand: ["1 j. Pyłu Magicznego przy rytuale"],
+    takes: [{ resource: "pyl-magiczny", amount: 1 }],
   },
   "ability:ziemia:tarcza_ziemi": {
     options: [
@@ -2654,15 +2761,20 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       },
     ],
   },
-  "ability:ziemia:starozytna_sila": { byHand: ["4 ładunki Starożytnej Siły"] },
+  "ability:ziemia:starozytna_sila": {
+    takes: [{ resource: "starozytna-sila", amount: 4 }],
+  },
   "ability:woda:rytual_stworzenia_wody": {
     cost: [{ resource: "preparation", amount: 1 }],
     verb: "Przyspiesz",
   },
   "ability:woda:pomniejszy_duch_wody": {
-    byHand: ["1 j. Pyłu Magicznego przy rytuale"],
+    takes: [{ resource: "pyl-magiczny", amount: 1 }],
   },
-  "ability:woda:przyplyw": { certain: false, byHand: ["7 ładunków Przypływu"] },
+  "ability:woda:przyplyw": {
+    certain: false,
+    takes: [{ resource: "przyplyw", amount: 7 }],
+  },
   "ability:woda:dar_tronu_glebin": {
     actions: [
       {
@@ -2705,6 +2817,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       {
         at: "Zamykasz energię życiową",
         verb: "Wytwórz",
+        makes: { thing: "kamien-zycia" },
         certain: true,
         byHand: ["życie istoty rozumnej posiadającej duszę"],
       },
@@ -2712,7 +2825,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         at: "Można go użyć",
         verb: "Uzdrów",
         certain: true,
-        byHand: ["1 Kamień Życia"],
+        takes: [{ resource: "kamien-zycia", amount: 1 }],
       },
     ],
   },
@@ -2840,29 +2953,34 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "ability:magia_uniwersalna:lewitacja": { stays: { minutes: 2 } },
   "ability:magia_uniwersalna:iluzja": { stays: {} },
+  "ability:magia_uniwersalna:utworzenie_krysztalow_komunikacji": {
+    verb: "Wytwórz",
+    makes: { thing: "krysztal-komunikacji", amount: 2 },
+  },
   "ability:magia_uniwersalna:utworzenie_krysztalu_many": {
     actions: [
       {
         at: "Możesz przemienić Pył Magiczny",
         verb: "Wytwórz",
+        makes: { thing: "krysztal-many" },
         certain: true,
-        byHand: ["Pył Magiczny"],
+        takes: [{ resource: "pyl-magiczny", amount: 1 }],
       },
       {
         at: "Użycie Kryształu",
         verb: "Odnów",
         certain: true,
-        byHand: ["1 Kryształ Many"],
+        takes: [{ resource: "krysztal-many", amount: 1 }],
       },
     ],
   },
   "ability:ksiega_ognia:runa_ognia": { stays: { turns: 11 } },
   "ability:ksiega_ognia:nagrzewanie": {
-    byHand: ["3 ładunki Nagrzania"],
+    takes: [{ resource: "nagrzanie", amount: 3 }],
     stays: { single: true, turns: 3 },
   },
   "ability:ksiega_mrozu:lodowe_sople": {
-    byHand: ["5 ładunków Lodowych Sopli"],
+    takes: [{ resource: "lodowe-sople", amount: 5 }],
   },
   "ability:ksiega_mrozu:lodowy_blok": { stays: { single: true } },
   "ability:ksiega_mocy_tajemnych:ciasteczka_magiczne": {
@@ -2870,15 +2988,18 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       {
         at: "Wytwarza magiczne ciastka",
         verb: "Wytwórz",
+        makes: { thing: "magiczne-ciastko" },
         certain: false,
-        cost: [{ resource: "energy", amount: 3 }],
+        cost: [],
+        once: [{ resource: "energy", amount: 3 }],
+        per: { label: "Ciastka" },
         stays: { minutes: 60 },
       },
       {
         at: "Przy zjedzeniu",
         verb: "Zjedz",
         certain: true,
-        byHand: ["1 magiczne ciastko"],
+        takes: [{ resource: "magiczne-ciastko", amount: 1 }],
         stays: { single: true, minutes: 30 },
       },
     ],
@@ -2924,7 +3045,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   "ability:rozbiorka:specyfikacja_broni_karabin_maszynowy": {
     cost: [{ resource: "energy", amount: 2 }],
     certain: false,
-    byHand: ["3 ładunki Salwy Maszynowej"],
+    takes: [{ resource: "salwa-maszynowa", amount: 3 }],
   },
   "ability:wsparcie:bariera_energii": {
     limits: [{ unit: "turn", times: 1, every: 1 }],
@@ -2965,7 +3086,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     stays: { turns: 2 },
   },
   "ability:wsparcie:analiza_postepowania_leczniczego": {
-    byHand: ["3 ładunki"],
+    takes: [{ resource: "analiza-leczenia", amount: 3 }],
   },
   "ability:fortyfikacja:ufortyfikowane_stacje": {
     cost: [{ resource: "energy", amount: 1 }],
@@ -3214,7 +3335,8 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     verb: "Rozszerz",
     certain: true,
     limits: [],
-    byHand: ["1 ładunek Flar za dodatkowy cel"],
+    takes: [{ resource: "flary", amount: 1 }],
+    per: { label: "Dodatkowe cele", max: 10 },
   },
   "ability:wsparcie:mechanizm_stacja_profilaktyki_obrazen": {
     cost: [{ amount: 2, resource: "energy" }],
@@ -3415,13 +3537,14 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "ability:hozeni:malpia_ucieczka": {
     verb: "Uciekaj",
-    byHand: ["1 porcję prowiantu przed kolejną ucieczką"],
+    takes: [{ resource: "prowiant", amount: 1 }],
   },
   "ability:jinyu_jinyu_z_pearlfin:magia_zrodel": {
     limits: [{ times: 1, every: 1, unit: "turn" }],
   },
   "ability:ksiega_inskrypcji:zwoj_zapisania_wiekszego_zaklecia": {
     verb: "Rzuć",
+    takes: [{ resource: "zwoj-wiekszego-zaklecia", amount: 1 }],
     certain: false,
     byHand: [
       "połowę kosztu Energii zaklęcia, przy porażce połowę tej kwoty w dół",
@@ -3429,6 +3552,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "ability:ksiega_inskrypcji:zwoj_zapisania_pomniejszego_zaklecia": {
     verb: "Rzuć",
+    takes: [{ resource: "zwoj-pomniejszego-zaklecia", amount: 1 }],
     certain: false,
     byHand: [
       "połowę kosztu Energii zaklęcia, przy porażce połowę tej kwoty w dół",
@@ -3436,6 +3560,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "ability:ksiega_inskrypcji:zwoj_zapisania_najwyzszego_zaklecia": {
     verb: "Rzuć",
+    takes: [{ resource: "zwoj-najwyzszego-zaklecia", amount: 1 }],
     certain: false,
     byHand: [
       "połowę kosztu Energii zaklęcia (minimum 1), przy porażce połowę tej kwoty w dół",
@@ -3443,7 +3568,8 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "ability:ksiega_inskrypcji:zwoj_teleportacji": {
     verb: "Otwórz",
-    byHand: ["zwój teleportacji", "od II stopnia materiały według Portalu"],
+    takes: [{ resource: "zwoj-teleportacji", amount: 1 }],
+    byHand: ["od II stopnia materiały według Portalu"],
   },
   "ability:wladza_nad_zwierzetami:skoordynowany_atak": {
     once: [{ resource: "energy", amount: 4 }],
@@ -3460,7 +3586,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       {
         at: "Ładunek autodestrukcji",
         verb: "Zamontuj granat",
-        byHand: ["1 Projekt: Granat"],
+        takes: [{ resource: "granat", amount: 1 }],
       },
       {
         at: "Tele-wizjery",
@@ -3502,13 +3628,14 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     ],
   },
   "ability:przetrwanie:pulapki_miotane": {
-    byHand: ["1 pułapkę"],
+    takes: [{ resource: "pulapka", amount: 1 }],
     certain: false,
     verb: "Rzuć",
   },
   "ability:przetrwanie:pulapki_bezpieczenstwa": {
-    byHand: ["co najmniej 6 pułapek"],
+    takes: [{ resource: "pulapka", amount: 1 }],
     stays: {},
+    per: { label: "Pułapki", min: 6 },
     verb: "Rozstaw",
   },
   "ability:ksiega_ognia:przyzwanie_feniksa": {
@@ -3656,10 +3783,8 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     },
   },
   "ability:zakazana_ksiega_nekromancji:mroczne_wskrzeszenie": {
-    byHand: [
-      "1 Kryształ Magiczny",
-      "1 j. Pyłu Magicznego tylko przy zmianie ciała",
-    ],
+    takes: [{ resource: "krysztal-magiczny", amount: 1 }],
+    byHand: ["1 j. Pyłu Magicznego tylko przy zmianie ciała"],
   },
   "ability:orkowie_orkowie_hordy:lok_tar_ogar": {
     stays: { turns: 2 },
@@ -3667,7 +3792,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "ability:mogu:potega_krola_grzmotu": {
     certain: true,
-    byHand: ["5 ładunków Grzmotu"],
+    takes: [{ resource: "grzmot", amount: 5 }],
   },
   "ability:ksiega_kosmosu:wywyzszenie_konstelara": {
     verb: "Przyjmij formę",
@@ -3922,7 +4047,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "ability:vrykule_nadmorskie_klany:atak_lupiezcy": {
     verb: "Wzmocnij",
-    byHand: ["5 ładunków Łupienia"],
+    takes: [{ resource: "lupienie", amount: 5 }],
   },
   "ability:forma_drzewca:drewniany_mot": { byHand: ["1 obudzona Sadzonka"] },
   "ability:furia:wielocios": {
@@ -3975,8 +4100,12 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       },
     ],
   },
-  "ability:strzelectwo:wielostrzal": { byHand: ["2 strzały"] },
-  "ability:strzelectwo:szybki_ostrzal": { byHand: ["4 strzały"] },
+  "ability:strzelectwo:wielostrzal": {
+    takes: [{ resource: "amunicja", amount: 2 }],
+  },
+  "ability:strzelectwo:szybki_ostrzal": {
+    takes: [{ resource: "amunicja", amount: 4 }],
+  },
   "ability:strzelectwo:potrojny_wielostrzal": {
     verb: "Dopłać",
     certain: false,
@@ -4030,7 +4159,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       { resource: "energy", amount: 2 },
       { resource: "preparation", amount: 1 },
     ],
-    byHand: ["1 jednostka Pyłu Magicznego"],
+    takes: [{ resource: "pyl-magiczny", amount: 1 }],
   },
   "ability:wielka_ksiega_grzybow:legendarna_grzybica_stop": {
     verb: "Dopłać",
@@ -4256,6 +4385,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       {
         at: "Zamykasz energię życiową",
         verb: "Wytwórz",
+        makes: { thing: "kamien-duszy" },
         certain: true,
         byHand: ["istota rozumna posiadająca duszę"],
       },
@@ -4263,7 +4393,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         at: "Można go użyć",
         verb: "Odnów",
         certain: true,
-        byHand: ["1 Kamień Duszy"],
+        takes: [{ resource: "kamien-duszy", amount: 1 }],
       },
     ],
   },
@@ -4273,16 +4403,36 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         at: "Wykonanie Filakterium",
         verb: "Wytwórz",
         certain: true,
-        byHand: [
-          "2 Serca Magii lub 6 Magicznych Kryształów",
-          "czyste złoto warte 25 złotych monet",
+        options: [
+          {
+            id: "hearts",
+            label: "Serca Magii",
+            cost: [{ resource: "serce-magii", amount: 2 }],
+          },
+          {
+            id: "crystals",
+            label: "Kryształy Magiczne",
+            cost: [{ resource: "krysztal-magiczny", amount: 6 }],
+          },
         ],
+        byHand: ["czyste złoto warte 25 złotych monet"],
       },
       {
         at: "Filakterium rozładowuje się",
         verb: "Doładuj",
         certain: true,
-        byHand: ["1 Serce Magii lub 2 Magiczne Kryształy"],
+        options: [
+          {
+            id: "hearts",
+            label: "Serce Magii",
+            cost: [{ resource: "serce-magii", amount: 1 }],
+          },
+          {
+            id: "crystals",
+            label: "Kryształy Magiczne",
+            cost: [{ resource: "krysztal-magiczny", amount: 2 }],
+          },
+        ],
       },
     ],
   },
@@ -4338,6 +4488,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       {
         at: "Możesz wytworzyć",
         verb: "Wytwórz",
+        makes: { thing: "krwawy-fetysz" },
         certain: true,
         byHand: ["materiały warte 5 srebra", "kropla krwi istoty"],
       },
@@ -4345,7 +4496,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         at: "Kiedy istota, której krew",
         verb: "Zamień",
         certain: true,
-        byHand: ["1 Krwawy Fetysz"],
+        takes: [{ resource: "krwawy-fetysz", amount: 1 }],
       },
     ],
   },
@@ -4359,6 +4510,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     verb: "Szukaj",
   },
   "ability:ksiega_inskrypcji:zwoj_zakletej_energii_magicznej": {
+    takes: [{ resource: "zwoj-energii", amount: 1 }],
     stays: { turns: 3 },
     limits: [{ times: 1, every: 1, unit: "hour" }],
   },
@@ -4367,6 +4519,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     stays: { minutes: 120 },
   },
   "ability:ksiega_inskrypcji:zwoj_oslony_magicznej": {
+    takes: [{ resource: "zwoj-oslony", amount: 1 }],
     stays: { single: true, turns: 10 },
   },
   "ability:ksiega_inskrypcji:zwoj_ochrony_lokacji": {
@@ -4374,7 +4527,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     verb: "Aktywuj",
     calls: true,
     castTurns: 2,
-    byHand: ["1 zaklęty zwój ochrony lokacji"],
+    takes: [{ resource: "zwoj-ochrony", amount: 1 }],
   },
   "ability:ksiega_moczarow:totemy_duchow_natury": {
     cost: [{ resource: "preparation", amount: 1 }],
@@ -4444,7 +4597,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "talent:paladyn:20:grzmotniecie": { stays: null },
   "talent:paladyn:25:ladunek_antymagiczny": {
-    byHand: ["wszystkie ładunki (minimum 4)"],
+    takes: [{ resource: "tarcza-antymagiczna", amount: "all", least: 4 }],
   },
   "ability:ksiega_harpunnika:rzut_harpunem": {
     actions: [
@@ -4509,16 +4662,17 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   "ability:ksiega_dominacji:smierc_ego": { stays: { turns: 2 } },
   "ability:suplement_przedsiebiorcy_akcje:dziaalnosc_charytatywna": {
     stays: { minutes: 720 },
-    byHand: ["1 złota moneta"],
+    takes: [{ resource: "gold", amount: 1 }],
   },
   "ability:suplement_przedsiebiorcy_akcje:nielegalne_pieniadze": {
     verb: "Rozpocznij",
     certain: true,
     stays: { minutes: 480 },
-    byHand: ["50 srebrnych monet"],
+    takes: [{ resource: "silver", amount: 50 }],
   },
   "ability:suplement_magicznych_wynalazkow_super_chodziwo_fr33z:tryb_subzero": {
-    byHand: ["1 ładunek Lodowych Sopli za pole, maksymalnie 6"],
+    takes: [{ resource: "lodowe-sople", amount: 1 }],
+    per: { label: "Pola", max: 6 },
     stays: { single: true, turns: 10 },
   },
   "talent:mnich:15:transfer_chi": {
@@ -4544,17 +4698,23 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         id: "2",
         label: "Stopień 2",
         cost: [{ resource: "energy", amount: 2 }],
-        once: [{ resource: "energy", amount: 7 }],
+        once: [
+          { resource: "energy", amount: 7 },
+          { resource: "pyl-magiczny", amount: 1 },
+        ],
       },
       {
         id: "3",
         label: "Stopień 3",
         cost: [{ resource: "energy", amount: 3 }],
-        once: [{ resource: "energy", amount: 10 }],
+        once: [
+          { resource: "energy", amount: 10 },
+          { resource: "krysztal-magiczny", amount: 1 },
+        ],
       },
     ],
     per: { label: "Istoty" },
-    byHand: ["1 Pył Magiczny (stopień 2)", "1 Kryształ Magiczny (stopień 3)"],
+
     stays: { minutes: 1, single: true },
   },
   "pathOption:szaman:goblinska_szkola_szamanizmu:16:uklad_scalonych_zywiolow": {

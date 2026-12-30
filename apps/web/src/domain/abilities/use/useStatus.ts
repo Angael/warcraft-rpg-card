@@ -31,6 +31,8 @@ export interface UseRecord {
     minutes?: number;
     /** Which of the prices it was used at: keeping it up may depend on it. */
     option?: string;
+    /** Hits left before it wears off (poison on a weapon). */
+    hits?: number;
   };
   /** Casting that takes more than a turn began. */
   cast?: Moment;
@@ -242,6 +244,26 @@ export const tidyRecord = (
   return Object.keys(next).length ? next : undefined;
 };
 
+/** Something that wears off with hits is on. */
+export const isWearing = (uses: UseRecords | undefined) =>
+  Object.values(uses ?? {}).some(({ on }) => on?.hits);
+
+/** After a hit with the weapon: one less of each, or of `only`; the last one ends it. */
+export const usesAfterHit = (
+  uses: UseRecords | undefined,
+  only?: string,
+): UseRecords | undefined => {
+  if (!uses || !isWearing(uses)) return uses;
+  const left = Object.entries(uses).flatMap(([key, record]) => {
+    const { on, ...rest } = record;
+    if (!on?.hits || (only && key !== only)) return [[key, record] as const];
+    if (on.hits > 1)
+      return [[key, { ...rest, on: { ...on, hits: on.hits - 1 } }] as const];
+    return Object.keys(rest).length ? [[key, rest] as const] : [];
+  });
+  return left.length ? Object.fromEntries(left) : undefined;
+};
+
 /** Time that passes on the sheet alone, with no campaign clock to count it, moves the stamps back instead. */
 export const usesAfterTime = (
   uses: UseRecords | undefined,
@@ -298,6 +320,7 @@ export const cleanUses = (value: unknown): UseRecords | undefined => {
       const castAt = cleanMoment(cast);
       const turns = number(lasting.turns);
       const minutes = number(lasting.minutes);
+      const hits = number(lasting.hits);
       const record: UseRecord = {
         ...(uses.length ? { log: uses } : {}),
         ...(failedAt ? { failed: failedAt } : {}),
@@ -308,6 +331,7 @@ export const cleanUses = (value: unknown): UseRecords | undefined => {
                 paid: cleanMoment(lasting.paid) ?? at,
                 ...(turns ? { turns } : {}),
                 ...(minutes ? { minutes } : {}),
+                ...(hits ? { hits } : {}),
                 ...(typeof lasting.option === "string"
                   ? { option: lasting.option }
                   : {}),

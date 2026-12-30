@@ -16,6 +16,7 @@ import { migrateV14ToV15 } from "./migrations/v14ToV15";
 import { migrateV15ToV16 } from "./migrations/v15ToV16";
 import { migrateV16ToV17 } from "./migrations/v16ToV17";
 import { migrateV17ToV18 } from "./migrations/v17ToV18";
+import { migrateV18ToV19 } from "./migrations/v18ToV19";
 import {
   CHARACTER_STORAGE_KEY,
   loadCharacterFromStorage,
@@ -49,15 +50,17 @@ const now = "2026-01-01T00:00:00.000Z";
 if (!isSaveV4(dalinarV4)) throw new Error("Expected a v4 Dalinar fixture");
 const v5 = migrateV4ToV5(dalinarV4, now).save;
 const v6 = migrateV5ToV6(v5, now).save;
-const golden = migrateV17ToV18(
-  migrateV16ToV17(
-    migrateV15ToV16(
-      migrateV14ToV15(
-        migrateV13ToV14(
-          migrateV12ToV13(
-            migrateV11ToV12(
-              migrateV10ToV11(
-                migrateV8ToV10(migrateV7ToV8(migrateV6ToV7(v6, now).save)),
+const golden = migrateV18ToV19(
+  migrateV17ToV18(
+    migrateV16ToV17(
+      migrateV15ToV16(
+        migrateV14ToV15(
+          migrateV13ToV14(
+            migrateV12ToV13(
+              migrateV11ToV12(
+                migrateV10ToV11(
+                  migrateV8ToV10(migrateV7ToV8(migrateV6ToV7(v6, now).save)),
+                ),
               ),
             ),
           ),
@@ -135,5 +138,5 @@ it("upgrades v10 without resetting a custom counter", async () => {
       resources: { ...golden.resources, custom },
     },
   });
-  expect(loaded?.resources.custom).toEqual(custom);
+  expect(loaded?.resources.custom).toContainEqual(custom[0]);
 });

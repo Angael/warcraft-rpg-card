@@ -1,13 +1,17 @@
+import { ownMomentOf } from "@/campaign/renewal/ownMoment";
 /**
  * Why: everything the "use" buttons of the open sheet share: the character, the moment of its table, and what a press
  * does to the save, to the turn's Energia and to the companions.
  * Use in: AbilityList of the player's own sheet, once for all of its buttons.
  * Keep out: the rules (domain/abilities/use) and drawing (UseButton).
  */
+import { announceRenewal } from "@/campaign/renewal/renewalStore";
 import type { OwnRenewal } from "@/campaign/renewal/useOwnRenewal";
 import { useOwnRenewal } from "@/campaign/renewal/useOwnRenewal";
 import { summon } from "@/components/companions/summoning/summoning";
 import {
+  type Paid,
+  type Said,
   type UseResult,
   applyUse,
   undoUse,
@@ -15,9 +19,10 @@ import {
 import {
   type Moment,
   isSameTurn,
-  momentOf,
+  usesAfterHit,
 } from "@/domain/abilities/use/useStatus";
 import type { OwnUse, Price } from "@/domain/abilities/use/uses";
+import { customPools } from "@/domain/character/extraPools";
 import type { CatalogCreature } from "@/domain/companions/creatureCatalog";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Character } from "@/types/character";
@@ -36,6 +41,7 @@ export interface Press {
   /** The full price, already times the targets. */
   prices: readonly Price[];
   called?: readonly Called[];
+  said?: Said;
   /** What was pressed: the creatures come out of it. */
   from: Element | null;
 }
@@ -46,6 +52,8 @@ export interface UseTable {
   last: LastUse | null;
   press: (what: Press) => void;
   takeBack: () => void;
+  /** One hit less of what wears off, when it hit without the sheet knowing. */
+  wear: (key: string) => void;
 }
 
 /** What the use does to the Energia of the coming turns; undefined when nothing. */
@@ -74,15 +82,31 @@ const send = (
     void onSend({ type: "setEnergyHold", participantId: participant.id, hold });
 };
 
+/** Charges a use or an attack gave shine as a renewal does. */
+export const showGains = (paid: readonly Paid[], name: string) => {
+  const pools = customPools(useCharacterStore.getState().character);
+  const changes = paid.flatMap(({ pool, amount }) => {
+    const to = pools.find(({ field }) => field === pool);
+    return to && amount < 0
+      ? [
+          {
+            pool: to.field,
+            from: to.current + amount,
+            to: to.current,
+            max: to.max,
+          },
+        ]
+      : [];
+  });
+  if (changes.length)
+    announceRenewal({ changes, reasons: [{ kind: "use", name }] });
+};
+
 export const useUseTable = (): UseTable => {
   const character = useCharacterStore((state) => state.character);
   const own = useOwnRenewal();
   const { last } = useLastUse();
-  // The clock of a sheet without a campaign stands still: time passed on it moves the uses back (usesAfterTime).
-  const now = momentOf(
-    own.solo && own.state ? { ...own.state, clock: 0, days: 0 } : own.state,
-    own.participant,
-  );
+  const now = ownMomentOf(own);
 
   const takeBack = (what: LastUse) => {
     if (useLastUse.getState().last === what) clearLastUse();
@@ -108,11 +132,19 @@ export const useUseTable = (): UseTable => {
     takeBack: () => {
       if (last) takeBack(last);
     },
-    press: ({ use, result, prices, called, from }) => {
+    wear: (key) => {
       const { character: current, replaceCharacter } =
         useCharacterStore.getState();
-      const next = applyUse(current, use, result, prices, now);
+      // What was taken back later would bring the hits back with it.
+      clearLastUse();
+      replaceCharacter({ ...current, uses: usesAfterHit(current.uses, key) });
+    },
+    press: ({ use, result, prices, called, said, from }) => {
+      const { character: current, replaceCharacter } =
+        useCharacterStore.getState();
+      const next = applyUse(current, use, result, prices, now, said);
       replaceCharacter(next.character);
+      showGains(next.undo.paid, use.name);
       const hold = holdAfter(use, result);
       const before = own.participant?.renewal?.holds?.find(
         ({ abilityId }) => abilityId === use.abilityId,

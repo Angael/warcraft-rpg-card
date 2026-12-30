@@ -18,6 +18,7 @@ import {
   Text,
   TextInput,
 } from "@/ui";
+import { isChargeId } from "@wrpg/handbook";
 import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import classes from "./GmBonusDialog.module.css";
@@ -77,10 +78,9 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
   );
 
   const [custom, setCustom] = useState<CustomDraft[]>(() =>
-    character.resources.custom.map((resource) => ({
-      ...resource,
-      max: String(resource.max),
-    })),
+    character.resources.custom
+      .filter(({ id }) => !isChargeId(id))
+      .map((resource) => ({ ...resource, max: String(resource.max) })),
   );
   const editCustom = (id: string, change: Partial<CustomDraft>) =>
     setCustom((drafts) =>
@@ -109,7 +109,13 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
   const save = () => {
     replaceCharacter({
       ...edited,
-      resources: { ...edited.resources, custom: savedCustom(custom) },
+      resources: {
+        ...edited.resources,
+        custom: [
+          ...edited.resources.custom.filter(({ id }) => isChargeId(id)),
+          ...savedCustom(custom),
+        ],
+      },
     });
     onClose();
   };
@@ -159,8 +165,9 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
       <Stack gap="xs">
         <Text weight="semibold">Własne zasoby</Text>
         <Text size="xs" color="muted">
-          Ładunki i liczniki, których aplikacja nie zna, np. „Determinacja”.
-          Zmieniasz je samodzielnie na pasku.
+          Liczniki, których aplikacja nie zna, np. od MG. Zmieniasz je
+          samodzielnie na pasku. Ładunki zdolności, np. „Determinacja”, dodają
+          się same.
         </Text>
         {custom.map(({ id, name, max, startsEmpty, icon, color }, index) => (
           <div key={id} className={classes.custom}>

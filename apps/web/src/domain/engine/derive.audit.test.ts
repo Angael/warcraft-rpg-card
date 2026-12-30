@@ -163,7 +163,7 @@ describe("class resource maximum (Triumf)", () => {
     const derived = await deriveSave(saliV2);
     expect(derived.resources.triumph).toBeUndefined();
     expect((await fromSave(saliV2)).resources.custom).toMatchObject([
-      { name: "Ładunki", max: 10 },
+      { name: "Napięcie", max: 10 },
     ]);
   });
 });

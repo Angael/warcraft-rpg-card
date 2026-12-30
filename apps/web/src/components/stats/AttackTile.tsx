@@ -1,5 +1,16 @@
+import { UseButton } from "@/components/abilities/use/UseButton";
+import {
+  type UseTable,
+  useUseTable,
+} from "@/components/abilities/use/useTable";
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
 import battleClasses from "@/components/tabs/BattleTab.module.css";
+import {
+  type AttackKind,
+  isAttackCounted,
+} from "@/domain/abilities/charges/charges";
+import { isWearing } from "@/domain/abilities/use/useStatus";
+import { basicAttack } from "@/domain/abilities/use/uses";
 import { characterChargeDamage } from "@/domain/character/combatSummary";
 import {
   type CharacterDerived,
@@ -45,6 +56,8 @@ interface AttackPanelRow {
 interface AttackPanelCardProps {
   title: string;
   rows: AttackPanelRow[];
+  /** A basic attack that counts for the character's charges. */
+  attack?: AttackKind;
 }
 
 const ATTACK_MODE_OPTIONS: Array<{ label: string; value: AttackMode }> = [
@@ -114,10 +127,22 @@ const hitTooltip = (
   );
 };
 
-function AttackPanelCard({ title, rows }: AttackPanelCardProps) {
+function AttackPanelCard({
+  title,
+  rows,
+  attack,
+  table,
+}: AttackPanelCardProps & { table: UseTable }) {
   return (
     <div className={battleClasses.attackPanelCard}>
-      <Text className={battleClasses.attackPanelTitle}>{title}</Text>
+      <div className={battleClasses.attackPanelHead}>
+        <Text className={battleClasses.attackPanelTitle}>{title}</Text>
+        {attack &&
+        (isAttackCounted(table.character) ||
+          isWearing(table.character.uses)) ? (
+          <UseButton use={basicAttack(attack, title)} table={table} />
+        ) : null}
+      </div>
 
       <div className={battleClasses.attackPanelRows}>
         {rows.map((row) => {
@@ -161,6 +186,7 @@ function AttackPanelCard({ title, rows }: AttackPanelCardProps) {
 }
 
 export function AttackTile() {
+  const table = useUseTable();
   const [mode, setMode] = useState<AttackMode>("melee");
   const getCharacteristicTotal = useCharacterStore(
     (state) => state.getCharacteristicTotal,
@@ -226,11 +252,12 @@ export function AttackTile() {
     derived.derivedStats.criticalChance.bonus.total;
   const criticalDamageMultiplier = getCriticalDamageMultiplier();
 
-  const modePanels =
+  const modePanels: AttackPanelCardProps[] =
     mode === "melee"
       ? [
           {
             title: "Atak podstawowy",
+            attack: "melee",
             rows: [
               {
                 label: "Trafienie",
@@ -262,6 +289,7 @@ export function AttackTile() {
         ? [
             {
               title: "Strzał podstawowy",
+              attack: "shot",
               rows: [
                 {
                   label: "Trafienie",
@@ -311,6 +339,7 @@ export function AttackTile() {
           ? [
               {
                 title: "Rzut",
+                attack: "shot",
                 rows: [
                   {
                     label: "Trafienie",
@@ -339,6 +368,7 @@ export function AttackTile() {
           : [
               {
                 title: "Atak improwizowany",
+                attack: "melee",
                 rows: [
                   {
                     label: "Trafienie",
@@ -397,17 +427,14 @@ export function AttackTile() {
 
         <div className={battleClasses.attackModeGrid}>
           {modePanels.map((panel) => (
-            <AttackPanelCard
-              key={panel.title}
-              title={panel.title}
-              rows={panel.rows}
-            />
+            <AttackPanelCard key={panel.title} {...panel} table={table} />
           ))}
         </div>
 
         <div className={battleClasses.attackModeGrid}>
           <AttackPanelCard
             title="Trafienie krytyczne"
+            table={table}
             rows={[
               {
                 label: "Szansa",

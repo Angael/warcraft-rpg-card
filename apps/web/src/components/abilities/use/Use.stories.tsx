@@ -170,6 +170,7 @@ export const Stany: StoryObj = {
               : null,
             press: () => undefined,
             takeBack: () => undefined,
+            wear: () => undefined,
           };
           return (
             <Stack key={label} gap="xs">

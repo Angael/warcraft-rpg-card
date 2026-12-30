@@ -7,19 +7,23 @@ import type { AbilityTextEntry } from "./abilityText.ts";
  * Keep out: guesses. A part of a price that is not points of a resource (a crystal, a body) stays as words in `byHand`.
  */
 import { ABILITY_USES } from "./abilityUseRules.ts";
+import { CHARGE_IDS, CHARGE_RULES, type ChargeId } from "./charges.ts";
 import { costChoices, splitRepeatedCost } from "./costChoices.ts";
 import { stripLinks } from "./links.ts";
 import { parseCost } from "./mechanics.ts";
+import { THING_RULES, type ThingId, isThing } from "./things.ts";
 import type { AbilityMechanics, ResourceId } from "./types.ts";
 
 /** A number or a handbook formula over the character's numbers ("3+1/20 SPT"). */
 export type Amount = number | string;
 
 export interface UseCost {
-  /** `destiny`: Punkty Przeznaczenia, which no printed engine cost has. */
-  resource: ResourceId | "destiny";
-  /** Below zero with `once`: each of the counted things makes the use cheaper. */
+  /** `destiny`: Punkty Przeznaczenia, which no printed engine cost has. `silver`, `gold`: coins of the purse. */
+  resource: ResourceId | "destiny" | ChargeId | ThingId | "silver" | "gold";
+  /** Below zero with `once`: each of the counted things makes the use cheaper. `all`: every one the character has. */
   amount: Amount;
+  /** With `all`: it takes at least so many. */
+  least?: number;
 }
 
 export type LimitUnit = "turn" | "minute" | "hour" | "day" | "fight";
@@ -41,6 +45,8 @@ export interface UseStay {
   each?: string;
   /** Keeping it up is a test again: a failed one costs as a failure does and ends it. */
   rolled?: true;
+  /** It wears off after so many basic attacks that hit. */
+  hits?: number;
   /** There can be only one: while it is on, the button ends it and does not start another. */
   single?: true;
 }
@@ -50,6 +56,13 @@ export interface AbilityUse {
   at?: string;
   verb?: string;
   cost: UseCost[];
+  /**
+   * Charges and things from the backpack it takes beside `cost`: never halved after a failure, never changed by what
+   * makes abilities cheaper.
+   */
+  takes?: UseCost[];
+  /** What a success puts in the backpack, times what `per` asks for. */
+  makes?: { thing: ThingId; amount?: Amount };
   /** Parts of the price the sheet has no place for, as printed. */
   byHand?: string[];
   /** Prices to pick from (`id`: the sheet may know which one applies). */
@@ -64,8 +77,8 @@ export interface AbilityUse {
     /** Where it lasts differently than the use's own `stays` says. */
     stays?: Pick<UseStay, "turns" | "minutes" | "upkeep">;
   }[];
-  /** The whole price is paid for each of these, at least one unless `min` says 0. With `calls` they are the creatures. */
-  per?: { label: string; min?: 0; max?: Amount };
+  /** The whole price is paid for each of these, at least `min`, 1 when absent. With `calls` they are the creatures. */
+  per?: { label: string; min?: number; max?: Amount };
   /** Paid once beside the price that `per` multiplies. */
   once?: UseCost[];
   certain: boolean;
@@ -119,11 +132,30 @@ const PER_LABELS: [RegExp, string][] = [
 
 export interface ReadCost {
   cost: UseCost[];
+  takes: UseCost[];
   byHand: string[];
   per?: { label: string };
   upkeep?: UseCost[];
   each?: string;
 }
+
+/** "15 ładunków „Postrachu”", "2 GP": charges by the names their rules go by. */
+const readCharge = (text: string): UseCost | undefined => {
+  const [, amount, name] =
+    /^(\d+) (?:ładunk\p{L}* )?[„"]?([^”"]+)/u.exec(text) ?? [];
+  const resource =
+    name && CHARGE_IDS.find((id) => CHARGE_RULES[id].known?.test(name.trim()));
+  return resource ? { resource, amount: Number(amount) } : undefined;
+};
+
+/** "1x Mąka", "3x Kryształ Magiczny": things one buys or finds, by their names. */
+const readThing = (text: string): UseCost | undefined => {
+  const [, amount, name] = /^(\d+)x? (.+)$/.exec(text) ?? [];
+  const resource =
+    name &&
+    (Object.keys(THING_RULES) as ThingId[]).find((id) => isThing(id, name));
+  return resource ? { resource, amount: Number(amount) } : undefined;
+};
 
 /** The app itself stops the Energia of a turn (packages/campaign › ENERGY_HOLDS). */
 const IS_HOLD = /regeneracj/i;
@@ -142,6 +174,11 @@ const readPart = (raw: string, out: ReadCost) => {
       ? ("destiny" as const)
       : parseCost(`1 ${name}`)?.[0]?.resource);
   if (!amount || !known) {
+    const charge = readCharge(raw) ?? readThing(raw);
+    if (charge) {
+      out.takes.push(charge);
+      return;
+    }
     // "…Prawnika bądź życie innej, inteligentnej osoby": the comma was inside the words.
     const last = out.byHand.at(-1);
     if (last && /^\p{Ll}/u.test(raw))
@@ -164,7 +201,7 @@ const readPart = (raw: string, out: ReadCost) => {
 
 /** A printed "Koszt" in parts: points of known resources, what is paid again, and the rest in words. */
 export const readCost = (raw: string): ReadCost => {
-  const out: ReadCost = { cost: [], byHand: [] };
+  const out: ReadCost = { cost: [], takes: [], byHand: [] };
   const text = plain(raw);
   if (/^(brak|darmow\p{L}*)$/iu.test(text)) return out;
   const repeated = splitRepeatedCost(text);
@@ -257,6 +294,8 @@ const isOccasional = ({ every, unit }: UseLimit) =>
 const isWorthSettling = (use: AbilityUse) =>
   Boolean(
     use.cost.length ||
+      use.takes ||
+      use.makes ||
       use.byHand ||
       use.options ||
       use.limits.length ||
@@ -332,6 +371,7 @@ export const readAbilityUses = (
     limits: [],
     cost: read?.cost ?? [],
     certain: !chance || /^pewn/i.test(plain(chance)),
+    ...(read?.takes.length ? { takes: read.takes } : {}),
     ...(read?.byHand.length ? { byHand: read.byHand } : {}),
     ...(choices ? { options: choices } : {}),
     ...(read?.per ? { per: read.per } : {}),

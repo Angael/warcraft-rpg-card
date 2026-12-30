@@ -7,12 +7,13 @@ import { ABILITY_TEXT_INDEX, ENGINE_ABILITY_INDEX } from "../src/catalog.ts";
 import { stripLinks } from "../src/links.ts";
 
 test("a price is points of resources, what is paid again, and words", () => {
-  assert.deepEqual(readCost("brak"), { cost: [], byHand: [] });
+  assert.deepEqual(readCost("brak"), { cost: [], takes: [], byHand: [] });
   assert.deepEqual(readCost("4 Energii, 1 Punkt Przygotowania, 1 ciało"), {
     cost: [
       { resource: "energy", amount: 4 },
       { resource: "preparation", amount: 1 },
     ],
+    takes: [],
     byHand: ["1 ciało"],
   });
   assert.deepEqual(

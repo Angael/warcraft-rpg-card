@@ -1,5 +1,6 @@
 import { sheetRenewalOf } from "@/campaign/renewal/ownRenewal";
 import { withResourceValues } from "@/campaign/resourceValues";
+import { afterEvent, afterSpending } from "@/domain/abilities/charges/charges";
 import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import {
   characterArmor,
@@ -347,9 +348,16 @@ export const useCharacterStore = create<CharacterState>()(
           resource: TrackedResourceKey,
           updates: Partial<Resource>,
         ) =>
-          updateCharacter((character) =>
-            updateTrackedResource(character, resource, updates),
-          ),
+          updateCharacter((character) => {
+            const next = updateTrackedResource(character, resource, updates);
+            return resource === "energy" || resource === "rage"
+              ? afterSpending(
+                  next,
+                  (character.resources[resource]?.current ?? 0) -
+                    (next.resources[resource]?.current ?? 0),
+                )
+              : next;
+          }),
 
         updatePreparationPoints: (points: number) =>
           updateCharacter((character) =>
@@ -357,9 +365,13 @@ export const useCharacterStore = create<CharacterState>()(
           ),
 
         updateDestinyPoints: (points: number) =>
-          updateCharacter((character) =>
-            updateDestinyPointsMutation(character, points),
-          ),
+          updateCharacter((character) => {
+            const next = updateDestinyPointsMutation(character, points);
+            return next.resources.destinyPoints <
+              character.resources.destinyPoints
+              ? afterEvent(next, { kind: "destiny" })
+              : next;
+          }),
 
         updateCustomResource: (id: string, current: number) =>
           updateCharacter((character) =>

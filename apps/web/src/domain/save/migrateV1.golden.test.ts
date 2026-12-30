@@ -62,6 +62,7 @@ import { migrateV14ToV15 } from "./migrations/v14ToV15";
 import { migrateV15ToV16 } from "./migrations/v15ToV16";
 import { migrateV16ToV17 } from "./migrations/v16ToV17";
 import { migrateV17ToV18 } from "./migrations/v17ToV18";
+import { migrateV18ToV19 } from "./migrations/v18ToV19";
 import {
   parseStoredCharacter,
   parseStoredCharacterAsync,
@@ -71,7 +72,7 @@ import {
   SAVE_V5_VERSION,
   SAVE_V6_VERSION,
   type SaveV4,
-  type SaveV18,
+  type SaveV19,
   characterFromSave,
   toSave,
 } from "./saveV2";
@@ -295,9 +296,9 @@ const V5_LABEL_CHOICES: Partial<Record<string, Record<string, string>>> = {
 };
 
 /** What toSave leaves out and older saves still hold: free recipes, the perk marker. */
-const withoutDerived = (save: SaveV18) => {
+const withoutDerived = (save: SaveV19) => {
   const { unlockedPerkIds: _perks, ...alchemy } =
-    save.alchemy as SaveV18["alchemy"] & { unlockedPerkIds?: string[] };
+    save.alchemy as SaveV19["alchemy"] & { unlockedPerkIds?: string[] };
   return {
     ...save,
     alchemy: {
@@ -386,16 +387,18 @@ describe("v1 migration of the real saves (#35)", () => {
         MIGRATED_AT,
       ).save;
       const expected = withoutDerived(
-        migrateV17ToV18(
-          migrateV16ToV17(
-            migrateV15ToV16(
-              migrateV14ToV15(
-                migrateV13ToV14(
-                  migrateV12ToV13(
-                    migrateV11ToV12(
-                      migrateV10ToV11(
-                        migrateV8ToV10(
-                          migrateV7ToV8(migrateV6ToV7(v6, MIGRATED_AT).save),
+        migrateV18ToV19(
+          migrateV17ToV18(
+            migrateV16ToV17(
+              migrateV15ToV16(
+                migrateV14ToV15(
+                  migrateV13ToV14(
+                    migrateV12ToV13(
+                      migrateV11ToV12(
+                        migrateV10ToV11(
+                          migrateV8ToV10(
+                            migrateV7ToV8(migrateV6ToV7(v6, MIGRATED_AT).save),
+                          ),
                         ),
                       ),
                     ),
@@ -406,9 +409,22 @@ describe("v1 migration of the real saves (#35)", () => {
           ),
         ),
       );
-      expect(JSON.parse(JSON.stringify({ ...latest, migration }))).toEqual(
-        expected,
+      // Charges of the handbook come with what the character owns, not from the old save.
+      const { custom } = expected.resources;
+      expect(latest.resources.custom).toEqual(
+        expect.arrayContaining(
+          custom.filter(({ name }) => !/napięcie/i.test(name)),
+        ),
       );
+      expect(
+        JSON.parse(
+          JSON.stringify({
+            ...latest,
+            migration,
+            resources: { ...latest.resources, custom },
+          }),
+        ),
+      ).toEqual(expected);
       await expect(
         `${JSON.stringify(latest.migration?.report, null, 2)}\n`,
       ).toMatchFileSnapshot(`./__fixtures__/v4-saves/${name}.report.json`);

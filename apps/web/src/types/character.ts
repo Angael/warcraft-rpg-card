@@ -213,6 +213,8 @@ export interface Character {
   activeStanceId?: string;
   /** When abilities were used and what is on now (domain/abilities/use/useStatus), by `OwnUse.key`. */
   uses?: UseRecords;
+  /** What was done this turn, for the charges (domain/abilities/charges). Saved. */
+  tally?: import("@/domain/abilities/charges/charges").TurnTally;
   /**
    * Creation, path and talent grant picks, stored by `choiceKey(entryId, choiceId)`.
    * Older saves can supply creation picks through the legacy summary fields.

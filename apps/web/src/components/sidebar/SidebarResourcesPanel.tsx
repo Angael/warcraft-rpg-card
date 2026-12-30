@@ -24,6 +24,7 @@ import { hasHealth, restedHealth } from "@/domain/character/vital";
 import { restingPools } from "@/domain/engine/pools";
 import { grantedPathOptionIds } from "@/domain/engine/progression";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
+import { chargeHint } from "@/lib/chargeHint";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { maxBreakdown } from "@/lib/maxBreakdown";
 import { poolHint } from "@/lib/poolHint";
@@ -397,10 +398,11 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           />
         ))}
         {customPools(character).map(
-          ({ id, field, label, current, max, appearance }) => (
+          ({ id, field, label, current, max, appearance, sourceId }) => (
             <SidebarResourceSlider
               key={field}
               label={label}
+              tooltip={sourceId && chargeHint(sourceId)}
               value={current}
               pool={field}
               max={max}
