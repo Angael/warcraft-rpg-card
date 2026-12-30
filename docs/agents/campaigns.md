@@ -3,7 +3,7 @@
 Paths starting with `src/`, `domain/`, `components/`, `campaign/`, `lib/` are relative to `apps/web` (or its `src`).
 
 Read [#86](https://github.com/Angael/warcraft-rpg-card/issues/86) before campaign work. It owns release scope, UX decisions, blockers and deferred experiments. Check the current branch against origin/main before assuming a feature shipped. Keep the table playable without logging dice rolls or every action.
-- No "use ability" button, no "actions left" counter and no action time tracking until the app settles an ability completely (cost, outcome, refund, effects), and no partial version through the API either. Players talk and roll real dice.
+- Using an ability (#164): the app settles the cost, the result (success or failure), the cooldown and the undo as one whole; what it does to others stays with the table. Until that is built there is no part of it: no lone "use" button, no "actions left" counter, no action time tracking, also not through the API. Players talk and roll real dice.
 - When the app lacks a fact it asks one short question and never blocks the table.
 - `packages/campaign` — campaign state, turn rules and actions (pure, shared by API and web). A change of the state is always a `CampaignAction`; add new ones there, with a test.
 - API: `apps/api/src/campaignRoutes.ts` (access, live event stream), `campaignDb.ts` (storage). Web: `src/campaign` (live store, components), `src/pages/campaigns`.
