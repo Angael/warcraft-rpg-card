@@ -26,6 +26,7 @@ import {
   ENGINE_ABILITY_INDEX,
   type LimitUnit,
   type UseCost,
+  type UseStay,
   readAbilityUses,
 } from "@wrpg/handbook";
 
@@ -36,10 +37,25 @@ export interface Price {
   pool?: ResourceField;
 }
 
+export interface OwnStay {
+  turns?: number;
+  minutes?: number;
+  upkeep?: Price[];
+  each?: string;
+  rolled?: true;
+  single?: true;
+}
+
 export interface OwnUse
   extends Pick<
     AbilityUse,
-    "at" | "verb" | "byHand" | "certain" | "fullOnFail" | "castTurns"
+    | "at"
+    | "verb"
+    | "byHand"
+    | "certain"
+    | "fullOnFail"
+    | "againOnFail"
+    | "castTurns"
   > {
   /** Stable: `<handbook id>` or `<handbook id>#<at>`. Saved. */
   key: string;
@@ -49,17 +65,20 @@ export interface OwnUse
   prices: Price[];
   /** Paid once beside what `per` multiplies. */
   once?: Price[];
-  options?: { id: string; label: string; prices: Price[]; once?: Price[] }[];
-  per?: { label: string; max?: number };
+  options?: {
+    id: string;
+    label: string;
+    prices: Price[];
+    once?: Price[];
+    usual?: true;
+    stays?: Pick<OwnStay, "turns" | "minutes" | "upkeep">;
+  }[];
+  /** Which of `options` was picked, once it was. */
+  option?: string;
+  per?: { label: string; min?: 0; max?: number };
   limits: { times: number; every: number; unit: LimitUnit }[];
-  stays?: {
-    turns?: number;
-    minutes?: number;
-    upkeep?: Price[];
-    each?: string;
-    single?: true;
-  };
-  isStance?: true;
+  stays?: OwnStay;
+  isStance?: boolean;
   /** Creatures it calls, one entry per phrase of the rule. `usual` null: the rule leaves the number to dice. */
   calls?: { creatures: CatalogCreature[]; usual: number | null }[];
   /** Every phrase of `calls` comes, not one of them. */
@@ -156,13 +175,13 @@ const isOption = (id: string, character: Character): boolean | undefined => {
   if (id === "warrior" || id === "otherClass")
     return (id === "warrior") === (character.classId === "class:wojownik");
   if (id === "energy" || id === "rage") return Boolean(character.resources[id]);
-  if (id === "oneHanded" || id === "twoHanded") {
+  if (/^(?:one|two)Handed/.test(id)) {
     const held = character.gear.filter(
       ({ type, inUse }) => inUse && (type === "melee" || type === "ranged"),
     );
     return (
       !held.length ||
-      held.some(({ twoHanded }) => (id === "twoHanded") === Boolean(twoHanded))
+      held.some(({ twoHanded }) => id.startsWith("two") === Boolean(twoHanded))
     );
   }
   return undefined;
@@ -182,6 +201,18 @@ const actionsOf = (id: string, derived: CharacterDerived): AbilityUse[] => {
         ).mechanics,
       )
     : [];
+};
+
+/** The use as it is with one of its prices picked: it may last and be kept up differently. */
+export const withOption = (use: OwnUse, id: string | undefined): OwnUse => {
+  const option = use.options?.find((it) => it.id === id);
+  if (!option) return use;
+  const { stays } = option;
+  return {
+    ...use,
+    option: option.id,
+    ...(stays ? { stays: { ...use.stays, ...stays } } : {}),
+  };
 };
 
 /** What the character can do with this ability; empty when there is nothing for the sheet to settle. */
@@ -214,6 +245,17 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
       };
     });
 
+  /** What changes the price of a use changes it once, not for each target, when a part of it is paid once. */
+  const partsOf = (part: { cost: UseCost[]; once?: UseCost[] }) =>
+    part.once
+      ? { prices: plainPricesOf(part.cost), once: pricesOf(part.once) }
+      : { prices: pricesOf(part.cost) };
+  const lasting = ({ turns, minutes, upkeep }: UseStay) => ({
+    turns: numberOf(turns ?? 0, values),
+    minutes: numberOf(minutes ?? 0, values),
+    ...(upkeep ? { upkeep: plainPricesOf(upkeep) } : {}),
+  });
+
   return actionsOf(abilityId, derived).map((use): OwnUse => {
     const { cost, once, options, per, limits, stays, calls, at, ...rest } = use;
     const matching = options?.filter(
@@ -229,15 +271,17 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
       key: at ? `${abilityId}#${at}` : abilityId,
       abilityId,
       name: at ?? entry?.name ?? "",
-      prices: pricesOf(left?.length === 1 && only ? only.cost : cost),
-      ...(once ? { once: plainPricesOf(once) } : {}),
+      ...partsOf(
+        left?.length === 1 && only ? only : { cost, ...(once ? { once } : {}) },
+      ),
       ...(left && left.length > 1
         ? {
-            options: left.map(({ id, label, cost, once }) => ({
+            options: left.map(({ id, label, usual, stays, ...part }) => ({
               id,
               label,
-              prices: pricesOf(cost),
-              ...(once ? { once: plainPricesOf(once) } : {}),
+              ...partsOf(part),
+              ...(usual ? { usual } : {}),
+              ...(stays ? { stays: lasting(stays) } : {}),
             })),
           }
         : {}),
@@ -245,6 +289,7 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
         ? {
             per: {
               label: per.label,
+              ...(per.min === 0 ? { min: 0 as const } : {}),
               ...(per.max === undefined
                 ? {}
                 : { max: Math.max(1, numberOf(per.max, values) ?? 30) }),
@@ -260,9 +305,11 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
         ? {
             stays: {
               ...stays,
-              turns: numberOf(stays.turns ?? 0, values),
-              minutes: numberOf(stays.minutes ?? 0, values),
-              upkeep: stays.upkeep && plainPricesOf(stays.upkeep),
+              upkeep: undefined,
+              ...lasting({
+                ...stays,
+                ...(left?.length === 1 ? only?.stays : {}),
+              }),
             },
           }
         : {}),

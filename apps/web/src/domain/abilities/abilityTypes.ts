@@ -1,13 +1,11 @@
 /** Classify handbook abilities once for the grant engine and the owned cards. */
-import { HANDBOOK_ENTRIES } from "@wrpg/handbook";
+import { ABILITY_TEXT_INDEX, HANDBOOK_ENTRIES } from "@wrpg/handbook";
 
-const types = new Map(
-  HANDBOOK_ENTRIES.filter((e) => e.kind === "ability").map((e) => [
-    e.id,
-    e.fields?.Typ ?? "",
-  ]),
-);
-export const isStance = (id: string) => /\bstan\b/i.test(types.get(id) ?? "");
+const typeOf = (id: string) =>
+  ABILITY_TEXT_INDEX.abilities[id]?.fields?.Typ ?? "";
+
+/** An ability, a path option or a talent of the type "stan". */
+export const isStance = (id: string) => /\bstan\b/i.test(typeOf(id));
 
 const forms = new Set(
   HANDBOOK_ENTRIES.filter(
@@ -23,5 +21,4 @@ const forms = new Set(
  * another name; Forma Cienia is a stance and Forma z kamienia only armour.
  */
 export const isForm = (id: string) => forms.has(id);
-export const isStrike = (id: string) =>
-  /\buderzenie\b/i.test(types.get(id) ?? "");
+export const isStrike = (id: string) => /\buderzenie\b/i.test(typeOf(id));

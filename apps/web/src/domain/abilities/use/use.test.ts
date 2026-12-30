@@ -19,7 +19,7 @@ import {
   statusOf,
   usesAfterTime,
 } from "./useStatus";
-import { type OwnUse, numberOf, usesOf } from "./uses";
+import { type OwnUse, numberOf, usesOf, withOption } from "./uses";
 
 /** One with Energia, one with Gniew. */
 let mage: Character;
@@ -93,6 +93,13 @@ describe("the price", () => {
     ).toEqual([[7], [13], [19]]);
   });
 
+  it("hits before it make it cheaper, never below zero", () => {
+    const use = useOf("ability:rozbiorka:energia_naboju");
+    expect(
+      [0, 3, 9].map((hits) => fullPrice(use, hits).map((it) => it.amount)),
+    ).toEqual([[5], [2], [0]]);
+  });
+
   it("whole when the ability says so itself", () => {
     const use = plain({
       fullOnFail: true,
@@ -156,6 +163,14 @@ describe("rest", () => {
       left: 1,
     });
     expect(statusOf(use, record, at(4))).toEqual({ kind: "ready" });
+  });
+
+  it("a failure that does not count rests nothing", () => {
+    const use = useOf("ability:chodzacy_po_wietrze:ognista_piesc");
+    expect(statusOf(use, used(use, "failure", at(3)), at(3)).kind).toBe(
+      "ready",
+    );
+    expect(statusOf(use, used(use, "success", at(3)), at(3)).kind).toBe("rest");
   });
 
   it("raz na walkę and raz na dzień: after a failure five turns", () => {
@@ -230,7 +245,11 @@ describe("what stays on", () => {
   it("is due for its price from the next turn, and once a turn", () => {
     const use = useOf("ability:powietrze:burza_z_piorunami");
     const cast = applyUse(mage, use, "success", use.prices, at(1)).character;
-    expect(statusOf(use, cast.uses?.[use.key], at(1))).toEqual({ kind: "on" });
+    expect(statusOf(use, cast.uses?.[use.key], at(1))).toEqual({
+      kind: "on",
+      left: 5,
+      of: 5,
+    });
     expect(statusOf(use, cast.uses?.[use.key], at(2))).toMatchObject({
       isDue: true,
     });
@@ -242,9 +261,50 @@ describe("what stays on", () => {
       at(2),
     ).character;
     expect(kept.resources.energy?.current).toBe(10 - 6 - 3);
-    expect(statusOf(use, kept.uses?.[use.key], at(2))).toEqual({ kind: "on" });
+    expect(statusOf(use, kept.uses?.[use.key], at(2))).not.toHaveProperty(
+      "isDue",
+    );
+    // "Podtrzymywane (4)": four turns after the one of the use.
+    expect(statusOf(use, kept.uses?.[use.key], at(5)).kind).toBe("on");
+    expect(statusOf(use, kept.uses?.[use.key], at(6)).kind).toBe("ready");
     const ended = applyUse(kept, use, "ended", [], at(2)).character;
     expect(statusOf(use, ended.uses?.[use.key], at(2)).kind).toBe("ready");
+  });
+
+  it("a failed test of keeping it up costs half and ends it", () => {
+    const use = useOf("ability:ksiega_magii_chaosu:promien_zaglady");
+    expect(use.stays?.rolled).toBe(true);
+    const cast = applyUse(mage, use, "success", [], at(1)).character;
+    const { character } = applyUse(
+      cast,
+      use,
+      "dropped",
+      use.stays?.upkeep ?? [],
+      at(2),
+    );
+    expect(character.resources.energy?.current).toBe(10 - 1);
+    expect(statusOf(use, character.uses?.[use.key], at(2)).kind).toBe("ready");
+  });
+
+  it("the picked price decides how it is kept up, and the save remembers it", () => {
+    const use = useOf("ability:powietrze:burza_z_piorunami");
+    const inStorm = withOption(use, "storm");
+    expect(inStorm.stays?.upkeep).toMatchObject([{ amount: 1 }]);
+    const { character } = applyUse(mage, inStorm, "success", [], at(1));
+    const saved = cleanUses(character.uses)?.[use.key];
+    expect(saved?.on?.option).toBe("storm");
+  });
+
+  it("a stance of a path stays after it is paid for and after a reload", () => {
+    const id =
+      "pathOption:kaplan:wyznawca_swietego_swiatla:22:niebianska_forma";
+    const priest = { ...mage, pathOptionIds: [...mage.pathOptionIds, id] };
+    const [use] = usesOf(priest, id);
+    if (!use) throw new Error(id);
+    const { character } = applyUse(priest, use, "success", use.prices, PEACE);
+    expect(character.resources.energy?.current).toBeLessThan(10);
+    expect(character.activeStanceId).toBe(id);
+    expect(characterFromSave(toSave(character)).activeStanceId).toBe(id);
   });
 
   it("one that is not the only one may be cast again", () => {

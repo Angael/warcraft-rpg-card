@@ -18,6 +18,7 @@ export type Amount = number | string;
 export interface UseCost {
   /** `destiny`: Punkty Przeznaczenia, which no printed engine cost has. */
   resource: ResourceId | "destiny";
+  /** Below zero with `once`: each of the counted things makes the use cheaper. */
   amount: Amount;
 }
 
@@ -38,6 +39,8 @@ export interface UseStay {
   upkeep?: UseCost[];
   /** The upkeep is paid not every turn but for each of these ("Istoty" through a portal). */
   each?: string;
+  /** Keeping it up is a test again: a failed one costs as a failure does and ends it. */
+  rolled?: true;
   /** There can be only one: while it is on, the button ends it and does not start another. */
   single?: true;
 }
@@ -56,19 +59,26 @@ export interface AbilityUse {
     cost: UseCost[];
     /** Paid once, as the use's own `once`. */
     once?: UseCost[];
+    /** The price of an ordinary use: the others are asked about, this one is not. */
+    usual?: true;
+    /** Where it lasts differently than the use's own `stays` says. */
+    stays?: Pick<UseStay, "turns" | "minutes" | "upkeep">;
   }[];
-  /** The whole price is paid for each of these. With `calls` they are the creatures that come. */
-  per?: { label: string; max?: Amount };
+  /** The whole price is paid for each of these, at least one unless `min` says 0. With `calls` they are the creatures. */
+  per?: { label: string; min?: 0; max?: Amount };
   /** Paid once beside the price that `per` multiplies. */
   once?: UseCost[];
   certain: boolean;
   /** A failure costs the whole price instead of half. */
   fullOnFail?: true;
+  /** After a failure it may be used again at once. */
+  againOnFail?: true;
   limits: UseLimit[];
   stays?: UseStay;
   /** Turns of casting, when more than one. */
   castTurns?: number;
-  isStance?: true;
+  /** `false` in a rule: printed as a "stan", but it runs out by itself. */
+  isStance?: boolean;
   /** It calls the creatures of the entry's `summons`: one of its phrases, or all of them `together`. */
   calls?: true | "together";
 }
@@ -232,6 +242,11 @@ const readDuration = (raw: string): UseStay => {
   return unit === "minut" ? { minutes: amount } : { turns: amount };
 };
 
+/** "Podtrzymywane (2)": keyword:podtrzymywane_x, it lasts for the turn of the use and 2 next ones. */
+const KEPT_UP = /podtrzymywane \((\d+)\)/i;
+/** "Utrzymuje się 3 tury (licząc od kolejnej tury…)": the turn of the use is not one of the three. */
+const FROM_NEXT_TURN = /licząc od kolejnej tury/i;
+
 const fieldOf = (entry: AbilityTextEntry, name: RegExp) =>
   Object.entries(entry.fields ?? {}).find(([label]) => name.test(label))?.[1];
 
@@ -282,12 +297,14 @@ export const readAbilityUses = (
   const isStance = /\bstan\b/.test(type);
   const isForm = /transformacja/.test(type);
   const duration = fieldOf(entry, /^czas (?:działania|trwania|przywołania)/i);
+  const keptUp = KEPT_UP.exec(type)?.[1];
   const stays: UseStay | undefined =
     isStance || isForm
       ? { ...(duration ? readDuration(duration) : {}), single: true }
       : read?.upkeep
         ? {
             ...(duration ? readDuration(duration) : {}),
+            ...(keptUp ? { turns: Number(keptUp) + 1 } : {}),
             single: true,
           }
         : duration
@@ -296,7 +313,11 @@ export const readAbilityUses = (
   if (stays && read?.upkeep) {
     stays.upkeep = read.upkeep;
     if (read.each) stays.each = read.each;
-  }
+  } else if (
+    typeof stays?.turns === "number" &&
+    FROM_NEXT_TURN.test(stripLinks(entry.text))
+  )
+    stays.turns += 1;
   const printedLimits = readLimits(fieldOf(entry, /^odnowienie$/i) ?? "");
   const { cooldown, castTime } = mechanics ?? {};
   const limits =

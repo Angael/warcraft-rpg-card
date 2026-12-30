@@ -19,7 +19,11 @@ import {
   timesPrice,
 } from "@/domain/abilities/use/applyUse";
 import { type UseStatus, statusOf } from "@/domain/abilities/use/useStatus";
-import type { OwnUse, Price } from "@/domain/abilities/use/uses";
+import {
+  type OwnUse,
+  type Price,
+  withOption,
+} from "@/domain/abilities/use/uses";
 import { UNDEAD_MOUNT_ID } from "@/domain/companions/creatureCatalog";
 import { lessMotion } from "@/lib/lessMotion";
 import { plural } from "@/lib/plural";
@@ -190,6 +194,32 @@ function Choices({ choices }: { choices: Choice[] }) {
   );
 }
 
+/** What makes the price other than usual: in a storm, under a roof. */
+function Variants({
+  options,
+  picked,
+  onPick,
+}: {
+  options: NonNullable<OwnUse["options"]>;
+  picked: string | undefined;
+  onPick: (id: string | undefined) => void;
+}) {
+  return (
+    <span className={s.variants}>
+      {options.map(({ id, label }) => (
+        <PlainButton
+          key={id}
+          className={s.variant}
+          aria-pressed={picked === id}
+          onClick={() => onPick(picked === id ? undefined : id)}
+        >
+          {label}
+        </PlainButton>
+      ))}
+    </span>
+  );
+}
+
 /** What is asked for each phrase of the rule that calls creatures. */
 interface Calling {
   creatureId: string;
@@ -197,18 +227,30 @@ interface Calling {
   bones?: string;
 }
 
-const usualCalling = ({ calls = [], isTogether }: OwnUse): Calling[] =>
-  calls.map(({ creatures, usual }, i) => ({
+/** The rule gives exactly one creature a use, so its number is no question. */
+const isOnlyOne = ({ calls, per }: OwnUse) =>
+  calls?.length === 1 && per?.max === 1;
+
+/** Which creature, or whose bones, has to be said. */
+const isWhoAsked = ({ calls = [] }: OwnUse) =>
+  calls.some(
+    ({ creatures }) =>
+      creatures.length > 1 || creatures[0]?.id === UNDEAD_MOUNT_ID,
+  );
+
+const usualCalling = (use: OwnUse): Calling[] =>
+  (use.calls ?? []).map(({ creatures, usual }, i) => ({
     creatureId: creatures[0]?.id ?? "",
-    count: i && !isTogether ? 0 : usual,
+    count: isOnlyOne(use) ? 1 : i && !use.isTogether ? 0 : usual,
   }));
 
 /** One row a phrase: which creature, when there is a choice, and how many. */
 function Callings({
-  use: { calls = [], per },
+  use,
   value,
   onChange,
 }: { use: OwnUse; value: Calling[]; onChange: (value: Calling[]) => void }) {
+  const { calls = [], per } = use;
   const isMany = calls.length > 1;
   return calls.map(({ creatures }, i) => {
     const now = value[i];
@@ -236,13 +278,15 @@ function Callings({
         {now.creatureId === UNDEAD_MOUNT_ID ? (
           <BonesSelect value={now.bones} onChange={(bones) => set({ bones })} />
         ) : null}
-        <Count
-          label={isMany ? `Ile istot: ${only?.name}` : "Ile istot"}
-          value={now.count}
-          min={isMany ? 0 : 1}
-          max={per?.max ?? MOST_CREATURES}
-          onChange={(count) => set({ count })}
-        />
+        {isOnlyOne(use) ? null : (
+          <Count
+            label={isMany ? `Ile istot: ${only?.name}` : "Ile istot"}
+            value={now.count}
+            min={isMany ? 0 : 1}
+            max={per?.max ?? MOST_CREATURES}
+            onChange={(count) => set({ count })}
+          />
+        )}
       </div>
     );
   });
@@ -329,7 +373,11 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
     now,
     character.activeStanceId,
   );
-  const { stays, calls, per } = use;
+  const { calls, per } = use;
+  const { stays } = withOption(
+    use,
+    status.kind === "on" ? character.uses?.[use.key]?.on?.option : undefined,
+  );
   const verb = use.verb ?? (calls && use.certain ? "Przywołaj" : "Użyj");
   const creatures = callings.reduce((sum, { count }) => sum + (count ?? 0), 0);
 
@@ -350,9 +398,16 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
     );
     flyPrice(from, paid);
     ask(false);
-    table.press({ use, result, prices, called, from });
+    table.press({
+      use: result === "success" ? withOption(use, picked?.id) : use,
+      result,
+      prices,
+      called,
+      from,
+    });
     // What stays on or rests says so by itself.
-    if (result === "failure") tell({ label: "Nieudane", isFailed: true });
+    if (result === "failure" || result === "dropped")
+      tell({ label: "Nieudane", isFailed: true });
     else if (result === "success" && !stays && !use.isStance)
       tell({
         label: called.length
@@ -364,7 +419,8 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
       });
   };
 
-  const picked = use.options?.find(({ id }) => id === option);
+  const usual = use.options?.find((it) => it.usual);
+  const picked = use.options?.find(({ id }) => id === option) ?? usual;
   // "za 1 ożywione zwłoki": what is paid for are the creatures that come.
   const each = (per && calls ? creatures : times) ?? 0;
   const prices = fullPrice(picked ?? use, per ? each : 1);
@@ -381,11 +437,12 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
     if (status.kind === "ready") {
       if (use.castTurns && now.fight !== undefined)
         return press("begun", [], from);
-      if (use.certain && !use.options && !per && !calls)
-        return press("success", prices, from);
+      const isPlain = calls ? isOnlyOne(use) && !isWhoAsked(use) : !per;
+      if (use.certain && !use.options && isPlain)
+        return press("success", fullPrice(use, 1), from);
     }
     pickOption(undefined);
-    setTimes(1);
+    setTimes(per?.min ?? 1);
     setCallings(usualCalling(use));
     ask(true);
   };
@@ -415,6 +472,12 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
       return [one("rested", "Gotowa już teraz", "neutral")];
     if (status.kind === "on") {
       if (status.isDue) {
+        if (stays?.rolled)
+          return [
+            one("upkeep", "Udane", "success", stays.upkeep),
+            one("dropped", "Nieudane", "danger", stays.upkeep),
+            end,
+          ];
         return [one("upkeep", "Podtrzymaj", "info", stays?.upkeep), end];
       }
       if (stays?.each)
@@ -465,29 +528,42 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
       (status.kind === "on" && status.isAgain && !stays?.each)) &&
     (!use.options || picked);
   const counted = isPaying
-    ? { label: stays?.each ?? "", max: MOST_TIMES }
+    ? { label: stays?.each ?? "", min: undefined, max: MOST_TIMES }
     : isResult && per && !calls
-      ? { label: per.label, max: per.max ?? MOST_TIMES }
+      ? { label: per.label, min: per.min, max: per.max ?? MOST_TIMES }
       : undefined;
-  const isCalling = Boolean(isResult && calls);
+  const isCalling = Boolean(
+    isResult && calls && (!isOnlyOne(use) || isWhoAsked(use)),
+  );
+  const variants = isResult && usual && use.options?.filter((it) => !it.usual);
   // On a phone these do not fit in the row of the name.
-  const isWide = Boolean(counted || isCalling || (use.options && !picked));
+  const isWide = Boolean(
+    counted || isCalling || variants || (use.options && !picked),
+  );
   const isTall = Boolean(
     isCalling &&
       calls?.some((call) => calls.length > 1 || call.creatures.length > 1),
   );
   const question = isAsked ? (
     <>
+      {variants ? (
+        <Variants options={variants} picked={option} onPick={pickOption} />
+      ) : null}
       {counted ? (
         <span className={s.stepper}>
           <span>{counted.label}</span>
-          <Count {...counted} value={times} min={1} onChange={setTimes} />
+          <Count
+            {...counted}
+            min={counted.min ?? 1}
+            value={times}
+            onChange={setTimes}
+          />
         </span>
       ) : null}
       {isCalling ? (
         <Callings use={use} value={callings} onChange={setCallings} />
       ) : null}
-      <Choices key={option} choices={choicesNow()} />
+      <Choices key={usual ? undefined : option} choices={choicesNow()} />
     </>
   ) : null;
 
@@ -509,7 +585,12 @@ export function UseButton({ use, table }: { use: OwnUse; table: UseTable }) {
   const canUndo = table.last?.undo.key === use.key;
   const isShort =
     status.kind === "ready" &&
-    (use.options ?? [use]).every((it) => shortOf(character, fullPrice(it, 1)));
+    // A counted thing may make it cheaper, so the fewest and the most of them are both tried.
+    (use.options ?? [use]).every((it) =>
+      [1, ...(per?.min === 0 ? [0, per.max ?? MOST_TIMES] : [])].every((many) =>
+        shortOf(character, fullPrice(it, many)),
+      ),
+    );
   const isMuted = status.kind === "rest" || isShort;
   const endsAtOnce =
     face.kind === "on" &&

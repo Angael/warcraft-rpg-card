@@ -24,7 +24,14 @@ export interface UseRecord {
   /** Successful uses, oldest first: only those a limit still counts. */
   log?: Moment[];
   failed?: Moment;
-  on?: { at: Moment; paid: Moment; turns?: number; minutes?: number };
+  on?: {
+    at: Moment;
+    paid: Moment;
+    turns?: number;
+    minutes?: number;
+    /** Which of the prices it was used at: keeping it up may depend on it. */
+    option?: string;
+  };
   /** Casting that takes more than a turn began. */
   cast?: Moment;
 }
@@ -301,6 +308,9 @@ export const cleanUses = (value: unknown): UseRecords | undefined => {
                 paid: cleanMoment(lasting.paid) ?? at,
                 ...(turns ? { turns } : {}),
                 ...(minutes ? { minutes } : {}),
+                ...(typeof lasting.option === "string"
+                  ? { option: lasting.option }
+                  : {}),
               },
             }
           : {}),

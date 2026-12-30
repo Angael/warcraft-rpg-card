@@ -20,6 +20,8 @@ export type UseResult =
   | "failure"
   /** The turn's price of what is on. */
   | "upkeep"
+  /** The test of keeping it up went wrong: it ends. */
+  | "dropped"
   /** Turns it off, or stops the casting. */
   | "ended"
   /** Casting that takes more than a turn. */
@@ -35,7 +37,7 @@ export interface Paid {
 export const timesPrice = (prices: readonly Price[], times: number): Price[] =>
   prices.map((price) => ({ ...price, amount: price.amount * times }));
 
-/** The price for so many targets, with what is paid once; the same resource is one number. */
+/** The price for so many targets, with what is paid once; the same resource is one number, never below 0. */
 export const fullPrice = (
   { prices, once = [] }: Pick<OwnUse, "prices" | "once">,
   times: number,
@@ -46,7 +48,10 @@ export const fullPrice = (
       ...price,
       amount: price.amount + (sum.get(price.resource)?.amount ?? 0),
     });
-  return [...sum.values()];
+  return [...sum.values()].map((price) => ({
+    ...price,
+    amount: Math.max(0, price.amount),
+  }));
 };
 
 /** What a result really costs. */
@@ -56,7 +61,7 @@ export const priceAfter = (
   result: UseResult,
 ): Price[] =>
   prices.map((price) =>
-    result === "failure" &&
+    (result === "failure" || result === "dropped") &&
     !use.fullOnFail &&
     (price.resource === "energy" || price.resource === "health")
       ? { ...price, amount: Math.floor(price.amount / 2) }
@@ -89,7 +94,7 @@ const withRecord = (
 };
 
 const recordAfter = (
-  { limits, stays, isStance }: OwnUse,
+  { limits, stays, isStance, againOnFail, option }: OwnUse,
   record: UseRecord,
   result: UseResult,
   now: Moment,
@@ -99,9 +104,14 @@ const recordAfter = (
     case "begun":
       return { ...record, cast: now };
     case "failure":
-      return { ...rest, ...(on ? { on } : {}), failed: now };
+      return {
+        ...rest,
+        ...(on ? { on } : {}),
+        ...(againOnFail ? {} : { failed: now }),
+      };
     case "upkeep":
       return on ? { ...record, on: { ...on, paid: now } } : record;
+    case "dropped":
     case "ended":
       return cast && !on ? rest : { ...rest, ...(cast ? { cast } : {}) };
     case "rested":
@@ -116,6 +126,7 @@ const recordAfter = (
                 paid: now,
                 ...(stays.turns ? { turns: stays.turns } : {}),
                 ...(stays.minutes ? { minutes: stays.minutes } : {}),
+                ...(option ? { option } : {}),
               },
             }
           : {}),

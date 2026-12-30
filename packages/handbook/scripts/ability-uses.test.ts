@@ -2,8 +2,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ABILITY_USES } from "../src/abilityUseRules.ts";
-import { readCost, readLimits } from "../src/abilityUses.ts";
-import { ABILITY_TEXT_INDEX } from "../src/catalog.ts";
+import { readAbilityUses, readCost, readLimits } from "../src/abilityUses.ts";
+import { ABILITY_TEXT_INDEX, ENGINE_ABILITY_INDEX } from "../src/catalog.ts";
 import { stripLinks } from "../src/links.ts";
 
 test("a price is points of resources, what is paid again, and words", () => {
@@ -34,6 +34,20 @@ test("every limit of a cooldown, without those per target", () => {
     { times: 1, every: 1, unit: "fight" },
   ]);
   assert.deepEqual(readLimits("raz na dzień na cel"), []);
+});
+
+test("the turn of the use does not count when the print counts the next ones", () => {
+  const turnsOf = (id: string) => {
+    const [use] = readAbilityUses(
+      id,
+      ABILITY_TEXT_INDEX.abilities[id]!,
+      ENGINE_ABILITY_INDEX.mechanics[id],
+    );
+    return use?.stays?.turns;
+  };
+  // "podtrzymywane (1)" and "3 tury (licząc od kolejnej tury Szamana…)"
+  assert.equal(turnsOf("ability:ksiega_ognia:deszcz_meteorow"), 2);
+  assert.equal(turnsOf("ability:woda:totem_przeplywu_many"), 4);
 });
 
 test("hand-written rules name real entries and words that are in their text", () => {

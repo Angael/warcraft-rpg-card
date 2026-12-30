@@ -814,13 +814,12 @@ export const characterFromSave = (save: SaveV18): Character => {
     character.legacyDecisions = structuredClone(save.legacyDecisions);
   if (save.migration) character.migration = structuredClone(save.migration);
   const filled = fillDerivedFields(character);
-  if (
-    filled.activeStanceId &&
-    (!isStance(filled.activeStanceId) ||
-      !filled.abilities.abilities.some(
-        (a) => a.abilityId === filled.activeStanceId,
-      ))
-  ) {
+  const { activeStanceId: stanceId } = filled;
+  const isOwned = (id: string) =>
+    filled.pathOptionIds.includes(id) ||
+    filled.talentIds.includes(id) ||
+    filled.abilities.abilities.some(({ abilityId }) => abilityId === id);
+  if (stanceId && !(isStance(stanceId) && isOwned(stanceId))) {
     return fillDerivedFields({ ...character, activeStanceId: undefined });
   }
   return {

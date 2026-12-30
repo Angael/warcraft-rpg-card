@@ -61,7 +61,7 @@ const holdAfter = (
   const isEnd =
     kind === "casting"
       ? result === "success" || result === "failure" || result === "ended"
-      : result === "ended";
+      : result === "ended" || result === "dropped";
   return isEnd ? { abilityId, turns: 0 } : undefined;
 };
 
