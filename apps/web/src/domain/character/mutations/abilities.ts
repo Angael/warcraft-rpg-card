@@ -40,6 +40,31 @@ export const setAbilityNote = (
   );
 };
 
+/** Stars the ability at `index`, or takes the star off; index < 0 as in `setAbilityNote`. */
+export const setAbilityFavorite = (
+  character: Character,
+  index: number,
+  abilityId: string | undefined,
+  favorite: boolean,
+): Character => {
+  const stored = character.abilities.abilities[index];
+  if (stored) {
+    const { favorite: _old, ...rest } = stored;
+    return updateAbility(
+      character,
+      index,
+      favorite ? { ...rest, favorite } : rest,
+    );
+  }
+  if (!abilityId || !favorite) return character;
+  return addAbility(character, {
+    abilityId,
+    bought: false,
+    grantedBySourceIds: [],
+    favorite,
+  });
+};
+
 export const removeAbility = (character: Character, index: number): Character =>
   produce(character, (draft) => {
     draft.abilities.abilities.splice(index, 1);

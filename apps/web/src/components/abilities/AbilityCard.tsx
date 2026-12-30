@@ -74,6 +74,7 @@ import {
   type LucideIcon,
   Pencil,
   RotateCcw,
+  Star,
   StickyNote,
   Trash2,
 } from "lucide-react";
@@ -102,7 +103,7 @@ interface AbilityCardProps {
   variant?: "default" | "battle";
   /** No delete/edit (battle view, abilities the save doesn't list yet). */
   readOnly?: boolean;
-  /** The note can be written (counters, GM changes) and a quest marked: on in every view of the player's own sheet. */
+  /** The note can be written (counters, GM changes), the ability starred and a quest marked: on in every view of the player's own sheet. */
   noteEditable?: boolean;
   /** Override the character's formula values (stories). */
   values?: FormulaValues | null;
@@ -412,6 +413,9 @@ export function AbilityCard({
   table,
 }: AbilityCardProps) {
   const setAbilityNote = useCharacterStore((state) => state.setAbilityNote);
+  const setAbilityFavorite = useCharacterStore(
+    (state) => state.setAbilityFavorite,
+  );
   const removeAbility = useCharacterStore((state) => state.removeAbility);
   const characterValues = useFormulaValues();
   const values =
@@ -482,6 +486,23 @@ export function AbilityCard({
         <Trash2 size={15} />
       </IconButton>,
     );
+  // In the strip's empty corner; by the name when there is no strip. The header's right side belongs to
+  // what is done with the ability, and a star by the name would wrap it on phones.
+  const isStrip = isSpell && (isBattle || isPhone);
+  const star = noteEditable ? (
+    <IconButton
+      variant="subtle"
+      size="sm"
+      tone={ability.favorite ? "accent" : "neutral"}
+      tooltip={ability.favorite ? "Usuń z ulubionych" : "Dodaj do ulubionych"}
+      tooltipProps={{ placement: "bottom" }}
+      onClick={() =>
+        setAbilityFavorite(abilityIndex, ability.abilityId, !ability.favorite)
+      }
+    >
+      <Star size={15} fill={ability.favorite ? "currentColor" : "none"} />
+    </IconButton>
+  ) : null;
 
   const kind = ability.quest
     ? "zadanie"
@@ -517,15 +538,20 @@ export function AbilityCard({
     <>
       <header className={s.head}>
         <div className={s.titleBlock}>
-          <h4 className={s.name}>
-            {isSpell ? null : <Leaf size={15} className={s.leaf} aria-hidden />}
-            {ability.name || "Nowa zdolność"}
-            {isCustom ? (
-              <Tooltip label="Zdolność własna (spoza podręcznika)">
-                <Pencil size={13} className={s.mark} />
-              </Tooltip>
-            ) : null}
-          </h4>
+          <div className={s.nameRow}>
+            <h4 className={s.name}>
+              {isSpell ? null : (
+                <Leaf size={15} className={s.leaf} aria-hidden />
+              )}
+              {ability.name || "Nowa zdolność"}
+              {isCustom ? (
+                <Tooltip label="Zdolność własna (spoza podręcznika)">
+                  <Pencil size={13} className={s.mark} />
+                </Tooltip>
+              ) : null}
+            </h4>
+            {isStrip ? null : star}
+          </div>
           <span className={s.sub}>
             {stats.type ? <AbilityTypeTags value={stats.type.value} /> : null}
             {stats.type && kind ? " · " : null}
@@ -631,7 +657,7 @@ export function AbilityCard({
   return (
     <article
       className={cx(s.card, isBattle && s.battle)}
-      data-layout={isBattle || isPhone ? "strip" : "side"}
+      data-layout={isStrip ? "strip" : "side"}
     >
       <aside className={s.side}>
         <SpellChance
@@ -641,6 +667,7 @@ export function AbilityCard({
           values={values}
         />
         <SideFacts side={stats.side} values={values} />
+        {isStrip && star ? <div className={s.corner}>{star}</div> : null}
       </aside>
       <div className={s.main}>{body}</div>
     </article>

@@ -15,6 +15,8 @@ export interface Ability {
   grantedBySourceIds?: string[];
   /** The player's note on this ability (GM changes, reminders). Persisted key. */
   helperNote?: string;
+  /** Starred by the player: first in the battle view. */
+  favorite?: boolean;
 }
 
 // Permanent bonus (from items, blessings, etc.)

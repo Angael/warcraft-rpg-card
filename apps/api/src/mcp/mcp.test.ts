@@ -542,6 +542,7 @@ test("manual edits round-trip player inputs, show diffs and debt, and can be und
         abilityId: "ability:ludzie:determinacja",
         bought: false,
         helperNote: "Reminder",
+        favorite: true,
       },
       { name: "Custom", description: "Gift", bought: true, puCost: 1000 },
     ],

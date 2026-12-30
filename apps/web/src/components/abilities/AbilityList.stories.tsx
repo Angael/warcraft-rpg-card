@@ -139,7 +139,12 @@ const warrior = [
   item(
     "Determinacja",
     "Jeżeli postać nie zda testu, otrzymuje ładunek „Determinacji” (maksymalnie 7 ładunków). Postać może zużyć wszystkie zebrane ładunki, by obniżyć wyrzucony wynik o 2 × liczba ładunków.",
-    { isPassive: true, helperNote: "Ładunki: 5", source: "Wojownik" },
+    {
+      isPassive: true,
+      favorite: true,
+      helperNote: "Ładunki: 5",
+      source: "Wojownik",
+    },
   ),
 ];
 

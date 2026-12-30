@@ -14,6 +14,7 @@ import { migrateV15ToV16 } from "./v15ToV16";
 import { migrateV16ToV17 } from "./v16ToV17";
 import { migrateV17ToV18 } from "./v17ToV18";
 import { migrateV18ToV19 } from "./v18ToV19";
+import { migrateV19ToV20 } from "./v19ToV20";
 
 function v11({
   totals = {},
@@ -62,12 +63,14 @@ function v11({
 
 function upgrade(save: SaveV11) {
   const before = structuredClone(save);
-  const next = migrateV18ToV19(
-    migrateV17ToV18(
-      migrateV16ToV17(
-        migrateV15ToV16(
-          migrateV14ToV15(
-            migrateV13ToV14(migrateV12ToV13(migrateV11ToV12(save))),
+  const next = migrateV19ToV20(
+    migrateV18ToV19(
+      migrateV17ToV18(
+        migrateV16ToV17(
+          migrateV15ToV16(
+            migrateV14ToV15(
+              migrateV13ToV14(migrateV12ToV13(migrateV11ToV12(save))),
+            ),
           ),
         ),
       ),
