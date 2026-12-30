@@ -5,6 +5,7 @@
  * `pendingXp` is the session XP the GM awarded and the player has not taken yet (`experience.sessionRawXP`, raw,
  * before the INT coefficient). The GM never sets it: the API adds an award to it (`parseXpAward`), and the player's
  * sheet turns it into experience.
+ * `gmPu` is all the PU the GM has given the character: one entry of the save's `extraPu`, set as a total, 0 takes it back.
  * Resources the rules know (Triumf, Moc Runiczna…) have a field of their own; those the player made up are a list, and
  * an edit names one of them by its id (`custom:<id>`). Życie of a mount or a summoned creature is edited the same way
  * (`companion:<id>`).
@@ -18,6 +19,7 @@ export const RESOURCE_FIELDS = [
   "runicPower",
   "destinyPoints",
   "preparationPoints",
+  "gmPu",
 ] as const;
 
 /** Every field an edit of the GM can carry; `RESOURCE_FIELDS` are those the GM may set directly. */
@@ -63,6 +65,29 @@ export interface ResourceLimits {
 }
 
 const fields: ReadonlySet<string> = new Set(RESOURCE_FIELDS);
+
+/** PU from play, on top of those from the level and the handbook's grants. */
+export interface ExtraPu {
+  /** Fixed for what can be there once: the GM's award, a potion that works once in a life. */
+  id: string;
+  pu: number;
+  /** The player's words; empty when the id says it. */
+  reason: string;
+}
+export const MAX_EXTRA_PU = 99;
+export const GM_PU_ID = "gm";
+
+export const gmPuOf = (entries: readonly ExtraPu[] | undefined): number =>
+  entries?.find(({ id }) => id === GM_PU_ID)?.pu ?? 0;
+
+/** The list with the GM's total set; the entry keeps its place, and 0 removes it. */
+export function withGmPu(entries: readonly ExtraPu[], pu: number): ExtraPu[] {
+  if (!pu) return entries.filter(({ id }) => id !== GM_PU_ID);
+  const entry: ExtraPu = { id: GM_PU_ID, pu, reason: "" };
+  return entries.some(({ id }) => id === GM_PU_ID)
+    ? entries.map((old) => (old.id === GM_PU_ID ? entry : old))
+    : [...entries, entry];
+}
 
 export const MAX_XP_AWARD = 9_999;
 
@@ -110,7 +135,7 @@ export function parseResourceValues(body: unknown): ResourceValues | null {
       typeof value !== "number" ||
       !Number.isInteger(value) ||
       value < min ||
-      value > 99_999
+      value > (field === "gmPu" ? MAX_EXTRA_PU : 99_999)
     )
       return null;
     values[field] = value;
@@ -146,9 +171,10 @@ export interface SavedCharacter {
   schemaVersion?: number;
   activeStanceId?: string;
   resources: { health: number } & Partial<
-    Record<Exclude<KnownField, "pendingXp">, number>
+    Record<Exclude<KnownField, "pendingXp" | "gmPu">, number>
   > & { custom?: CustomResource[] };
   experience?: { sessionRawXP?: number };
+  extraPu?: ExtraPu[];
   /** `health`: null means full. */
   companions?: { id: string; health: number | null }[];
 }
@@ -210,7 +236,7 @@ export function canEditResources(
 
 export function applyResourceValues(
   character: SavedCharacter,
-  { pendingXp, ...values }: ResourceValues,
+  { pendingXp, gmPu, ...values }: ResourceValues,
 ): SavedCharacter {
   const known = Object.fromEntries(
     Object.entries(values).filter(
@@ -234,6 +260,9 @@ export function applyResourceValues(
       : {
           experience: { ...character.experience, sessionRawXP: pendingXp },
         }),
+    ...(gmPu === undefined
+      ? {}
+      : { extraPu: withGmPu(character.extraPu ?? [], gmPu) }),
     resources: {
       ...character.resources,
       ...known,

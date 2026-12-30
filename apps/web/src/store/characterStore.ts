@@ -7,6 +7,11 @@ import {
 } from "@/domain/character/combatSummary";
 import { readyToPlay } from "@/domain/character/creation";
 import {
+  addExtraPu as addExtraPuMutation,
+  removeExtraPu as removeExtraPuMutation,
+  updateExtraPu as updateExtraPuMutation,
+} from "@/domain/character/extraPu";
+import {
   setPathLevelPicks,
   setStartingChoice,
   setTalentPick,
@@ -84,6 +89,7 @@ import type {
   GearItem,
   Resource,
 } from "@/types/schemas";
+import type { ExtraPu } from "@wrpg/campaign";
 import { type ResourceEdit, reconcileResourceEdits } from "@wrpg/campaign";
 import { produce } from "immer";
 import { create } from "zustand";
@@ -145,6 +151,11 @@ interface CharacterState {
   updatePreparationPoints: (points: number) => void;
   updateDestinyPoints: (points: number) => void;
   updateCustomResource: (id: string, current: number) => void;
+
+  // PU from play
+  addExtraPu: (entry: ExtraPu) => void;
+  updateExtraPu: (id: string, change: Partial<Omit<ExtraPu, "id">>) => void;
+  removeExtraPu: (id: string) => void;
 
   // Combat
   addCompanion: (...companions: Companion[]) => void;
@@ -389,6 +400,17 @@ export const useCharacterStore = create<CharacterState>()(
           updateCharacter((character) =>
             moveGearMutation(character, ids, to, count),
           ),
+
+        addExtraPu: (entry: ExtraPu) =>
+          updateCharacter((character) => addExtraPuMutation(character, entry)),
+
+        updateExtraPu: (id: string, change: Partial<Omit<ExtraPu, "id">>) =>
+          updateCharacter((character) =>
+            updateExtraPuMutation(character, id, change),
+          ),
+
+        removeExtraPu: (id: string) =>
+          updateCharacter((character) => removeExtraPuMutation(character, id)),
 
         addCompanion: (...companions: Companion[]) =>
           updateCharacter((character) =>

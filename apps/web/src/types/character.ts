@@ -31,6 +31,7 @@ import type {
   V1PathDecisionRecord,
   V1TalentDecisionRecord,
 } from "@/types/v1Decisions";
+import type { ExtraPu } from "@wrpg/campaign";
 
 // Experience tracking
 export interface Experience {
@@ -140,6 +141,8 @@ export interface Character {
 
   // Experience & progression
   experience: Experience;
+  /** PU from play: a potion, the GM's award, the player's own entries (domain/character/extraPu). */
+  extraPu: ExtraPu[];
 
   // Core stats
   characteristics: Characteristics;
@@ -297,6 +300,7 @@ export const createDefaultCharacter = (): Character => ({
     currentXP: 0,
     sessionRawXP: 0,
   },
+  extraPu: [],
 
   characteristics: {
     WS: createDefaultCharacteristic(),

@@ -1,6 +1,6 @@
 import { createMockCharacter } from "@/storybook/mockCharacter";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AwardXpForm } from "./AwardXpDialog";
+import { AwardXpForm, GmPuForm } from "./AwardXpDialog";
 
 const near = createMockCharacter();
 near.experience = { level: 5, currentXP: 140, sessionRawXP: 0 };
@@ -36,4 +36,15 @@ export default meta;
 export const Award: StoryObj<typeof meta> = {};
 export const Failed: StoryObj<typeof meta> = {
   args: { error: "Nie udało się przyznać PD. Spróbuj ponownie." },
+};
+export const Pu: StoryObj<typeof meta> = {
+  render: ({ heroes, sending, error, onCancel }) => (
+    <GmPuForm
+      heroes={heroes}
+      sending={sending}
+      error={error}
+      onCancel={onCancel}
+      onSave={() => {}}
+    />
+  ),
 };

@@ -581,6 +581,33 @@ test("the GM awards XP: it adds to what waits in the save, and only the GM may",
   ).toBeUndefined();
 });
 
+test("PU from the GM reaches the save and survives a save made before it", async () => {
+  const { gm, ala, id, sali } = await table();
+  const slot = "characters/sali";
+  const url = `campaigns/${id}/characters/${sali}/resources`;
+  const own = { id: "a", pu: 1, reason: "Trening" };
+  const save = {
+    character: {
+      name: "Sali",
+      schemaVersion: 14,
+      resources: { health: 9 },
+      extraPu: [own],
+    },
+    meta: { savedAt: "2024-01-01T00:00:00.000Z" },
+  };
+  const stored = async () =>
+    ((await (await ala.request(slot)).json()) as typeof save).character.extraPu;
+  expect((await ala.request(slot, "PUT", save)).status).toBe(204);
+  expect((await ala.request(url, "PATCH", { gmPu: 2 })).status).toBe(403);
+  expect((await gm.request(url, "PATCH", { gmPu: 2 })).status).toBe(200);
+  const given = [own, { id: "gm", pu: 2, reason: "" }];
+  expect(await stored()).toEqual(given);
+  expect((await ala.request(slot, "PUT", save)).status).toBe(204);
+  expect(await stored()).toEqual(given);
+  expect((await gm.request(url, "PATCH", { gmPu: 0 })).status).toBe(200);
+  expect(await stored()).toEqual([own]);
+});
+
 test("player and admin saves only lose fields changed by newer GM revisions", async () => {
   const { user, gm, ala, id, sali, join } = await table();
   const admin = await user("admin");
