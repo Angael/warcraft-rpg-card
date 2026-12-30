@@ -27,6 +27,7 @@ import {
   removeCompanion as removeCompanionMutation,
   removeGear as removeGearMutation,
   rideCompanion as rideCompanionMutation,
+  setAbilityFavorite as setAbilityFavoriteMutation,
   setAbilityNote as setAbilityNoteMutation,
   setAlchemyBrewedPotionStock as setAlchemyBrewedPotionStockMutation,
   setAlchemyHerbalismPrepSpentTotal as setAlchemyHerbalismPrepSpentTotalMutation,
@@ -215,6 +216,11 @@ interface CharacterState {
     index: number,
     abilityId: string | undefined,
     note: string,
+  ) => void;
+  setAbilityFavorite: (
+    index: number,
+    abilityId: string | undefined,
+    favorite: boolean,
   ) => void;
 
   // Data management
@@ -540,6 +546,15 @@ export const useCharacterStore = create<CharacterState>()(
         ) =>
           updateCharacter((character) =>
             setAbilityNoteMutation(character, index, abilityId, note),
+          ),
+
+        setAbilityFavorite: (
+          index: number,
+          abilityId: string | undefined,
+          favorite: boolean,
+        ) =>
+          updateCharacter((character) =>
+            setAbilityFavoriteMutation(character, index, abilityId, favorite),
           ),
       };
 

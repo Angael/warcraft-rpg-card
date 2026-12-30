@@ -23,7 +23,7 @@ import {
   talentLevelsOf,
 } from "@/domain/engine/progression";
 import { maxRank } from "@/domain/engine/skills";
-import { type SaveV15, characterFromSave, toSave } from "@/domain/save/saveV2";
+import { type SaveV16, characterFromSave, toSave } from "@/domain/save/saveV2";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
 import type { ModifiedStat } from "@/types/companions";
@@ -50,7 +50,7 @@ export function editable(c: Character) {
   };
 }
 
-function identity(s: SaveV15) {
+function identity(s: SaveV16) {
   check(
     raceOptions().some((r) => r.id === s.raceId),
     "Unknown raceId",
@@ -74,7 +74,7 @@ function identity(s: SaveV15) {
 }
 
 type Patch = ReturnType<typeof editSchema.parse>;
-function decisions(s: SaveV15, p: Patch, old: Character) {
+function decisions(s: SaveV16, p: Patch, old: Character) {
   const changedPath = s.pathId !== old.pathId || s.classId !== old.classId;
   const changedRace = s.raceId !== old.raceId || s.originId !== old.originId;
   if (changedRace || changedPath) identity(s);
@@ -163,7 +163,7 @@ export function edit(old: Character, fields: unknown) {
           skills: "Use skillRanks or skills.<id>.boughtLevels.",
           equipment: "Use equipment.currency, gear or alchemy.",
           abilities:
-            "Use a known abilityId with bought and optional helperNote, or a custom ability without an ID.",
+            "Use a known abilityId with bought and optional helperNote and favorite, or a custom ability without an ID.",
         } as Record<string, string>
       )[String(issue.path[0])] ??
       "Use get_character section inputs. Change totals via characteristics, gear or modifiers.";
@@ -189,7 +189,7 @@ export function edit(old: Character, fields: unknown) {
     alchemy,
     ...replace
   } = p;
-  const s: SaveV15 = { ...save, ...replace };
+  const s: SaveV16 = { ...save, ...replace };
   if (p.abilities) {
     const legacy = new Map(
       save.abilities
@@ -291,7 +291,7 @@ export function edit(old: Character, fields: unknown) {
   for (const [key, value] of Object.entries(resources ?? {}))
     if (key !== "custom")
       check(
-        actual.resources[key as keyof SaveV15["resources"]] === value,
+        actual.resources[key as keyof SaveV16["resources"]] === value,
         `resources.${key}: unavailable or outside sheet limits`,
       );
   return c;

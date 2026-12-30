@@ -86,7 +86,8 @@ A change of order is listed as `<list>.order`.
   offsets of bonuses in the item text. Use `move_gear` with `ids` and `to`
   (companion ID or null) to move full stacks. To split a stack, supply the
   resulting gear list with distinct IDs. Use `riddenCompanionId: null` to dismount.
-- For catalog abilities supply `abilityId`, `bought` and optionally `helperNote`.
+- For catalog abilities supply `abilityId`, `bought` and optionally `helperNote` and
+  `favorite` (starred: first in the battle view; custom abilities take it too).
   For a note on a granted ability set `bought: false`. Removing its note leaves
   the grant intact. Custom abilities have a name, optional description, cost
   (`puCost`), `isPassive`, `bought` and `helperNote`, with no catalog ID.

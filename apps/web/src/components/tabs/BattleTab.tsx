@@ -39,10 +39,13 @@ export function BattleTab() {
   const battleAbilityGroups = useMemo<AbilityListGroup[]>(() => {
     const resolved = buildAbilityItems(character.abilities.abilities, derived);
 
-    const active = resolved.filter((entry) => !entry.ability.isPassive);
-    const passive = resolved.filter((entry) => entry.ability.isPassive);
+    const favorite = resolved.filter((entry) => entry.ability.favorite);
+    const others = resolved.filter((entry) => !entry.ability.favorite);
+    const active = others.filter((entry) => !entry.ability.isPassive);
+    const passive = others.filter((entry) => entry.ability.isPassive);
 
     return [
+      { key: "favorite", label: "Ulubione", items: favorite },
       { key: "active", label: "Aktywne", items: active },
       { key: "passive", label: "Pasywne", items: passive },
     ];

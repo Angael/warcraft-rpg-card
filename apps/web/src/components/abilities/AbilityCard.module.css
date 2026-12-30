@@ -209,7 +209,14 @@
   min-width: 0;
 }
 
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .name {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -291,6 +298,18 @@
   padding: 8px 12px;
   border-right: 0;
   border-bottom: 1px solid var(--border);
+}
+
+/* Out of the flow, so the stats wrap beside it. */
+.corner {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+}
+
+[data-layout="strip"] .side:has(.corner) {
+  position: relative;
+  padding-right: 40px;
 }
 
 [data-layout="strip"] .chance {
