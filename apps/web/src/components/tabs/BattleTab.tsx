@@ -16,7 +16,10 @@ import { SkillList } from "@/components/stats/SkillList";
 import { WeaponsTile } from "@/components/weapons/WeaponsTile";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
-import { useDerivedCharacter } from "@/store/useDerivedCharacter";
+import {
+  useDerivedCharacter,
+  useLastingCharacter,
+} from "@/store/useDerivedCharacter";
 import { IconButton, Stack, Text, TextInput, UiTile } from "@/ui";
 import { BookOpenText, WandSparkles, X } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -35,9 +38,14 @@ export function BattleTab() {
   const [{ query: abilityQuery, notes: searchedNotes }, setAbilitySearch] =
     useState({ query: "", notes: new Map<string, string>() });
   const derived = useDerivedCharacter();
+  const lasting = useLastingCharacter();
 
   const battleAbilityGroups = useMemo<AbilityListGroup[]>(() => {
-    const resolved = buildAbilityItems(character.abilities.abilities, derived);
+    const resolved = buildAbilityItems(
+      character.abilities.abilities,
+      derived,
+      lasting,
+    );
 
     const active = resolved.filter((entry) => !entry.ability.isPassive);
     const passive = resolved.filter((entry) => entry.ability.isPassive);
@@ -46,7 +54,7 @@ export function BattleTab() {
       { key: "active", label: "Aktywne", items: active },
       { key: "passive", label: "Pasywne", items: passive },
     ];
-  }, [character.abilities.abilities, derived]);
+  }, [character.abilities.abilities, derived, lasting]);
 
   const setAbilityQuery = (query: string) =>
     setAbilitySearch({

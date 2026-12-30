@@ -1,8 +1,9 @@
 /** A stance is an explicit choice, independent of owning its base or improved ability. */
+import { buildAbilityItems } from "@/components/abilities/abilityItems";
 import { characterFromSave, toSave } from "@/domain/save/saveV2";
 import { createDefaultCharacter } from "@/types/character";
 import { expect, it } from "vitest";
-import { deriveCharacter } from "./characterDerived";
+import { deriveCharacter, deriveLasting } from "./characterDerived";
 const battle = "ability:orez:stan_bitewny";
 const guard = "ability:protekcja:stan_obronny";
 const strike = "ability:orez:heroiczny_cios";
@@ -109,4 +110,20 @@ it("an improvement alone cannot activate the lost base stance", () => {
     deriveCharacter(warrior()).armorBonus.total,
   );
   expect(characterFromSave(toSave(without)).activeStanceId).toBeUndefined();
+});
+
+it("marks only the chances a stance changes, not those from a talent", () => {
+  const c = warrior(battle);
+  c.experience.level = 10;
+  c.talentIds = ["talent:wojownik:10:specjalizacja_orez"];
+  const isMarked = (character: typeof c) =>
+    buildAbilityItems(
+      character.abilities.abilities,
+      deriveCharacter(character),
+      deriveLasting(character),
+    ).find((item) => item.ability.abilityId === strike)?.derived?.chanceChanged;
+  const calm = { ...c, activeStanceId: undefined };
+  expect(deriveCharacter(calm).abilities[strike]?.chanceBonus.total).toBe(5);
+  expect(isMarked(calm)).toBe(false);
+  expect(isMarked(c)).toBe(true);
 });

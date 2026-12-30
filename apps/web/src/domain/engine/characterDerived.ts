@@ -89,6 +89,29 @@ export const deriveCharacter = (character: Character): CharacterDerived => {
   return result;
 };
 
+const lastingCache = new WeakMap<Character, CharacterDerived>();
+
+/**
+ * The same sheet without what will end: the stance and the bonuses marked as temporary. A number that differs
+ * from it is shown in blue; what a talent, a path or an item gives for good is not.
+ */
+export const deriveLasting = (character: Character): CharacterDerived => {
+  if (
+    !character.activeStanceId &&
+    !character.modifiers?.some((modifier) => modifier.temporary)
+  )
+    return deriveCharacter(character);
+  const cached = lastingCache.get(character);
+  if (cached) return cached;
+  const result = deriveCharacter({
+    ...character,
+    activeStanceId: undefined,
+    modifiers: character.modifiers?.filter((modifier) => !modifier.temporary),
+  });
+  lastingCache.set(character, result);
+  return result;
+};
+
 const KIND_LABELS: Record<string, string> = {
   race: "Rasa",
   origin: "Pochodzenie",
