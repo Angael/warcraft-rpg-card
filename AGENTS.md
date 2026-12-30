@@ -44,7 +44,7 @@ These files are rules, not background. Put new detail there and keep this file s
 - Persist/use IDs, not labels; no name-keyed fallbacks unless explicitly requested.
 - Never rename an existing persisted ID/key (handbook entry ids, `grantChoices` keys, `skillKey`). Changing labels is safe; changing persisted IDs corrupts save compatibility.
 - Avoid `Record<string, ...>` for race/origin/class/school maps; use typed records.
-- Catalog ability (`abilityId`) => persist only `abilityId`, ownership and the player's note (`helperNote`). Never override its name/text/cost: the engine applies path changes (renames, a transformation's own text, cost/cooldown ops shown in the card's stat rows); a GM's or player's change goes in the note.
+- Catalog ability (`abilityId`) => persist only `abilityId`, ownership, the player's note (`helperNote`) and star (`favorite`). Never override its name/text/cost: the engine applies path changes (renames, a transformation's own text, cost/cooldown ops shown in the card's stat rows); a GM's or player's change goes in the note.
 - Custom ability (no `abilityId`, e.g. GM-granted) => persists its own name/description/type/cost.
 - Player picks inside a grant (class characteristic, starter ability, skill package, Loa, path-level choices) persist in `grantChoices[choiceKey(entryId, choiceId)]` as the option id.
 - Saves store handbook ids only: abilities (`ability:<school>:<slug>`, `talent:…`, `pathOption:…`), `pathOptionIds`, `talentIds`, identities. v1 ids exist only in the save migrators.

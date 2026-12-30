@@ -41,7 +41,7 @@ export const catalogAbility = (abilityId: string): Ability => ({
   grantedBySourceIds: [],
 });
 
-/** The stored form of a custom ability; keeps the existing entry's note and ownership. */
+/** The stored form of a custom ability; keeps the existing entry's note, star and ownership. */
 export const toStoredCustomAbility = (
   draft: AbilityDraft,
   existingAbility?: Ability,
@@ -55,6 +55,7 @@ export const toStoredCustomAbility = (
   ...(existingAbility?.helperNote
     ? { helperNote: existingAbility.helperNote }
     : {}),
+  ...(existingAbility?.favorite ? { favorite: true } : {}),
 });
 
 /** The ability with its note set; an empty note removes it. */

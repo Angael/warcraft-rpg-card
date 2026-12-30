@@ -247,6 +247,7 @@ export interface ResolvedAbility {
   summons?: readonly AbilitySummon[];
   puCost: number;
   helperNote: string;
+  favorite?: boolean;
   source: string;
   sourceCategory: SourceCategory;
 }
@@ -276,6 +277,7 @@ export const resolveAbility = (
           entry ? purchasePrice(entry, derived) : (ability.puCost ?? 0),
         ),
     helperNote: ability.helperNote ?? "",
+    ...(ability.favorite ? { favorite: true } : {}),
     source: entry?.source.label ?? "",
     sourceCategory: entry?.source.category ?? "custom",
   };

@@ -43,6 +43,7 @@ const ability = z.union([
     abilityId: id.refine((k) => abilityIds.has(k), "Unknown ability ID"),
     bought: flag,
     helperNote: text.optional(),
+    favorite: flag.optional(),
   }),
   obj({
     name: text.min(1),
@@ -51,6 +52,7 @@ const ability = z.union([
     puCost: count.optional(),
     bought: flag.optional(),
     helperNote: text.optional(),
+    favorite: flag.optional(),
   }),
 ]);
 const gear = obj({

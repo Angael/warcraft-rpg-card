@@ -67,6 +67,7 @@ import {
   type LucideIcon,
   Pencil,
   RotateCcw,
+  Star,
   StickyNote,
   Trash2,
 } from "lucide-react";
@@ -88,7 +89,7 @@ interface AbilityCardProps {
   variant?: "default" | "battle";
   /** No delete/edit (battle view, abilities the save doesn't list yet). */
   readOnly?: boolean;
-  /** The note can be written (counters, GM changes) and a quest marked: on in every view of the player's own sheet. */
+  /** The note can be written (counters, GM changes), the ability starred and a quest marked: on in every view of the player's own sheet. */
   noteEditable?: boolean;
   /** Override the character's formula values (stories). */
   values?: FormulaValues | null;
@@ -344,6 +345,9 @@ export function AbilityCard({
   values: valuesOverride,
 }: AbilityCardProps) {
   const setAbilityNote = useCharacterStore((state) => state.setAbilityNote);
+  const setAbilityFavorite = useCharacterStore(
+    (state) => state.setAbilityFavorite,
+  );
   const removeAbility = useCharacterStore((state) => state.removeAbility);
   const characterValues = useFormulaValues();
   const values =
@@ -412,6 +416,23 @@ export function AbilityCard({
         onClick={handleDelete}
       >
         <Trash2 size={15} />
+      </IconButton>,
+    );
+  // Last, so the stars of a list stand in one column.
+  if (noteEditable)
+    actions.push(
+      <IconButton
+        key="favorite"
+        variant="subtle"
+        size="sm"
+        tone={ability.favorite ? "accent" : "neutral"}
+        tooltip={ability.favorite ? "Usuń z ulubionych" : "Dodaj do ulubionych"}
+        tooltipProps={{ placement: "bottom" }}
+        onClick={() =>
+          setAbilityFavorite(abilityIndex, ability.abilityId, !ability.favorite)
+        }
+      >
+        <Star size={15} fill={ability.favorite ? "currentColor" : "none"} />
       </IconButton>,
     );
 

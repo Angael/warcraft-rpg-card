@@ -1,6 +1,7 @@
 export {
   addAbility,
   removeAbility,
+  setAbilityFavorite,
   setAbilityNote,
   updateAbility,
 } from "@/domain/character/mutations/abilities";
