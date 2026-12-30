@@ -20,7 +20,10 @@ it("abilities are one list until circles are grouped", async () => {
   const passive = screen
     .getAllByRole("article")
     .map((card) =>
-      /pasywna$/.test(card.querySelector("h4 + span")?.textContent ?? ""),
+      /pasywna$/.test(
+        card.querySelector("h4")?.parentElement?.nextElementSibling
+          ?.textContent ?? "",
+      ),
     );
   expect(passive).toContain(true);
   expect(passive).toContain(false);

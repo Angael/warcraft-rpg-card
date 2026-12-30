@@ -300,6 +300,18 @@
   border-bottom: 1px solid var(--border);
 }
 
+/* Out of the flow, so the stats wrap beside it. */
+.corner {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+}
+
+[data-layout="strip"] .side:has(.corner) {
+  position: relative;
+  padding-right: 40px;
+}
+
 [data-layout="strip"] .chance {
   font-size: 22px;
 }

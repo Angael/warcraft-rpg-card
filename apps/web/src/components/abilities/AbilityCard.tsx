@@ -418,7 +418,9 @@ export function AbilityCard({
         <Trash2 size={15} />
       </IconButton>,
     );
-  // By the name: the header's right side belongs to what is done with the ability.
+  // In the strip's empty corner; by the name when there is no strip. The header's right side belongs to
+  // what is done with the ability, and a star by the name would wrap it on phones.
+  const isStrip = isSpell && (isBattle || isPhone);
   const star = noteEditable ? (
     <IconButton
       variant="subtle"
@@ -461,7 +463,7 @@ export function AbilityCard({
                 </Tooltip>
               ) : null}
             </h4>
-            {star}
+            {isStrip ? null : star}
           </div>
           <span className={s.sub}>
             {stats.type ? <AbilityTypeTags value={stats.type.value} /> : null}
@@ -555,7 +557,7 @@ export function AbilityCard({
   return (
     <article
       className={cx(s.card, isBattle && s.battle)}
-      data-layout={isBattle || isPhone ? "strip" : "side"}
+      data-layout={isStrip ? "strip" : "side"}
     >
       <aside className={s.side}>
         <SpellChance
@@ -564,6 +566,7 @@ export function AbilityCard({
           values={values}
         />
         <SideFacts side={stats.side} values={values} />
+        {isStrip && star ? <div className={s.corner}>{star}</div> : null}
       </aside>
       <div className={s.main}>{body}</div>
     </article>
