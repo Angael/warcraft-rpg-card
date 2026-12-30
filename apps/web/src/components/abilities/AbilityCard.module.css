@@ -55,6 +55,7 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   cursor: help;
+  transition: color 400ms ease;
 }
 
 .chance small {

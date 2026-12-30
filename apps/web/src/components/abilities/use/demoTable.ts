@@ -1,7 +1,7 @@
 /**
- * Prototype for #164, stories only. One table with a few real abilities, so the three designs of "use" are compared
- * on the same cases and the same rules: a failed ability costs half of its Energia (p. 10), a failed Heroiczny cios
- * its full price, a failed ability with a cooldown is blocked for this turn only.
+ * Prototype for #164, stories only. One table with a few real abilities, so the designs of "use" are compared on the
+ * same cases and the same rules: a failed ability costs half of its Energia (p. 10), a failed Heroiczny cios its full
+ * price, a failed ability with a cooldown is blocked for this turn only. Only the last thing done can be undone.
  * Keep out: anything the app itself uses. The winning design gets its own code.
  */
 import type { ResourceKey } from "@/components/shared/resourceVisuals";
@@ -18,32 +18,44 @@ export interface Act {
   fullOnFail?: boolean;
   isCertain?: boolean;
   verb?: string;
-  /** Prices to pick from before the use. */
+  /** What the button says for a moment after a success. */
+  done?: string;
+  /** Variants to pick from before the use. */
   options?: { label: string; cost: number }[];
   /** The price is per one of these. */
   per?: { label: string; max: number };
   /** Stays on: until ended, or for some turns with a price each turn. */
   stays?: { turns?: number; upkeep?: number; isStance?: boolean };
-  cooldown?: number;
-  /** What the player can do right after a success. */
-  after?: string;
+  /** Turns, or words for a rest that turns do not count. */
+  cooldown?: number | string;
 }
 
 export type Status =
   | { kind: "ready" }
-  | { kind: "on"; left?: number; isDue?: boolean }
-  | { kind: "rest"; left: number };
+  | { kind: "on"; left?: number; of?: number; isDue?: boolean }
+  | { kind: "rest"; left?: number; of?: number; until?: string };
 
-export interface Used {
+export type Result = "success" | "failure" | "certain" | "upkeep" | "ended";
+
+type Pools = Partial<Record<ResourceKey, number>>;
+type Statuses = Record<string, Status>;
+interface Last {
   key: number;
-  actId: string;
-  result: "success" | "failure" | "certain" | "upkeep";
-  resource: ResourceKey;
+  act: Act;
+  result: Result;
   paid: number;
-  before: Record<string, Status>;
+  before: { pools: Pools; statuses: Statuses };
 }
 
 const POISONS = "ability:zabojstwo:trucizny_na_bronie";
+const stance = (abilityId: string) => ({
+  abilityId,
+  resource: "rage" as const,
+  cost: 0,
+  isCertain: true,
+  verb: "Aktywuj",
+  stays: { isStance: true },
+});
 const LIST: Omit<Act, "id">[] = [
   {
     abilityId: "ability:orez:heroiczny_cios",
@@ -51,14 +63,8 @@ const LIST: Omit<Act, "id">[] = [
     cost: 3,
     fullOnFail: true,
   },
-  {
-    abilityId: "ability:orez:stan_bitewny",
-    resource: "rage",
-    cost: 0,
-    isCertain: true,
-    verb: "Aktywuj",
-    stays: { isStance: true },
-  },
+  stance("ability:orez:stan_bitewny"),
+  stance("ability:furia:stan_berserkera"),
   {
     abilityId: "ability:ksiega_dominacji:psychiczny_atak",
     resource: "energy",
@@ -78,12 +84,6 @@ const LIST: Omit<Act, "id">[] = [
     cooldown: 4,
   },
   {
-    abilityId: "ability:demonologia:przywolanie_impow",
-    resource: "energy",
-    cost: 2,
-    after: "Przywołaj Impy",
-  },
-  {
     abilityId: "ability:furia:wielocios",
     resource: "rage",
     cost: 5,
@@ -99,11 +99,18 @@ const LIST: Omit<Act, "id">[] = [
     cost: null,
   },
   {
+    abilityId: "ability:demonologia:przywolanie_impow",
+    resource: "energy",
+    cost: 2,
+    done: "Przywołane",
+  },
+  {
     abilityId: POISONS,
     resource: "preparation",
     cost: 1,
     isCertain: true,
-    verb: "Wytwórz truciznę",
+    verb: "Wytwórz",
+    done: "Gotowa",
   },
   {
     abilityId: POISONS,
@@ -113,115 +120,109 @@ const LIST: Omit<Act, "id">[] = [
     verb: "Zatruj broń",
     stays: {},
   },
+  {
+    abilityId: "ability:wysokie_elfy_krwawe_elfy_pakt_upadku:pakt_upadku",
+    resource: "health",
+    cost: 0,
+    isCertain: true,
+    cooldown: "Za godzinę",
+  },
 ];
 
-export const ACTS: Record<string, Act> = Object.fromEntries(
-  LIST.map((act, i) => [
-    `${act.abilityId}#${i}`,
-    { ...act, id: `${act.abilityId}#${i}` },
-  ]),
-);
+export const ACTS: readonly Act[] = LIST.map((act, i) => ({
+  ...act,
+  id: `${act.abilityId}#${i}`,
+}));
 
 const READY: Status = { kind: "ready" };
 
+export const priceOf = (act: Act, price: number, result: Result) =>
+  result === "failure" && !act.fullOnFail ? Math.floor(price / 2) : price;
+
+/** What the use leaves behind. */
+const statusAfter = (act: Act, result: Result, now: Status): Status => {
+  if (result === "ended") return READY;
+  if (result === "failure")
+    return act.cooldown ? { kind: "rest", left: 1, of: 1 } : READY;
+  if (result === "upkeep" && now.kind === "on") return { ...now, isDue: false };
+  if (act.stays)
+    return { kind: "on", left: act.stays.turns, of: act.stays.turns };
+  if (typeof act.cooldown === "string")
+    return { kind: "rest", until: act.cooldown };
+  return act.cooldown
+    ? { kind: "rest", left: act.cooldown, of: act.cooldown }
+    : READY;
+};
+
+/** One turn later. */
+const pass = (id: string, status: Status): Status => {
+  if (status.kind === "ready" || status.left === undefined) return status;
+  if (status.left <= 1) return READY;
+  const left = status.left - 1;
+  return status.kind === "rest"
+    ? { ...status, left }
+    : {
+        ...status,
+        left,
+        isDue: Boolean(ACTS.find((act) => act.id === id)?.stays?.upkeep),
+      };
+};
+
 export function useDemoTable() {
   const [turn, setTurn] = useState(1);
-  const [pools, setPools] = useState<Partial<Record<ResourceKey, number>>>({
+  const [pools, setPools] = useState<Pools>({
+    health: 31,
     energy: 14,
+    rage: 11,
     preparation: 3,
     other: 2,
-    rage: 9,
   });
-  const [statuses, setStatuses] = useState<Record<string, Status>>({});
-  const [used, setUsed] = useState<Used[]>([]);
-
-  const pay = (resource: ResourceKey, amount: number) =>
-    setPools((all) => ({ ...all, [resource]: (all[resource] ?? 0) - amount }));
+  const [statuses, setStatuses] = useState<Statuses>({});
+  const [last, setLast] = useState<Last>();
+  const statusOf = (id: string) => statuses[id] ?? READY;
 
   return {
     turn,
     pools,
-    used,
-    statusOf: (id: string) => statuses[id] ?? READY,
-    /** `price` is the full price; a failure works out its own. */
-    use: (act: Act, result: Used["result"], price: number) => {
+    last,
+    statusOf,
+    /** `price` is the full price; a failure works out its own. Returns what was paid. */
+    use: (act: Act, result: Result, price: number) => {
       const paid = priceOf(act, price, result);
-      pay(act.resource, paid);
-      setUsed((all) => [
-        ...all,
-        {
-          key: (all.at(-1)?.key ?? 0) + 1,
-          actId: act.id,
-          result,
-          resource: act.resource,
-          paid,
-          before: statuses,
-        },
-      ]);
-      setStatuses((all) => {
-        const next = { ...all };
-        if (result === "failure") {
-          if (act.cooldown) next[act.id] = { kind: "rest", left: 1 };
-        } else if (act.stays) {
-          if (act.stays.isStance)
-            for (const other of Object.values(ACTS))
-              if (other.stays?.isStance) next[other.id] = READY;
-          const now = all[act.id];
-          next[act.id] =
-            result === "upkeep" && now?.kind === "on"
-              ? { ...now, isDue: false }
-              : { kind: "on", left: act.stays.turns };
-        } else if (act.cooldown)
-          next[act.id] = { kind: "rest", left: act.cooldown };
-        return next;
-      });
-    },
-    end: (id: string) => setStatuses((all) => ({ ...all, [id]: READY })),
-    undo: (entry: Used) => {
-      pay(entry.resource, -entry.paid);
-      setUsed((all) => all.filter(({ key }) => key !== entry.key));
-      setStatuses((all) => ({
-        ...all,
-        [entry.actId]: entry.before[entry.actId] ?? READY,
+      setLast((was) => ({
+        key: (was?.key ?? 0) + 1,
+        act,
+        result,
+        paid,
+        before: { pools, statuses },
       }));
+      setPools({ ...pools, [act.resource]: (pools[act.resource] ?? 0) - paid });
+      const next = { ...statuses };
+      if (act.stays?.isStance)
+        for (const other of ACTS)
+          if (other.stays?.isStance) next[other.id] = READY;
+      next[act.id] = statusAfter(act, result, statusOf(act.id));
+      setStatuses(next);
+      return paid;
+    },
+    undo: () => {
+      if (!last) return;
+      setPools(last.before.pools);
+      setStatuses(last.before.statuses);
+      setLast(undefined);
     },
     nextTurn: () => {
-      setTurn((now) => now + 1);
-      setUsed([]);
-      setStatuses((all) =>
+      setTurn(turn + 1);
+      setLast(undefined);
+      setStatuses(
         Object.fromEntries(
-          Object.entries(all).map(([id, status]): [string, Status] => {
-            if (status.kind === "rest")
-              return [
-                id,
-                status.left > 1 ? { ...status, left: status.left - 1 } : READY,
-              ];
-            if (status.kind === "on" && status.left !== undefined)
-              return [
-                id,
-                status.left > 1
-                  ? {
-                      kind: "on",
-                      left: status.left - 1,
-                      isDue: !!ACTS[id]?.stays?.upkeep,
-                    }
-                  : READY,
-              ];
-            return [id, status];
-          }),
+          Object.entries(statuses).map(([id, status]) => [
+            id,
+            pass(id, status),
+          ]),
         ),
       );
     },
   };
 }
 export type DemoTable = ReturnType<typeof useDemoTable>;
-
-export const priceOf = (act: Act, price: number, result: Used["result"]) =>
-  result === "failure" && !act.fullOnFail ? Math.floor(price / 2) : price;
-
-export const RESULT_LABEL: Record<Used["result"], string> = {
-  success: "Udane",
-  failure: "Nieudane",
-  certain: "Użyte",
-  upkeep: "Podtrzymane",
-};
