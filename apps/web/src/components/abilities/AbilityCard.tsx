@@ -418,23 +418,21 @@ export function AbilityCard({
         <Trash2 size={15} />
       </IconButton>,
     );
-  // Last, so the stars of a list stand in one column.
-  if (noteEditable)
-    actions.push(
-      <IconButton
-        key="favorite"
-        variant="subtle"
-        size="sm"
-        tone={ability.favorite ? "accent" : "neutral"}
-        tooltip={ability.favorite ? "Usuń z ulubionych" : "Dodaj do ulubionych"}
-        tooltipProps={{ placement: "bottom" }}
-        onClick={() =>
-          setAbilityFavorite(abilityIndex, ability.abilityId, !ability.favorite)
-        }
-      >
-        <Star size={15} fill={ability.favorite ? "currentColor" : "none"} />
-      </IconButton>,
-    );
+  // By the name: the header's right side belongs to what is done with the ability.
+  const star = noteEditable ? (
+    <IconButton
+      variant="subtle"
+      size="sm"
+      tone={ability.favorite ? "accent" : "neutral"}
+      tooltip={ability.favorite ? "Usuń z ulubionych" : "Dodaj do ulubionych"}
+      tooltipProps={{ placement: "bottom" }}
+      onClick={() =>
+        setAbilityFavorite(abilityIndex, ability.abilityId, !ability.favorite)
+      }
+    >
+      <Star size={15} fill={ability.favorite ? "currentColor" : "none"} />
+    </IconButton>
+  ) : null;
 
   const kind = ability.quest
     ? "zadanie"
@@ -451,15 +449,20 @@ export function AbilityCard({
     <>
       <header className={s.head}>
         <div className={s.titleBlock}>
-          <h4 className={s.name}>
-            {isSpell ? null : <Leaf size={15} className={s.leaf} aria-hidden />}
-            {ability.name || "Nowa zdolność"}
-            {isCustom ? (
-              <Tooltip label="Zdolność własna (spoza podręcznika)">
-                <Pencil size={13} className={s.mark} />
-              </Tooltip>
-            ) : null}
-          </h4>
+          <div className={s.nameRow}>
+            <h4 className={s.name}>
+              {isSpell ? null : (
+                <Leaf size={15} className={s.leaf} aria-hidden />
+              )}
+              {ability.name || "Nowa zdolność"}
+              {isCustom ? (
+                <Tooltip label="Zdolność własna (spoza podręcznika)">
+                  <Pencil size={13} className={s.mark} />
+                </Tooltip>
+              ) : null}
+            </h4>
+            {star}
+          </div>
           <span className={s.sub}>
             {stats.type ? <AbilityTypeTags value={stats.type.value} /> : null}
             {stats.type && kind ? " · " : null}
