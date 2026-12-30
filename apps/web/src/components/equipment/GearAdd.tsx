@@ -1,16 +1,21 @@
 /**
  * Why: adding an item starts with its name. While the player types, the type is guessed from the name, until they
  * choose one. Quantity, weight and bonuses may be typed along ("2x Lina 1 j"); a pasted description becomes
- * one item.
+ * one item. Items the handbook knows are suggested, and a picked one brings its description, weight and numbers.
  * Use in: InventoryTile.
  */
 import { createGear, gearFromText } from "@/domain/character/gear";
+import {
+  type CatalogItem,
+  gearFromCatalog,
+} from "@/domain/character/gearCatalog";
 import { useCharacterStore } from "@/store/characterStore";
 import type { GearType } from "@/types/schemas";
 import { Button, TextInput } from "@/ui";
 import { Plus } from "lucide-react";
 import { useRef, useState } from "react";
 import s from "./GearAdd.module.css";
+import { useGearSuggestions } from "./GearSuggestions";
 import { GearTypeMenu } from "./GearTypeMenu";
 
 export function GearAdd({ onAdded }: { onAdded: (id: string) => void }) {
@@ -20,12 +25,13 @@ export function GearAdd({ onAdded }: { onAdded: (id: string) => void }) {
   const input = useRef<HTMLInputElement>(null);
   const guess = gearFromText(text);
 
-  const add = (source: string) => {
+  const add = (source: string, found?: CatalogItem) => {
     if (!source.trim()) {
       input.current?.focus();
       return;
     }
-    const { type, ...read } = gearFromText(source);
+    const written = gearFromText(source);
+    const { type, ...read } = found ? gearFromCatalog(found, written) : written;
     const item = createGear({
       ...read,
       name: read.name || "Nowy przedmiot",
@@ -36,35 +42,45 @@ export function GearAdd({ onAdded }: { onAdded: (id: string) => void }) {
     onAdded(item.id);
     setText("");
     setPicked(null);
+    suggestions.close();
     input.current?.focus();
   };
+  const suggestions = useGearSuggestions(guess, (found) => add(text, found));
+  const { marked } = suggestions;
 
   return (
     <form
       className={s.form}
       onSubmit={(event) => {
         event.preventDefault();
-        add(text);
+        add(text, marked);
       }}
     >
       <GearTypeMenu
         withLabel
-        type={picked ?? guess.type}
-        slot={guess.slot}
+        type={picked ?? marked?.type ?? guess.type}
+        slot={marked?.slot ?? guess.slot}
         onChange={(type) => {
           setPicked(type);
           requestAnimationFrame(() => input.current?.focus());
         }}
       />
       <TextInput
-        ref={input}
+        {...suggestions.field}
+        ref={(element) => {
+          input.current = element;
+          suggestions.setReference(element);
+        }}
         className={s.input}
         size="sm"
         aria-label="Nazwa nowego przedmiotu"
         placeholder="Np. Miecz +2 STR"
         autoComplete="off"
         value={text}
-        onChange={(event) => setText(event.currentTarget.value)}
+        onChange={(event) => {
+          setText(event.currentTarget.value);
+          suggestions.reopen();
+        }}
         onPaste={(event) => {
           const pasted = event.clipboardData.getData("text").trim();
           if (!pasted.includes("\n")) return;
@@ -72,6 +88,7 @@ export function GearAdd({ onAdded }: { onAdded: (id: string) => void }) {
           add(`${text} ${pasted}`.trim());
         }}
       />
+      {suggestions.list}
       <Button
         type="submit"
         size="sm"

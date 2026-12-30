@@ -31,7 +31,6 @@ import {
   Loader2,
   Plus,
   ScrollText,
-  ShieldCheck,
   Swords,
   Trash2,
   Upload,
@@ -94,7 +93,6 @@ export interface GamesStageViewProps {
   /** Hidden without cloud saves. */
   newCampaign?: { hint: string; onClick: () => void };
   busy?: boolean;
-  isAdmin?: boolean;
 }
 
 const formatSaved = (iso: string) => {
@@ -482,7 +480,6 @@ function Rail({
   onImport,
   newCampaign,
   busy,
-  isAdmin,
 }: GamesStageViewProps) {
   const { ref, edges, page, update } = useScrollEdges();
   // Items arrive after the first paint (cloud list): re-measure, and bring the shown tile into view.
@@ -509,11 +506,6 @@ function Rail({
           {count ? <span className={s.railCount}>{count}</span> : null}
         </h2>
         <div className={s.railTools}>
-          {isAdmin ? (
-            <Link to="/admin" className={s.adminLink}>
-              <ShieldCheck size={14} /> Panel admina
-            </Link>
-          ) : null}
           {edges.start && edges.end ? null : (
             <>
               <IconButton

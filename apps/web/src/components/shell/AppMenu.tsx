@@ -2,7 +2,8 @@
  * Why: the one menu of the app, behind a small portrait in the corner of the top bar. It holds what is needed now
  * and then rather than all the time, in groups: "Postacie" (the open character and the others, each with a "⋯" for
  * its rare actions such as the JSON export), "Mistrz gry" (campaigns the user runs, only when there are any), the
- * handbook, "Zgłoś problem" (the report dialog with a screenshot, from minalytics) and the account.
+ * handbook, "Panel admina" (admins only), "Zgłoś problem" (the report dialog with a screenshot, from minalytics)
+ * and the account.
  * Most players have one character and never switch during play, so the bar gives it only a portrait. While the
  * user runs a campaign (gmPlace) the corner shows that campaign and its group comes first.
  * Without a character (a GM) the portrait is the account's. Creating a campaign lives on `/`.
@@ -48,6 +49,7 @@ import {
   LogOut,
   Plug,
   Plus,
+  ShieldCheck,
   UserRound,
 } from "lucide-react";
 import { type ReactNode, useState } from "react";
@@ -313,6 +315,14 @@ export function AppMenu() {
           onSelect={() => navigate("/integracje")}
         >
           Integracje MCP
+        </MenuItem>
+      )}
+      {user?.isAdmin && (
+        <MenuItem
+          leftSection={<ShieldCheck size={16} />}
+          onSelect={() => navigate("/admin")}
+        >
+          Panel admina
         </MenuItem>
       )}
       <MenuItem

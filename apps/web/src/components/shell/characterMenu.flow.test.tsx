@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 /** The character menu in the top bar works from the keyboard. */
 import sali from "@/domain/save/__fixtures__/v2-saves/sali.json";
-import { openApp, seedSave } from "@/test/renderApp";
+import { mockApi, openApp, seedSave } from "@/test/renderApp";
 import { screen, waitFor } from "@testing-library/react";
 import { expect, it } from "vitest";
 
@@ -60,4 +60,37 @@ it("opens a row's own actions in a second menu on top", async () => {
   await user.click(more);
   await user.click(document.body);
   await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+});
+
+it("leads to the admin page, for admins only", async () => {
+  let isAdmin = true;
+  mockApi((path) =>
+    path === "/api/auth/me"
+      ? Response.json({
+          user: {
+            id: "1",
+            email: "a@example.test",
+            name: "A",
+            picture: null,
+            isAdmin,
+          },
+        })
+      : path === "/api/characters" || path === "/api/admin/characters"
+        ? Response.json([])
+        : undefined,
+  );
+  let user = await openApp("/wiki");
+  await screen.findByLabelText("Zalogowano przez Google");
+  await user.click(await screen.findByRole("button", { name: /^Menu/ }));
+  await user.click(
+    await screen.findByRole("menuitem", { name: "Panel admina" }),
+  );
+  await waitFor(() => expect(window.location.pathname).toBe("/admin"));
+
+  isAdmin = false;
+  user = await openApp("/wiki");
+  await screen.findByLabelText("Zalogowano przez Google");
+  await user.click(await screen.findByRole("button", { name: /^Menu/ }));
+  await screen.findByRole("menuitem", { name: "Zgłoś problem" });
+  expect(screen.queryByRole("menuitem", { name: "Panel admina" })).toBeNull();
 });

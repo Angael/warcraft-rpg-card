@@ -72,6 +72,12 @@
   border-color: color-mix(in srgb, var(--tone-accent) 45%, var(--border));
   background: color-mix(in srgb, var(--tone-accent) 6%, var(--bg-solid));
 }
+.puHero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+}
 .tick {
   flex: none;
   display: grid;
