@@ -135,6 +135,9 @@ button.name:hover:enabled {
   flex: none;
 }
 
+.defence .modified {
+  color: var(--tone-info);
+}
 .defence {
   grid-area: defence;
   display: flex;

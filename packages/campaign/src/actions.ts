@@ -15,7 +15,9 @@ import {
   type EnergyHold,
   type Participant,
   type RenewalState,
+  STATUS_STATS,
   STATUS_TONES,
+  type StatusStat,
   type StatusTone,
   type TimePassed,
   advanceTurn,
@@ -83,9 +85,11 @@ export type CampaignAction =
       turns: number | null;
       tone: StatusTone;
       keywordId?: string;
+      effect?: CampaignStatus["effect"];
     }
   | {
       type: "setStatusTurns";
+      effect?: CampaignStatus["effect"] | null;
       participantId: string;
       statusId: string;
       turns: number | null;
@@ -278,10 +282,40 @@ export const parseAction = (body: unknown): CampaignAction | null => {
         ? { type, participantId, statusId: a.statusId }
         : null;
     case "setStatusTurns":
-      return text(a.statusId, 100) && isTurns(a.turns)
-        ? { type, participantId, statusId: a.statusId, turns: a.turns }
-        : null;
-    case "addStatus":
+    case "addStatus": {
+      let effect: CampaignStatus["effect"];
+      if (
+        a.effect !== undefined &&
+        !(type === "setStatusTurns" && a.effect === null)
+      ) {
+        if (
+          !a.effect ||
+          typeof a.effect !== "object" ||
+          !("stat" in a.effect) ||
+          !("amount" in a.effect)
+        )
+          return null;
+        const { stat, amount } = a.effect;
+        if (
+          !STATUS_STATS.includes(stat as StatusStat) ||
+          typeof amount !== "number" ||
+          !Number.isInteger(amount) ||
+          !amount ||
+          Math.abs(amount) > 99
+        )
+          return null;
+        effect = { stat: stat as StatusStat, amount };
+      }
+      if (type === "setStatusTurns")
+        return text(a.statusId, 100) && isTurns(a.turns)
+          ? {
+              type,
+              participantId,
+              statusId: a.statusId,
+              turns: a.turns,
+              ...(a.effect === undefined ? {} : { effect: effect ?? null }),
+            }
+          : null;
       return isName(a.name) &&
         text(a.note, MAX_NOTE) &&
         isTurns(a.turns) &&
@@ -295,9 +329,11 @@ export const parseAction = (body: unknown): CampaignAction | null => {
             note: a.note.trim(),
             turns: a.turns,
             tone: a.tone as StatusTone,
+            ...(effect ? { effect } : {}),
             ...(a.keywordId === undefined ? {} : { keywordId: a.keywordId }),
           }
         : null;
+    }
   }
   return null;
 };
@@ -624,6 +660,7 @@ export const applyAction = (
       const sameName = (name: string) =>
         name.toLowerCase() === status.name.toLowerCase();
       return update(participantId, (p) => {
+        if (status.effect && p.kind !== "character") return p;
         // Effects of the same name do not add up (handbook p. 11): the new one replaces the old one.
         const others = p.statuses.filter(({ name }) => !sameName(name));
         return others.length >= MAX_STATUSES
@@ -641,11 +678,17 @@ export const applyAction = (
     case "setStatusTurns":
       return update(action.participantId, (p) => ({
         ...p,
-        statuses: p.statuses.map((status) =>
-          status.id === action.statusId
-            ? withTurns(status, action.turns)
-            : status,
-        ),
+        statuses: p.statuses.map((status) => {
+          if (status.id !== action.statusId) return status;
+          const next =
+            status.turns === action.turns
+              ? status
+              : withTurns(status, action.turns);
+          if (action.effect === undefined || p.kind !== "character")
+            return next;
+          const { effect: _old, ...rest } = next;
+          return action.effect ? { ...rest, effect: action.effect } : rest;
+        }),
       }));
     case "removeStatus":
       return update(action.participantId, (p) => ({

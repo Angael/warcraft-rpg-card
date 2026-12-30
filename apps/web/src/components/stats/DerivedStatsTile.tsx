@@ -4,6 +4,8 @@
  * value, hairline. Hover or tap a line for its formula with this character's numbers, and the rule.
  * Use in: StatsTab, BattleTab. `DerivedStats` is the block for any character (PartySheetDialog).
  */
+import { useOwnCampaign } from "@/campaign/ownCampaign";
+import { statusView } from "@/campaign/statusEffects";
 import { riddenMount } from "@/components/companions/useCompanions";
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
 import {
@@ -133,6 +135,7 @@ export function DerivedStats({ character }: { character: Character }) {
         },
         {
           label: "Szybkość",
+          modified: changed((sheet) => sheet.speed.total),
           value: characterSpeed(character),
           breakdown: explained.speed,
           hint: GAME_TOOLTIPS.szybkosc,
@@ -263,13 +266,14 @@ export function DerivedStats({ character }: { character: Character }) {
 
 export function DerivedStatsTile() {
   const character = useCharacterStore((state) => state.character);
+  const own = useOwnCampaign();
   return (
     <UiTile
       title="Obrona i ruch"
       titleIcon={<Swords size={18} />}
       collapsible={false}
     >
-      <DerivedStats character={character} />
+      <DerivedStats character={statusView(character, own?.me.statuses)} />
     </UiTile>
   );
 }

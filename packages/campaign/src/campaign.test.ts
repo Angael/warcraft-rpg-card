@@ -302,6 +302,52 @@ test("a clone copies the creature next to it under the next free name", () => {
   assert.equal(run(started, clone("a")), started);
 });
 
+test("numeric statuses validate, replace by name and leave on the holder's last turn", () => {
+  const base = stun("a", 1);
+  for (const effect of [
+    null,
+    {},
+    { stat: "health", amount: 1 },
+    ...[0, 1.5, -100, "1"].map((amount) => ({ stat: "armor", amount })),
+  ]) {
+    assert.equal(parseAction({ ...base, effect }), null);
+  }
+  const penalized = parseAction({
+    ...base,
+    effect: { stat: "armor", amount: -2 },
+  });
+  const corrected = parseAction({
+    ...base,
+    effect: { stat: "armor", amount: 3, extra: true },
+  });
+  assert.ok(penalized && corrected);
+  const state = run(started, penalized, corrected);
+  assert.deepEqual(
+    of(state, "a").statuses.map((s) => s.effect),
+    [{ stat: "armor", amount: 3 }],
+  );
+  const status = of(state, "a").statuses[0];
+  assert.ok(status);
+  const edit = {
+    type: "setStatusTurns",
+    participantId: "a",
+    statusId: status.id,
+    turns: 1,
+    effect: null,
+  };
+  const clear = parseAction(edit);
+  assert.ok(clear);
+  assert.equal(isAllowed(clear, { isGm: false, ownIds: ["a"] }), false);
+  assert.equal(
+    parseAction({ ...edit, effect: { stat: "armor", amount: 0 } }),
+    null,
+  );
+  const cleared = of(run(state, clear), "a").statuses[0];
+  assert.equal(cleared?.effect, undefined);
+  assert.equal(cleared?.id, status.id);
+  assert.deepEqual(of(endTurn(state), "a").statuses, []);
+});
+
 test("the bench accepts statuses and initiative but takes no turns", () => {
   const prepared = run(started, addNpc("Ork"));
   const [enemy] = prepared.bench;
