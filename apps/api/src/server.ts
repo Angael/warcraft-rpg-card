@@ -14,8 +14,10 @@ import { mcpConfig } from "./mcp/access";
 import { scheduleUnusedFiles } from "./unusedFiles.ts";
 
 const clientId = process.env.GOOGLE_CLIENT_ID;
-// A flag of the dev script, not an environment check: a server set up wrong must stop, never let everyone in.
-const devLogin = !clientId && process.argv.includes("--dev");
+// A flag of the dev script, never NODE_ENV: `bun build --compile` bakes that in as "development", also in the image.
+// A server set up wrong must stop, not let everyone in.
+const dev = process.argv.includes("--dev");
+const devLogin = !clientId && dev;
 if (!clientId && !devLogin) throw new Error("GOOGLE_CLIENT_ID is required");
 const port = Number(process.env.PORT ?? 8787);
 
@@ -38,7 +40,7 @@ const app = createApp({
     ? googleVerifier(clientId)
     : () => Promise.reject(new Error("Google sign-in is not configured")),
   devLogin,
-  secureCookies: process.env.NODE_ENV === "production",
+  secureCookies: !dev,
   publicUrl: process.env.PUBLIC_URL || undefined,
   adminEmails: [
     ...(process.env.ADMIN_EMAILS ?? "").split(",").filter(Boolean),
