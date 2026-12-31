@@ -1,148 +1,71 @@
 /**
- * Why: tells a playtest run what is covered and what to take next. Coverage comes only from the
- * frontmatter of reports/*.md, the order only from ORDER.md, so no second list can go stale.
- * Use: `node .claude/skills/agent-playtest/scripts/status.ts [--all]`. Exits 1 on an unknown id, a
- * duplicate combination, a malformed report or a class path, race or origin missing from ORDER.md.
+ * Why: tells a playtest run what is covered and what to take next, from the same data the app shows
+ * (apps/web/src/data/support): the playtests and the queue.
+ * Use: `node .claude/skills/agent-playtest/scripts/status.ts [--all]`.
+ * Keep out: checks of the data; apps/web/src/domain/support/support.test.ts does them.
  */
-import { readFileSync, readdirSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import path from "node:path";
-import { HANDBOOK_ENTRIES } from "../../../../packages/handbook/src/index.ts";
+import { PLAYTEST_QUEUE } from "../../../../apps/web/src/data/support/queue.ts";
+import type {
+  Playtest,
+  PlaytestNotes,
+} from "../../../../apps/web/src/data/support/types.ts";
 
-const skillDir = path.resolve(import.meta.dirname, "..");
-const reportsDir = path.join(skillDir, "reports");
-const problems: string[] = [];
-
-const ids = new Set<string>();
-const racesWithOrigins = new Set<string>();
-for (const entry of HANDBOOK_ENTRIES) {
-  if (!["race", "origin", "classPath"].includes(entry.kind)) continue;
-  ids.add(entry.id);
-  if (entry.kind === "origin") racesWithOrigins.add(entry.id.split(":")[1]);
-}
-
-const raceId = (race: string) =>
-  race.includes(":") ? `origin:${race}` : `race:${race}`;
-
-/** Checks both halves and returns the combination's key. */
-const combo = (race: string, classPath: string, where: string) => {
-  for (const id of [raceId(race), `classPath:${classPath}`])
-    if (!ids.has(id)) problems.push(`${where}: no handbook entry ${id}`);
-  if (racesWithOrigins.has(race))
-    problems.push(`${where}: ${race} needs an origin (race:origin)`);
-  return `${race} × ${classPath}`;
-};
-
-interface Row {
-  key: string;
-  race: string;
-  classPath: string;
-  tier: string;
-  note: string;
-}
-const rows: Row[] = [];
-let tier = "";
-for (const line of readFileSync(path.join(skillDir, "ORDER.md"), "utf8").split(
-  "\n",
-)) {
-  if (line.startsWith("## ")) tier = line.slice(3);
-  if (!line.startsWith("- ")) continue;
-  const match = /^- (\S+) × (\S+)(?: — (.+))?$/.exec(line);
-  if (!match) {
-    problems.push(`ORDER.md: cannot read "${line}"`);
-    continue;
-  }
-  const [, race, classPath, note = ""] = match;
-  const key = combo(race, classPath, "ORDER.md");
-  if (rows.some((row) => row.key === key))
-    problems.push(`ORDER.md: ${key} is listed twice`);
-  rows.push({ key, race, classPath, tier, note });
-}
-const ordered = new Set(
-  rows.flatMap((row) => [
-    raceId(row.race),
-    `race:${row.race.split(":")[0]}`,
-    `classPath:${row.classPath}`,
-  ]),
+const dir = path.resolve(
+  import.meta.dirname,
+  "../../../../apps/web/src/data/support/playtests",
 );
-for (const id of ids)
-  if (!ordered.has(id)) problems.push(`ORDER.md: ${id} is missing`);
+const runs: { file: string; playtest: Playtest; notes: PlaytestNotes }[] =
+  await Promise.all(
+    readdirSync(dir)
+      .sort()
+      .map(async (file) => ({ file, ...(await import(path.join(dir, file))) })),
+  );
 
-interface Report {
-  file: string;
-  race: string;
-  classPath: string;
-  status: string;
-  verdict: string;
-  date: string;
-  books: string[];
-  open: number;
-}
-const reports = new Map<string, Report>();
-for (const file of readdirSync(reportsDir).sort()) {
-  if (!file.endsWith(".md")) continue;
-  const text = readFileSync(path.join(reportsDir, file), "utf8");
-  const head = /^---\n([\s\S]*?)\n---\n/.exec(text)?.[1] ?? "";
-  const field = (name: string) =>
-    new RegExp(`^${name}:[ \\t]*(.*)$`, "m").exec(head)?.[1].trim() ?? "";
-  const report: Report = {
-    file,
-    race: field("race"),
-    classPath: field("path"),
-    status: field("status"),
-    verdict: field("verdict"),
-    date: field("date"),
-    books: field("books").split(/,\s*/).filter(Boolean),
-    open: text.match(/^### \[open\]/gm)?.length ?? 0,
-  };
-  const key = combo(report.race, report.classPath, file);
-  if (!["partial", "done"].includes(report.status))
-    problems.push(`${file}: status must be partial or done`);
-  if (
-    report.status === "done" &&
-    !["playable", "playable-with-notes", "not-playable"].includes(
-      report.verdict,
-    )
-  )
-    problems.push(`${file}: a done report needs a verdict`);
-  if (reports.has(key)) problems.push(`${file}: second report for ${key}`);
-  reports.set(key, report);
-}
+const keyOf = (race: string, classPath: string) => `${race} × ${classPath}`;
+const describe = ({ file, playtest, notes }: (typeof runs)[number]) =>
+  `  ${keyOf(playtest.race, playtest.path)}: ${playtest.verdict ?? playtest.status}, ${notes.findings.filter(({ state }) => state === "open").length} open, ${playtest.date}, ${file}`;
 
-const show = ({ key, tier, note }: Row) =>
-  `  ${key}${note ? ` — ${note}` : ""}  [${tier}]`;
-const describe = (key: string, report: Report) =>
-  `  ${key}: ${report.verdict || "no verdict yet"}, ${report.open} open, ${report.date}, reports/${report.file}`;
+const done = runs.filter(({ playtest }) => playtest.status === "done");
+const unfinished = runs.filter(({ playtest }) => playtest.status !== "done");
+const started = new Set(
+  runs.map(({ playtest }) => keyOf(playtest.race, playtest.path)),
+);
+const todo = PLAYTEST_QUEUE.flatMap(({ title, combinations }) =>
+  combinations.map(([race, classPath, note]) => ({
+    race: race as string,
+    classPath: classPath as string,
+    line: `  ${keyOf(race, classPath)}${note ? ` — ${note}` : ""}  [${title}]`,
+  })),
+).filter(({ race, classPath }) => !started.has(keyOf(race, classPath)));
 
-const all = [...reports];
-const done = all.filter(([, report]) => report.status === "done");
-const partial = all.filter(([, report]) => report.status === "partial");
-const todo = rows.filter((row) => !reports.has(row.key));
-
-console.log(`Done: ${done.length} (${todo.length} in ORDER.md not started)`);
-for (const [key, report] of done) console.log(describe(key, report));
-console.log(`\nUnfinished, take these first: ${partial.length}`);
-for (const [key, report] of partial) console.log(describe(key, report));
+console.log(`Done: ${done.length} (${todo.length} in the queue not started)`);
+for (const run of done) console.log(describe(run));
+console.log(`\nUnfinished, take these first: ${unfinished.length}`);
+for (const run of unfinished) console.log(describe(run));
 console.log("\nNext in order:");
-for (const row of process.argv.includes("--all") ? todo : todo.slice(0, 5))
-  console.log(show(row));
+for (const { line } of process.argv.includes("--all") ? todo : todo.slice(0, 5))
+  console.log(line);
 
-const next = partial[0]?.[1] ?? todo[0];
+const next = unfinished[0]
+  ? {
+      race: unfinished[0].playtest.race as string,
+      classPath: unfinished[0].playtest.path as string,
+    }
+  : todo[0];
 if (next) {
-  const sameRace = (report: Report) =>
-    report.race.split(":")[0] === next.race.split(":")[0];
-  const sameClass = (report: Report) =>
-    report.classPath.split(":")[0] === next.classPath.split(":")[0];
-  const related = all.filter(
-    ([, report]) => report !== next && (sameRace(report) || sameClass(report)),
+  // The second part of an id is its race or class: "origin:ludzie:…", "classPath:wojownik:…".
+  const same = (a: string, b: string) => a.split(":")[1] === b.split(":")[1];
+  const related = runs.filter(
+    (run) =>
+      run !== unfinished[0] &&
+      (same(run.playtest.race, next.race) ||
+        same(run.playtest.path, next.classPath)),
   );
   console.log("\nRead before the first of them (same race or class):");
-  for (const [key, report] of related) console.log(describe(key, report));
+  for (const run of related) console.log(describe(run));
   if (!related.length) console.log("  none");
 }
-const books = new Set(all.flatMap(([, report]) => report.books));
+const books = new Set(runs.flatMap(({ notes }) => notes.books));
 console.log(`\nBooks already checked: ${[...books].sort().join(", ") || "none"}`);
-
-if (problems.length) {
-  console.error(`\nProblems:\n  ${problems.join("\n  ")}`);
-  process.exitCode = 1;
-}
