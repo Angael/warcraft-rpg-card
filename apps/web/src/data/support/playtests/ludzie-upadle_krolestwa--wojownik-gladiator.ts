@@ -81,7 +81,7 @@ export const notes: PlaytestNotes = {
       source:
         "„Wojownik zyskuje dostęp do specjalnego zasobu – Triumfu” (s. 255); „otrzymuje ładunek »Determinacji« [maksymalnie 7 ładunków]” (s. 21)",
       repro:
-        "wojownik z Triumfem 4/4 → ołówek przy Zasobach → włącz własny zasób, nazwa Determinacja, maks. 7 → Zapisz. Człowiek wojownik trafi na to od razu, bo to jedyne miejsce na licznik Determinacji.",
+        "wojownik z Triumfem 4/4, ołówek przy Zasobach, włącz własny zasób, nazwa Determinacja, maks. 7, Zapisz. Człowiek wojownik trafi na to od razu, bo to jedyne miejsce na licznik Determinacji.",
     },
     {
       title:
@@ -174,7 +174,7 @@ export const notes: PlaytestNotes = {
         "„Zawodowiec, Niewolnik, Awanturnik” bez słowa o tym, co dają, a wyboru dokonuje się dopiero na karcie Klasa. Cechy rozdziela się w kroku 5, więc gracz nie wie, że dostanie +4 STR albo +6 CHA. Podsumowanie nie przypomina, że wybór wciąż czeka. Na karcie Klasa te same opcje są opisane dobrze.",
       source:
         "„zwiększa Siłę (STR) o 4. Rozpoczynasz z umiejętnością »Parada (2)«” (s. 59)",
-      repro: "kreator → Wojownik → Gladiator.",
+      repro: "kreator, Wojownik, Gladiator.",
       fix: "Nowy kreator pokazuje przy ścieżce, co dają opcje z 1 poziomu, a podsumowanie przypomina o wyborze.",
     },
     {

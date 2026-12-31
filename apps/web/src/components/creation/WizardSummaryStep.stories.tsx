@@ -17,13 +17,13 @@ const preview = createCharacterFromWizardInput({
   size: "Średni",
 });
 
-function Demo({ loaded }: { loaded: boolean }) {
+function Demo() {
   const [name, setName] = useState("Varian");
   return (
     <WizardSummaryStep
       characterName={name}
       setCharacterName={setName}
-      preview={loaded ? preview : null}
+      preview={preview}
     />
   );
 }
@@ -31,11 +31,9 @@ function Demo({ loaded }: { loaded: boolean }) {
 const meta = {
   title: "Creation/Steps/WizardSummaryStep",
   component: Demo,
-  args: { loaded: true },
 } satisfies Meta<typeof Demo>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const HumanGladiator: Story = {};
-export const Loading: Story = { args: { loaded: false } };

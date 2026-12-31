@@ -1,18 +1,18 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-sm);
+  gap: 12px;
 }
 
 .tile {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-sm);
-  padding: var(--sp-sm) var(--sp-md);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 14px 10px 12px;
   border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  background: var(--bg-inset);
+  border-radius: var(--r-lg);
+  background: var(--bg-inset-2);
+  text-align: center;
   transition: border-color var(--dur-fast), background-color var(--dur-fast);
 }
 
@@ -26,23 +26,38 @@
   cursor: help;
 }
 
-.value {
+.short {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
-  flex-shrink: 0;
-  min-width: 76px;
-  min-height: 44px;
-  padding-inline: 8px 14px;
-  border: 1px solid var(--border-strong);
+  gap: 5px;
+}
+
+.short svg {
+  color: var(--tone-accent);
+  fill: currentColor;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stepper > :not(.value) {
+  border-radius: 50%;
+}
+
+.value {
+  min-width: 68px;
+  min-height: 52px;
   border-radius: var(--r-md);
-  background: var(--bg-solid);
   color: var(--text);
-  box-shadow: var(--shadow-sm);
-  font-size: var(--fs-xl);
+  font-family: var(--font-display);
+  font-size: 2.3rem;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  text-align: center;
   cursor: grab;
   user-select: none;
   -webkit-touch-callout: none;
@@ -50,31 +65,56 @@
   touch-action: none;
 }
 
-.value:hover,
-.value[aria-pressed="true"] {
-  border-color: var(--tone-accent);
+.value:hover {
+  background: var(--bg-hover);
 }
 
 .value[aria-pressed="true"] {
+  background: var(--bg-solid);
   box-shadow: 0 0 0 2px var(--tone-accent);
 }
 
 .value[data-dragging] {
   position: relative;
   z-index: var(--z-float);
-  border-color: var(--tone-accent);
-  box-shadow: var(--shadow-float);
+  background: var(--bg-solid);
+  box-shadow: 0 0 0 2px var(--tone-accent), var(--shadow-float);
   cursor: grabbing;
 }
 
-.grip {
-  color: var(--text-faint);
+.total strong {
+  color: var(--text);
 }
 
+/* Phones: one characteristic a row, so both buttons and the number get a thumb's room. */
 @media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
   .tile {
-    flex-direction: column;
-    padding: var(--sp-sm) 4px;
-    text-align: center;
+    grid-template-columns: minmax(0, 1fr) auto;
+    justify-items: start;
+    align-items: center;
+    gap: 0 8px;
+    padding: 8px 4px;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    background: none;
+    text-align: left;
+  }
+
+  .stepper {
+    grid-row: span 2;
+  }
+
+  .total {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .value {
+    font-size: 1.9rem;
   }
 }

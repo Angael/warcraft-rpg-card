@@ -1,0 +1,75 @@
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.full {
+  min-height: 32px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.full:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The finger gets 44px, the eye a small seal. */
+.compact {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--text-on-tone);
+  background: var(--mark);
+  box-shadow: 0 0 0 2px var(--bg-solid);
+}
+
+/* Nothing to report yet: an empty seal, so the tested ones stand out. */
+.icon[data-level="untested"] {
+  color: var(--mark);
+  background: var(--bg-solid);
+}
+
+.compact .icon[data-level="untested"] {
+  color: var(--text-on-art);
+  background: var(--bg-art-scrim);
+  box-shadow: none;
+}
+
+.compact:hover .icon {
+  transform: scale(1.12);
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+
+.groupTitle svg {
+  color: var(--mark);
+}
+
+.issues {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 0 20px;
+  list-style: none;
+  color: var(--text-secondary);
+}

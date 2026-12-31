@@ -10,6 +10,7 @@ import { expect, it } from "vitest";
 const characters = [
   {
     race: "Ludzie",
+    origins: true,
     characterClass: "Wojownik",
     path: "Gladiator",
     classPick: "+2 STA",
@@ -30,12 +31,13 @@ const characters = [
   },
   {
     race: "Gnomy",
+    origins: true,
     characterClass: "Mnich",
     path: "Droga Pięści",
     classPick: "Detoks",
     choices: { "class:mnich/starter_ability": "detoks" },
     abilities: ["Detoks", "Pokora"],
-    size: "Mały",
+    size: "mały",
   },
 ];
 
@@ -51,16 +53,16 @@ it.each(characters)(
     const next = () =>
       user.click(screen.getByText("Dalej", { selector: "button, button *" }));
 
-    await user.selectOptions(
-      await screen.findByRole("combobox", { name: "Rasa" }),
-      character.race,
-    );
+    const races = await inGroup("Rasa");
+    expect(screen.queryByRole("combobox")).toBeNull();
+    await user.click(races.getByRole("radio", { name: character.race }));
     if (character.loa) {
       const loa = await inGroup("Loa");
       await user.click(loa.getByRole("radio", { name: /^Gonk\b/ }));
     }
+    // A race without origins goes straight to the class.
     await next();
-    await next();
+    if (character.origins) await next();
     const classes = await inGroup("Klasa");
     await user.click(
       classes.getByRole("radio", {
@@ -103,8 +105,15 @@ it.each(characters)(
     const summary = within(screen.getByRole("main"));
     await user.click(summary.getByRole("textbox", { name: "Imię postaci" }));
     await user.paste("Postać testowa");
-    for (const text of [...character.abilities, character.size ?? []].flat())
-      expect(summary.getByText(text)).toBeTruthy();
+    for (const name of character.abilities)
+      expect(
+        summary.getByRole("button", { name: new RegExp(`^${name}`) }),
+      ).toBeTruthy();
+    if (character.size)
+      expect(summary.getByText(`Rozmiar: ${character.size}`)).toBeTruthy();
+    // The books it can buy from are there to read.
+    await user.click(summary.getAllByRole("tab")[1]!);
+    expect(summary.getByRole("region", { name: "Krąg I" })).toBeTruthy();
 
     await user.click(summary.getByRole("button", { name: "Utwórz postać" }));
     await user.click(await screen.findByLabelText("Menu postaci"));

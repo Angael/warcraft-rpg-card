@@ -1,0 +1,113 @@
+.rail {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* The thread between the medals. */
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 21px;
+  left: 52px;
+  right: 8px;
+  height: 2px;
+  background: var(--border);
+}
+
+.step[data-done]::before {
+  background: var(--tone-accent);
+}
+
+.button {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.button:disabled {
+  cursor: default;
+}
+
+.medal {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: var(--bg-solid);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+}
+
+.step[data-done] .medal,
+.step[data-active] .medal {
+  border-color: var(--tone-accent);
+}
+
+.step[data-active] .medal {
+  color: var(--text);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone-accent) 22%, transparent);
+}
+
+.step[data-skipped] {
+  opacity: 0.55;
+}
+
+.text {
+  display: grid;
+  min-height: 2.7em;
+  padding-right: 12px;
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+}
+
+.title {
+  color: var(--text-muted);
+}
+
+.step[data-active] .title {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.pick {
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .text {
+    display: none;
+  }
+
+  .step:last-child {
+    flex: none;
+  }
+
+  .button {
+    width: auto;
+  }
+
+  .step:not(:last-child)::before {
+    left: 44px;
+    right: 0;
+  }
+}

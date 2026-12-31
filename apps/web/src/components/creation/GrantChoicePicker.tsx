@@ -19,6 +19,16 @@ const CHOICE_LABEL: Partial<Record<string, string>> = {
   advanced_skill: "Wybierz umiejętność zaawansowaną",
 };
 
+/** "Wybierz Loa", "Wybierz cechę": the pick's title here and what the wizard says is still missing. */
+export const grantChoiceLabel = (choice: ActiveChoice): string => {
+  if (choice.key === ZANDALARI_LOA_CHOICE_KEY) return "Wybierz Loa";
+  const own =
+    choice.entryId === choice.root.entryId && !choice.grant.when
+      ? CHOICE_LABEL[choice.grant.id]
+      : undefined;
+  return own ?? String(pickSlot(choice).label);
+};
+
 interface GrantChoicePickerProps {
   choice: ActiveChoice;
   value: string | undefined;
@@ -38,17 +48,14 @@ export function GrantChoicePicker({
       />
     );
   const slot = pickSlot(choice);
-  const ownLabel =
-    choice.entryId === choice.root.entryId && !choice.grant.when
-      ? CHOICE_LABEL[choice.grant.id]
-      : undefined;
+  const label = grantChoiceLabel(choice);
   return (
     <Stack gap="xs">
       <Text size="sm" weight="medium">
-        {ownLabel ?? slot.label}
+        {label}
       </Text>
       <ChoiceList
-        aria-label={String(ownLabel ?? slot.label)}
+        aria-label={label}
         minColumnWidth={200}
         value={value ?? undefined}
         onChange={(optionId) => onChange(choice.key, optionId)}

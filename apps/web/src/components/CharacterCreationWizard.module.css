@@ -1,45 +1,53 @@
-.stepLabel {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: rgba(124, 87, 38, 0.72);
-  margin-bottom: 4px;
+.wizard {
+  --wizard-bar: 76px;
+
+  display: grid;
+  gap: 20px;
+  max-width: 1480px;
+  margin-inline: auto;
 }
 
-.stepDots {
-  align-self: center;
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px 24px;
 }
 
-.stepDot {
-  width: 11px;
-  height: 11px;
-  border-radius: 999px;
-  border: none;
-  background: rgba(130, 96, 50, 0.2);
-  cursor: pointer;
-  transition: transform 160ms ease, background-color 180ms ease, box-shadow
-    200ms ease;
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.1;
+  outline: none;
 }
 
-.stepDot:hover {
-  transform: translateY(-1px);
+/* Always at the bottom of the window, so a long gallery never hides the way on. */
+.bar {
+  position: sticky;
+  z-index: 5;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--wizard-bar);
+  box-sizing: border-box;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: var(--bg-solid);
 }
 
-.stepDotActive {
-  background: linear-gradient(135deg, #ff9b2f, #ff7d1f);
-  box-shadow: 0 0 0 4px rgba(255, 139, 32, 0.18);
-}
-
-.stepDotComplete {
-  background: linear-gradient(135deg, #f7bf64, #f5953d);
+.status {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
 }
 
 @media (max-width: 640px) {
-  .stepLabel {
-    font-size: 0.66rem;
-  }
-
-  .stepDot {
-    width: 10px;
-    height: 10px;
+  .wizard {
+    gap: 14px;
   }
 }

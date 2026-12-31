@@ -1,0 +1,37 @@
+.search {
+  max-width: 320px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 26%, 360px);
+  gap: 24px;
+  align-items: start;
+}
+
+.numbers {
+  position: sticky;
+  top: var(--app-sticky-top, 96px);
+}
+
+.heading {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+@media (max-width: 992px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .numbers {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .search {
+    max-width: none;
+  }
+}

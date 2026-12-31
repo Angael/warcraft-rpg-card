@@ -1,14 +1,15 @@
 /**
  * Why: owns the creation wizard's state (identity picks, grant choice picks, characteristics, starter
  * kit) and turns it into a new character through creation.ts. Everything offered comes from the
- * handbook (./creation/WizardStepContent.tsx); the entry prose and the "Rozmiar" field come from the
- * handbook index (@/wiki/lib/handbookIndex).
+ * handbook (./creation/WizardStepContent.tsx).
  * Use in: the /create route.
  */
 import { analytics } from "@/analytics";
+import { grantChoiceLabel } from "@/components/creation/GrantChoicePicker";
+import { type RailStep, WizardRail } from "@/components/creation/WizardRail";
 import {
-  LAST_STEP,
   WizardStepContent,
+  identityProse,
 } from "@/components/creation/WizardStepContent";
 import {
   CLASS_STARTER_KITS,
@@ -23,17 +24,33 @@ import {
   creationChoices,
   creationChoicesOf,
   defaultClassChoices,
+  identityName,
+  originOptionsOf,
   pathOptionsOf,
   startingSize,
 } from "@/domain/character/creationOptions";
+import { classPathName } from "@/domain/engine/progression";
 import { useCharacterStore } from "@/store/characterStore";
 import { isClassId, isClassPathId, isOriginId, isRaceId } from "@/types/enums";
-import { Button, Group, Stack, Text, UiTile } from "@/ui";
-import { handbook } from "@/wiki/lib/handbookIndex";
-import { Upload } from "lucide-react";
-import { memo, useCallback, useMemo, useState } from "react";
+import { Button, Text } from "@/ui";
+import { ArrowLeft, ArrowRight, Upload } from "lucide-react";
+import { memo, useCallback, useMemo, useRef, useState } from "react";
+import s from "./CharacterCreationWizard.module.css";
 import { useCharacterImport } from "./characters/useCharacterImport";
-import type { IdentityProse } from "./creation/IdentityDetails";
+
+const TITLES = [
+  "Wybierz rasę",
+  "Skąd pochodzi?",
+  "Wybierz klasę",
+  "Wybierz ścieżkę",
+  "Rozdziel cechy",
+  "Twój bohater",
+];
+const ORIGIN_STEP = 1;
+const LAST_STEP = TITLES.length - 1;
+
+const named = (id: string) =>
+  id ? { id, name: classPathName(id) ?? identityName(id) } : undefined;
 
 interface CharacterCreationWizardProps {
   onComplete: () => void;
@@ -43,6 +60,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   onComplete,
 }: CharacterCreationWizardProps) {
   const [active, setActive] = useState(0);
+  const title = useRef<HTMLHeadingElement>(null);
   const [baseCharacteristics, setBaseCharacteristics] = useState(() =>
     recommendedCharacteristics(""),
   );
@@ -86,11 +104,6 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     [classId],
   );
 
-  const prose = useCallback(
-    (entryId: string): IdentityProse | undefined =>
-      handbook.byId.get(entryId) as IdentityProse | undefined,
-    [],
-  );
   const starterKit =
     (isClassId(classId) && CLASS_STARTER_KITS[classId]) || null;
 
@@ -104,61 +117,86 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     );
   }, [raceId, originId, classId, picks]);
 
-  const hasOpenPick = (entryId: string) =>
-    creationChoicesOf(entryId, picks, [raceId, originId, classId]).some(
+  const openPick = (entryId: string) =>
+    creationChoicesOf(entryId, picks, [raceId, originId, classId]).find(
       (choice) => !picks[choice.key],
     );
 
-  const canGoNext = (step: number): boolean => {
-    switch (step) {
-      case 0:
-        return raceId !== "" && !hasOpenPick(raceId);
-      case 1:
-        return !originId || !hasOpenPick(originId);
-      case 2:
-        return classId !== "" && !hasOpenPick(classId);
-      case 3:
-        return pathOptionsOf(classId).length === 0 || pathId !== "";
-      case 4:
-        return true;
-      default:
-        return false;
-    }
+  const hasOrigins = originOptionsOf(raceId).length > 0;
+  const missing = (step: number): string | null => {
+    const [empty, entryId] = [
+      [!raceId && "Wybierz rasę", raceId] as const,
+      [null, originId] as const,
+      [!classId && "Wybierz klasę", classId] as const,
+      [
+        !pathId && pathOptionsOf(classId).length > 0 && "Wybierz ścieżkę",
+        "",
+      ] as const,
+    ][step] ?? [null, ""];
+    if (empty) return empty;
+    const pick = entryId ? openPick(entryId) : undefined;
+    return pick ? grantChoiceLabel(pick) : null;
   };
+  const canOpen = (step: number) =>
+    Array.from({ length: step }, (_, index) => index).every(
+      (index) => !missing(index),
+    );
 
-  // The character "Utwórz" creates (the size comes from the handbook fields).
-  const preview = useMemo(() => {
-    if (active !== LAST_STEP) return null;
-    const fields = (id: string) =>
-      (handbook.byId.get(id) as IdentityProse | undefined)?.fields;
-    return createCharacterFromWizardInput({
+  const input = useMemo(
+    () => ({
       characterName,
-      raceId: isRaceId(raceId) ? raceId : "",
-      originId: isOriginId(originId) ? originId : "",
-      classId: isClassId(classId) ? classId : "",
-      pathId: isClassPathId(pathId) ? pathId : "",
-      baseCharacteristics,
+      raceId: isRaceId(raceId) ? raceId : ("" as const),
+      originId: isOriginId(originId) ? originId : ("" as const),
+      classId: isClassId(classId) ? classId : ("" as const),
+      pathId: isClassPathId(pathId) ? pathId : ("" as const),
       grantChoices,
-      size: startingSize(fields(raceId), fields(originId)),
+      // The size comes from the handbook fields.
+      size: startingSize(
+        identityProse(raceId)?.fields,
+        identityProse(originId)?.fields,
+      ),
       starterKit: includeStarterKit ? starterKit : null,
       starterKitSelections,
-    });
-  }, [
-    active,
-    characterName,
-    raceId,
-    originId,
-    classId,
-    pathId,
-    baseCharacteristics,
-    grantChoices,
-    includeStarterKit,
-    starterKit,
-    starterKitSelections,
-  ]);
+    }),
+    [
+      characterName,
+      raceId,
+      originId,
+      classId,
+      pathId,
+      grantChoices,
+      includeStarterKit,
+      starterKit,
+      starterKitSelections,
+    ],
+  );
+  /** The character "Utwórz" creates. */
+  const preview = useMemo(
+    () => createCharacterFromWizardInput({ ...input, baseCharacteristics }),
+    [input, baseCharacteristics],
+  );
+  const recommendedPreview = useMemo(
+    () =>
+      createCharacterFromWizardInput({
+        ...input,
+        baseCharacteristics: recommendedCharacteristics(classId),
+      }),
+    [input, classId],
+  );
+
+  const goTo = (step: number) => {
+    setActive(step);
+    window.scrollTo({ top: 0 });
+    // Keyboard and screen reader users start the new step at its title.
+    requestAnimationFrame(() => title.current?.focus({ preventScroll: true }));
+  };
+  // A race without origins has nothing on that step.
+  const move = (direction: 1 | -1) => {
+    const step = active + direction;
+    goTo(step === ORIGIN_STEP && !hasOrigins ? step + direction : step);
+  };
 
   const handleCreate = () => {
-    if (!preview) return;
     useCharacterStore.getState().setCharacterFromCreation(preview);
     analytics.track("character_created", {
       race: preview.raceId,
@@ -167,43 +205,94 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     onComplete();
   };
 
+  const steps: RailStep[] = [
+    { title: "Rasa", pick: named(raceId) },
+    {
+      title: "Pochodzenie",
+      pick: named(originId),
+      skipped: raceId !== "" && !hasOrigins,
+    },
+    { title: "Klasa", pick: named(classId) },
+    { title: "Ścieżka", pick: named(pathId) },
+    { title: "Cechy" },
+    { title: "Podsumowanie" },
+  ];
+  const blocked = missing(active);
+
   return (
-    <Stack gap="lg" style={{ maxWidth: 960, marginInline: "auto" }}>
-      {active === 0 ? <ImportInstead /> : null}
-      <UiTile collapsible={false}>
-        <WizardStepContent
-          active={active}
-          setActive={setActive}
-          prose={prose}
-          raceId={raceId}
-          onRaceChange={onRaceChange}
-          originId={originId}
-          setOriginId={setOriginId}
-          classId={classId}
-          onClassChange={onClassChange}
-          pathId={pathId}
-          setPathId={setPathId}
-          picks={picks}
-          onPick={onPick}
-          starterKit={starterKit}
-          includeStarterKit={includeStarterKit}
-          setIncludeStarterKit={setIncludeStarterKit}
-          starterKitSelections={starterKitSelections}
-          setStarterKitSelection={setStarterKitSelection}
-          baseCharacteristics={baseCharacteristics}
-          setBaseCharacteristics={setBaseCharacteristics}
-          characterName={characterName}
-          setCharacterName={setCharacterName}
-          preview={preview}
-          canGoNext={canGoNext}
-          prevStep={() => setActive(Math.max(0, active - 1))}
-          nextStep={() => {
-            if (active < LAST_STEP && canGoNext(active)) setActive(active + 1);
-          }}
-          handleCreate={handleCreate}
-        />
-      </UiTile>
-    </Stack>
+    <div className={s.wizard}>
+      <WizardRail
+        steps={steps}
+        active={active}
+        canOpen={canOpen}
+        onOpen={goTo}
+      />
+      <header className={s.head}>
+        <h1 ref={title} tabIndex={-1} className={s.title}>
+          {TITLES[active]}
+        </h1>
+        {active === 0 ? <ImportInstead /> : null}
+      </header>
+      <WizardStepContent
+        key={active}
+        active={active}
+        raceId={raceId}
+        onRaceChange={onRaceChange}
+        originId={originId}
+        setOriginId={setOriginId}
+        classId={classId}
+        onClassChange={onClassChange}
+        pathId={pathId}
+        setPathId={setPathId}
+        picks={picks}
+        onPick={onPick}
+        starterKit={starterKit}
+        includeStarterKit={includeStarterKit}
+        setIncludeStarterKit={setIncludeStarterKit}
+        starterKitSelections={starterKitSelections}
+        setStarterKitSelection={setStarterKitSelection}
+        baseCharacteristics={baseCharacteristics}
+        setBaseCharacteristics={setBaseCharacteristics}
+        characterName={characterName}
+        setCharacterName={setCharacterName}
+        preview={preview}
+        recommendedPreview={recommendedPreview}
+        missing={blocked}
+        nextStep={() => move(1)}
+      />
+      <div className={s.bar}>
+        {active > 0 ? (
+          <Button
+            variant="default"
+            size="md"
+            leftSection={<ArrowLeft size={16} />}
+            onClick={() => move(-1)}
+          >
+            Wstecz
+          </Button>
+        ) : null}
+        <Text size="sm" color="muted" className={s.status}>
+          {blocked ??
+            (active === ORIGIN_STEP && !originId
+              ? "Możesz pominąć ten krok"
+              : "")}
+        </Text>
+        {active < LAST_STEP ? (
+          <Button
+            size="md"
+            disabled={Boolean(blocked)}
+            rightSection={<ArrowRight size={16} />}
+            onClick={() => move(1)}
+          >
+            Dalej
+          </Button>
+        ) : (
+          <Button size="md" tone="success" onClick={handleCreate}>
+            Utwórz postać
+          </Button>
+        )}
+      </div>
+    </div>
   );
 });
 
@@ -211,26 +300,21 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
 function ImportInstead() {
   const characterImport = useCharacterImport();
   return (
-    <Stack gap="xs">
-      <Group justify="space-between" align="center" gap="sm">
-        <Text size="sm" color="muted">
-          Masz już postać zapisaną w pliku?
-        </Text>
-        <Button
-          variant="default"
-          size="compact-md"
-          leftSection={<Upload size={14} />}
-          onClick={characterImport.pick}
-        >
-          Importuj postać
-        </Button>
-      </Group>
+    <div>
+      <Button
+        variant="subtle"
+        size="sm"
+        leftSection={<Upload size={14} />}
+        onClick={characterImport.pick}
+      >
+        Importuj postać z pliku
+      </Button>
       {characterImport.error ? (
         <Text color="danger" size="sm">
           {characterImport.error}
         </Text>
       ) : null}
       {characterImport.element}
-    </Stack>
+    </div>
   );
 }

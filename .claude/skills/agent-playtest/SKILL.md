@@ -7,7 +7,7 @@ description: Use only when user deliberately invokes this skill, play one race Ã
 
 Play one combination as a player would and write down everything that would trip them up. One run covers one combination and ends with one file in `apps/web/src/data/support/playtests/`. A playtest reports; it does not fix the app, the handbook data or the tests.
 
-That file is the only record. The creation wizard reads its `playtest` export and shows players how well the app supports each race, origin, class and path; its `notes` export is for you and the developer. Types and field descriptions: `apps/web/src/data/support/types.ts`. Don't write Markdown reports.
+That file is the only record. The creation wizard reads its `playtest` export and shows players how well the app supports each race, origin, class and path; its `notes` export is for you and the developer. Types and field descriptions: `apps/web/src/data/support/types.ts`. Don't write Markdown reports, and use no arrow characters (a test rejects them in app text).
 
 ## Pick the combination
 

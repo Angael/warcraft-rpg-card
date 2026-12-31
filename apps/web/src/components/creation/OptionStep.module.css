@@ -1,0 +1,36 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(360px, 32%, 480px);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Stays beside a long gallery; its own scroll starts only when it is taller than the window. */
+.details {
+  position: sticky;
+  top: var(--app-sticky-top, 96px);
+  max-height: calc(
+    100dvh -
+    var(--app-sticky-top, 96px) -
+    var(--wizard-bar, 80px) -
+    16px
+  );
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.details[data-empty] {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  border-style: dashed;
+  background: none;
+  box-shadow: none;
+}
+
+.invitation {
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  line-height: 1.35;
+}
