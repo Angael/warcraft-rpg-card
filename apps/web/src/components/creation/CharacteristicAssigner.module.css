@@ -1,24 +1,115 @@
-.grid {
+/* All nine in one row, as on the sheet and in the handbook. */
+.row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-sm);
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-card);
 }
 
 .tile {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-sm);
-  padding: var(--sp-sm) var(--sp-md);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  background: var(--bg-inset);
-  transition: border-color var(--dur-fast), background-color var(--dur-fast);
+  display: grid;
+  grid-template-rows: 124px auto auto 1.6em;
+  justify-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 4px 10px;
+  text-align: center;
+  transition: background-color var(--dur-fast);
+}
+
+.tile + .tile {
+  border-left: 1px solid var(--border);
 }
 
 .tile[data-over] {
-  border-color: var(--tone-accent);
-  background: color-mix(in srgb, var(--tone-accent) 16%, transparent);
+  background: color-mix(in srgb, var(--tone-accent) 18%, transparent);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 28px;
+}
+
+.summary p {
+  margin: 0;
+}
+
+.um {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--tone-info);
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: help;
+}
+
+.legend {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+/* Where the abilities come from, in the bar's hint. */
+.sources {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: normal;
+}
+
+.sources > li {
+  display: grid;
+  grid-template-columns: 1.6em minmax(0, 1fr);
+  gap: 8px;
+}
+
+.sourceCount {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--text-link);
+}
+
+.sourceNames {
+  display: block;
+  color: var(--text-muted);
+}
+
+.use {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  width: 100%;
+  max-width: 46px;
+  cursor: help;
+}
+
+.use:empty {
+  cursor: default;
+}
+
+.count {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.bar {
+  height: calc(92px * var(--part));
+  min-height: 3px;
+  border-radius: 4px;
+  background: var(--tone-accent);
 }
 
 .name {
@@ -26,55 +117,145 @@
   cursor: help;
 }
 
-.value {
-  display: inline-flex;
+/* Plus on top, minus below. */
+.stepper {
+  display: flex;
+  flex-direction: column-reverse;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
-  flex-shrink: 0;
-  min-width: 76px;
-  min-height: 44px;
-  padding-inline: 8px 14px;
+  gap: 6px;
+  width: 100%;
+}
+
+.step {
+  border-radius: 50%;
+}
+
+/* A token to pick up. */
+.value {
+  width: min(68px, 100%);
+  min-height: 58px;
   border: 1px solid var(--border-strong);
   border-radius: var(--r-md);
   background: var(--bg-solid);
   color: var(--text);
-  box-shadow: var(--shadow-sm);
-  font-size: var(--fs-xl);
+  font-family: var(--font-display);
+  font-size: 2.2rem;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
   cursor: grab;
   user-select: none;
   -webkit-touch-callout: none;
   /* A finger on the value drags it; the rest of the tile still scrolls the page. */
   touch-action: none;
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
 }
 
-.value:hover,
-.value[aria-pressed="true"] {
+.value:hover {
   border-color: var(--tone-accent);
+  box-shadow: var(--shadow-card);
 }
 
 .value[aria-pressed="true"] {
-  box-shadow: 0 0 0 2px var(--tone-accent);
+  box-shadow: 0 0 0 3px var(--tone-accent);
 }
 
 .value[data-dragging] {
   position: relative;
   z-index: var(--z-float);
   border-color: var(--tone-accent);
-  box-shadow: var(--shadow-float);
+  box-shadow: 0 0 0 2px var(--tone-accent), var(--shadow-float);
   cursor: grabbing;
+  transition: none;
 }
 
-.grip {
-  color: var(--text-faint);
+.total {
+  font-size: var(--fs-sm);
+  white-space: nowrap;
 }
 
-@media (max-width: 640px) {
+.sum {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  cursor: help;
+}
+
+.sum strong {
+  color: var(--text);
+}
+
+/* Tablets and phones: one characteristic a line, the bar lies under its name. */
+@media (max-width: 992px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .tile {
-    flex-direction: column;
-    padding: var(--sp-sm) 4px;
-    text-align: center;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: none;
+    justify-items: start;
+    align-items: center;
+    gap: 2px 8px;
+    padding: 9px 12px;
+    text-align: left;
+  }
+
+  .tile + .tile {
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+
+  .name {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .use {
+    grid-row: 2;
+    flex-flow: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    max-width: none;
+  }
+
+  .use:empty {
+    display: none;
+  }
+
+  .count {
+    padding-left: 5px;
+    line-height: 1.2;
+  }
+
+  .bar {
+    width: calc(70% * var(--part));
+    min-width: 3px;
+    height: 8px;
+    min-height: 0;
+  }
+
+  .name {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .stepper {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    flex-direction: row;
+    width: auto;
+  }
+
+  .value {
+    width: 60px;
+    min-height: 48px;
+    font-size: 1.9rem;
+  }
+
+  .total:empty {
+    display: none;
   }
 }

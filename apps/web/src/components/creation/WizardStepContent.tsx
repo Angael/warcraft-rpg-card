@@ -1,72 +1,63 @@
 /**
- * Why: the creation wizard's steps (race, origin, class, path, characteristics, summary), all read
- * from the handbook: lists from the identity index, effects and picks from HANDBOOK_GRANTS, prose and
- * fields from the lazily loaded entry data.
- * Use in: CharacterCreationWizard (which owns the state).
+ * Why: the content of each creation wizard step (race, origin, class, path, characteristics, summary),
+ * all read from the handbook: lists from the identity index, effects and picks from HANDBOOK_GRANTS,
+ * prose and fields from the entry data.
+ * Use in: CharacterCreationWizard, which owns the state, the step rail and the bottom bar.
  */
+import { RACE_IDS } from "@/components/shared/handbookArt";
 import type { ClassStarterKit, StarterKitSelections } from "@/data/starterKits";
-import { handbookAbility } from "@/domain/abilities/handbookAbilities";
+import type { SupportedId } from "@/data/support/types";
+import { classSchoolIds } from "@/domain/abilities/handbookAbilities";
+import { characteristicUse } from "@/domain/character/characteristicUse";
 import {
   type BaseCharacteristics,
   recommendedCharacteristics,
 } from "@/domain/character/creation";
 import {
+  type IdentityOption,
   classOptions,
+  identityName,
   originOptionsOf,
   pathOptionsOf,
-  raceOptions,
 } from "@/domain/character/creationOptions";
-import { pathLevelsOf } from "@/domain/engine/progression";
+import { formulaValuesOf } from "@/domain/character/formulaValues";
+import { startingNumbers } from "@/domain/character/startingNumbers";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
 import type { Character } from "@/types/character";
-import { Button, Card, Group, Select, Stack, Text } from "@/ui";
-import { memo } from "react";
+import { Card, EmptyState, MarkerList, ScrollShade, Title } from "@/ui";
+import { handbook } from "@/wiki/lib/handbookIndex";
+import { memo, useMemo } from "react";
 import { CharacteristicAssigner } from "./CharacteristicAssigner";
-import { IdentityCardPicker } from "./IdentityCardPicker";
-import { IdentityDetails, type IdentityProse } from "./IdentityDetails";
+import {
+  DetailSection,
+  IdentityDetails,
+  type IdentityProse,
+} from "./IdentityDetails";
+import { OptionStep } from "./OptionStep";
+import { PathLevels } from "./PathLevels";
 import { StarterKitChoice } from "./StarterKitChoice";
-import { WizardStepHeader } from "./WizardStepHeader";
+import { StartingNumbers } from "./StartingNumbers";
+import s from "./WizardStepContent.module.css";
 import { WizardSummaryStep } from "./WizardSummaryStep";
 
-const RACES = raceOptions();
+const RACES = RACE_IDS.map((id) => ({ id, name: identityName(id) }));
 const CLASSES = classOptions();
-export const LAST_STEP = 5;
 
-const Placeholder = ({ children }: { children: React.ReactNode }) => (
-  <Text color="muted" align="center" style={{ paddingBlock: "var(--sp-xl)" }}>
-    {children}
-  </Text>
-);
+export const identityProse = (entryId: string) =>
+  handbook.byId.get(entryId) as IdentityProse | undefined;
 
-/** Level 1 of the path: what it gives at once, or the pick made later on the class tab. */
-const PathLevelOne = ({ pathId }: { pathId: string }) => {
-  const level = pathLevelsOf(pathId).find((entry) => entry.level === 1);
-  if (!level)
-    return (
-      <Text size="sm" color="muted">
-        Ta ścieżka nie ma osobnych bonusów ani wyborów na poziomie 1.
-      </Text>
-    );
-  return (
-    <Stack gap="xs">
-      <Text size="sm" weight="semibold">
-        {level.choose
-          ? `Poziom 1: wybierzesz ${level.choose} z ${level.options.length} (na karcie Klasa po utworzeniu postaci)`
-          : "Poziom 1: ścieżka przyznaje automatycznie"}
-      </Text>
-      {level.options.map((optionId) => (
-        <Text key={optionId} size="sm" color="muted">
-          • {handbookAbility(optionId)?.name ?? optionId}
-        </Text>
-      ))}
-    </Stack>
-  );
-};
+/** "taur" finds "Taureni", "krolestwo" finds "Królestwo". */
+const searchable = (text: string) =>
+  text
+    .toLowerCase()
+    .replaceAll("ł", "l")
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "");
 
 export interface WizardStepContentProps {
   active: number;
-  setActive: (index: number) => void;
-  /** Handbook entry prose by id; undefined for ids without an entry. */
-  prose: (entryId: string) => IdentityProse | undefined;
+  /** Narrows the races by name. */
+  search: string;
   raceId: string;
   onRaceChange: (raceId: string) => void;
   originId: string;
@@ -87,97 +78,116 @@ export interface WizardStepContentProps {
   setBaseCharacteristics: (values: BaseCharacteristics) => void;
   characterName: string;
   setCharacterName: (value: string) => void;
-  /** The character "Utwórz" would create; null until the handbook has loaded. */
-  preview: Character | null;
-  canGoNext: (step: number) => boolean;
-  prevStep: () => void;
+  /** The character "Utwórz" would create with the current picks. */
+  preview: Character;
+  /** The same character with the class's recommended characteristics. */
+  recommendedPreview: Character;
+  /** What this step still needs before the next one. */
+  missing: string | null;
   nextStep: () => void;
-  handleCreate: () => void;
 }
 
 export const WizardStepContent = memo(function WizardStepContent(
   props: WizardStepContentProps,
 ) {
-  const { active, prose, picks, onPick } = props;
-  const identityIds = [props.raceId, props.originId, props.classId];
-  const origins = originOptionsOf(props.raceId);
-  const paths = pathOptionsOf(props.classId);
+  const {
+    active,
+    picks,
+    onPick,
+    missing,
+    nextStep,
+    preview,
+    recommendedPreview,
+    classId,
+  } = props;
+  const values = useMemo(
+    () => (classId ? formulaValuesOf(preview) : null),
+    [classId, preview],
+  );
+  // Which abilities there are does not depend on the split.
+  const use = useMemo(
+    () => (active === 4 ? characteristicUse(recommendedPreview) : null),
+    [active, recommendedPreview],
+  );
+  const step = { missing, onNext: nextStep };
+  const details = <Id extends SupportedId>(
+    options: readonly IdentityOption<Id>[],
+    id: string,
+    children?: React.ReactNode,
+  ) => {
+    const option = options.find((it) => it.id === id);
+    return option ? (
+      <IdentityDetails
+        key={option.id}
+        entryId={option.id}
+        name={option.name}
+        prose={identityProse(option.id)}
+        picks={picks}
+        identityIds={[props.raceId, props.originId, classId]}
+        onPick={onPick}
+        values={values}
+      >
+        {children}
+      </IdentityDetails>
+    ) : null;
+  };
 
-  return (
-    <Stack gap="lg">
-      <WizardStepHeader active={active} setActive={props.setActive} />
-
-      {active === 0 ? (
-        <Stack gap="md">
-          <Select
-            label="Rasa"
-            options={[
-              { value: "", label: "Wybierz rasę…", disabled: true },
-              ...RACES.map((race) => ({ value: race.id, label: race.name })),
-            ]}
-            value={props.raceId}
-            onChange={props.onRaceChange}
-          />
-          {props.raceId ? (
-            <IdentityDetails
-              entryId={props.raceId}
-              prose={prose(props.raceId)}
-              picks={picks}
-              identityIds={identityIds}
-              onPick={onPick}
-            />
-          ) : null}
-        </Stack>
-      ) : null}
-
-      {active === 1 ? (
-        <Stack gap="md">
-          {origins.length > 0 ? (
+  switch (active) {
+    case 0: {
+      const query = searchable(props.search.trim());
+      const found = RACES.filter(({ name }) =>
+        searchable(name).includes(query),
+      );
+      return found.length ? (
+        <OptionStep
+          label="Rasa"
+          shape="small"
+          options={found}
+          value={props.raceId}
+          onChange={props.onRaceChange}
+          details={details(RACES, props.raceId)}
+          invitation="Wskaż portret, by poznać rasę"
+          {...step}
+        />
+      ) : (
+        <EmptyState>Żadna rasa nie pasuje do „{props.search}”.</EmptyState>
+      );
+    }
+    case 1: {
+      const origins = originOptionsOf(props.raceId);
+      return (
+        <OptionStep
+          label="Pochodzenie"
+          options={origins}
+          value={props.originId}
+          onChange={props.setOriginId}
+          details={details(origins, props.originId)}
+          invitation="Wskaż pochodzenie, by je poznać"
+          {...step}
+        />
+      );
+    }
+    case 2:
+      return (
+        <OptionStep
+          label="Klasa"
+          shape="wide"
+          options={CLASSES}
+          value={classId}
+          onChange={props.onClassChange}
+          details={details(
+            CLASSES,
+            classId,
             <>
-              <IdentityCardPicker
-                label="Pochodzenie"
-                options={origins}
-                value={props.originId}
-                onChange={props.setOriginId}
-              />
-              {props.originId ? (
-                <IdentityDetails
-                  entryId={props.originId}
-                  prose={prose(props.originId)}
-                  picks={picks}
-                  identityIds={identityIds}
-                  onPick={onPick}
-                />
-              ) : (
-                <Text size="sm" color="muted">
-                  Pochodzenie jest opcjonalne: możesz przejść dalej bez wyboru.
-                </Text>
-              )}
-            </>
-          ) : (
-            <Placeholder>
-              Wybrana rasa nie ma wariantów pochodzenia. Przejdź dalej.
-            </Placeholder>
-          )}
-        </Stack>
-      ) : null}
-
-      {active === 2 ? (
-        <Stack gap="md">
-          <IdentityCardPicker
-            label="Klasa"
-            options={CLASSES}
-            value={props.classId}
-            onChange={props.onClassChange}
-          />
-          {props.classId ? (
-            <IdentityDetails
-              entryId={props.classId}
-              prose={prose(props.classId)}
-              picks={picks}
-              identityIds={identityIds}
-              onPick={onPick}
-            >
+              <DetailSection title="Księgi zdolności">
+                <MarkerList>
+                  {classSchoolIds(classId).map((id) => (
+                    <span key={id}>
+                      {(handbook.byId.get(id) as { name?: string })?.name ?? id}
+                    </span>
+                  ))}
+                </MarkerList>
+              </DetailSection>
               {props.starterKit ? (
                 <StarterKitChoice
                   kit={props.starterKit}
@@ -187,84 +197,74 @@ export const WizardStepContent = memo(function WizardStepContent(
                   setSelection={props.setStarterKitSelection}
                 />
               ) : null}
-            </IdentityDetails>
-          ) : null}
-        </Stack>
-      ) : null}
-
-      {active === 3 ? (
-        <Stack gap="md">
-          {paths.length > 0 ? (
-            <>
-              <IdentityCardPicker
-                label="Ścieżka klasy"
-                options={paths}
-                value={props.pathId}
-                onChange={props.setPathId}
-              />
-              {props.pathId ? (
-                <Card surface="inset" padding="md">
-                  <PathLevelOne pathId={props.pathId} />
-                </Card>
-              ) : (
-                <Text size="sm" color="muted">
-                  Wybór ścieżki jest wymagany. Wybierz ją, aby zobaczyć, co daje
-                  na poziomie 1.
-                </Text>
-              )}
-            </>
-          ) : (
-            <Placeholder>
-              {props.classId
-                ? "Brak ścieżek dla wybranej klasy."
-                : "Najpierw wybierz klasę."}
-            </Placeholder>
+            </>,
           )}
-        </Stack>
-      ) : null}
-
-      {active === 4 ? (
-        <CharacteristicAssigner
-          values={props.baseCharacteristics}
-          recommended={recommendedCharacteristics(props.classId)}
-          className={
-            CLASSES.find((option) => option.id === props.classId)?.name ?? ""
-          }
-          onChange={props.setBaseCharacteristics}
+          invitation="Wskaż klasę, by zobaczyć, z czym zaczyna"
+          {...step}
         />
-      ) : null}
-
-      {active === LAST_STEP ? (
-        <WizardSummaryStep
-          characterName={props.characterName}
-          setCharacterName={props.setCharacterName}
-          preview={props.preview}
+      );
+    case 3: {
+      const paths = pathOptionsOf(classId);
+      return (
+        <OptionStep
+          label="Ścieżka klasy"
+          options={paths}
+          value={props.pathId}
+          onChange={props.setPathId}
+          details={details(
+            paths,
+            props.pathId,
+            <PathLevels pathId={props.pathId} values={values} />,
+          )}
+          invitation="Wskaż ścieżkę, by zobaczyć, dokąd prowadzi"
+          {...step}
         />
-      ) : null}
-
-      <Group style={{ marginTop: "var(--sp-sm)" }} justify="space-between">
-        <Button
-          variant="default"
-          onClick={props.prevStep}
-          disabled={active === 0}
+      );
+    }
+    case 4: {
+      const derived = deriveCharacter(preview);
+      return (
+        <ScrollShade
+          onPage
+          className={s.column}
+          scrollerClassName={s.columnScroller}
         >
-          Wstecz
-        </Button>
-        {active < LAST_STEP ? (
-          <Button onClick={props.nextStep} disabled={!props.canGoNext(active)}>
-            Dalej
-          </Button>
-        ) : (
-          <Button
-            onClick={props.handleCreate}
-            tone="success"
-            size="md"
-            disabled={!props.preview}
-          >
-            Utwórz postać
-          </Button>
-        )}
-      </Group>
-    </Stack>
-  );
+          <div className={s.split}>
+            <CharacteristicAssigner
+              use={use}
+              values={props.baseCharacteristics}
+              recommended={recommendedCharacteristics(classId)}
+              className={identityName(classId)}
+              derived={derived}
+              um={formulaValuesOf(preview)?.UM}
+              onChange={props.setBaseCharacteristics}
+            />
+            <Card padding="lg" className={s.numbers}>
+              <Title order={3} className={s.heading}>
+                Co z tego wychodzi
+              </Title>
+              <StartingNumbers
+                numbers={startingNumbers(preview)}
+                compared={startingNumbers(props.recommendedPreview)}
+              />
+            </Card>
+          </div>
+        </ScrollShade>
+      );
+    }
+    default:
+      return (
+        <ScrollShade
+          onPage
+          className={s.column}
+          scrollerClassName={s.columnScroller}
+        >
+          <WizardSummaryStep
+            characterName={props.characterName}
+            setCharacterName={props.setCharacterName}
+            preview={preview}
+          />
+        </ScrollShade>
+      );
+  }
 });

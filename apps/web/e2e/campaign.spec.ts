@@ -805,8 +805,9 @@ test("a player without a character creates one and comes back to the invitation"
 
   const next = button(page, "Dalej");
   await page
-    .getByRole("combobox", { name: "Rasa", exact: true })
-    .selectOption({ label: "Ludzie" });
+    .getByRole("radiogroup", { name: "Rasa", exact: true })
+    .getByRole("radio", { name: "Ludzie", exact: true })
+    .click();
   await next.click();
   await next.click();
   await page

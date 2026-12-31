@@ -14,6 +14,8 @@
 
 .srOnly {
   position: absolute;
+  /* Below a page as tall as the window it would add a pixel to scroll. */
+  top: 0;
   width: 1px;
   height: 1px;
   overflow: hidden;

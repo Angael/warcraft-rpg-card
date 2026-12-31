@@ -135,6 +135,7 @@
   --bg-field: #fffdf8;
   --bg-hover: rgba(111, 79, 52, 0.06);
   --bg-solid: #fffaf0; /* flat fallback of the float/panel gradients (arrows, sticky headers) */
+  --scroll-shade: rgba(74, 52, 24, 0.3); /* edge of a scrolling part with more behind it (ScrollShade) */
   --bg-backdrop: rgba(45, 36, 24, 0.38); /* dim behind sheets/modals */
   --bg-lightbox: rgba(20, 14, 8, 0.9); /* near-black behind enlarged pictures */
 
@@ -243,6 +244,7 @@
  * back exactly what the night surface below re-points: keep the two lists the same. */
 [data-surface="day"] {
   color-scheme: light;
+  --scroll-shade: rgba(74, 52, 24, 0.3);
   --text: #2d2418;
   --text-secondary: #3f3426;
   --text-muted: #6f6656;
@@ -281,6 +283,7 @@
  * so components need no dark variant of their own. The element sets its own background. */
 [data-surface="night"] {
   color-scheme: dark;
+  --scroll-shade: rgba(0, 0, 0, 0.72);
   --text: #f7ecd9;
   --text-secondary: #e2d3ba;
   --text-muted: #b9a98f;

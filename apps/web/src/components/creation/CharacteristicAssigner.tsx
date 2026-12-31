@@ -1,22 +1,39 @@
+import type { CharacteristicUse } from "@/domain/character/characteristicUse";
 /**
  * Why: splits the starting characteristic pool without inputs. Every characteristic always holds one
- * value; dragging a value onto another characteristic swaps the two, so the pool can't be broken.
- * Pointer events cover mouse and touch; clicking (or Enter on) two values in turn swaps them too.
+ * value and only trades it with another, so the pool can't be broken: + and − trade with the nearest
+ * value, dragging a value onto another tile (or clicking two in turn) swaps those two.
+ * Pointer events cover mouse and touch. Above each characteristic a bar shows how many of the character's
+ * abilities count from it.
  * Use in: the characteristics step of the creation wizard.
  */
 import {
   type BaseCharacteristics,
+  stepCharacteristic,
   swapCharacteristics,
 } from "@/domain/character/creation";
+import {
+  type CharacterDerived,
+  sourceLabel,
+} from "@/domain/engine/characterDerived";
 import { CHARACTERISTIC_TOOLTIPS } from "@/lib/gameTooltips";
+import { signed } from "@/lib/signed";
 import {
   CHARACTERISTICS,
   CHARACTERISTIC_NAMES,
   type Characteristic,
 } from "@/types/enums";
-import { Button, Group, PlainButton, Stack, Text, Tooltip } from "@/ui";
-import { GripVertical, RotateCcw } from "lucide-react";
-import { type PointerEvent, useRef, useState } from "react";
+import {
+  Button,
+  Group,
+  IconButton,
+  PlainButton,
+  Stack,
+  Text,
+  Tooltip,
+} from "@/ui";
+import { Minus, Plus, RotateCcw } from "lucide-react";
+import { type CSSProperties, type PointerEvent, useRef, useState } from "react";
 import s from "./CharacteristicAssigner.module.css";
 
 /** Pointer travel (px) that turns a press into a drag. */
@@ -33,6 +50,12 @@ interface CharacteristicAssignerProps {
   values: BaseCharacteristics;
   recommended: BaseCharacteristics;
   className: string;
+  /** The character with these values: totals and where the bonuses come from. */
+  derived?: CharacterDerived;
+  /** Its chance for Umiejętności Magiczne. */
+  um?: number;
+  /** Which abilities count from which characteristic. */
+  use?: CharacteristicUse | null;
   onChange: (values: BaseCharacteristics) => void;
 }
 
@@ -40,6 +63,9 @@ export function CharacteristicAssigner({
   values,
   recommended,
   className,
+  derived,
+  um,
+  use,
   onChange,
 }: CharacteristicAssignerProps) {
   const tiles = useRef(new Map<Characteristic, HTMLElement>());
@@ -52,6 +78,10 @@ export function CharacteristicAssigner({
   const isRecommended = CHARACTERISTICS.every(
     (c) => values[c] === recommended[c],
   );
+  const change = (next: BaseCharacteristics) => {
+    setSelected(null);
+    onChange(next);
+  };
 
   const tileAt = (x: number, y: number) =>
     CHARACTERISTICS.find((c) => {
@@ -105,31 +135,32 @@ export function CharacteristicAssigner({
     setSelected(selected ? null : characteristic);
   };
 
+  const highest = Math.max(1, ...CHARACTERISTICS.map((c) => countOf(use, c)));
+
   return (
     <Stack gap="md">
-      <Group justify="space-between" gap="sm">
-        <Text size="sm" color="muted" style={{ flex: "1 1 260px" }}>
-          Przeciągnij wartość na inną cechę, aby zamienić je miejscami. Możesz
-          też kliknąć kolejno dwie wartości.
-        </Text>
-        <Button
-          variant="default"
-          size="xs"
-          leftSection={<RotateCcw size={14} />}
-          disabled={isRecommended}
-          onClick={() => {
-            setSelected(null);
-            onChange(recommended);
-          }}
-        >
-          {isRecommended
-            ? `Zalecane: ${className}`
-            : `Przywróć zalecane: ${className}`}
-        </Button>
-      </Group>
-      <div className={s.grid}>
+      {use ? <UseSummary use={use} um={um} /> : null}
+      <div className={s.row}>
         {CHARACTERISTICS.map((c) => {
           const dragging = drag?.from === c;
+          const step = (direction: 1 | -1) => {
+            const next = stepCharacteristic(values, c, direction, recommended);
+            return (
+              <IconButton
+                variant="light"
+                size={40}
+                className={s.step}
+                tooltip={null}
+                aria-label={`${c}: ${direction > 0 ? "zwiększ" : "zmniejsz"}`}
+                disabled={!next}
+                onClick={() => next && change(next)}
+              >
+                {direction > 0 ? <Plus size={18} /> : <Minus size={18} />}
+              </IconButton>
+            );
+          };
+          const own = derived?.characteristics[c];
+          const total = own?.total ?? values[c];
           return (
             <div
               key={c}
@@ -140,6 +171,7 @@ export function CharacteristicAssigner({
               className={s.tile}
               data-over={(drag?.over === c && !dragging) || undefined}
             >
+              {use ? <UseBar c={c} use={use} highest={highest} /> : null}
               <Tooltip label={CHARACTERISTIC_TOOLTIPS[c]} width={460}>
                 <div className={s.name}>
                   <Text weight="bold">{c}</Text>
@@ -148,33 +180,148 @@ export function CharacteristicAssigner({
                   </Text>
                 </div>
               </Tooltip>
-              <PlainButton
-                className={s.value}
-                aria-label={`${c} (${CHARACTERISTIC_NAMES[c]}): ${values[c]}`}
-                aria-pressed={selected === c}
-                data-dragging={dragging || undefined}
-                style={
-                  dragging
-                    ? { transform: `translate(${drag.dx}px, ${drag.dy}px)` }
-                    : undefined
-                }
-                onPointerDown={onPointerDown}
-                onPointerMove={(event) => onPointerMove(event, c)}
-                onPointerUp={onPointerUp}
-                onPointerCancel={cancelDrag}
-                onClick={() => onValueClick(c)}
-                onKeyDown={(event) => {
-                  skipClick.current = false;
-                  if (event.key === "Escape") setSelected(null);
-                }}
-              >
-                <GripVertical size={14} className={s.grip} aria-hidden />
-                {values[c]}
-              </PlainButton>
+              <div className={s.stepper}>
+                {step(-1)}
+                <PlainButton
+                  className={s.value}
+                  aria-label={`${c} (${CHARACTERISTIC_NAMES[c]}): ${values[c]}`}
+                  aria-pressed={selected === c}
+                  data-dragging={dragging || undefined}
+                  style={
+                    dragging
+                      ? { transform: `translate(${drag.dx}px, ${drag.dy}px)` }
+                      : undefined
+                  }
+                  onPointerDown={onPointerDown}
+                  onPointerMove={(event) => onPointerMove(event, c)}
+                  onPointerUp={onPointerUp}
+                  onPointerCancel={cancelDrag}
+                  onClick={() => onValueClick(c)}
+                  onKeyDown={(event) => {
+                    skipClick.current = false;
+                    if (event.key === "Escape") setSelected(null);
+                  }}
+                >
+                  {values[c]}
+                </PlainButton>
+                {step(1)}
+              </div>
+              <div className={s.total}>
+                {own && total !== values[c] ? (
+                  <Tooltip
+                    title={`${CHARACTERISTIC_NAMES[c]}: ${total}`}
+                    label={[
+                      `${values[c]} z Twojego podziału`,
+                      ...own.grants.parts.map(
+                        ({ sourceId, amount }) =>
+                          `${signed(amount)} ${sourceLabel(sourceId, derived.modifierLabels)}`,
+                      ),
+                    ].join("\n")}
+                  >
+                    <span className={s.sum}>
+                      {signed(total - values[c])} = <strong>{total}</strong>
+                    </span>
+                  </Tooltip>
+                ) : null}
+              </div>
             </div>
           );
         })}
       </div>
+      <Group justify="space-between" gap="sm">
+        <Text size="sm" color="muted">
+          Przeciągnij liczbę na inną, żeby zamienić je miejscami.
+        </Text>
+        <Button
+          variant="default"
+          size="sm"
+          leftSection={<RotateCcw size={14} />}
+          disabled={isRecommended}
+          onClick={() => change(recommended)}
+        >
+          {isRecommended
+            ? `Zalecane: ${className}`
+            : `Przywróć zalecane: ${className}`}
+        </Button>
+      </Group>
     </Stack>
+  );
+}
+
+const list = (names: readonly string[], shown = 14) =>
+  names.length > shown + 1
+    ? `${names.slice(0, shown).join(", ")} i ${names.length - shown} innych`
+    : names.join(", ");
+
+/** How many abilities scale with the characteristic. */
+const countOf = (
+  use: CharacteristicUse | null | undefined,
+  c: Characteristic,
+) => use?.uses[c].reduce((sum, { names }) => sum + names.length, 0) ?? 0;
+
+/** What UM is made of and whether this character needs it; then what the bars count. */
+function UseSummary({ use, um }: { use: CharacteristicUse; um?: number }) {
+  const { from, names } = use.um;
+  return (
+    <div className={s.summary}>
+      <p>
+        {names.length ? (
+          <>
+            <Tooltip title="Zdolności z UM" label={list(names)}>
+              <span className={s.um}>
+                UM{um === undefined ? null : ` ${um}%`}
+              </span>
+            </Tooltip>{" "}
+            (Umiejętności Magiczne) rośnie z <strong>{from.join(" i ")}</strong>
+            . Używa ich {names.length} z {use.abilities} zdolności, które masz
+            lub możesz kupić.
+          </>
+        ) : (
+          <>
+            Ta postać <strong>nie używa UM</strong> (Umiejętności Magicznych) w
+            żadnej z {use.abilities} zdolności, które ma lub może kupić.
+          </>
+        )}
+      </p>
+      <p className={s.legend}>
+        Słupek pokazuje, ile z tych zdolności skaluje się z cechą.
+      </p>
+    </div>
+  );
+}
+
+function UseBar({
+  c,
+  use,
+  highest,
+}: { c: Characteristic; use: CharacteristicUse; highest: number }) {
+  const count = countOf(use, c);
+  if (!count) return <div className={s.use} />;
+  return (
+    <Tooltip
+      width={360}
+      title={`Skaluje się z ${c}: ${count}`}
+      label={
+        <ul className={s.sources}>
+          {use.uses[c].map(({ source, names }) => (
+            <li key={source}>
+              <span className={s.sourceCount}>{names.length}</span>
+              <span>
+                <strong>{source}</strong>
+                <span className={s.sourceNames}>{list(names, 5)}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      }
+    >
+      <div className={s.use}>
+        <span className={s.count}>{count}</span>
+        <span
+          className={s.bar}
+          style={{ "--part": count / highest } as CSSProperties}
+        />
+      </div>
+    </Tooltip>
   );
 }

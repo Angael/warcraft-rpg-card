@@ -1,32 +1,32 @@
 /**
- * Why: what the wizard shows for a race, origin, class or path: its handbook name, picture,
- * description and fields ("Rozmiar", "Języki"…), what it gives (HANDBOOK_GRANTS, the class tab's effect
- * chips) and the picks its grants ask for.
+ * Why: what the wizard shows for a race, origin, class or path: its picture and name, how well the app
+ * supports it, its fields ("Rozmiar", "Języki"…), what it gives (HANDBOOK_GRANTS, the class tab's
+ * effect list), the picks its grants ask for and its story.
  * Use in: the creation wizard steps.
  * Keep out: wizard state (the parent owns the picks).
  */
+import { SupportMark } from "@/components/support/SupportMark";
 import { OptionEffects } from "@/components/tabs/classTab/OptionEffects";
-import {
-  creationChoicesOf,
-  identityName,
-} from "@/domain/character/creationOptions";
-import { Button, Card, Stack, Text, cx } from "@/ui";
+import type { SupportedId } from "@/data/support/types";
+import { creationChoicesOf } from "@/domain/character/creationOptions";
+import type { FormulaValues } from "@/lib/formula";
+import { Button, Stack, Text, Title } from "@/ui";
 import { stripLinks } from "@wrpg/handbook";
 import { useState } from "react";
 import { GrantChoicePicker } from "./GrantChoicePicker";
 import s from "./IdentityDetails.module.css";
+import { OptionPicture } from "./OptionPicture";
 
-/** The lazily loaded handbook entry: only what this view reads. */
+/** The handbook entry: only what this view reads. */
 export interface IdentityProse {
   text?: string;
   fields?: Readonly<Record<string, string>>;
-  images?: ReadonlyArray<{ src: string }>;
 }
 
-// Shown as effect chips from HANDBOOK_GRANTS instead.
+// Shown as effects from HANDBOOK_GRANTS instead.
 const HIDDEN_FIELDS = new Set(["Cechy rasowe", "Cechy", "Otrzymuje"]);
 
-const Description = ({ text }: { text: string }) => {
+const Story = ({ text }: { text: string }) => {
   const [open, setOpen] = useState(false);
   // "### Heading" lines become their own block, even when the paragraph follows on the next line.
   const blocks = stripLinks(text)
@@ -34,7 +34,8 @@ const Description = ({ text }: { text: string }) => {
     .map((block) => block.trim())
     .filter(Boolean);
   if (blocks.length === 0) return null;
-  const shown = open ? blocks : blocks.slice(0, 2);
+  const first = blocks.findIndex((block) => !block.startsWith("#")) + 1;
+  const shown = open ? blocks : blocks.slice(0, first || 1);
   return (
     <Stack gap="xs">
       {shown.map((block, index) =>
@@ -46,7 +47,7 @@ const Description = ({ text }: { text: string }) => {
           <Text
             key={index}
             size="sm"
-            color="muted"
+            color="secondary"
             style={{ whiteSpace: "pre-line" }}
           >
             {block}
@@ -56,84 +57,108 @@ const Description = ({ text }: { text: string }) => {
       {blocks.length > shown.length || open ? (
         <Button
           variant="subtle"
-          size="xs"
+          size="compact-sm"
           onClick={() => setOpen(!open)}
-          style={{ alignSelf: "flex-start" }}
+          style={{ alignSelf: "flex-start", marginLeft: -8 }}
         >
-          {open ? "Zwiń opis" : "Pokaż cały opis"}
+          {open ? "Zwiń opis" : "Czytaj dalej"}
         </Button>
       ) : null}
     </Stack>
   );
 };
 
+export const DetailSection = ({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) => (
+  <section className={s.section}>
+    <Title order={3} className={s.heading}>
+      {title}
+    </Title>
+    {children}
+  </section>
+);
+
 interface IdentityDetailsProps {
-  entryId: string;
-  /** Undefined while the handbook loads. */
+  entryId: SupportedId;
+  name: string;
   prose: IdentityProse | undefined;
   picks: Readonly<Record<string, string>>;
   /** Race, origin and class picked so far (conditions on choices); default: this entry. */
   identityIds?: readonly string[];
   onPick: (key: string, optionId: string) => void;
-  /** Rendered after the picks (e.g. the class starter kit). */
+  /** The new character's numbers for ability cards; null shows the formulas. */
+  values?: FormulaValues | null;
+  /** Rendered after the picks (the starter kit, the path's levels). */
   children?: React.ReactNode;
 }
 
 export function IdentityDetails({
   entryId,
+  name,
   prose,
   picks,
   identityIds,
   onPick,
+  values = null,
   children,
 }: IdentityDetailsProps) {
-  const image = prose?.images?.[0]?.src;
   const fields = Object.entries(prose?.fields ?? {}).filter(
-    ([name]) => !HIDDEN_FIELDS.has(name),
+    ([field]) => !HIDDEN_FIELDS.has(field),
   );
   const choices = creationChoicesOf(entryId, picks, identityIds);
+  const effects = (
+    <OptionEffects entryId={entryId} picks={picks} values={values} />
+  );
   return (
-    <Card surface="inset" padding="md">
-      <Stack gap="md">
-        <div className={cx(s.layout, image && s.withImage)}>
-          {image ? (
-            <img className={s.image} src={image} alt="" loading="eager" />
-          ) : null}
-          <Stack gap="sm">
-            <Text size="lg" weight="bold">
-              {identityName(entryId)}
-            </Text>
-            {fields.length > 0 ? (
-              <Stack gap={2}>
-                {fields.map(([name, value]) => (
-                  <Text key={name} size="sm">
-                    <Text as="span" weight="semibold">
-                      {name}:
-                    </Text>{" "}
-                    {stripLinks(value)}
-                  </Text>
-                ))}
-              </Stack>
-            ) : null}
-            {prose?.text ? <Description text={prose.text} /> : null}
-          </Stack>
-        </div>
-        <Stack gap="xs">
-          <Text size="sm" weight="semibold">
-            Otrzymujesz
-          </Text>
-          <OptionEffects entryId={entryId} picks={picks} />
-        </Stack>
+    <article>
+      <header className={s.header}>
+        <OptionPicture id={entryId} name={name} className={s.picture} />
+        <SupportMark
+          key={entryId}
+          id={entryId}
+          look="art"
+          className={s.support}
+        />
+        <Title order={2} className={s.name}>
+          {name}
+        </Title>
+      </header>
+      <div className={s.body}>
+        {fields.length > 0 ? (
+          <dl className={s.fields}>
+            {fields.map(([field, value]) => (
+              <div key={field}>
+                <dt>{field}</dt>
+                <dd>{stripLinks(value)}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
         {choices.map((choice) => (
           <GrantChoicePicker
             key={choice.key}
             choice={choice}
             value={picks[choice.key]}
+            values={values}
             onChange={onPick}
           />
         ))}
+        {entryId.startsWith("classPath:") ? null : (
+          <DetailSection title="Otrzymujesz">{effects}</DetailSection>
+        )}
         {children}
-      </Stack>
-    </Card>
+        {/* A class entry's text only lists the kit and what it gives, shown above. */}
+        {prose?.text && !entryId.startsWith("class:") ? (
+          <DetailSection title="Opis">
+            <Story key={entryId} text={prose.text} />
+          </DetailSection>
+        ) : null}
+      </div>
+    </article>
   );
 }

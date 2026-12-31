@@ -1,45 +1,55 @@
-.stepLabel {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: rgba(124, 87, 38, 0.72);
-  margin-bottom: 4px;
+/* Wide windows: the wizard fills what App's `data-fill` leaves and its columns scroll, not the page. */
+.wizard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 1560px;
+  min-height: 0;
+  margin-inline: auto;
 }
 
-.stepDots {
-  align-self: center;
+@media (min-width: 993px) and (min-height: 620px) {
+  .wizard {
+    flex: 1;
+  }
 }
 
-.stepDot {
-  width: 11px;
-  height: 11px;
-  border-radius: 999px;
-  border: none;
-  background: rgba(130, 96, 50, 0.2);
-  cursor: pointer;
-  transition: transform 160ms ease, background-color 180ms ease, box-shadow
-    200ms ease;
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
 }
 
-.stepDot:hover {
-  transform: translateY(-1px);
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  outline: none;
 }
 
-.stepDotActive {
-  background: linear-gradient(135deg, #ff9b2f, #ff7d1f);
-  box-shadow: 0 0 0 4px rgba(255, 139, 32, 0.18);
+.search {
+  flex: 0 1 280px;
 }
 
-.stepDotComplete {
-  background: linear-gradient(135deg, #f7bf64, #f5953d);
+.import,
+.hint {
+  margin-left: auto;
+}
+
+.import + .hint {
+  margin-left: 0;
 }
 
 @media (max-width: 640px) {
-  .stepLabel {
-    font-size: 0.66rem;
+  .search {
+    order: 1;
+    flex: 1 1 100%;
   }
 
-  .stepDot {
-    width: 10px;
-    height: 10px;
+  .import {
+    margin-left: 0;
   }
 }
