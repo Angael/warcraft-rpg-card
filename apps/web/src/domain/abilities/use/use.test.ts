@@ -298,6 +298,29 @@ describe("what stays on", () => {
     expect(statusOf(use, character.uses?.[use.key], at(2)).kind).toBe("ready");
   });
 
+  it("Burza z piorunami is tested again every turn, in a natural storm too", () => {
+    const use = useOf("ability:powietrze:burza_z_piorunami");
+    for (const [option, half] of [
+      ["usual", 1],
+      ["storm", 0],
+    ] as const) {
+      const own = withOption(use, option);
+      expect(own.stays?.rolled).toBe(true);
+      const cast = applyUse(mage, own, "success", [], at(1)).character;
+      const { character } = applyUse(
+        cast,
+        own,
+        "dropped",
+        own.stays?.upkeep ?? [],
+        at(2),
+      );
+      expect(character.resources.energy?.current).toBe(10 - half);
+      expect(statusOf(use, character.uses?.[use.key], at(2)).kind).toBe(
+        "ready",
+      );
+    }
+  });
+
   it("the picked price decides how it is kept up, and the save remembers it", () => {
     const use = useOf("ability:powietrze:burza_z_piorunami");
     const inStorm = withOption(use, "storm");

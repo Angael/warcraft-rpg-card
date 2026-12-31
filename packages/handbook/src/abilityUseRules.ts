@@ -4234,7 +4234,14 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       },
     ],
   },
+  // The Mędrzec's "Burzowe Wichry" names a test of keeping the storm up; its own text gives one Szansa for both.
   "ability:powietrze:burza_z_piorunami": {
+    stays: {
+      single: true,
+      turns: 5,
+      upkeep: [{ resource: "energy", amount: 3 }],
+      rolled: true,
+    },
     options: [
       {
         id: "usual",
