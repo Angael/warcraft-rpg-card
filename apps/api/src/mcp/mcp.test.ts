@@ -551,12 +551,12 @@ test("manual edits round-trip player inputs, show diffs and debt, and can be und
         helperNote: "Reminder",
         favorite: true,
       },
-      { name: "Custom", description: "Gift", bought: true, puCost: 1000 },
       {
         abilityId: "ability:orez:heroiczny_cios",
         bought: true,
         takenAtLevel: 5,
       },
+      { name: "Custom", description: "Gift", bought: true, puCost: 1000 },
     ],
     permanentBonuses: [{ name: "Bonus", description: "Gift", effect: "Free" }],
     modifiers: [
