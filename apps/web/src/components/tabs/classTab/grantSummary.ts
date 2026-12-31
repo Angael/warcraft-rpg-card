@@ -146,6 +146,7 @@ const GEAR_LABEL: Partial<Record<NonNullable<GrantCondition["gear"]>, string>> =
   {
     twoShields: "z dwiema tarczami",
     shield: "z tarczą",
+    noShield: "bez tarczy",
     staff: "z kosturem",
     hammer: "z młotem",
     twoHandedMelee: "z bronią dwuręczną do walki wręcz",
@@ -156,6 +157,19 @@ const GEAR_LABEL: Partial<Record<NonNullable<GrantCondition["gear"]>, string>> =
     allCloth: "tylko tkanina",
     allLeather: "tylko skóra",
   };
+const shareLabel = ({
+  of,
+  below,
+  upTo,
+  from,
+}: NonNullable<GrantCondition["share"]>): string => {
+  const pool = of === "health" ? "Życia" : "Energii";
+  const part = ([a, b]: readonly [number, number]) =>
+    a === b ? "100%" : b === 100 ? `${a}%` : `${a}/${b}`;
+  if (below) return `poniżej ${part(below)} ${pool}`;
+  if (upTo) return `do ${part(upTo)} ${pool}`;
+  return from ? `od ${part(from)} ${pool}` : pool;
+};
 const conditionSuffix = (when: GrantCondition | undefined): string => {
   const level = when?.level === undefined ? "" : ` (od ${when.level} poz.)`;
   const has =
@@ -163,13 +177,16 @@ const conditionSuffix = (when: GrantCondition | undefined): string => {
       ? ""
       : ` (jeśli masz: ${handbookNameOf(when.has) ?? when.has})`;
   const gear = when?.gear;
-  const stance = when?.activeStance
-    ? ` (${abilityName(when.activeStance)})`
-    : "";
+  const on = when?.activeStance ?? when?.active;
+  const stance = on ? ` (${abilityName(on)})` : "";
+  const mount = when?.mounted ? " (na wierzchowcu)" : "";
+  const share = when?.share ? ` (${shareLabel(when.share)})` : "";
   return (
     level +
     has +
     stance +
+    mount +
+    share +
     (gear ? ` (${GEAR_LABEL[gear] ?? `w użyciu: ${abilityName(gear)}`})` : "")
   );
 };
@@ -241,6 +258,8 @@ const summarizeEffect = (
           abilityId: grant.abilityId,
         },
       ];
+    case "talentTree":
+      return [{ label: "Drugie drzewko talentów do wyboru" }];
     case "talentOption":
       return [
         {
@@ -311,7 +330,9 @@ const summarizeEffect = (
     case "movement":
       return [
         {
-          label: `Ruch ${signed(grant.movement)} / szarża ${signed(grant.charge)} / bieg ${signed(grant.run)}`,
+          label: grant.fixed
+            ? `Ruch ${grant.movement} / szarża ${grant.charge} / bieg ${grant.run}`
+            : `Ruch ${signed(grant.movement)} / szarża ${signed(grant.charge)} / bieg ${signed(grant.run)}`,
         },
       ];
     case "speed":

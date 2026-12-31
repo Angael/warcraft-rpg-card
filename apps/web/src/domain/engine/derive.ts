@@ -198,6 +198,8 @@ export interface DerivedPool extends Pick<PoolRule, "entryId" | "formula"> {
 /** The grants' part of a number with its own formula (lib/calculations has the formula). */
 export interface DerivedStatModifiers {
   averageShields?: true;
+  /** Chances to block that need no shield: `amount` alone, `more` beside another. */
+  own?: { sourceId: string; amount: number; more: number }[];
   /** Whole bonuses. */
   bonus: Breakdown;
   /** "1/20 STA": further terms of the formula; the sum is rounded down once. */
@@ -310,6 +312,7 @@ const grantedHandbookEntries = (
     level: inputs.level,
     pathOptionIds: inputs.pathOptionIds,
     talentIds: inputs.talentIds,
+    abilityIds: ownedHandbookIds,
   });
   for (const id of progression.unknownPicks) unresolved.push(id);
   const picked = progression.granted.filter(({ alternative }) => !alternative);
@@ -350,6 +353,9 @@ const addPart = (
   if (existing) existing.amount += amount;
   else target.parts.push({ sourceId, amount });
 };
+
+const sum = (parts: readonly { amount: number }[] | undefined) =>
+  (parts ?? []).reduce((total, { amount }) => total + amount, 0);
 
 const breakdownMap = <K extends string>(
   record: Partial<Record<K, Breakdown>>,
@@ -407,7 +413,10 @@ const walkWith = (inputs: EngineInputs, doneQuests: ReadonlySet<string>) => {
         inputs.activeStanceId && !inactive(inputs.activeStanceId)
           ? inputs.activeStanceId
           : undefined,
+      activeIds: new Set(inputs.activeIds?.filter((id) => !inactive(id))),
       rage: inputs.rage,
+      mounted: inputs.mounted,
+      pools: inputs.pools,
     });
   const pending = (id: string) => isQuest(id) && !doneQuests.has(id);
   let inactive = pending;
@@ -460,8 +469,6 @@ const withScales = (walked: WalkResult, inputs: EngineInputs): WalkResult => {
       resolveScales(walked, values),
       inputs.grantChoices,
     );
-  const sum = (parts: readonly { amount: number }[] | undefined) =>
-    (parts ?? []).reduce((total, { amount }) => total + amount, 0);
 
   const countAbilities = abilityCount(inputs.boughtAbilityIds, [
     ...walked.reachedIds,
@@ -858,6 +865,13 @@ const deriveWith = (
     )
       addPart(improvisedHit, sourceId, amount);
     const target = derivedStats[stat];
+    if (grant.stat === "blockChance" && grant.more !== undefined) {
+      target.own = [
+        ...(target.own ?? []),
+        { sourceId, amount, more: grant.more },
+      ];
+      continue;
+    }
     if (grant.stat === "blockChance" && grant.averageShields)
       target.averageShields = true;
     addPart(target.bonus, sourceId, amount);
@@ -957,6 +971,21 @@ const deriveWith = (
     if (pool) classResources[key] = pool;
   }
 
+  const ownMovement = {
+    movement: calculateMovement(total("AGY")),
+    charge: calculateCharge(total("AGY")),
+    run: calculateRun(total("AGY")),
+  };
+  const { fixedMovement } = stats;
+  // A form's own ranges stand for the character's and their bonuses; a status still slows it.
+  if (fixedMovement)
+    for (const key of ["movement", "charge", "run"] as const)
+      addPart(
+        movementBonus[key],
+        fixedMovement.sourceId,
+        fixedMovement[key] - ownMovement[key] - sum(stats.movement[key]),
+      );
+
   return {
     classId: inputs.classId,
     characteristics,
@@ -1024,9 +1053,9 @@ const deriveWith = (
     schoolChance,
     alchemyFreeRecipeSlots,
     movement: {
-      movement: calculateMovement(total("AGY")) + movementBonus.movement.total,
-      charge: calculateCharge(total("AGY")) + movementBonus.charge.total,
-      run: calculateRun(total("AGY")) + movementBonus.run.total,
+      movement: ownMovement.movement + movementBonus.movement.total,
+      charge: ownMovement.charge + movementBonus.charge.total,
+      run: ownMovement.run + movementBonus.run.total,
       bonus: movementBonus,
     },
     speed,

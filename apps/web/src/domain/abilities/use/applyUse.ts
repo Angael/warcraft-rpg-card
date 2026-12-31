@@ -224,6 +224,12 @@ export const applyUse = (
     (result === "success" || (result === "failure" && use.attack === "shot"));
   if (isWorn) undo.uses = character.uses;
   const spent = withPoints(pack?.character ?? store.character, paid, -1);
+  // A form turned on or off may lower a maximum, and what no longer fits is lost.
+  if (use.stays || use.isStance)
+    undo.paid = [
+      ...paid,
+      ...cutFrom(character, withResourceValues(spent, {}), paid),
+    ];
   const done = isWorn ? { ...spent, uses: usesAfterHit(spent.uses) } : spent;
   const isUse = result === "success" || result === "failure";
   if (!isUse && result !== "upkeep" && result !== "dropped")
@@ -254,7 +260,7 @@ export const applyUse = (
   );
   return {
     character: counted,
-    undo: { ...undo, paid: [...paid, ...chargesPaid(done, counted)] },
+    undo: { ...undo, paid: [...undo.paid, ...chargesPaid(done, counted)] },
   };
 };
 
@@ -269,6 +275,26 @@ const seenAt = (character: Character, { fight, clock, day }: Moment) =>
         },
       }
     : character;
+
+const POOLS = [
+  "health",
+  "energy",
+  "rage",
+  "stamina",
+  "preparationPoints",
+] as const;
+
+/** What the pools lost over the price. */
+const cutFrom = (
+  before: Character,
+  after: Character,
+  paid: readonly Paid[],
+): Paid[] =>
+  POOLS.flatMap((pool) => {
+    const price = paid.find((it) => it.pool === pool)?.amount ?? 0;
+    const amount = inPool(before, pool) - inPool(after, pool) - price;
+    return amount > 0 ? [{ pool, amount }] : [];
+  });
 
 /** What the charges changed by, as if paid. */
 const chargesPaid = (before: Character, after: Character): Paid[] =>
@@ -287,6 +313,7 @@ const withPoints = (character: Character, paid: Paid[], sign: 1 | -1) => {
   const values: ResourceValues = {};
   for (const { pool, amount } of paid)
     if (isResource(pool))
+      // The same pool may be here twice: its price and what a lower maximum cut.
       values[pool] = (values[pool] ?? inPool(character, pool)) + sign * amount;
   return withResourceValues(character, values);
 };

@@ -335,7 +335,7 @@ export const unlockGrantIssues = (
     const issues = opsAndNoteIssues(grant, text).map(
       (issue) => `${at}: ${issue}`,
     );
-    if (!/zdolności/i.test(text))
+    if (!/zdolności|wszystkie zadawane/i.test(text))
       issues.push(`${at}: text never speaks of abilities`);
     if (grant.books === "class" && !/klasy/i.test(text))
       issues.push(`${at}: text never names the character's class`);

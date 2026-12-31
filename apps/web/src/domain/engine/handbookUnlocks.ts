@@ -18,6 +18,7 @@ import {
   type ModifyAbilityGrant,
   type ModifySchoolGrant,
   type ResourceId,
+  stripLinks,
 } from "@wrpg/handbook";
 import { changedFormula } from "./abilityFormula";
 import type { ReachedGrant } from "./handbookGrants";
@@ -310,6 +311,11 @@ export const applyCostOps = <R extends string>(
   return mechanics.cost ?? [];
 };
 
+const isOfType = (handbookId: string, type: string) =>
+  new RegExp(`(^|[^\\p{L}])${type}([^\\p{L}]|$)`, "iu").test(
+    stripLinks(ABILITY_TEXT_INDEX.abilities[handbookId]?.fields?.Typ ?? ""),
+  );
+
 /** Handbook book of an ability. Some ids use a shared slug across several books. */
 export const handbookSchoolOf = (
   handbookId: string,
@@ -427,6 +433,9 @@ export const effectiveAbility = (
   const mechanics: AbilityMechanics = structuredClone(base ?? {});
   const reaching = modifications.filter(({ grant }) => {
     if (grant.kind === "modifyAbility") return grant.abilityId === handbookId;
+    if (grant.ofType && !isOfType(handbookId, grant.ofType)) return false;
+    // "Zdolności typu Strzał" are also those a path or a talent gives, in no book.
+    if (grant.ofType && grant.books === "all") return true;
     if (!book) return false;
     if (grant.books === "all") return true;
     return grant.books === "class"

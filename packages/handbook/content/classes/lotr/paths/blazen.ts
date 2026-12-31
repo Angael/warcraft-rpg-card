@@ -130,6 +130,22 @@ const data: PathFile = {
           id: "pathOption:lotr:blazen:1:jazda_na_monocyklu",
           kind: "pathOption",
           name: "Jazda na Monocyklu",
+          grants: [
+            {
+              kind: "movement",
+              movement: 1,
+              charge: 0,
+              run: 3,
+              when: { active: "pathOption:lotr:blazen:1:jazda_na_monocyklu" },
+            },
+            {
+              kind: "derivedStat",
+              stat: "blockChance",
+              amount: 25,
+              more: 25,
+              when: { active: "pathOption:lotr:blazen:1:jazda_na_monocyklu" },
+            },
+          ],
           page: 94,
           text: "za 0,5 tury możesz wsiąść na swój Monocykl i móc wykonać do końca obecnej tury darmową akcję „Ruch”. Bycie na monocyklu wiąże się też z koniecznością wykonania przynajmniej raz w turze akcji „Ruch” lub „Bieg” – jeśli warunek ten nie zostanie spełniony, Błazen spada ze swojego Monocyklu i zostaje powalony.\n\nBędąc na Monocyklu postać zyskuje liczne bonusy: +1/-/+3 do zasięgu ruchów, jej ruchy nie generują ataków okazji, regeneruje +1 [[Energii|keyword:energia]] na koniec każdej tury, jak również zyskuje +25% szansy na „blok”. Jeśli nie masz monocyklu, znajdujesz jeden – szczęśliwy zbieg okoliczności!",
           classPathId: "classPath:lotr:blazen",

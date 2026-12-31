@@ -51,10 +51,9 @@ export function SoloControls({
       <Text size="xs" color="muted">
         {combat
           ? sheet.facts.current.rage !== undefined
-            ? "Koniec walki zeruje Gniew i usuwa liczniki."
-            : "Koniec walki usuwa przypomnienia."
-          : "Początek walki i każda tura odnawiają zasoby."}{" "}
-        Licznik działa do przeładowania lub zmiany postaci.
+            ? "Koniec walki zeruje Gniew. Odświeżenie strony też ją kończy."
+            : "Odświeżenie strony kończy walkę."
+          : "Każda tura odnawia zasoby."}
       </Text>
     </Stack>
   );

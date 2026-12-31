@@ -244,6 +244,34 @@ export const tidyRecord = (
   return Object.keys(next).length ? next : undefined;
 };
 
+/** What a `on` record says alone: whether its turns or minutes have run out. */
+const isOver = (on: NonNullable<UseRecord["on"]>, now: Moment) =>
+  !onStatus({} as OwnUse, on, now);
+
+/** Handbook ids of the abilities that are on: forms, strengthenings. What has run out is still here until usesAt. */
+export const abilitiesOn = (uses: UseRecords | undefined): string[] => [
+  ...new Set(
+    Object.entries(uses ?? {}).flatMap(([key, { on }]) =>
+      on ? [key.split("#")[0] ?? key] : [],
+    ),
+  ),
+];
+
+/** The records at the present moment, without what has run out; the same object when nothing has. */
+export const usesAt = (
+  uses: UseRecords | undefined,
+  now: Moment,
+): UseRecords | undefined => {
+  if (!Object.values(uses ?? {}).some(({ on }) => on && isOver(on, now)))
+    return uses;
+  const left = Object.entries(uses ?? {}).flatMap(([key, record]) => {
+    const { on, ...rest } = record;
+    if (!on || !isOver(on, now)) return [[key, record] as const];
+    return Object.keys(rest).length ? [[key, rest] as const] : [];
+  });
+  return left.length ? Object.fromEntries(left) : undefined;
+};
+
 /** Something that wears off with hits is on. */
 export const isWearing = (uses: UseRecords | undefined) =>
   Object.values(uses ?? {}).some(({ on }) => on?.hits);

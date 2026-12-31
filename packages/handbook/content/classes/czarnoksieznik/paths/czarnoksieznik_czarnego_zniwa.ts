@@ -406,7 +406,11 @@ const data: PathFile = {
           text: "Wytrzymałość i Koncentracja postaci rosną o +10. Zapewnia +1 Odporności na Magię.",
           classPathId: "classPath:czarnoksieznik:czarnoksieznik_czarnego_zniwa",
           level: 21,
-          grants: [{ kind: "derivedStat", stat: "resistance", amount: 1 }],
+          grants: [
+            { kind: "derivedStat", stat: "resistance", amount: 1 },
+            { kind: "skillChance", skillId: "skill:wytrzymalosc", amount: 10 },
+            { kind: "skillChance", skillId: "skill:koncentracja", amount: 10 },
+          ],
         },
       ],
     },

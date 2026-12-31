@@ -119,8 +119,11 @@ export function DerivedStats({ character }: { character: Character }) {
             explained.blocks.length === 1
               ? "Blok"
               : `Blok · ${name || "Tarcza"}`,
-          modified: changed(
-            (sheet) => sheet.derivedStats.blockChance.bonus.total,
+          modified: changed(({ derivedStats: { blockChance } }) =>
+            (blockChance.own ?? []).reduce(
+              (sum, { amount }) => sum + amount,
+              blockChance.bonus.total,
+            ),
           ),
           value: breakdown.result,
           unit: "%",

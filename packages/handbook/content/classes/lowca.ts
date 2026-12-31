@@ -453,6 +453,25 @@ const data: ClassFile = {
           id: "talent:lowca:25:aspekt_zelaznego_jastrzebia",
           kind: "talent",
           name: "Aspekt Żelaznego Jastrzębia",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "shotDamage",
+              amount: 2,
+              when: {
+                activeStance: "talent:lowca:25:aspekt_zelaznego_jastrzebia",
+              },
+            },
+            {
+              kind: "modifySchool",
+              books: "all",
+              ofType: "strzał",
+              ops: [{ op: "addValue", value: "damage", formula: "1" }],
+              when: {
+                activeStance: "talent:lowca:25:aspekt_zelaznego_jastrzebia",
+              },
+            },
+          ],
           page: 281,
           text: "zwiększa obrażenia zadawane przez strzały podstawowe o +2; obrażenia jego zdolności typu „Strzał” o +1, jak również zwiększa zasięg strzału o +2 j. Jeśli cel twoich akcji ofensywnych jest oddalony o co najmniej 10 j., szansa trafienie krytyczne tej akcji wzrasta o +1/10 BS.",
           classId: "class:lowca",

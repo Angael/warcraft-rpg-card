@@ -117,6 +117,16 @@ const data: PathFile = {
           id: "pathOption:majster:tytaniczna_inzynieria:4:forma_z_kamienia",
           kind: "pathOption",
           name: "Forma z kamienia",
+          grants: [
+            {
+              kind: "armor",
+              amount: 5,
+              when: {
+                active:
+                  "pathOption:majster:tytaniczna_inzynieria:4:forma_z_kamienia",
+              },
+            },
+          ],
           page: 179,
           text: 'zwiększa Pancerz o 5. Działa do początku następnej tury. Aktywacja "Formy z kamienia" usuwa 1 wybrany, negatywny efekt. Można użyć raz na godzinę, jako darmowej akcji "Inne". Jeśli już posiadasz ten efekt ze swojej rasy, wydłuża to efekt działania "Formy z kamienia" o 1 turę i pozwala usunąć 1 dodatkowy negatywny efekt przy aktywacji.',
           fields: {

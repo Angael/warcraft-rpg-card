@@ -156,6 +156,21 @@ const data: RaceFile = {
           id: "ability:krolestwo_gilneas_worgeni:forma_wilka",
           kind: "ability",
           name: "Forma Wilka",
+          grants: [
+            {
+              kind: "movement",
+              movement: 0,
+              charge: 1,
+              run: 1,
+              when: { active: "ability:krolestwo_gilneas_worgeni:forma_wilka" },
+            },
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 3,
+              when: { active: "ability:krolestwo_gilneas_worgeni:forma_wilka" },
+            },
+          ],
           page: 24,
           text: "przeklęty człowiek może zmieniać swoją formę w Worgena. W tej postaci zasięg jego Szarży i Biegu jest zwiększony o 1, a jego szansa na trafienie krytyczne rośnie o 3%. Twoje ataki bez broni liczą się jako broń jednoręczna zadająca 1d6 + 1/20 AGY (zwarcie).\n\nTransformacja jest darmową, pewną akcją. Powrót do formy Człowieka zajmuje 0,5 tury i jest pewną akcją typu „Inne”.",
         },

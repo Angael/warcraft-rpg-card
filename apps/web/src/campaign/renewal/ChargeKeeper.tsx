@@ -1,10 +1,12 @@
 /**
- * Why: charges grow and vanish with turns, fights and time, and this is the one place that notices the moment has
- * changed for the open character and brings them up to it, with the same show as Energia.
+ * Why: charges grow and vanish with turns, fights and time, and forms and strengthenings run out. This is the one
+ * place that notices the moment has changed for the open character and brings them up to it, charges with the same
+ * show as Energia. The sheet counts what is on without knowing the moment, so what has run out must leave the save.
  * Use in: AppTopBar, once, next to OwnCampaignSync. Draws nothing.
  * Keep out: what a moment gives (domain/abilities/charges).
  */
 import { type TurnTally, chargesAt } from "@/domain/abilities/charges/charges";
+import { usesAt } from "@/domain/abilities/use/useStatus";
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
 import { useEffect, useRef } from "react";
@@ -48,13 +50,16 @@ export function ChargeKeeper() {
     const key = `${whose} ${JSON.stringify(current.tally?.at)}`;
     const before =
       seen.current?.key === key ? seen.current.at : current.tally?.at;
-    const next = chargesAt(
+    const charged = chargesAt(
       before
         ? { ...current, tally: { ...current.tally, at: before } }
         : current,
       moment,
     );
-    if (next.resources === current.resources) {
+    // The charges first: a form that ends with this turn still counted for it.
+    const uses = usesAt(charged.uses, moment);
+    const next = uses === charged.uses ? charged : { ...charged, uses };
+    if (next.uses === current.uses && next.resources === current.resources) {
       if (JSON.stringify(next.tally) === JSON.stringify(current.tally)) return;
       // Looking at a sheet is no change of it: out of a fight a use saves the moment (applyUse), not this.
       if (moment.fight === undefined && before?.fight === undefined) {

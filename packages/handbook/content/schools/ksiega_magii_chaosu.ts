@@ -132,6 +132,7 @@ const data: SchoolFile = {
       id: "ability:ksiega_magii_chaosu:wieczne_lowy",
       kind: "ability",
       name: "Wieczne Łowy",
+      grants: [{ kind: "talentTree", tree: "class:lowca_demonow" }],
       page: 410,
       text: "Daje dostęp do Drzewka talentów Łowcy Demonów. Gracz sam wybiera, z którego z Drzewek (swojego czy Łowcy Demonów) talent wybierze na danym poziomie.",
       circle: 1,
@@ -267,6 +268,26 @@ const data: SchoolFile = {
       id: "ability:ksiega_magii_chaosu:esencja_demona",
       kind: "ability",
       name: "Esencja Demona",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "criticalChance",
+          amount: 2,
+          when: {
+            active: "pathOption:czarnoksieznik:lowca_demonow:22:forma_demona",
+            has: "talent:czarnoksieznik:10:mistrzostwo_zniszczenia",
+          },
+        },
+        {
+          kind: "modifySchool",
+          books: "all",
+          ops: [{ op: "addValue", value: "damage", formula: "2" }],
+          when: {
+            active: "pathOption:czarnoksieznik:lowca_demonow:22:forma_demona",
+            has: "talent:czarnoksieznik:10:mistrzostwo_zniszczenia",
+          },
+        },
+      ],
       page: 411,
       text: "„Forma Demona” zyskuje dodatkowe bonusy zależne od wybranego przez siebie talentu poziomu 10-tego:\n- [[Mistrzostwo Zniszczenia|talent:czarnoksieznik:10:mistrzostwo_zniszczenia]] – kiedy znajdujesz się w „Formie Demona”, obrażenia wszystkich twoich zdolności rosną o +2, a twoja szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] rośnie o +2%.\n- [[Mistrzostwo Cierpienia|talent:czarnoksieznik:10:mistrzostwo_cierpienia]] – „Forma Demona” zapewnia +1d4 Pancerza (zamiast +1), a koszt Kondycji wejścia w nią zostaje usunięty.\n- [[Postrach Wirującej Otchłani|talent:lowca_demonow:10:postrach_wirujacej_otchlani]] – kiedy znajdujesz się w „Formie Demona” wykonanie akcji „Ruch”, „Szarża” lub „Bieg” zapewnia dodatkową reakcję do początku następnej tury.\n- [[Strzelec wyborowy|talent:lowca:10:strzelec_wyborowy]] – kiedy znajdujesz się w „Formie Demona”, zasięg i obrażenia twojego strzału podstawowego wzrastają o 2.\n- [[Mistrz Przetrwania|talent:lowca:10:mistrz_przetrwania]] – kiedy znajdujesz się w „Formie Demona” i używasz dwóch broni jednoręcznych, użycie „Ciosu Mangusty” nakłada [[wzmocnienie|keyword:wzmocnienie]] jednocześnie na obie bronie. Jeśli używasz broni dwuręcznej, zwiększa bonus do obrażeń „Ciosu Mangusty” do +1/8 AGY.\n- [[Władca Bestii|talent:lowca:10:wladca_bestii]] – kiedy twój towarzysz znajduje się w „Zwierzęcej Formie Demona”, zyskuje 2 Pancerza, a jego zasięg ruchów zwiększa się o +1/+2/+2.",
       circle: 2,
@@ -319,6 +340,13 @@ const data: SchoolFile = {
       id: "ability:ksiega_magii_chaosu:nova_spaczenia",
       kind: "ability",
       name: "Nova Spaczenia",
+      grants: [
+        {
+          kind: "armor",
+          amount: 1,
+          when: { active: "ability:ksiega_magii_chaosu:nova_spaczenia" },
+        },
+      ],
       page: 412,
       text: "Zbierasz wokół siebie Energię Fel, która zwiększa twój Pancerz o 1 do początku następnej tury. Na początku twojej następnej tury Upadła Magia uwalnia się i zadaje obrażenia wszystkim istotom wokół ciebie.",
       circle: 2,

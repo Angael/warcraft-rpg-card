@@ -120,6 +120,7 @@ const data: PathFile = {
           id: "pathOption:mag:mag_dalaranu:11:wirtuoz_magii",
           kind: "pathOption",
           name: "Wirtuoz Magii",
+          grants: [{ kind: "derivedStat", stat: "resistance", amount: 1 }],
           page: 160,
           text: "zwiększa [[Odporność na Magię|keyword:odpornosc_na_magie]] Maga o 1. Jeśli w promieniu 3 j. od Maga nie ma innej istoty [poza istotami przywołanymi przez Maga], może on użyć reakcji, by zmniejszyć obrażenia dowolnego ataku magicznego [typu: Pocisk lub Natychmiastowe] o 1d6+1/10 INT.",
           classPathId: "classPath:mag:mag_dalaranu",
@@ -231,6 +232,14 @@ const data: PathFile = {
           id: "pathOption:mag:mag_dalaranu:8:mistrzostwo_pociskow",
           kind: "pathOption",
           name: "Mistrzostwo Pocisków",
+          grants: [
+            {
+              kind: "modifySchool",
+              books: "all",
+              ofType: "pocisk",
+              ops: [{ op: "addValue", value: "damage", formula: "1/15 CHA" }],
+            },
+          ],
           page: 160,
           text: "obrażenia zdolności typu „Pocisk” rzucanych przez Maga rosną o 1/15 CHA. Stają się one dodatkowo trudniejsze do uniknięcia za pomocą „Bloku” oraz „Uniku ”o 10.",
           classPathId: "classPath:mag:mag_dalaranu",

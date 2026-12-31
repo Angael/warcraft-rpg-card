@@ -71,6 +71,11 @@ const data: PathFile = {
           id: "pathOption:paladyn:smoczy_czempion:4:dziedzictwo_porzadku",
           kind: "pathOption",
           name: "Dziedzictwo Porządku",
+          grants: [
+            { kind: "skillChance", skillId: "skill:koncentracja", amount: 5 },
+            { kind: "derivedStat", stat: "courage", amount: 5 },
+            { kind: "derivedStat", stat: "magicSkills", amount: 5 },
+          ],
           page: 77,
           text: "zwiększa „Koncentrację”, [[Odwagę|keyword:odwaga]] i Umiejętności Magiczne postaci o 5.",
           classPathId: "classPath:paladyn:smoczy_czempion",

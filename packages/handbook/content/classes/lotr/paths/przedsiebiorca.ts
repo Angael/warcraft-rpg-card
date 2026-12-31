@@ -158,6 +158,20 @@ const data: PathFile = {
           id: "pathOption:lotr:przedsiebiorca:6:alternatywy_biznesowe",
           kind: "pathOption",
           name: "Alternatywy biznesowe",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "meleeHit",
+              amount: 0,
+              per: { of: "INT", every: 50, times: 5, max: 5 },
+            },
+            {
+              kind: "derivedStat",
+              stat: "shotHit",
+              amount: 0,
+              per: { of: "INT", every: 50, times: 5, max: 5 },
+            },
+          ],
           page: 96,
           text: "kiedy posiadasz 50 INT, otrzymujesz +5% szansy na sukces ataków i strzałów podstawowych.",
           classPathId: "classPath:lotr:przedsiebiorca",

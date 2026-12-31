@@ -207,6 +207,14 @@ const data: SchoolFile = {
       id: "ability:protekcja:blok_tarcza",
       kind: "ability",
       name: "Blok tarczą",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "blockChance",
+          amount: 10,
+          when: { active: "ability:protekcja:blok_tarcza" },
+        },
+      ],
       page: 259,
       text: "Zwiększa szansę na „blok” o 10 do początku następnej tury. Wymaga korzystania z tarczy. Można użyć maksymalnie raz na turę.",
       circle: 2,

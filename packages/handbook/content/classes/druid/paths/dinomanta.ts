@@ -110,6 +110,14 @@ const data: PathFile = {
           id: "pathOption:druid:dinomanta:2:prastare_formy",
           kind: "pathOption",
           name: "Prastare Formy",
+          grants: [
+            {
+              kind: "skillChance",
+              skillId: "skill:unik",
+              amount: 10,
+              when: { active: "ability:dzikosc:forma_wrony" },
+            },
+          ],
           page: 128,
           text: "twoje formy zmieniają się:\n- Forma Raptora (zamiast Formy Kota) – możesz podnieść obrażenia od Szarży o +1d6+1, zwiększając też koszt tej akcji o 2 Kondycji.\n- Forma Ankylodona (zamiast Formy Niedźwiedzia) – otrzymanie obrażeń zmniejsza wszystkie kolejne obrażenia, jakie otrzymasz do początku twojej najbliższej tury o 1. Zdolność może redukować obrażenia [[prawdziwe|keyword:prawdziwe]] i [[przebijające|keyword:przebijajace]]. Nie kumuluje się.\n- Forma Młockadona (zamiast Formy Morsa) – w formie Młockadona możesz atakować wrogów: obrażenia równe 1d8+1/10 STA.\n- Forma Pterrodaxa (zamiast Formy Wrony) – jeśli przez 2 tury lotu nie wykonałeś skrętów lub zmiany wysokości, kontynuacja lotu zużywa tylko połowę kosztu punktów Kondycji. Zwiększa szansę na Unik w tej formie o 10.\n- Forma Złorożca (zamiast Formy Jelenia) – bonus do obrażeń Szarży zwiększa się do 1d6+1/10 AGY, a bonus do Udźwigu zwiększa się do +6 j.",
           classPathId: "classPath:druid:dinomanta",
@@ -226,6 +234,48 @@ const data: PathFile = {
           id: "pathOption:druid:dinomanta:22:forma_diablozaura",
           kind: "pathOption",
           name: "Forma Diabłozaura",
+          grants: [
+            {
+              kind: "armor",
+              amount: 4,
+              when: {
+                active: "pathOption:druid:dinomanta:22:forma_diablozaura",
+              },
+            },
+            {
+              kind: "resourceMax",
+              resource: "health",
+              amount: 30,
+              when: {
+                active: "pathOption:druid:dinomanta:22:forma_diablozaura",
+              },
+            },
+            {
+              kind: "movement",
+              movement: -1,
+              charge: -2,
+              run: -2,
+              when: {
+                active: "pathOption:druid:dinomanta:22:forma_diablozaura",
+              },
+            },
+            {
+              kind: "skillChance",
+              skillId: "skill:unik",
+              amount: -15,
+              when: {
+                active: "pathOption:druid:dinomanta:22:forma_diablozaura",
+              },
+            },
+            {
+              kind: "skillChance",
+              skillId: "skill:parada",
+              amount: -15,
+              when: {
+                active: "pathOption:druid:dinomanta:22:forma_diablozaura",
+              },
+            },
+          ],
           page: 128,
           text: "przemieniasz się w potężnego Diabłozaura. Zajmujesz 3x3 pola, masz karę -15 do sukcesu wszystkich akcji reakcji (nie licząc potencjalnego „bloku”). Będąc w tej formie możesz używać tylko zdolności typu „Dzikość”.",
           classPathId: "classPath:druid:dinomanta",

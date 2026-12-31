@@ -1,11 +1,20 @@
 /** Classify handbook abilities once for the grant engine and the owned cards. */
-import { ABILITY_TEXT_INDEX, HANDBOOK_ENTRIES } from "@wrpg/handbook";
+import {
+  ABILITY_TEXT_INDEX,
+  HANDBOOK_ENTRIES,
+  readAbilityUses,
+} from "@wrpg/handbook";
 
 const typeOf = (id: string) =>
   ABILITY_TEXT_INDEX.abilities[id]?.fields?.Typ ?? "";
 
-/** An ability, a path option or a talent of the type "stan". */
-export const isStance = (id: string) => /\bstan\b/i.test(typeOf(id));
+/** An ability, a path option or a talent of the type "stan", or one the prose calls so („Forma Cienia”). */
+export const isStance = (id: string) => {
+  const entry = ABILITY_TEXT_INDEX.abilities[id];
+  return Boolean(
+    entry && readAbilityUses(id, entry, undefined).some((use) => use.isStance),
+  );
+};
 
 const forms = new Set(
   HANDBOOK_ENTRIES.filter(

@@ -123,7 +123,7 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
   const body = (
     <Stack gap="md">
       <Text size="sm" color="muted">
-        Maksima liczą się same z zasad. Wpisz tu tylko to, co dodał MG.
+        Wpisz tylko to, co dodał MG. Resztę liczą zasady.
       </Text>
 
       <Stack gap="sm">
@@ -165,9 +165,7 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
       <Stack gap="xs">
         <Text weight="semibold">Własne zasoby</Text>
         <Text size="xs" color="muted">
-          Liczniki, których aplikacja nie zna, np. od MG. Zmieniasz je
-          samodzielnie na pasku. Ładunki zdolności, np. „Determinacja”, dodają
-          się same.
+          Np. od MG. Ładunki zdolności pojawiają się same.
         </Text>
         {custom.map(({ id, name, max, startsEmpty, icon, color }, index) => (
           <div key={id} className={classes.custom}>

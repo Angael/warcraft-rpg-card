@@ -224,6 +224,44 @@ const data: PathFile = {
           id: "pathOption:czarnoksieznik:plugawiciel_krwi:23:fel_w_zylach",
           kind: "pathOption",
           name: "Fel w żyłach",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 10,
+              when: {
+                active:
+                  "pathOption:czarnoksieznik:plugawiciel_krwi:23:fel_w_zylach",
+              },
+            },
+            {
+              kind: "derivedStat",
+              stat: "meleeDamage",
+              amount: 2,
+              when: {
+                active:
+                  "pathOption:czarnoksieznik:plugawiciel_krwi:23:fel_w_zylach",
+              },
+            },
+            {
+              kind: "derivedStat",
+              stat: "shotDamage",
+              amount: 2,
+              when: {
+                active:
+                  "pathOption:czarnoksieznik:plugawiciel_krwi:23:fel_w_zylach",
+              },
+            },
+            {
+              kind: "modifySchool",
+              books: "all",
+              ops: [{ op: "addValue", value: "damage", formula: "2" }],
+              when: {
+                active:
+                  "pathOption:czarnoksieznik:plugawiciel_krwi:23:fel_w_zylach",
+              },
+            },
+          ],
           page: 159,
           text: "zmieniasz całą swoją krew w żyłach w płonący Fel.\n\nPrzez 1/20 INT tur, wszystkie zadawane oraz otrzymywane przez Ciebie obrażenia wzrastają o 2 i otrzymujesz +10% do szansy na trafienie krytyczne. Na koniec tury twoja gorejąca krew zadaje tobie oraz istotom w zasięgu 4 j. od Ciebie 1d6+1/10 INT obrażeń, Można użyć jako darmowej akcji, raz na dobę.",
           fields: {

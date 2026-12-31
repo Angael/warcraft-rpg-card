@@ -383,6 +383,10 @@ const data: SchoolFile = {
       id: "ability:swiatlo_kaplana:cenzura",
       kind: "ability",
       name: "Cenzura",
+      grants: [
+        { kind: "derivedStat", stat: "meleeDamage", amount: 1 },
+        { kind: "derivedStat", stat: "meleeHit", amount: 5 },
+      ],
       page: 294,
       text: "Zwiększa obrażenia ataków podstawowych Kapłana o 1, a ich szansę na sukces o 5. Ataki podstawowe w zakresie trafienia krytyczne powodują w u celu „Wyciszenie (1)”.",
       activation: "pasywna",

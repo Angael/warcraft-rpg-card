@@ -137,6 +137,7 @@ const data: PathFile = {
           id: "pathOption:paladyn:sloncowierca:6:swietliste_kodo",
           kind: "pathOption",
           name: "Świetliste Kodo",
+          grants: [{ kind: "armor", amount: 1, when: { mounted: true } }],
           page: 75,
           text: "zwiększa bonus do zasięgu zapewniany przez „Wierzchowca Krzyżowca” o +1/+2/+3. W czasie, kiedy przebywasz na wierzchowcu, twój [[Pancerz|keyword:pancerz]] jest większy o 1.",
           classPathId: "classPath:paladyn:sloncowierca",

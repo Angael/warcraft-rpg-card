@@ -293,6 +293,7 @@ const data: PathFile = {
           id: "pathOption:lotr:komandos:22:mistyczna_strzala",
           kind: "pathOption",
           name: "Mistyczna Strzała",
+          grants: [{ kind: "derivedStat", stat: "magicSkills", amount: 5 }],
           page: 98,
           text: "zwiększa Umiejętności Magiczne Łotra o +5. Raz na dzień możesz sprawić, że twój kolejny „Duchowy Strzał” trafi we wszystkich widocznych przez Ciebie wrogów w zasięgu tej zdolności [istoty te nadal mogą używać swoich [[reakcji|keyword:reakcja]] wobec tej akcji ofensywnej].",
           classPathId: "classPath:lotr:komandos",

@@ -315,6 +315,14 @@ const data: SchoolFile = {
       id: "ability:ksiega_ognia:nagrzewanie",
       kind: "ability",
       name: "Nagrzewanie",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "criticalChance",
+          amount: 10,
+          when: { active: "ability:ksiega_ognia:nagrzewanie" },
+        },
+      ],
       page: 374,
       text: "Rzuty w zakresie [[trafienia krytycznego|keyword:trafienie_krytyczne]] przy rzucaniu zdolności zwiększają Inicjatywę Maga do końca obecnej walki o 1, oraz dają Magowi ładunek „Nagrzania”. Kiedy masz 3 ładunki możesz je zużyć, zwiększyć swoją szansę na trafienie krytyczne o 10% na 3 kolejne tury. Efekt ten nie kumuluje się.",
       circle: 3,

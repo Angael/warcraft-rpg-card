@@ -13,19 +13,19 @@ import { MANUAL_ENTRIES } from "./manualEntries";
 const gearHints = {
   armorKind: {
     label: "wskaż rodzaj pancerza",
-    hint: "W ekwipunku wybierz rodzaj pancerza przy każdej założonej części.",
+    hint: "Wybierz go w ekwipunku przy każdej założonej części.",
   },
   weaponKind: {
     label: "wskaż rodzaj broni",
-    hint: "W ekwipunku wybierz rodzaj używanej broni. Jeśli trzymasz ją oburącz, zaznacz też „Oburącz”.",
+    hint: "Wybierz go w ekwipunku. Przy chwycie oburącz zaznacz też „Oburącz”.",
   },
   inUse: {
     label: "zaznacz, czego używasz",
-    hint: "W ekwipunku zaznacz przedmioty, których teraz używasz. Jeśli to nagroda, przypisz ją w menu przedmiotu.",
+    hint: "Zaznacz to w ekwipunku. Nagrodę przypisz w menu przedmiotu.",
   },
   magical: {
     label: "oznacz magiczne przedmioty",
-    hint: "W ekwipunku oznacz używane przedmioty magiczne, żeby uwzględnić premię.",
+    hint: "Zrób to w ekwipunku, a premia się doliczy.",
   },
 };
 
@@ -45,7 +45,7 @@ export function ManualMark({
   if (entry)
     marks.push({
       hint: entry.hint,
-      label: `${entry.part ? `${entry.part}: liczysz` : "liczysz"} samodzielnie`,
+      label: `${entry.part ? `${entry.part}: ` : ""}${entry.onBar ? "uzupełniaj na pasku" : "liczysz samodzielnie"}`,
     });
   return marks.map(({ label, hint }) => (
     <Fragment key={label}>

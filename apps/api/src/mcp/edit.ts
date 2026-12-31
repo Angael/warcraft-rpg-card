@@ -17,11 +17,7 @@ import {
   setSkillRank,
 } from "@/domain/character/mutations";
 import { editStat } from "@/domain/companions/companionEdits";
-import {
-  grantedPathOptionIds,
-  pathLevelsOf,
-  talentLevelsOf,
-} from "@/domain/engine/progression";
+import { offeredTalentLevels, pathLevelsOf } from "@/domain/engine/progression";
 import { maxRank } from "@/domain/engine/skills";
 import { type SaveV20, characterFromSave, toSave } from "@/domain/save/saveV2";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
@@ -93,12 +89,12 @@ function decisions(s: SaveV20, p: Patch, old: Character) {
     }
   }
   if (changedPath || p.talentIds || p.pathOptionIds) {
-    const atMax = { ...s, experience: { ...s.experience, level: 25 } };
-    const levels = talentLevelsOf(
-      s.classId,
-      s.pathId,
-      grantedPathOptionIds(atMax),
-    );
+    const atMax = {
+      ...s,
+      experience: { ...s.experience, level: 25 },
+      abilities: { abilities: s.abilities },
+    };
+    const levels = offeredTalentLevels(atMax);
     s.talentIds = s.talentIds.filter((id) => {
       const level = levels.find((l) => l.talentIds.includes(id));
       if (!level && !p.talentIds) return false;

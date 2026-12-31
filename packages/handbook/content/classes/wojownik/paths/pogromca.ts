@@ -88,6 +88,12 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:ksiega_harpunnika",
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              per: { of: "level", every: 5 },
+              schoolIds: ["abilitySchool:ksiega_harpunnika"],
+            },
           ],
         },
         {
@@ -276,7 +282,10 @@ const data: PathFile = {
           text: "zwiększa [[Odporność na Magię|keyword:odpornosc_na_magie]] o 2. Zwiększa [[Kondycję|keyword:kondycja]] o 3.",
           classPathId: "classPath:wojownik:pogromca",
           level: 10,
-          grants: [{ kind: "derivedStat", stat: "resistance", amount: 2 }],
+          grants: [
+            { kind: "derivedStat", stat: "resistance", amount: 2 },
+            { kind: "resourceMax", resource: "stamina", amount: 3 },
+          ],
         },
         {
           id: "pathOption:wojownik:pogromca:10:furia_mysliwego_specjalizacja_furia",
@@ -341,6 +350,26 @@ const data: PathFile = {
           id: "pathOption:wojownik:pogromca:21:harpun_przeznaczenia",
           kind: "pathOption",
           name: "Harpun Przeznaczenia",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 3,
+              when: {
+                active: "pathOption:wojownik:pogromca:21:harpun_przeznaczenia",
+                gear: "noShield",
+              },
+            },
+            {
+              kind: "derivedStat",
+              stat: "blockChance",
+              amount: 3,
+              when: {
+                active: "pathOption:wojownik:pogromca:21:harpun_przeznaczenia",
+                gear: "shield",
+              },
+            },
+          ],
           page: 61,
           text: "możesz użyć swojego [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]], by wzmocnić się do końca walki (maksymalnie do 3 minut). Szansa za sukces [[ataku podstawowego|keyword:atak_podstawowy]] wyprowadzanego „Szczęśliwym Harpunem” wzrasta o 5, a twoja Inicjatywa w tej walce rośnie o 4. Dodatkowo, twoja szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] rośnie o 3% (jeśli nie korzystasz z tarczy) lub szansa na blok rośnie o 3% (jeśli korzystasz z tarczy).\n\nDecyzja podejmowana jest na początku walki (w momencie rzutu na inicjatywę lub zaraz po otrzymaniu wartości tego rzutu).",
           classPathId: "classPath:wojownik:pogromca",

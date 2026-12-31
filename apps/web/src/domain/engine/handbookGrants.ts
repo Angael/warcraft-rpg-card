@@ -25,6 +25,7 @@ import {
   type GrantPointPool,
   type GrantResource,
   HANDBOOK_GRANTS,
+  PERMANENT_FORMS,
   type StatGrant,
   type TalentProgressionGrant,
   choiceKey,
@@ -156,6 +157,13 @@ export interface ReachedGrant {
 export interface GrantContext {
   rage?: number;
   activeStanceId?: string;
+  /** Abilities switched on now (domain/abilities/use › abilitiesOn). */
+  activeIds?: ReadonlySet<string>;
+  mounted?: boolean;
+  /** Points now and at most. */
+  pools?: Partial<
+    Record<"health" | "energy", { current: number; max: number }>
+  >;
   gear?: ReadonlySet<GearCondition>;
   level: number;
   /** Entries the character has, and bought ability ids. */
@@ -163,21 +171,51 @@ export interface GrantContext {
   picks: Readonly<Record<string, string>>;
 }
 
+const holdsShare = (
+  { of, below, upTo, from }: NonNullable<GrantCondition["share"]>,
+  pools: GrantContext["pools"],
+): boolean => {
+  const pool = pools?.[of];
+  if (!pool?.max) return false;
+  const { current, max } = pool;
+  return (
+    (!below || current * below[1] < max * below[0]) &&
+    (!upTo || current * upTo[1] <= max * upTo[0]) &&
+    (!from || current * from[1] >= max * from[0])
+  );
+};
+
+const isActive = (
+  id: string,
+  { activeIds, ownedIds }: Pick<GrantContext, "activeIds" | "ownedIds">,
+) =>
+  activeIds?.has(id) === true ||
+  PERMANENT_FORMS.some(({ one, by }) => one === id && ownedIds.has(by));
+
 /** Whether a grant's `when` holds (the only implementation; the UI reads it through the walk). */
 export const grantApplies = (
   when: GrantCondition | undefined,
-  { level, ownedIds, picks, gear, activeStanceId, rage }: GrantContext,
-): boolean =>
-  !when ||
-  ((when.minRage === undefined || (rage ?? 0) >= when.minRage) &&
-    (when.activeStance === undefined || when.activeStance === activeStanceId) &&
-    (when.gear === undefined || gear?.has(when.gear) === true) &&
-    (when.level === undefined || level >= when.level) &&
-    (when.has === undefined || ownedIds.has(when.has)) &&
-    (when.pick === undefined || picks[when.pick.key] === when.pick.option) &&
-    (when.notPick === undefined ||
-      (picks[when.notPick.key] !== undefined &&
-        picks[when.notPick.key] !== when.notPick.option)));
+  context: GrantContext,
+): boolean => {
+  const { level, ownedIds, picks, gear, activeStanceId, rage, mounted, pools } =
+    context;
+  return (
+    !when ||
+    ((when.minRage === undefined || (rage ?? 0) >= when.minRage) &&
+      (when.activeStance === undefined ||
+        when.activeStance === activeStanceId) &&
+      (when.active === undefined || isActive(when.active, context)) &&
+      (!when.mounted || mounted === true) &&
+      (!when.share || holdsShare(when.share, pools)) &&
+      (when.gear === undefined || gear?.has(when.gear) === true) &&
+      (when.level === undefined || level >= when.level) &&
+      (when.has === undefined || ownedIds.has(when.has)) &&
+      (when.pick === undefined || picks[when.pick.key] === when.pick.option) &&
+      (when.notPick === undefined ||
+        (picks[when.notPick.key] !== undefined &&
+          picks[when.notPick.key] !== when.notPick.option)))
+  );
+};
 
 /** A choice the character has now (its `when` holds), picked or not. */
 export interface ActiveChoice {
@@ -220,7 +258,7 @@ export const walkGrants = (
   boughtIds: ReadonlySet<string> = new Set(),
   /** Pending quests and lost abilities: they are reached, but nothing of theirs counts yet. */
   inactive: (entryId: string) => boolean = () => false,
-  facts: Pick<GrantContext, "gear" | "activeStanceId" | "rage"> = {},
+  facts: Omit<GrantContext, "level" | "ownedIds" | "picks"> = {},
 ): WalkResult => {
   const seen = new Set<string>();
   const reprints = new Set<string>();
@@ -329,7 +367,8 @@ export const walkGrants = (
       if (
         grant.kind === "talentOption" ||
         grant.kind === "talentLoss" ||
-        grant.kind === "talentAlternative"
+        grant.kind === "talentAlternative" ||
+        grant.kind === "talentTree"
       )
         continue;
       if (grant.kind !== "choice") {
@@ -508,6 +547,8 @@ export interface HandbookStatGrants {
   resourceMax: Partial<Record<GrantResource, SkillContribution[]>>;
   destinyPoints: SkillContribution[];
   movement: Record<MovementKey, SkillContribution[]>;
+  /** A form with ranges of its own instead of the character's. */
+  fixedMovement?: { sourceId: string } & Record<MovementKey, number>;
   speed: SkillContribution[];
   points: Partial<Record<GrantPointPool, SkillContribution[]>>;
   armor: (SkillContribution & { unlessArmorInSlot?: ArmorSlot })[];
@@ -577,6 +618,11 @@ const addStatGrant = (
       addPart(stats.destinyPoints, sourceId, grant.amount);
       return undefined;
     case "movement":
+      if (grant.fixed) {
+        const { movement, charge, run } = grant;
+        stats.fixedMovement = { sourceId, movement, charge, run };
+        break;
+      }
       addPart(stats.movement.movement, sourceId, grant.movement);
       addPart(stats.movement.charge, sourceId, grant.charge);
       addPart(stats.movement.run, sourceId, grant.run);

@@ -277,6 +277,16 @@ const data: SchoolFile = {
       id: "ability:harmonia_zywiolow:duch_wilka",
       kind: "ability",
       name: "Duch Wilka",
+      grants: [
+        {
+          kind: "movement",
+          movement: 5,
+          charge: 7,
+          run: 12,
+          fixed: true,
+          when: { active: "ability:harmonia_zywiolow:duch_wilka" },
+        },
+      ],
       page: 332,
       text: "Szaman przemienia się w Ducha Wilka. W tej formie nie może rozmawiać, ani używać zdolności.\n\nObrażenia ataków podstawowych w tej formie to 1d8 + 1/20 INT + 1/20 SPT, a zasięg ruchów to 5/7/12. W turze wejścia w tą formę, postać może wykonać pojedynczą akcję „Ruch” jako akcję darmową, która nie generuje ataków okazji. W tej formie możesz wykonywać akcję typu atak wielokrotnie w trakcie tury.\n\nWyjście z formy Ducha Wilka zajmuje 0,5 tury [akcja „Inne”]. Będąc w formie Ducha Wilka, możesz przedłużyć jej czas działania bez wychodzenia z niej, dopłacając jedynie koszt Energii.",
       circle: 2,

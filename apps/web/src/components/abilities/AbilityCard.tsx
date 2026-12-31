@@ -45,7 +45,8 @@ import {
   repeatsName,
 } from "@/components/abilities/abilityText";
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
-import { UseButton, stockOf } from "@/components/abilities/use/UseButton";
+import { UseButton } from "@/components/abilities/use/UseButton";
+import { stockOf } from "@/components/abilities/use/UseParts";
 import type { UseTable } from "@/components/abilities/use/useTable";
 import {
   FormulaBreakdown,

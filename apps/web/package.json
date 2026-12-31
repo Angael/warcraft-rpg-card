@@ -11,6 +11,7 @@
     "e2e": "playwright test",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:abilities": "vitest run --config vitest.abilities.config.ts",
     "test:persisted-ids": "vitest run src/lib/persistedIds.test.ts",
     "test:persisted-ids:update": "vitest run src/lib/persistedIds.test.ts --update",
     "preview": "vite preview"

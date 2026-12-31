@@ -37,10 +37,9 @@ import {
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import type { ActiveChoice } from "@/domain/engine/handbookGrants";
 import {
-  grantedPathOptionIds,
+  offeredTalentLevels,
   pathLevelsOf,
   progressionOf,
-  talentLevelsOf,
 } from "@/domain/engine/progression";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
 import { calculatePuPools } from "@/lib/puSpending";
@@ -137,8 +136,7 @@ export function create(input: z.infer<typeof wizard>) {
     ),
   };
 }
-const talents = (c: Character) =>
-  talentLevelsOf(c.classId, c.pathId, grantedPathOptionIds(c));
+const talents = (c: Character) => offeredTalentLevels(c);
 export function progression(c: Character, pending = false) {
   const state = progressionOf(c);
   return {

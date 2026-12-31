@@ -2,6 +2,7 @@
  * Converts a live Character to EngineInputs and caches derive() per character snapshot.
  * Use in sheet logic and store mutations, or via useDerivedCharacter in components.
  */
+import { abilitiesOn } from "@/domain/abilities/use/useStatus";
 import { calculateClassBUM, calculateUM } from "@/lib/calculations";
 import type { Character } from "@/types/character";
 import { CHARACTER_IDENTITIES } from "@/types/enums";
@@ -92,12 +93,13 @@ export const deriveCharacter = (character: Character): CharacterDerived => {
 const lastingCache = new WeakMap<Character, CharacterDerived>();
 
 /**
- * The same sheet without what will end: the stance and the bonuses marked as temporary. A number that differs
+ * The same sheet without what will end: the stance, the form, what was cast and the bonuses marked as temporary. A number that differs
  * from it is shown in blue; what a talent, a path or an item gives for good is not.
  */
 export const deriveLasting = (character: Character): CharacterDerived => {
   if (
     !character.activeStanceId &&
+    !abilitiesOn(character.uses).length &&
     !character.modifiers?.some((modifier) => modifier.temporary)
   )
     return deriveCharacter(character);
@@ -106,6 +108,7 @@ export const deriveLasting = (character: Character): CharacterDerived => {
   const result = deriveCharacter({
     ...character,
     activeStanceId: undefined,
+    uses: undefined,
     modifiers: character.modifiers?.filter((modifier) => !modifier.temporary),
   });
   lastingCache.set(character, result);

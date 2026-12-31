@@ -183,6 +183,14 @@ const data: PathFile = {
           id: "pathOption:wojownik:piesniarz_bitewny:17:dzwieczna_tarcza",
           kind: "pathOption",
           name: "Dźwięczna tarcza",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "blockChance",
+              amount: 1,
+              per: { of: "CHA", every: 20 },
+            },
+          ],
           page: 68,
           text: "Blok aktywuje „Wojenną Pieśń”. Szansa na blok zwiększa się o 1+1/20 CHA.",
           classPathId: "classPath:wojownik:piesniarz_bitewny",

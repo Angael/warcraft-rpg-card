@@ -45,6 +45,19 @@ const data: PathFile = {
           id: "pathOption:kaplan:wyznawca_swietego_swiatla:1:osadzenie",
           kind: "pathOption",
           name: "Osądzenie",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "meleeDamage",
+              amount: 0,
+              per: { of: "CHA", every: 20 },
+            },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:swiatlo_kaplana",
+              ops: [{ op: "addValue", value: "damage", formula: "1/20 CHA" }],
+            },
+          ],
           page: 101,
           text: "ataki podstawowe Kapłana i jego zdolności ofensywne z Księgi Światła zadają dodatkowo 1/20 CHA obrażeń.",
           classPathId: "classPath:kaplan:wyznawca_swietego_swiatla",

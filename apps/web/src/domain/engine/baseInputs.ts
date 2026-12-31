@@ -3,6 +3,7 @@
  * Use in sheet derivation and save hydration. Computed totals belong in derive.ts.
  */
 
+import { abilitiesOn } from "@/domain/abilities/use/useStatus";
 import { isWorn } from "@/domain/character/gear";
 import { gearFacts } from "@/domain/character/gearFacts";
 import {
@@ -26,6 +27,7 @@ import {
   isRaceId,
 } from "@/types/enums";
 import type { SkillKey } from "@/types/grants/unified";
+import type { GrantContext } from "./handbookGrants";
 
 export interface EngineCharacteristicInput {
   base: number;
@@ -67,6 +69,10 @@ export interface EngineInputs {
   wornArmorSlots?: string[];
   rage?: number;
   activeStanceId?: string;
+  /** Forms and strengthenings that are on. */
+  activeIds?: readonly string[];
+  /** Życie and Energia as they are now. The maxima are those of the last derivation: none of the bonuses changes them. */
+  pools?: GrantContext["pools"];
   gearFacts?: ReturnType<typeof gearFacts>;
   /** The player's counters and marks of the other quests (domain/quests). */
   quests?: QuestRecords;
@@ -140,6 +146,11 @@ export const characterChoiceInputs = (character: Character): EngineInputs => {
     // A v1 record has no item list; the migrator converts its armour last.
     rage: character.resources?.rage?.current,
     activeStanceId: character.activeStanceId,
+    activeIds: abilitiesOn(character.uses),
+    pools: {
+      health: character.resources?.health,
+      energy: character.resources?.energy,
+    },
     knownRecipeIds: character.alchemy.knownRecipeIds,
     gearFacts: gearFacts(character.gear ?? []),
     wornArmorSlots: (character.gear ?? []).flatMap((item) =>

@@ -190,8 +190,7 @@ export function InventoryTile() {
                   ))
                 ) : (
                   <li className={s.emptyBag}>
-                    Puste. Rzeczy w jukach nie obciążają postaci, ale też nic
-                    jej nie dają.
+                    Puste. Rzeczy w jukach nie ważą i nie dają premii.
                   </li>
                 )}
               </InventorySection>

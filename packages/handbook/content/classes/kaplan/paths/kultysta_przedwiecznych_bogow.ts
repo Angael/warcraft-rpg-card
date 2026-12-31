@@ -172,6 +172,12 @@ const data: PathFile = {
               kind: "destinyPoints",
               amount: 1,
             },
+            {
+              kind: "resourceMax",
+              resource: "health",
+              amount: 1,
+              per: { of: "INT", every: 10 },
+            },
           ],
         },
         {

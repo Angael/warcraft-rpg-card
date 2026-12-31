@@ -1195,7 +1195,6 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   "pathOption:druid:mieszkaniec_moczarow:1:zywiolak_moczarow": {
     certain: false,
     calls: true,
-    byHand: ["−5 maksymalnej Energii"],
     per: { label: "Istoty", max: 1 },
     stays: { single: true },
   },
@@ -1509,7 +1508,6 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   "pathOption:szaman:bagienny_pustelnik:1:zywiolak_moczarow": {
     certain: false,
     stays: { single: true },
-    byHand: ["−5 maksymalnej Energii"],
     per: { label: "Istoty", max: 1 },
   },
   "pathOption:szaman:bagienny_pustelnik:9:bagienny_wysilek": {
@@ -1547,7 +1545,6 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "pathOption:czarnoksieznik:imp_onujacy_czarownik:1:imp_chowaniec": {
     stays: { single: true },
-    byHand: ["−1 maksymalnej Energii"],
     per: { label: "Istoty", max: 1 },
   },
   "pathOption:czarnoksieznik:sluzebnik_legionu:5:rytual_ofiarny": {
@@ -1604,7 +1601,6 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:13:osobisty_sekretarz": {
     stays: { single: true },
-    byHand: ["−1 maksymalnej Energii"],
     per: { label: "Istoty", max: 1 },
   },
   "pathOption:czarnoksieznik:czarownik_pustki:1:pomioty_pustki": "none",
@@ -2087,7 +2083,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         { resource: "zelazo", amount: 20 },
         { resource: "serce-magii", amount: 1 },
       ],
-      byHand: ["części za 15 złota", "−10 maksymalnej Energii"],
+      byHand: ["części za 15 złota"],
       stays: { single: true },
       verb: "Zbuduj",
     },
@@ -2904,7 +2900,6 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   },
   "ability:demonologia:powoz_otchlani": {
     stays: { single: true },
-    byHand: ["−8 maksymalnej Energii"],
   },
   "ability:demonologia:przywolanie_wiekszego_demona": {
     calls: true,
@@ -3786,6 +3781,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     takes: [{ resource: "krysztal-magiczny", amount: 1 }],
     byHand: ["1 j. Pyłu Magicznego tylko przy zmianie ciała"],
   },
+  "ability:orkowie_orkowie_maghar:ochrona_przodkow": { stays: { turns: 1 } },
   "ability:orkowie_orkowie_hordy:lok_tar_ogar": {
     stays: { turns: 2 },
     limits: [{ unit: "hour", times: 1, every: 1 }],

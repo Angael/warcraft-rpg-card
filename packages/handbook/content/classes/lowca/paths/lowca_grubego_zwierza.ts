@@ -258,6 +258,14 @@ const data: PathFile = {
           id: "pathOption:lowca:lowca_grubego_zwierza:16:zabojcza_precyzja",
           kind: "pathOption",
           name: "Zabójcza Precyzja",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "meleeDamage",
+              amount: 0,
+              per: { of: "PER", every: 20 },
+            },
+          ],
           page: 81,
           text: "[[ataki podstawowe|keyword:atak_podstawowy]] zadają obrażenia zwiększone o 1/20 PER. Zwiększa bonus do [[trafienia krytycznego|keyword:trafienie_krytyczne]] wobec dużych lub większych celów o dodatkowe 2%.",
           classPathId: "classPath:lowca:lowca_grubego_zwierza",

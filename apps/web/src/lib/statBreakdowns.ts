@@ -186,6 +186,18 @@ export const statBreakdowns = (
     (item) => item.type === "shield" && inUse(item),
   );
   const block = derived.derivedStats.blockChance;
+  // One who can block without a shield adds the smaller number to a better chance ("15/+5").
+  const [ownBlock, ...lesser] = [...(block.own ?? [])].sort(
+    (a, b) => b.amount - a.amount,
+  );
+  const added = shields.length ? (block.own ?? []) : lesser;
+  const blockBonus = {
+    total: added.reduce((sum, { more }) => sum + more, block.bonus.total),
+    parts: [
+      ...block.bonus.parts,
+      ...added.map(({ sourceId, more }) => ({ sourceId, amount: more })),
+    ],
+  };
   const blockBases =
     block.averageShields && shields.length === 2
       ? [
@@ -196,11 +208,19 @@ export const statBreakdowns = (
               shields.reduce((sum, item) => sum + shieldBlock(item), 0) / 2,
           },
         ]
-      : shields.map((item) => ({
-          id: item.id,
-          name: item.name,
-          value: shieldBlock(item),
-        }));
+      : !shields.length && ownBlock
+        ? [
+            {
+              id: ownBlock.sourceId,
+              name: sourceLabel(ownBlock.sourceId, derived.modifierLabels),
+              value: ownBlock.amount,
+            },
+          ]
+        : shields.map((item) => ({
+            id: item.id,
+            name: item.name,
+            value: shieldBlock(item),
+          }));
   return {
     armor,
     reactions: defense(
@@ -212,12 +232,7 @@ export const statBreakdowns = (
     blocks: blockBases.map(({ id, name, value }) => ({
       id,
       name,
-      breakdown: defense(
-        "Szansa na blok",
-        name || "Tarcza",
-        value,
-        block.bonus,
-      ),
+      breakdown: defense("Szansa na blok", name || "Tarcza", value, blockBonus),
     })),
     resistance: defense(
       "Odporność na magię",

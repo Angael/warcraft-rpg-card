@@ -23,6 +23,7 @@ import { isStance } from "@/domain/abilities/abilityTypes";
 import {
   type TurnTally,
   cleanTally,
+  listOwned,
   withCharges,
 } from "@/domain/abilities/charges/charges";
 import { type UseRecords, cleanUses } from "@/domain/abilities/use/useStatus";
@@ -513,7 +514,7 @@ const sumModifiers = (
   );
 
 const clamped = (current: number, max: number) =>
-  Math.min(Math.max(0, current), max);
+  Math.min(normalizeResourceValue(current), max);
 
 /**
  * Fills the derived fields of a character from derive(). The stored fields
@@ -583,11 +584,12 @@ export const fillDerivedFields = (character: Character): Character => {
         : character.resources.health.current,
       max: healthMax,
     },
+    // Nothing stays above its maximum: a form can lower it, and what is over would be spent unseen.
     // A pool the character has just got starts at rest: Energia full, Gniew at 0.
     ...(res.energy
       ? {
           energy: {
-            current: normalizeResourceValue(energy?.current ?? res.energy.max),
+            current: clamped(energy?.current ?? res.energy.max, res.energy.max),
             max: res.energy.max,
           },
         }
@@ -595,7 +597,7 @@ export const fillDerivedFields = (character: Character): Character => {
     ...(res.rage
       ? {
           rage: {
-            current: normalizeResourceValue(rage?.current ?? 0),
+            current: clamped(rage?.current ?? 0, res.rage.max),
             max: res.rage.max,
           },
         }
@@ -624,7 +626,7 @@ export const fillDerivedFields = (character: Character): Character => {
         }
       : {}),
     stamina: {
-      current: normalizeResourceValue(character.resources.stamina.current),
+      current: clamped(character.resources.stamina.current, res.stamina.max),
       max: res.stamina.max,
     },
     maxHealthBonus: res.health.bonus.total,
@@ -844,11 +846,7 @@ export const characterFromSave = (save: SaveV20): Character => {
   if (save.migration) character.migration = structuredClone(save.migration);
   const filled = fillDerivedFields(character);
   const { activeStanceId: stanceId } = filled;
-  const isOwned = (id: string) =>
-    filled.pathOptionIds.includes(id) ||
-    filled.talentIds.includes(id) ||
-    filled.abilities.abilities.some(({ abilityId }) => abilityId === id);
-  if (stanceId && !(isStance(stanceId) && isOwned(stanceId))) {
+  if (stanceId && !(isStance(stanceId) && listOwned(filled).has(stanceId))) {
     return withCharges(
       fillDerivedFields({ ...character, activeStanceId: undefined }),
     );

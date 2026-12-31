@@ -262,7 +262,7 @@ export function ClassTab() {
                         value={classChoices.freePUBasic}
                         size="sm"
                         tone="accent"
-                        hint="Dodatkowe Punkty Umiejętności (PU) od klasy, które można wydać wyłącznie na umiejętności podstawowe. Rozdysponujesz je w zakładce Umiejętności."
+                        hint="PU od klasy tylko na umiejętności podstawowe. Wydasz je w zakładce Umiejętności."
                       />
                     ) : null}
                     <StartingChoices

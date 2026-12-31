@@ -59,7 +59,8 @@ export type ChargeEvent =
   | { kind: "attack"; with: AttackKind; damage: number }
   | { kind: "destiny" };
 
-const listOwned = (character: Character): Set<string> =>
+/** Every entry the character has, also those a level gives without a choice. */
+export const listOwned = (character: Character): Set<string> =>
   new Set([
     ...character.abilities.abilities.flatMap(
       ({ abilityId }) => abilityId ?? [],

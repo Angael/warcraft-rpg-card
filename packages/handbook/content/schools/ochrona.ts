@@ -290,6 +290,14 @@ const data: SchoolFile = {
       id: "ability:ochrona:niezachwiana_wiara",
       kind: "ability",
       name: "Niezachwiana Wiara",
+      grants: [
+        {
+          kind: "armor",
+          amount: 0,
+          per: { of: "CHA", every: 20 },
+          when: { active: "ability:ochrona:niezachwiana_wiara" },
+        },
+      ],
       page: 265,
       text: "Umacniasz swój pancerz przy pomocy Świętego Światła. Twój pancerz rośnie na okres 2+1/15 SPT tur.",
       circle: 2,
@@ -356,6 +364,15 @@ const data: SchoolFile = {
       id: "ability:ochrona:ochrona_przed_falszywymi_bogami",
       kind: "ability",
       name: "Ochrona przed fałszywymi bogami",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "resistance",
+          amount: 10,
+          per: { of: "CHA", every: 2 },
+          when: { active: "ability:ochrona:ochrona_przed_falszywymi_bogami" },
+        },
+      ],
       page: 266,
       text: "### Pasywna\n\nPodnosi Odporność na Magię celu „Daru Królów” o 1.\n\n### Aktywna\n\nDaje Paladynowi oraz wszystkim wybranym celom na obszarze, znaczącą odporność na wrogie zaklęcia. Wartość Odporności na Magię zostaje zwiększona o 10+1/2 CHA do końca następnej tury Paladyna. Można użyć raz na godzinę.",
       circle: 3,

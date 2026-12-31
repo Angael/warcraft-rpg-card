@@ -45,6 +45,17 @@ const data: PathFile = {
           id: "pathOption:czarnoksieznik:imp_onujacy_czarownik:1:imp_chowaniec",
           kind: "pathOption",
           name: "Imp Chowaniec",
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "energy",
+              amount: -1,
+              when: {
+                active:
+                  "pathOption:czarnoksieznik:imp_onujacy_czarownik:1:imp_chowaniec",
+              },
+            },
+          ],
           page: 152,
           text: "Czarnoksiężnik otrzymuje Impa Chowańca (wybór z tabelki). Kiedy Imp ten jest przywołany, zmniejsza maksymalną Energię postaci o 1.\n\nImp ten nie znika, kiedy Czarnoksiężnik traci przytomność czy usypia, lecz jedynie w przypadku śmierci swego Pana lub gdy sam zostaje odwołany [1 tura, akcja „Inne”]. Jeśli Imp polegnie w walce, można go przyzwać ponownie [tego samego Demona] rzucając czar przez okres 5 minut.\n\nImp Chowaniec może oddalić się od Czarnoksiężnika na odległość do 1 kilometra.",
           summons: [

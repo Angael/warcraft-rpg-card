@@ -252,6 +252,7 @@ const data: PathFile = {
           id: "pathOption:czarnoksieznik:sluzebnik_legionu:21:opt_2",
           kind: "pathOption",
           name: "+1 Odporności na Magię",
+          grants: [{ kind: "derivedStat", stat: "resistance", amount: 1 }],
           page: 153,
           text: "+1 Odporności na Magię",
           classPathId: "classPath:czarnoksieznik:sluzebnik_legionu",

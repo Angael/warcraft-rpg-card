@@ -423,6 +423,7 @@ const data: ClassFile = {
           id: "talent:lotr:20:przewaga",
           kind: "talent",
           name: "Przewaga",
+          grants: [{ kind: "movement", movement: 0, charge: 1, run: 0 }],
           page: 291,
           text: "zwiększa zasięg akcji „Szarża” o 1. W czasie wykonywania Szarży można rzucić we wroga zdolność „Gwiazdy Cieni”, jednak z modyfikatorem szansy na sukces -10.",
           classId: "class:lotr",

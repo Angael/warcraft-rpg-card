@@ -252,6 +252,26 @@ const data: PathFile = {
           id: "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:13:osobisty_sekretarz",
           kind: "pathOption",
           name: "Osobisty Sekretarz",
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "energy",
+              amount: -1,
+              when: {
+                active:
+                  "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:13:osobisty_sekretarz",
+              },
+            },
+            {
+              kind: "characteristic",
+              stat: "PER",
+              amount: 3,
+              when: {
+                active:
+                  "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:13:osobisty_sekretarz",
+              },
+            },
+          ],
           page: 156,
           text: "możesz przyzywać Impa Biurkowego. Kiedy Imp ten jest przywołany, zmniejsza maksymalną Energię postaci o 1, ale zwiększa współczynnik doświadczenia o 3% i Percepcję (PER) o 3. Imp znika dopiero gdy zostanie celowo odwołany [0,5 tury, akcja typu inne] lub Prawnik utraci przytomność lub zginie.",
           summons: [

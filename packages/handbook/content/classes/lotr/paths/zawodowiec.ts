@@ -61,6 +61,7 @@ const data: PathFile = {
               stat: "BS",
               amount: 5,
             },
+            { kind: "derivedStat", stat: "magicSkills", amount: 5 },
           ],
         },
         {
@@ -147,6 +148,7 @@ const data: PathFile = {
           id: "pathOption:lotr:zawodowiec:12:5_do_umiejetnosci_magicznych",
           kind: "pathOption",
           name: "+5 do Umiejętności Magicznych",
+          grants: [{ kind: "derivedStat", stat: "magicSkills", amount: 5 }],
           page: 90,
           text: "",
           classPathId: "classPath:lotr:zawodowiec",

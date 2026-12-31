@@ -149,6 +149,14 @@ const data: RaceFile = {
           id: "ability:jinyu_ankoanie:walczacy_o_przetrwanie",
           kind: "ability",
           name: "Walczący o przetrwanie",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "reactions",
+              amount: 1,
+              when: { share: { of: "health", below: [1, 3] } },
+            },
+          ],
           page: 42,
           text: "Jeśli [[Życie|keyword:zycie]] Ankoana spadnie poniżej 1/3 maksymalnej wartości, otrzymuje dodatkową reakcję na turę.",
         },

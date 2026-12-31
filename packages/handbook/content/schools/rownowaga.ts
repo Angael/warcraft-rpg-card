@@ -378,6 +378,14 @@ const data: SchoolFile = {
       id: "ability:rownowaga:zacmienie",
       kind: "ability",
       name: "Zaćmienie",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "criticalChance",
+          amount: 4,
+          when: { active: "ability:rownowaga:zacmienie" },
+        },
+      ],
       page: 320,
       text: "Powodujesz chwilowe zaćmienie księżyca lub słońca, w zależności od pory dnia, wzmacniając siłę twoich zaklęć. Można użyć raz na 5 tur.\n\nGdy na niebie widnieje słońce, twoje zdolności zadające obrażenia od Światła i Natury zadają ich o 1d4 więcej. Rzut na sukces tych zdolności w zakresie trafienia krytycznego powoduje przedłużenie efektu o 1 turę (bez kosztu Energii).\n\nGdy na niebie widnieje księżyc, twoje zdolności zadające obrażenia od Magii Tajemnej zadają ich o 1d4 więcej. Rzut na sukces tych zdolności w zakresie trafienia krytycznego powoduje przedłużenie efektu o 1 turę (bez kosztu Energii).\n\n### Awanse (4)\n\nKsiężycowy Ogień (przy zaćmieniu księżyca) i Słoneczny Blask (przy zaćmieniu słońca) mogą zadawać obrażenia krytyczne w czasie trwania zdolności.\n\n### Awanse (8)\n\nPodczas trwania „Zaćmienia” zapewnia postaci +4% szansy na trafienie krytyczne.",
       circle: 3,

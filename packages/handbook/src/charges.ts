@@ -61,6 +61,8 @@ export interface ChargeRule {
   /** When they are lost. `minutes` out of a fight: all of them, or one for each such time with `one`. */
   until?: "fight" | "day" | "halfDay" | { minutes: number; one?: true };
   gains?: readonly ChargeGain[];
+  /** What the player adds or takes on the bar, because the sheet cannot see it. Shown at the entry. */
+  byHand?: string;
   /** These lose all of them: the next use takes the whole pile. */
   spentBy?: readonly string[];
   /** Basic attacks that hit take them all. */
@@ -110,6 +112,7 @@ export const CHARGES = {
     max: 7,
     // A failed use is a failed test; a skill's the sheet does not see.
     gains: [{ on: "failed" }],
+    byHand: "Dodaj ładunek po niezdanym teście umiejętności.",
     known: /determinacj/i,
     icon: "shield",
     color: "umber",
@@ -119,6 +122,7 @@ export const CHARGES = {
     from: ["ability:tortollanie:pancerna_skorupa"],
     max: 10,
     until: { minutes: 10 },
+    byHand: "Dodaj ładunek, gdy wróg zada Ci obrażenia.",
     known: /utwardzen/i,
     icon: "shield",
     color: "teal",
@@ -147,6 +151,7 @@ export const CHARGES = {
     name: "Zwinność",
     from: ["ability:jinyu_ankoanie:taniec_ostrzy"],
     max: 5,
+    byHand: "Dodaj ładunek po turze z ruchem o 4 j. i akcją ofensywną.",
     known: /zwinnoś/i,
     icon: "leaf",
     color: "teal",
@@ -171,6 +176,7 @@ export const CHARGES = {
     max: 20,
     until: "fight",
     gains: [{ on: "turnEnd", ifDamaged: true }],
+    byHand: "Na początku walki ustaw tyle, ilu wrogów widzisz do 25 j.",
     known: /łupieni/i,
     icon: "sword",
     color: "umber",
@@ -200,6 +206,7 @@ export const CHARGES = {
     // 5 a day, and one more with two weapons.
     max: 6,
     until: "day",
+    byHand: "Na początku dnia ustaw liczbę zdanych testów Kuglarstwa.",
     known: /sztuczk/i,
     icon: "eye",
     color: "rose",
@@ -270,6 +277,7 @@ export const CHARGES = {
     name: "Kontrola",
     from: ["ability:dyscyplina:kontrola_nad_soba"],
     max: 5,
+    byHand: "Dodaj ładunek, gdy pęknie osłona ze „Słowa Mocy”.",
     known: /kontrol/i,
     icon: "eye",
     color: "teal",
@@ -335,6 +343,8 @@ export const CHARGES = {
     from: ["pathOption:szaman:mroczny_szaman:1:mistrz_ewolucji"],
     max: 25,
     gains: [{ on: "session" }],
+    byHand:
+      "Na koniec sesji dodaj 1 za każdy niewykorzystany Punkt Przeznaczenia.",
     known: /ewolucj|^pe$/i,
     icon: "leaf",
     color: "rose",
@@ -343,6 +353,7 @@ export const CHARGES = {
     name: "Wir Duchów",
     from: ["pathOption:szaman:mowca_duchow:1:duchowy_wir"],
     max: 10,
+    byHand: "O świcie dodaj 2d4.",
     known: /wir duch|^wd$/i,
     icon: "moon",
     color: "teal",
@@ -365,6 +376,7 @@ export const CHARGES = {
     from: ["pathOption:czarnoksieznik:nekrolita:17:infuzja"],
     max: 10,
     until: { minutes: 60, one: true },
+    byHand: "Dodaj ładunek, gdy upadnie Twoja przywołana istota.",
     known: /infuzj/i,
     icon: "skull",
     color: "teal",
@@ -375,6 +387,7 @@ export const CHARGES = {
     max: 10,
     until: { minutes: 60 },
     gains: [{ on: "lifePaid" }],
+    byHand: "Dodaj ładunek, gdy zadasz sobie obrażenia.",
     known: /zasileni/i,
     icon: "drop",
     color: "rose",
@@ -383,6 +396,8 @@ export const CHARGES = {
     name: "Piromanta",
     from: ["pathOption:mag:spaczony_mag:20:piromanta"],
     max: 10,
+    byHand:
+      "Dodaj ładunek za obrażenia w czasie. Odejmij po turze bez zdolności ofensywnej.",
     known: /piroman/i,
     icon: "flame",
     color: "rose",
@@ -395,6 +410,11 @@ export const CHARGES = {
       {
         on: "used",
         of: ["ability:ksiega_mocy_tajemnych:zaklecie_spowalniajace"],
+      },
+      {
+        on: "used",
+        of: ["ability:ksiega_mrozu:lodowe_sople"],
+        owner: "pathOption:mag:wedrujacy_w_czasie:3:zamrozony_czas",
       },
       { on: "destiny" },
     ],
@@ -416,6 +436,7 @@ export const CHARGES = {
     from: ["pathOption:majster:gnomia_inzynieria:4:perfekcjonizm"],
     max: "1/10 INT",
     until: "halfDay",
+    byHand: "Dodaj ładunek przy 5 lub więcej stopniach sukcesu.",
     known: /perfekcjoni/i,
     icon: "gem",
     color: "teal",
@@ -427,6 +448,7 @@ export const CHARGES = {
     max: 10,
     until: "fight",
     gains: [{ on: "damage" }],
+    byHand: "Dodaj ładunek, gdy wybrany wróg zada Ci obrażenia.",
     known: /juch/i,
     icon: "drop",
     color: "rose",
@@ -435,6 +457,7 @@ export const CHARGES = {
     name: "Niezachwiany Obrońca",
     from: ["ability:ochrona:niezachwiany_obronca"],
     max: 10,
+    byHand: "Dodaj ładunek po turze bez ruchu.",
     known: /niezachwian/i,
     icon: "shield",
     color: "umber",
@@ -444,6 +467,7 @@ export const CHARGES = {
     from: ["ability:ochrona:swiety_cel_tyra"],
     max: 10,
     until: "fight",
+    byHand: "Dodaj ładunek, gdy cel otrzyma obrażenia. Wyzeruj, gdy je zada.",
     known: /obrońc\p{L}* niewinn/iu,
     icon: "shield",
     color: "teal",
@@ -453,6 +477,7 @@ export const CHARGES = {
     from: ["ability:pomsta:moc_pomsty"],
     max: 10,
     gains: [{ on: "damage", of: ["ability:pomsta:cios_krzyzowca"] }],
+    byHand: "Dodaj 2 po trafieniu krytycznym z Ciosem Krzyżowca.",
     known: /pomst/i,
     icon: "sword",
     color: "umber",
@@ -462,6 +487,7 @@ export const CHARGES = {
     from: ["ability:strzelectwo:staly_grunt"],
     max: 7,
     start: 2,
+    byHand: "Dodaj ładunek po turze bez ruchu.",
     known: /stał\p{L}* grunt/iu,
     icon: "leaf",
     color: "umber",
@@ -541,6 +567,7 @@ export const CHARGES = {
     from: ["ability:ziemia:starozytna_sila"],
     max: 10,
     until: "day",
+    byHand: "Dodaj ładunek po trafieniu krytycznym.",
     known: /starożytn/i,
     icon: "gem",
     color: "umber",
@@ -564,6 +591,7 @@ export const CHARGES = {
     name: "Nagrzanie",
     from: ["ability:ksiega_ognia:nagrzewanie"],
     max: 10,
+    byHand: "Dodaj ładunek po rzucie w zakresie trafienia krytycznego.",
     known: /nagrz/i,
     icon: "flame",
     color: "rose",
@@ -629,6 +657,7 @@ export const CHARGES = {
         ],
       },
     ],
+    byHand: "Dodaj ładunek za leczenie miksturą lub Stacją uzdrawiającą.",
     known: /analiz/i,
     icon: "potion",
     color: "teal",
@@ -638,6 +667,7 @@ export const CHARGES = {
     from: ["ability:wsparcie:oslepiajace_flary"],
     max: 10,
     until: "fight",
+    byHand: "Dodaj ładunek za każde 25 punktów Życia uzdrowione w walce.",
     known: /flar/i,
     icon: "flame",
     color: "umber",
@@ -669,6 +699,8 @@ export const CHARGES = {
     name: "Kosmiczna Moc",
     from: ["ability:ksiega_kosmosu:ucielesnienie_magii_tajemnej"],
     max: "1/5 INT",
+    byHand:
+      "Na początku dnia dodaj 1d4+1. Obrażenia od Mocy Tajemnej zwiększ o 1.",
     known: /^km$|kosmiczn/i,
     icon: "moon",
     color: "indigo",
@@ -678,6 +710,8 @@ export const CHARGES = {
     from: ["ability:zakazana_ksiega_nekromancji:kolekcjoner_dusz"],
     max: "health",
     gains: [{ on: "damage", only: "ability" }],
+    byHand:
+      "Dodaj 2, gdy zginie zraniony przez Ciebie wróg. Gdy zatrzymasz Dusze po walce, cofnij powrót Kondycji i Przygotowania.",
     known: /fragment\p{L}* dusz/iu,
     icon: "skull",
     color: "teal",

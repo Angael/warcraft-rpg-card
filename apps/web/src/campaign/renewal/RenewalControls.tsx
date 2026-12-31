@@ -29,10 +29,10 @@ const name = (id: string) =>
   ABILITY_TEXT_INDEX.abilities[id]?.name ?? "Zdolność";
 const hint = ({ abilityId, turns }: EnergyHold) =>
   ENERGY_HOLDS.get(abilityId) === "casting"
-    ? "Wstrzymaj bazową Energię tylko podczas rzucania. Wyłącz po zakończeniu."
+    ? "Podczas rzucania Energia się nie odnawia."
     : turns
-      ? "Pomiń bazową Energię na początku trzech kolejnych tur."
-      : "Wstrzymaj bazową Energię, dopóki utrzymujesz efekt. Wyłącz, gdy przestanie działać.";
+      ? "Przez 3 tury Energia się nie odnawia."
+      : "Dopóki efekt trwa, Energia się nie odnawia.";
 
 export function RenewalControls({
   own,
@@ -146,7 +146,7 @@ export function RenewalControls({
             })}
             {daily.length ? (
               <Text size="xs" color="muted">
-                Zmiana odpowiedzi działa od następnej tury.
+                Zmiana działa od następnej tury.
               </Text>
             ) : null}
             {error ? (

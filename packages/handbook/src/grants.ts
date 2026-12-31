@@ -115,6 +115,7 @@ export const MAGICAL_REWARDS: ReadonlySet<GearRewardId> = new Set<GearRewardId>(
 export const GEAR_CONDITIONS = [
   ...GEAR_REWARDS,
   "shield",
+  "noShield",
   "twoShields",
   "staff",
   "hammer",
@@ -126,6 +127,13 @@ export const GEAR_CONDITIONS = [
   "allCloth",
   "allLeather",
 ] as const;
+/** `one` is held for good once the character has `by`: „Złamanie Klątwy Ciała” leaves the mage in the titans' form. */
+export const PERMANENT_FORMS: readonly { one: string; by: string }[] = [
+  {
+    one: "pathOption:mag:dziedzic_tytanow:1:forma_wykuta_przez_tytanow",
+    by: "pathOption:mag:dziedzic_tytanow:22:zlamanie_klatwy_ciala",
+  },
+];
 export type GearCondition = (typeof GEAR_CONDITIONS)[number];
 
 /** All supplied fields must hold for the grant to apply. */
@@ -133,6 +141,20 @@ export interface GrantCondition {
   minRage?: number;
   /** Handbook ability selected as the character’s current stance. */
   activeStance?: string;
+  /**
+   * Handbook ability switched on with its "use" button and not yet run out: a form, or a strengthening that works on
+   * the character itself. One cast on "wybraną istotę" is never here: the sheet does not know on whom it is.
+   */
+  active?: string;
+  /** "poniżej 1/2 maksymalnego Życia", "Poziom Energii 67% i wyższy": how full the pool is, as fractions. */
+  share?: {
+    of: "health" | "energy";
+    below?: readonly [number, number];
+    upTo?: readonly [number, number];
+    from?: readonly [number, number];
+  };
+  /** The character sits on a mount. */
+  mounted?: true;
   /** Checked against worn armour and equipment marked in use. */
   gear?: GearCondition;
   level?: number;
@@ -160,7 +182,19 @@ export type Grant =
   | ChoiceOptionGrant
   | Conditional<AbilityOrPointsGrant | ChoiceGrant | ModifyAbilityGrant>
   | PoolGrant
-  | TalentProgressionGrant;
+  | TalentProgressionGrant
+  | TalentTreeGrant;
+
+/**
+ * "Daje dostęp do Drzewka talentów Łowcy Demonów": the talents of one more tree can be picked at each talent level.
+ * The tree is named by the owner of its tiers. Only on abilities bought from a book, top-level.
+ */
+export interface TalentTreeGrant {
+  kind: "talentTree";
+  /** The `parentId` of its tiers in the index: a path, or the class id of a tree of its own. */
+  tree: string;
+  when?: never;
+}
 
 /** A path option can change the choices at a talent level. These grants are top-level only. */
 export type TalentProgressionGrant = (
@@ -298,6 +332,8 @@ export interface AbilityChanceGrant {
  */
 export type ModifySchoolGrant = {
   kind: "modifySchool";
+  /** Only abilities of this type ("zdolności typu Pocisk"). */
+  ofType?: "pocisk" | "strzał" | "uderzenie";
   ops?: AbilityMechanicsOp[];
   note?: string;
 } & (
@@ -596,6 +632,8 @@ export interface MovementGrant {
   movement: number;
   charge: number;
   run: number;
+  /** "zasięg ruchów to 5/7/12": these are the ranges themselves, whatever else would change them. */
+  fixed?: true;
 }
 
 /** "zwiększa Szybkość o 3". */
@@ -642,6 +680,7 @@ export const ARMOR_SLOT_LOCATIVE: Record<ArmorSlot, string> = {
 export interface ArmorGrant {
   kind: "armor";
   amount: number;
+  per?: GrantScale;
   /** "jeśli postać nie nosi elementu pancerza na Głowie": the sheet knows its armour slots. */
   unlessArmorInSlot?: ArmorSlot;
 }
@@ -676,6 +715,8 @@ export type DerivedStatGrant = {
   | {
       stat: "blockChance";
       averageShields?: true;
+      /** "15/+5 szansy na blok": `amount` for one who could not block at all, `more` for one who already can. */
+      more?: number;
       per?: GrantScale;
       useHigherOf?: never;
     }

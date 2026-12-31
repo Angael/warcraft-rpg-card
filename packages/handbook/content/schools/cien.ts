@@ -647,6 +647,26 @@ const data: SchoolFile = {
       id: "ability:cien:forma_cienia",
       kind: "ability",
       name: "Forma Cienia",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "meleeDamage",
+          amount: 1,
+          when: { activeStance: "ability:cien:forma_cienia" },
+        },
+        {
+          kind: "derivedStat",
+          stat: "shotDamage",
+          amount: 1,
+          when: { activeStance: "ability:cien:forma_cienia" },
+        },
+        {
+          kind: "modifySchool",
+          books: "all",
+          ops: [{ op: "addValue", value: "damage", formula: "1" }],
+          when: { activeStance: "ability:cien:forma_cienia" },
+        },
+      ],
       page: 303,
       text: "Uczysz się jednoczyć z mocą cieni. Możesz wzmocnić się poprzez otoczenie swojego ciała mocą pustki. Wejście w formę zajmuje 0,5 tury i jest akcją typu „Inne”. Wyjście z formy zajmuje 1 turę i jest akcją typu „Inne”.\n- Forma Cienia (wykupienie): Możesz wejść w Formę Cienia [stan]. Kiedy się w niej znajdujesz, zyskujesz Ochronę (15), a wszystkie zadawane przez Ciebie obrażenia wzrastają o 1. Przebywanie w formie cienia wstrzymuje regenerację Energii na początku tury.\n- Ulepszone Zanikanie (3 Awanse): Będąc w „Formie Cieni” możesz podtrzymać „Zanikanie” bez potrzeby wychodzenia z magicznego ukrycia, jednak z normalnym kosztem Energii.\n- Konwersja Materii (6 Awansów): Zadanie obrażeń w „Formie Cienia” regeneruje Kapłanowi 1d4-1+1/25 Szaleństwa, punktów Życia. Może się aktywować maksymalnie raz na turę.\n- Aura Nieuchronnej Zagłady (9 Awansów): Odwaga wszystkich wrogów w promieniu 10+1/10 SPT j. od Kapłana w „Formie Cienia” spada o 10+1/8 CHA. Dodatkowo, wejście w „Formę Cienia” staje się akcją darmową, a wyjście z niej zajmuje jedynie 0,5 tury.\n- Forma Pustki (12 Awansów): Zwiększa bonus do obrażeń zapewniany przez „Formę Cieni” do +3, jednak na początku każdej tury tracisz dodatkowo 1 punkt Energii [jeśli nie masz punktów Energii, tracisz 1 punkt Życia]. Dodatkowo „Pocisk Pustki” rzucony w „Formie Pustki” może zadać teraz obrażenia na obszarze (3), a efekt Ochrony zostaje podniesiony do Ochrona (20).",
       activation: "aktywna",

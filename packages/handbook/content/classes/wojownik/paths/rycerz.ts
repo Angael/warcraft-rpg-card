@@ -251,6 +251,15 @@ const data: PathFile = {
           id: "pathOption:wojownik:rycerz:18:obronca_krolestwa",
           kind: "pathOption",
           name: "Obrońca Królestwa",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "blockChance",
+              amount: 1,
+              per: { of: "SPT", every: 10 },
+              when: { gear: "shield" },
+            },
+          ],
           page: 58,
           text: "możesz używać jednocześnie jednej broni dwuręcznej do walki w zwarciu i tarczy. Obrażenia broni dwuręcznej pozostają niezmienione. Szansa na blok zapewniana przez tarczę rośnie o 1+1/10 SPT.",
           classPathId: "classPath:wojownik:rycerz",
@@ -260,6 +269,7 @@ const data: PathFile = {
           id: "pathOption:wojownik:rycerz:18:czempion",
           kind: "pathOption",
           name: "Czempion",
+          grants: [{ kind: "resourceMax", resource: "energy", amount: 5 }],
           page: 58,
           text: "twoja [[Energia|keyword:energia]] rośnie o 5. Zasięg [[Okrzyków|keyword:okrzyk]] rośnie o 1/20 SPT. Po użyciu zdolności Paladyna, twój kolejny [[atak podstawowy|keyword:atak_podstawowy]] zignoruje 2 punkty [[Pancerza|keyword:pancerz]] celu.",
           classPathId: "classPath:wojownik:rycerz",

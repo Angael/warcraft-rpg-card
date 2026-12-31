@@ -110,10 +110,6 @@ const data: PathFile = {
               kind: "ability",
               abilityId: "ability:zakazana_ksiega_nekromancji:studnia_dusz",
             },
-            {
-              kind: "ability",
-              abilityId: "ability:zakazana_ksiega_nekromancji:studnia_dusz",
-            },
           ],
         },
         {
@@ -185,6 +181,11 @@ const data: PathFile = {
               kind: "resourceMax",
               resource: "energy",
               amount: 3,
+            },
+            {
+              kind: "modifySchool",
+              schoolId: "abilitySchool:zakazana_ksiega_nekromancji",
+              ops: [{ op: "addValue", value: "damage", formula: "1+1/20 SPT" }],
             },
           ],
         },

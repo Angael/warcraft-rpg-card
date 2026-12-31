@@ -157,6 +157,9 @@ const data: PathFile = {
           id: "pathOption:druid:druid_koszmaru:11:tarcza_zgnilizny",
           kind: "pathOption",
           name: "Tarcza Zgnilizny",
+          grants: [
+            { kind: "derivedStat", stat: "blockChance", amount: 15, more: 15 },
+          ],
           page: 132,
           text: "otacza Cię rój plugawego robactwa. Zyskujesz 15% szansy na blok wszystkich przychodzących obrażeń. Można zablokować [z sukcesem] 3 akcje na godzinę.",
           classPathId: "classPath:druid:druid_koszmaru",
@@ -213,6 +216,14 @@ const data: PathFile = {
               resource: "preparationPoints",
               amount: 1,
             },
+            {
+              kind: "skillChance",
+              skillId: "skill:zastraszanie_przesluchiwanie",
+              amount: 10,
+              when: {
+                active: "pathOption:druid:druid_koszmaru:15:cialo_koszmarow",
+              },
+            },
           ],
           mechanics: {
             cost: [
@@ -252,6 +263,14 @@ const data: PathFile = {
           id: "pathOption:druid:druid_koszmaru:18:oko_koszmaru",
           kind: "pathOption",
           name: "Oko Koszmaru",
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "energy",
+              amount: 0,
+              per: { of: "madness", every: 25 },
+            },
+          ],
           page: 132,
           text: "jeśli posiadasz ponad 90 punktów Szaleństwa, możesz wywołać u wszystkich istot w promieniu 10+1/20 SPT test na [[Strach|keyword:strach_x]] (10). Można użyć 2 razy na dzień, jako darmowej akcji. Dodatkowo twoja Energia rośnie o 1/25 Szaleństwa.",
           fields: {
