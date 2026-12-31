@@ -1,5 +1,5 @@
 /**
- * Why: the save format (#35; v20 keeps the charges the handbook gives under their own ids and what was done this turn, v19 remembers when abilities were used and what is on, v18 links gear to handbook rewards, v17 tracks one active stance, v16 adds favourite abilities, v15 records held gear, v14 adds PU from play, v13 adds companions, v12 keeps every owned thing in one typed `gear` list, v10 gives Triumf and Moc Runiczna
+ * Why: the save format (#35; v20 keeps the charges the handbook gives under their own ids, what was done this turn and the level abilities were bought at, v19 remembers when abilities were used and what is on, v18 links gear to handbook rewards, v17 tracks one active stance, v16 adds favourite abilities, v15 records held gear, v14 adds PU from play, v13 adds companions, v12 keeps every owned thing in one typed `gear` list, v10 gives Triumf and Moc Runiczna
  * fields of their own and keeps any number of the player's own resources, v8 keeps Energia and Gniew apart, v7 uses
  * handbook alchemy IDs, v6 uses handbook skills,
  * v5 uses handbook identities, v4 uses handbook path and talent picks, and v3 uses
@@ -381,6 +381,8 @@ const savedAbility = (ability: Ability): Ability | null => {
   if (legacy) saved.grantedBySourceIds = [LEGACY_ABILITY_SOURCE];
   if (note) saved.helperNote = note;
   if (ability.favorite) saved.favorite = true;
+  if (ability.abilityId && ability.bought && ability.takenAtLevel)
+    saved.takenAtLevel = ability.takenAtLevel;
   return saved;
 };
 

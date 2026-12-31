@@ -202,6 +202,15 @@ const data: PathFile = {
           id: "pathOption:wojownik:berserker:6:emocje",
           kind: "pathOption",
           name: "Emocje",
+          grants: [
+            {
+              kind: "movement",
+              movement: 1,
+              charge: 1,
+              run: 2,
+              when: { share: { of: "health", below: [1, 2] } },
+            },
+          ],
           page: 60,
           text: "kiedy twoje [[Życie|keyword:zycie]] jest poniżej 1/2 swojej wartości maksymalnej, otrzymujesz bonus do prędkości ruchu o wartości +1/+1/+2.",
           classPathId: "classPath:wojownik:berserker",

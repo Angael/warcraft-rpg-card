@@ -56,6 +56,13 @@ const data: RaceFile = {
           skillId: "skill:plywanie",
           rank: 4,
         },
+        {
+          kind: "movement",
+          movement: 0,
+          charge: 1,
+          run: 2,
+          when: { situation: "water" },
+        },
       ],
     },
   ],

@@ -291,7 +291,11 @@ const data: PathFile = {
               schoolId: "abilitySchool:cien",
               circle: 3,
             },
-            { kind: "ability", abilityId: "ability:cien:forma_cienia" },
+            {
+              kind: "ability",
+              abilityId: "ability:cien:forma_cienia",
+              advancesFrom: "all",
+            },
           ],
         },
       ],

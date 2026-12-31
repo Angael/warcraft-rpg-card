@@ -14,6 +14,8 @@ import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { SkillKey } from "@/types/grants/unified";
 import {
   ABILITY_TEXT_INDEX,
+  ALL_ADVANCES,
+  type AbilityGrant,
   type ArmorSlot,
   type DerivedStatGrant,
   GRANT_CHARACTERISTICS,
@@ -26,9 +28,11 @@ import {
   type GrantResource,
   HANDBOOK_GRANTS,
   PERMANENT_FORMS,
+  type SituationId,
   type StatGrant,
   type TalentProgressionGrant,
   choiceKey,
+  inSituation,
   isStatGrant,
 } from "@wrpg/handbook";
 import type { SkillContribution, SkillRankContribution } from "./skills";
@@ -64,6 +68,30 @@ const ENTRY_GRANTED_ABILITIES: ReadonlySet<string> = new Set(
 export const handbookGrantsFor = (entryId: string): readonly Grant[] =>
   GRANTS[entryId] ?? [];
 
+const situationsIn = (grants: readonly Grant[]): SituationId[] =>
+  grants.flatMap((grant) => [
+    ...(grant.when?.situation ? [grant.when.situation] : []),
+    ...(grant.kind === "choice"
+      ? grant.options.flatMap((option) => situationsIn(option.grants))
+      : []),
+  ]);
+const SITUATIONS_BY_ENTRY: ReadonlyMap<string, readonly SituationId[]> =
+  new Map(
+    Object.entries(GRANTS).flatMap(([id, grants]) => {
+      const found = situationsIn(grants);
+      return found.length ? [[id, found] as const] : [];
+    }),
+  );
+
+/** The situations some rule of the given entries speaks of; being on land is the usual one. */
+export const situationsOf = (entryIds: Iterable<string>): SituationId[] => {
+  const found = new Set<SituationId>();
+  for (const id of entryIds)
+    for (const situation of SITUATIONS_BY_ENTRY.get(id) ?? [])
+      if (situation !== "land") found.add(situation);
+  return [...found];
+};
+
 /** The effects of selecting this path option in place of a talent. */
 export const talentAlternativeFor = (entryId: string) =>
   handbookGrantsFor(entryId).find(
@@ -79,6 +107,9 @@ export const handbookChoiceOptions = (
     (grant): grant is Extract<Grant, { kind: "choice" }> =>
       grant.kind === "choice" && grant.id === choiceId,
   )?.options;
+
+/** Order of what the character bought: after everything the rules give. */
+export const OWNED_ORDER = Number.MAX_SAFE_INTEGER;
 
 /** An entry the character has, and the breakdown source its grants show under. */
 export interface GrantedEntry {
@@ -165,6 +196,8 @@ export interface GrantContext {
     Record<"health" | "energy", { current: number; max: number }>
   >;
   gear?: ReadonlySet<GearCondition>;
+  /** The situation asked about; none for the sheet itself (@wrpg/handbook › situations). */
+  situation?: SituationId;
   level: number;
   /** Entries the character has, and bought ability ids. */
   ownedIds: ReadonlySet<string>;
@@ -192,10 +225,14 @@ const isActive = (
   activeIds?.has(id) === true ||
   PERMANENT_FORMS.some(({ one, by }) => one === id && ownedIds.has(by));
 
-/** Whether a grant's `when` holds (the only implementation; the UI reads it through the walk). */
+/**
+ * Whether a grant's `when` holds (the only implementation; the UI reads it through the walk). `gainedAt` is the level
+ * its entry was gained at: while that is unknown, no "Awanse" count.
+ */
 export const grantApplies = (
   when: GrantCondition | undefined,
   context: GrantContext,
+  gainedAt?: number,
 ): boolean => {
   const { level, ownedIds, picks, gear, activeStanceId, rage, mounted, pools } =
     context;
@@ -209,6 +246,10 @@ export const grantApplies = (
       (!when.share || holdsShare(when.share, pools)) &&
       (when.gear === undefined || gear?.has(when.gear) === true) &&
       (when.level === undefined || level >= when.level) &&
+      (when.advances === undefined ||
+        (gainedAt !== undefined && level - gainedAt >= when.advances)) &&
+      (when.situation === undefined ||
+        inSituation(when.situation, context.situation)) &&
       (when.has === undefined || ownedIds.has(when.has)) &&
       (when.pick === undefined || picks[when.pick.key] === when.pick.option) &&
       (when.notPick === undefined ||
@@ -236,6 +277,8 @@ export interface WalkResult {
   choices: ActiveChoice[];
   /** Every entry the character reaches; the grants of all but open quests count. */
   reachedIds: ReadonlySet<string>;
+  /** The level each reached entry was gained at; one bought at an unknown level is not here. */
+  gainedAt: ReadonlyMap<string, number>;
   context: GrantContext;
   /** Choices with no pick yet (`<entryId>/<choiceId>`). */
   pendingChoices: string[];
@@ -259,7 +302,10 @@ export const walkGrants = (
   /** Pending quests and lost abilities: they are reached, but nothing of theirs counts yet. */
   inactive: (entryId: string) => boolean = () => false,
   facts: Omit<GrantContext, "level" | "ownedIds" | "picks"> = {},
+  /** The levels the player bought abilities at. */
+  takenAt: Readonly<Record<string, number>> = {},
 ): WalkResult => {
+  const gainedAt = new Map<string, number>();
   const seen = new Set<string>();
   const reprints = new Set<string>();
   const usedPicks = new Set<string>();
@@ -277,12 +323,13 @@ export const walkGrants = (
     grants: [],
     choices: [],
     reachedIds: seen,
+    gainedAt,
     context,
     pendingChoices: [],
     unresolvedPicks: [],
   };
-  const matches = (when: GrantCondition | undefined) =>
-    grantApplies(when, context);
+  const matches = (when: GrantCondition | undefined, entryId: string) =>
+    grantApplies(when, context, gainedAt.get(entryId));
   // "The ability, or PU if you already own it": judged after the walk (see below).
   const deferred: Array<{
     root: GrantedEntry;
@@ -298,7 +345,7 @@ export const walkGrants = (
     sourceOrder: number,
     grant: Exclude<Grant, { kind: "choice" } | TalentProgressionGrant>,
   ) => {
-    if (!matches(grant.when)) {
+    if (!matches(grant.when, entryId)) {
       if (grant.kind === "characteristicChoice")
         usedPicks.add(choiceKey(entryId, grant.id));
       return;
@@ -340,16 +387,49 @@ export const walkGrants = (
     }
     result.grants.push({ sourceId, entryId, order, grant });
     if (grant.kind === "ability")
-      visit(root, grant.abilityId, grant.abilityId, order);
+      visit(
+        root,
+        grant.abilityId,
+        grant.abilityId,
+        order,
+        givenAt(entryId, grant),
+      );
+  };
+  /** An ability given by another entry comes with it, or later when the grant itself waits for a level. */
+  const givenAt = (
+    entryId: string,
+    {
+      when,
+      advancesFrom,
+    }: Pick<AbilityGrant, "advancesFrom"> & {
+      when?: GrantCondition;
+    },
+  ) => {
+    if (advancesFrom === "all") return ALL_ADVANCES;
+    const from = gainedAt.get(entryId);
+    return from === undefined
+      ? undefined
+      : Math.max(
+          from + (when?.advances ?? 0),
+          when?.level ?? 0,
+          advancesFrom ?? 0,
+        );
   };
   const visit = (
     root: GrantedEntry,
     sourceId: string,
     entryId: string,
     order: number,
+    level: number | undefined,
   ) => {
     if (seen.has(entryId)) return;
     seen.add(entryId);
+    const bought = takenAt[entryId];
+    const gained =
+      level !== undefined && bought !== undefined
+        ? Math.min(level, bought)
+        : (level ?? bought);
+    if (gained !== undefined) gainedAt.set(entryId, gained);
     if (inactive(entryId)) {
       // Its picks stay saved for when the quest is done again.
       for (const grant of handbookGrantsFor(entryId)) {
@@ -381,7 +461,7 @@ export const walkGrants = (
       for (const inner of grant.options.flatMap((option) => option.grants))
         if (inner.kind === "characteristicChoice")
           usedPicks.add(choiceKey(entryId, inner.id));
-      if (!matches(grant.when)) {
+      if (!matches(grant.when, entryId)) {
         usedPicks.add(pickKey);
         continue;
       }
@@ -417,7 +497,14 @@ export const walkGrants = (
           reach(root, sourceId, entryId, grant.level, inner);
       }
     } else if (!ENTRY_GRANTED_ABILITIES.has(entryId)) {
-      visit(root, sourceId, entryId, order ?? 0);
+      // What was bought has no order of its own; anything else was gained at the level its order says.
+      visit(
+        root,
+        sourceId,
+        entryId,
+        order ?? 0,
+        order === OWNED_ORDER ? undefined : Math.max(1, order ?? 0),
+      );
       if (!alternatives.has(entryId)) {
         for (const grant of handbookGrantsFor(entryId)) {
           if (grant.kind !== "talentAlternative") continue;
@@ -459,7 +546,13 @@ export const walkGrants = (
         order,
         grant: { kind: "ability", abilityId: grant.abilityId },
       });
-      visit(root, grant.abilityId, grant.abilityId, order);
+      visit(
+        root,
+        grant.abilityId,
+        grant.abilityId,
+        order,
+        givenAt(entryId, grant),
+      );
     }
   }
   // A pick for an option or a choice the character doesn't have (rule data

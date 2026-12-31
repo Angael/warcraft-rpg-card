@@ -218,6 +218,26 @@ const data: PathFile = {
           id: "pathOption:wojownik:pogromca:3:pogromca_krakenow",
           kind: "pathOption",
           name: "Pogromca Krakenów",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "meleeHit",
+              amount: 5,
+              when: { situation: "againstLarge" },
+            },
+            {
+              kind: "derivedStat",
+              stat: "shotHit",
+              amount: 5,
+              when: { situation: "againstLarge" },
+            },
+            {
+              kind: "derivedStat",
+              stat: "throwHit",
+              amount: 5,
+              when: { situation: "againstLarge" },
+            },
+          ],
           page: 61,
           text: "szansa na akcje ofensywne przeciwko celom dużym lub większym jest zwiększona o 5. Zadajesz dodakowe 2 obrażeń celom bardzo dużym lub większym.",
           classPathId: "classPath:wojownik:pogromca",

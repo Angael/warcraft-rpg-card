@@ -27,6 +27,7 @@ import {
   isRaceId,
 } from "@/types/enums";
 import type { SkillKey } from "@/types/grants/unified";
+import type { SituationId } from "@wrpg/handbook";
 import type { GrantContext } from "./handbookGrants";
 
 export interface EngineCharacteristicInput {
@@ -82,6 +83,10 @@ export interface EngineInputs {
   herbalismSpent?: number;
   /** Abilities the player bought with PU (handbook ids). */
   boughtAbilityIds: string[];
+  /** The levels abilities were bought at, for their "Awanse"; absent when the player never said. */
+  takenAt?: Record<string, number>;
+  /** The situation the sheet is asked about; none for the sheet as shown (./situational.ts). */
+  situation?: SituationId;
   /**
    * Skill rank levels bought with PU (#35 decision 2), e.g. `{ "skill:atletyka": [2, 3] }`.
    * A level a grant also covers is refunded, not lost.
@@ -162,6 +167,11 @@ export const characterChoiceInputs = (character: Character): EngineInputs => {
     boughtAbilityIds: character.abilities.abilities
       .filter((ability) => ability.bought && ability.abilityId)
       .map((ability) => ability.abilityId as string),
+    takenAt: Object.fromEntries(
+      character.abilities.abilities.flatMap(({ abilityId, takenAtLevel }) =>
+        abilityId && takenAtLevel ? [[abilityId, takenAtLevel]] : [],
+      ),
+    ),
     boughtSkillLevels: {},
     modifiers: [],
   };

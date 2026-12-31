@@ -51,7 +51,16 @@ export interface UseStay {
   single?: true;
 }
 
+/** When an action can be taken at all; until then the sheet does not show its button. */
+export interface UseNeed {
+  /** "Awanse (3)". */
+  advances?: number;
+  /** An ability that has to be on: one flies only in the form. */
+  on?: string;
+}
+
 export interface AbilityUse {
+  needs?: UseNeed;
   /** The words of the rule this action stands at, when the ability has several. */
   at?: string;
   verb?: string;
@@ -72,6 +81,7 @@ export interface AbilityUse {
     cost: UseCost[];
     /** Paid once, as the use's own `once`. */
     once?: UseCost[];
+    needs?: UseNeed;
     /** The price of an ordinary use: the others are asked about, this one is not. */
     usual?: true;
     /** Where it lasts differently than the use's own `stays` says. */

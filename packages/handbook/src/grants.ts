@@ -1,3 +1,4 @@
+import type { SituationId } from "./situations.ts";
 /**
  * Why: engine rule data (#35 "Grants rebuilt from choices"): what a race, origin, class, path
  * option, talent or ability gives a character, as data instead of prose. Hand-curated in
@@ -72,11 +73,16 @@ export interface SkillChanceGrant {
   per?: GrantScale;
 }
 
+/** The level an ability given with every "Awans" counts as gained at. */
+export const ALL_ADVANCES = -100;
+
 /** An ability or talent given by the entry. On a race or origin it must be a child ability. */
 export interface AbilityGrant {
   kind: "ability";
   /** Handbook ability or talent id. */
   abilityId: string;
+  /** "Awanse liczą się dopiero od poziomu 8mego postaci", "wraz z efektami wszystkich „Awansów”". */
+  advancesFrom?: number | "all";
 }
 
 /** "X lub Y": one option, picked by the player and stored under `choiceKey(entryId, id)`. */
@@ -158,6 +164,10 @@ export interface GrantCondition {
   /** Checked against worn armour and equipment marked in use. */
   gear?: GearCondition;
   level?: number;
+  /** "Awanse (5)": how many levels ago the character gained this entry, at least. */
+  advances?: number;
+  /** Holds only "w locie", "w ukryciu"…: the sheet lists it beside the number (./situations.ts). */
+  situation?: SituationId;
   /** An entry passed to the grant walk, or a bought ability id. */
   has?: string;
   pick?: { key: string; option: string };

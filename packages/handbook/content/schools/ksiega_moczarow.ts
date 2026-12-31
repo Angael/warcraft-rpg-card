@@ -176,7 +176,10 @@ const data: SchoolFile = {
           movement: -1,
           charge: -1,
           run: -1,
-          when: { active: "ability:ksiega_moczarow:forma_krokoliszka" },
+          when: {
+            active: "ability:ksiega_moczarow:forma_krokoliszka",
+            situation: "land",
+          },
         },
         {
           kind: "skillChance",
@@ -188,7 +191,29 @@ const data: SchoolFile = {
           kind: "skillChance",
           skillId: "skill:unik",
           amount: -10,
-          when: { active: "ability:ksiega_moczarow:forma_krokoliszka" },
+          when: {
+            active: "ability:ksiega_moczarow:forma_krokoliszka",
+            situation: "land",
+          },
+        },
+        {
+          kind: "movement",
+          movement: 0,
+          charge: 2,
+          run: 3,
+          when: {
+            situation: "water",
+            active: "ability:ksiega_moczarow:forma_krokoliszka",
+          },
+        },
+        {
+          kind: "skillChance",
+          skillId: "skill:unik",
+          amount: 5,
+          when: {
+            situation: "water",
+            active: "ability:ksiega_moczarow:forma_krokoliszka",
+          },
         },
       ],
       page: 446,

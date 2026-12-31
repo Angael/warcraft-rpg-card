@@ -70,3 +70,17 @@
   justify-content: flex-end;
   gap: 10px;
 }
+
+/* A part that waits for more levels stays readable, only quieter than what works. */
+.prose [data-waiting] {
+  color: var(--text-muted);
+}
+.advance {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+.advance[data-earned] {
+  color: var(--tone-success);
+}

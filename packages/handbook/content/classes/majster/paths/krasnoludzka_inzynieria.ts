@@ -167,6 +167,14 @@ const data: PathFile = {
           id: "pathOption:majster:krasnoludzka_inzynieria:7:specjalizacja_bron_biala",
           kind: "pathOption",
           name: "Specjalizacja: Broń biała",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 3,
+              when: { situation: "melee" },
+            },
+          ],
           page: 175,
           text: "zwiększa szansę na trafienie krytyczne podczas ataku bronią do walki wręcz o 3%. „Cios Techniczny” w zakresie trafienia krytycznego zadaje dodatkowo +1/15 PER obrażeń.",
           classPathId: "classPath:majster:krasnoludzka_inzynieria",

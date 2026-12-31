@@ -389,7 +389,21 @@ const data: SchoolFile = {
           },
         ],
       ],
-      grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 4 }],
+      grants: [
+        { kind: "derivedStat", stat: "criticalChance", amount: 4 },
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:ksiega_ognia:podpalenie",
+          ops: [{ op: "setValue", value: "damage", formula: "2d4+1+1/20 INT" }],
+          when: { advances: 4 },
+        },
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:ksiega_ognia:podpalenie",
+          ops: [{ op: "setValue", value: "damage", formula: "2d4+1+1/15 INT" }],
+          when: { advances: 8 },
+        },
+      ],
     },
     {
       id: "ability:ksiega_ognia:ogniste_pociski",

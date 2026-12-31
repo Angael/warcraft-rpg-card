@@ -223,7 +223,21 @@ const data: SchoolFile = {
           },
         ],
       ],
-      grants: [{ kind: "resourceMax", resource: "energy", amount: -1 }],
+      grants: [
+        { kind: "resourceMax", resource: "energy", amount: -1 },
+        {
+          kind: "resourceMax",
+          resource: "energy",
+          amount: -1,
+          when: { advances: 3 },
+        },
+        {
+          kind: "resourceMax",
+          resource: "energy",
+          amount: -1,
+          when: { advances: 5 },
+        },
+      ],
     },
     {
       id: "ability:wielka_ksiega_grzybow:grzybowa_nova",

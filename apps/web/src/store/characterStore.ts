@@ -30,6 +30,7 @@ import {
   rideCompanion as rideCompanionMutation,
   setAbilityFavorite as setAbilityFavoriteMutation,
   setAbilityNote as setAbilityNoteMutation,
+  setAbilityTakenAt as setAbilityTakenAtMutation,
   setAlchemyBrewedPotionStock as setAlchemyBrewedPotionStockMutation,
   setAlchemyHerbalismPrepSpentTotal as setAlchemyHerbalismPrepSpentTotalMutation,
   setAlchemyIngredientStock as setAlchemyIngredientStockMutation,
@@ -222,6 +223,8 @@ interface CharacterState {
     abilityId: string | undefined,
     note: string,
   ) => void;
+  /** The level the ability was bought at; its "Awanse" count from it. */
+  setAbilityTakenAt: (index: number, level: number) => void;
   setAbilityFavorite: (
     index: number,
     abilityId: string | undefined,
@@ -566,6 +569,11 @@ export const useCharacterStore = create<CharacterState>()(
         ) =>
           updateCharacter((character) =>
             setAbilityNoteMutation(character, index, abilityId, note),
+          ),
+
+        setAbilityTakenAt: (index: number, level: number) =>
+          updateCharacter((character) =>
+            setAbilityTakenAtMutation(character, index, level),
           ),
 
         setAbilityFavorite: (

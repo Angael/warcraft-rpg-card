@@ -15,6 +15,7 @@ import {
   placeActions,
 } from "@/components/abilities/AbilityProse";
 import { AbilityQuest } from "@/components/abilities/AbilityQuest";
+import { AdvancesLine } from "@/components/abilities/AdvancesLine";
 import {
   AbilityTypeTags,
   renderRuleText,
@@ -44,7 +45,11 @@ import {
   abilityTextView,
   repeatsName,
 } from "@/components/abilities/abilityText";
-import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
+import {
+  type DerivedAbilityView,
+  type OtherwiseStat,
+  advancesOfView,
+} from "@/components/abilities/derivedAbilityView";
 import { UseButton } from "@/components/abilities/use/UseButton";
 import { stockOf } from "@/components/abilities/use/UseParts";
 import type { UseTable } from "@/components/abilities/use/useTable";
@@ -53,7 +58,13 @@ import {
   FormulaText,
   useFormulaValues,
 } from "@/components/shared/FormulaText";
+import {
+  type OtherwiseLine,
+  OtherwiseLines,
+  OtherwiseMark,
+} from "@/components/shared/Otherwise";
 import { RESOURCE_VISUALS } from "@/components/shared/resourceVisuals";
+import { hasAdvances } from "@/domain/abilities/advances";
 import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
 import { usesOf } from "@/domain/abilities/use/uses";
 import type { QuestState } from "@/domain/quests/quests";
@@ -139,9 +150,11 @@ function SpellChance({
   stat,
   chanceBonuses,
   changed,
+  otherwise,
   values,
 }: {
   stat?: AbilityTextStat;
+  otherwise?: readonly OtherwiseStat[];
   chanceBonuses?: readonly ChanceBonus[];
   /** A temporary bonus counts in it now. */
   changed?: boolean;
@@ -164,6 +177,15 @@ function SpellChance({
       changed={changed}
       seg={seg}
       raw={raw}
+      otherwise={
+        isNumber
+          ? otherwise?.map(({ label, change = 0, from }) => ({
+              label,
+              value: `${Number(number) + change}%`,
+              from,
+            }))
+          : undefined
+      }
     />
   );
 }
@@ -175,7 +197,9 @@ function ChanceNumber({
   changed,
   seg,
   raw,
+  otherwise,
 }: {
+  otherwise?: readonly OtherwiseLine[];
   number: string;
   isNumber: boolean;
   changed?: boolean;
@@ -201,8 +225,15 @@ function ChanceNumber({
   return (
     <Tooltip
       kicker="Szansa na sukces"
-      {...(seg
-        ? { content: <FormulaBreakdown segment={seg} /> }
+      {...(seg || otherwise?.length
+        ? {
+            content: (
+              <>
+                {seg ? <FormulaBreakdown segment={seg} /> : raw}
+                <OtherwiseLines lines={otherwise} />
+              </>
+            ),
+          }
         : { title: raw })}
     >
       <span
@@ -215,6 +246,7 @@ function ChanceNumber({
       >
         {number}
         {isNumber ? <small>%</small> : null}
+        <OtherwiseMark lines={otherwise} />
       </span>
     </Tooltip>
   );
@@ -238,8 +270,10 @@ function FactTooltip({
   value,
   formulas,
   changed,
+  otherwise,
   children,
 }: {
+  otherwise?: readonly OtherwiseLine[];
   label: string;
   value: string;
   formulas: Formula[];
@@ -269,6 +303,7 @@ function FactTooltip({
               Zmienia: {changed.sources.join(", ")}.
             </span>
           ) : null}
+          <OtherwiseLines lines={otherwise} />
         </div>
       }
     >
@@ -318,8 +353,10 @@ function CostRow({
 
 function SideFacts({
   side,
+  otherwise,
   values,
 }: {
+  otherwise?: DerivedAbilityView["otherwise"];
   side: ReturnType<typeof splitSpellStats>["side"];
   values: FormulaValues | null;
 }) {
@@ -347,6 +384,12 @@ function SideFacts({
           : "";
         const { text, formulas } = resolvePlain(raw, values);
         const shown = field === "cooldown" ? shortCooldown(text) : text;
+        const lines = otherwise?.[label.toLowerCase()]?.map(
+          ({ value = "", ...line }) => ({
+            ...line,
+            value: resolvePlain(value, values).text,
+          }),
+        );
         return [
           <FactTooltip
             key={field}
@@ -354,12 +397,14 @@ function SideFacts({
             value={empty ? "brak" : (stat?.full ?? text)}
             formulas={formulas}
             changed={stat?.changed}
+            otherwise={lines}
           >
             <div className={s.fact} data-empty={empty || undefined}>
               <Icon size={13} aria-hidden />
               <span className={s.factValue}>
                 <span className={s.srOnly}>{label}: </span>
                 {empty ? "—" : shown}
+                <OtherwiseMark lines={lines} />
               </span>
             </div>
           </FactTooltip>,
@@ -369,12 +414,37 @@ function SideFacts({
   );
 }
 
+/** An asterisk with a tooltip of its own, for a value that is more than one number. */
+export function OtherwiseHint({
+  lines,
+  values,
+}: {
+  lines: readonly OtherwiseStat[] | undefined;
+  values: FormulaValues | null;
+}) {
+  if (!lines?.length) return null;
+  const shown = lines.map(({ value = "", ...line }) => ({
+    ...line,
+    value: resolvePlain(value, values).text,
+  }));
+  return (
+    <Tooltip content={<OtherwiseLines lines={shown} />}>
+      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: opens the tooltip from the keyboard */}
+      <span className={s.otherwise} tabIndex={0}>
+        <OtherwiseMark lines={shown} />
+      </span>
+    </Tooltip>
+  );
+}
+
 /** Stats outside the side column (Wartość, Obrażenia…): one label + value line each. */
 function ExtraStats({
   stats,
   values,
   chanceBonuses,
+  otherwise,
 }: {
+  otherwise?: DerivedAbilityView["otherwise"];
   stats: AbilityTextStat[];
   values: FormulaValues | null;
   chanceBonuses?: readonly ChanceBonus[];
@@ -393,6 +463,10 @@ function ExtraStats({
               chanceBonuses={chanceBonuses}
               values={values}
               renderText={renderRuleText}
+            />
+            <OtherwiseHint
+              lines={otherwise?.[stat.label.toLowerCase()]}
+              values={values}
             />
           </dd>
         </div>
@@ -518,6 +592,7 @@ export function AbilityCard({
   const prose = repeatsName(text.prose, ability.name) ? "" : text.prose;
 
   // Nothing to use in an ability a path took away, or one of a circle that is closed now.
+  const grows = hasAdvances(prose);
   const isUsable = !derived?.lostBy && !derived?.closedCircle;
   const uses = useMemo(
     () =>
@@ -591,8 +666,16 @@ export function AbilityCard({
         <ClosedCircleNotice circle={derived.closedCircle} />
       ) : null}
 
+      {derived && grows ? (
+        <AdvancesLine
+          derived={derived}
+          index={abilityIndex}
+          canEdit={noteEditable}
+        />
+      ) : null}
       {prose || tables ? (
         <AbilityProse
+          advances={grows ? advancesOfView(derived) : undefined}
           text={prose}
           tables={tables}
           chanceBonuses={derived?.chanceBonuses}
@@ -633,6 +716,7 @@ export function AbilityCard({
 
       <ExtraStats
         stats={isSpell ? stats.rest : text.stats}
+        otherwise={derived?.otherwise}
         values={values}
         chanceBonuses={derived?.chanceBonuses}
       />
@@ -670,9 +754,14 @@ export function AbilityCard({
           stat={stats.chance}
           chanceBonuses={derived?.chanceBonuses}
           changed={derived?.chanceChanged}
+          otherwise={derived?.otherwise?.szansa}
           values={values}
         />
-        <SideFacts side={stats.side} values={values} />
+        <SideFacts
+          side={stats.side}
+          otherwise={derived?.otherwise}
+          values={values}
+        />
         {(isStrip && star) || actions.length ? (
           <div
             className={s.corner}

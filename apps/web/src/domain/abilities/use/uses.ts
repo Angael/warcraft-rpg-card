@@ -1,5 +1,6 @@
 import { type AttackKind, chargeNow } from "@/domain/abilities/charges/charges";
 import { type Pool, inStore, storeFor } from "@/domain/abilities/things/things";
+import { abilitiesOn } from "@/domain/abilities/use/useStatus";
 import { formulaValuesOf } from "@/domain/character/formulaValues";
 import { hasHealth } from "@/domain/character/vital";
 /**
@@ -17,6 +18,7 @@ import {
   type CharacterDerived,
   deriveCharacter,
 } from "@/domain/engine/characterDerived";
+import type { DerivedAbility } from "@/domain/engine/derive";
 import { applyCostOps } from "@/domain/engine/handbookUnlocks";
 import { type FormulaValues, resolveFormulas } from "@/lib/formula";
 import type { Character } from "@/types/character";
@@ -31,6 +33,7 @@ import {
   type LimitUnit,
   type ThingId,
   type UseCost,
+  type UseNeed,
   type UseStay,
   isChargeId,
   readAbilityUses,
@@ -255,6 +258,17 @@ export const withOption = (use: OwnUse, id: string | undefined): OwnUse => {
   };
 };
 
+/** One the character does not own (stories) can do all its rule says. */
+const isMet = (
+  need: UseNeed | undefined,
+  character: Character,
+  ability: DerivedAbility | undefined,
+): boolean =>
+  !need ||
+  !ability ||
+  ((need.advances === undefined || (ability.advances ?? 0) >= need.advances) &&
+    (need.on === undefined || abilitiesOn(character.uses).includes(need.on)));
+
 /** What the character can do with this ability; empty when there is nothing for the sheet to settle. */
 export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
   const derived = deriveCharacter(character);
@@ -310,8 +324,13 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
     ...(upkeep ? { upkeep: plainPricesOf(upkeep) } : {}),
   });
 
-  return actionsOf(abilityId, derived).map((use): OwnUse => {
+  const ability = derived.abilities[abilityId];
+  const possible = actionsOf(abilityId, derived).filter(({ needs }) =>
+    isMet(needs, character, ability),
+  );
+  return possible.map((use): OwnUse => {
     const {
+      needs: _needs,
       cost,
       takes = [],
       makes,
@@ -325,7 +344,8 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
       ...rest
     } = use;
     const matching = options?.filter(
-      ({ id }) => isOption(id, character) !== false,
+      ({ id, needs }) =>
+        isOption(id, character) !== false && isMet(needs, character, ability),
     );
     const left = matching?.length ? matching : options;
     const [only] = left ?? [];
@@ -344,13 +364,15 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
       prices: [...parts.prices, ...plainPricesOf(takes)],
       ...(left && left.length > 1
         ? {
-            options: left.map(({ id, label, usual, stays, ...part }) => ({
-              id,
-              label,
-              ...partsOf(part),
-              ...(usual ? { usual } : {}),
-              ...(stays ? { stays: lasting(stays) } : {}),
-            })),
+            options: left.map(
+              ({ id, label, usual, stays, needs: _needs, ...part }) => ({
+                id,
+                label,
+                ...partsOf(part),
+                ...(usual ? { usual } : {}),
+                ...(stays ? { stays: lasting(stays) } : {}),
+              }),
+            ),
           }
         : {}),
       ...(per

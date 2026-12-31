@@ -13,6 +13,7 @@ import {
   ABILITY_TEXT_INDEX,
   type Grant,
   HANDBOOK_GRANTS,
+  type SituationId,
   choiceKey,
   isStatGrant,
 } from "@wrpg/handbook";
@@ -56,6 +57,8 @@ const changedBy = (grant: Inner): string[] => {
     return [grant.abilityId];
   if (grant.kind === "abilityChance" && grant.strikeOnly)
     return ["ability:orez:heroiczny_cios"];
+  if (grant.kind === "abilityChance" && grant.abilityId)
+    return [grant.abilityId];
   if (grant.kind !== "modifySchool") return [];
   // Its own books, or for "all books" enough of any.
   const books =
@@ -93,8 +96,8 @@ const ownerWith = ({ id, grant, pick }: Given): Character => {
 };
 
 /** What the sheet knows about the character apart from where it comes from. */
-const seen = (character: Character) => {
-  const derived = deriveCharacter({ ...character });
+const seen = (character: Character, situation?: SituationId) => {
+  const derived = deriveCharacter({ ...character }, situation);
   return JSON.stringify([
     derived.abilities,
     derived.lostAbilities,
@@ -143,8 +146,9 @@ describe("a grant is seen on the sheet", () => {
     ),
   )("%s", (_name, it) => {
     const owner = ownerWith(it);
-    const without = withoutGrant(it.id, it.grant, () => seen(owner));
-    expect(seen(owner) === without).toBe(false);
+    const now = "when" in it.grant ? it.grant.when?.situation : undefined;
+    const without = withoutGrant(it.id, it.grant, () => seen(owner, now));
+    expect(seen(owner, now) === without).toBe(false);
   });
 });
 

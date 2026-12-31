@@ -9,6 +9,7 @@
  */
 import { withSummons } from "@/components/companions/summoning/SummonPhrase";
 import { FormulaText } from "@/components/shared/FormulaText";
+import { advancesOf } from "@/domain/abilities/advances";
 import type { ChanceBonus, FormulaValues } from "@/lib/formula";
 import { Table, cx } from "@/ui";
 import {
@@ -88,7 +89,27 @@ interface AbilityProseProps {
   summons?: readonly AbilitySummon[];
   /** A button at the heading or list item that starts with these words, or at the paragraph that has them. */
   actions?: readonly ProseAction[];
+  /** The "Awanse" the character has of this ability: the parts that wait for more are dimmed. */
+  advances?: AbilityAdvances;
   className?: string;
+}
+
+export interface AbilityAdvances {
+  /** The level it was gained at. */
+  from: number;
+  count: number;
+}
+
+/** Beside "Awanse (5)": whether that part works, or from which level it will. */
+function AdvanceMark({
+  needed,
+  advances: { from, count },
+}: { needed: number; advances: AbilityAdvances }) {
+  return (
+    <span className={s.advance} data-earned={needed <= count || undefined}>
+      {needed <= count ? "działa" : `od ${from + needed}. poziomu`}
+    </span>
+  );
 }
 
 export function AbilityProse({
@@ -98,6 +119,7 @@ export function AbilityProse({
   values,
   summons,
   actions = [],
+  advances,
   className,
 }: AbilityProseProps) {
   const rule = withSummons(summons, (value) => (
@@ -128,32 +150,58 @@ export function AbilityProse({
       content
     );
   };
-  const blocks = (value: string) =>
-    parseProse(value).map((block, i) => {
+  const isWaiting = (words: string) =>
+    advances !== undefined && (advancesOf(words) ?? 0) > advances.count;
+  const markOf = (words: string) => {
+    const needed = advancesOf(words);
+    return advances && needed ? (
+      <>
+        {" "}
+        <AdvanceMark needed={needed} advances={advances} />
+      </>
+    ) : null;
+  };
+  const blocks = (value: string) => {
+    let isUnder = false;
+    return parseProse(value).map((block, i) => {
       if (block.kind === "heading") {
+        isUnder = isWaiting(block.text);
         const here = placed.get(block.text);
         return here ? (
           <ActionRow key={i} actions={here}>
-            <h5 className={s.heading}>{block.text}</h5>
+            <h5 className={s.heading}>
+              {block.text}
+              {markOf(block.text)}
+            </h5>
           </ActionRow>
         ) : (
           <h5 key={i} className={s.heading}>
             {block.text}
+            {markOf(block.text)}
           </h5>
         );
       }
+      const waiting = isUnder || undefined;
       if (block.kind === "paragraph")
         return placed.has(block.text) ? (
-          <div key={i} className={s.paragraph}>
+          <div key={i} className={s.paragraph} data-waiting={waiting}>
             {withAction(block.text, rule(block.text))}
           </div>
         ) : (
-          <p key={i} className={s.paragraph}>
+          <p key={i} className={s.paragraph} data-waiting={waiting}>
             {rule(block.text)}
           </p>
         );
       const items = block.items.map((item, j) => (
-        <li key={j}>{withAction(item, rule(item))}</li>
+        <li key={j} data-waiting={isWaiting(item) || waiting || undefined}>
+          {withAction(
+            item,
+            <>
+              {rule(item)}
+              {markOf(item)}
+            </>,
+          )}
+        </li>
       ));
       return block.ordered ? (
         <ol key={i} className={s.list} start={block.start}>
@@ -165,6 +213,7 @@ export function AbilityProse({
         </ul>
       );
     });
+  };
   return (
     <div className={cx(s.prose, className)}>
       {blocks(text)}

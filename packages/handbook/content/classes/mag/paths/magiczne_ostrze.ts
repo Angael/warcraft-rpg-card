@@ -69,6 +69,14 @@ const data: PathFile = {
           id: "pathOption:mag:magiczne_ostrze:1:jednorecznosc",
           kind: "pathOption",
           name: "Jednoręczność",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "reactions",
+              amount: 1,
+              when: { situation: "freeHand" },
+            },
+          ],
           page: 166,
           text: "jeśli nie używasz w drugiej dłoni żadnego przedmiotu w czasie walki, zyskujesz dodatkową akcję reakcji na turę, jednak szansa na jej sukces jest obniżona o 15.",
           classPathId: "classPath:mag:magiczne_ostrze",

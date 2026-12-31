@@ -40,6 +40,7 @@ import {
   mentionKey,
 } from "../src/grants.ts";
 import { stripLinks } from "../src/links.ts";
+import type { SituationId } from "../src/situations.ts";
 import type { HandbookEntry, LabeledFields, SkillEntry } from "../src/types.ts";
 import { sameWord, wordsOf } from "../src/words.ts";
 import {
@@ -277,12 +278,7 @@ const skillGrantIssues = (
     if (!positiveInt(size) || size > MAX_CHANCE_BONUS)
       return [`skillChance ${skillId}: amount must be 1..${MAX_CHANCE_BONUS}`];
     if (
-      [
-        "skill:unik",
-        "skill:parada",
-        "skill:wytrzymalosc",
-        "skill:koncentracja",
-      ].includes(skillId) &&
+      REACTION_SKILLS.includes(skillId) &&
       clausesOf(entry).some(
         (c) =>
           /(?:szans[ęy] na sukces|sukcesu) (?:(?:wszystkich )?akcji |umiejętności )?reakcji/i.test(
@@ -290,6 +286,8 @@ const skillGrantIssues = (
           ) && amountIn(c, grant.amount as number),
       )
     )
+      return [];
+    if (REACTION_SKILLS.includes(skillId) && everyAction(entry, grant))
       return [];
     const labels = Object.entries(
       (entry as { fields?: LabeledFields }).fields ?? {},
@@ -335,6 +333,26 @@ const skillGrantIssues = (
   return [];
 };
 
+const REACTION_SKILLS = [
+  "skill:unik",
+  "skill:parada",
+  "skill:wytrzymalosc",
+  "skill:koncentracja",
+];
+
+/** "Szansa na sukces wszystkich akcji rośnie o 6": attacks, abilities and reactions, unless the rule leaves these out. */
+const EVERY_ACTION = /wszystkich(?: innych)? akcji|wszystkie akcje/i;
+const everyAction = (
+  entry: HandbookEntry,
+  { amount }: Record<string, unknown>,
+): boolean =>
+  clausesOf(entry).some(
+    (clause) =>
+      EVERY_ACTION.test(clause) &&
+      !/nie licząc reakcji/i.test(clause) &&
+      amountIn(clause, Number(amount)),
+  );
+
 /** Index the saved keys and allowed picks before checking cross-entry conditions. */
 const choiceOptionsByKey = (grantsById: Record<string, unknown>) => {
   const choices = new Map<string, readonly string[]>();
@@ -373,6 +391,49 @@ const usesOf = (entry: HandbookEntry) =>
 const canStayOn = (entry: HandbookEntry): boolean =>
   usesOf(entry).some(
     ({ stays, options }) => stays || options?.some((it) => it.stays),
+  );
+
+/** The words that make each situation of a rule. */
+const SITUATION_WORDS: Record<SituationId, RegExp> = {
+  land: /na lądzie/i,
+  water: /w wodzie/i,
+  air: /w powietrzu|w locie/i,
+  hidden: /w Ukryciu/i,
+  hiddenMagic: /„Ukrycie” magiczne|magicznym ukryciu/i,
+  fromHiding: /zaczyna walkę przebywając w „Ukryciu”/i,
+  daylight: /w świetle dnia|Słońce spogląda|przed zachodem słońca/i,
+  daySky: /w dzień pod otwartym niebem|bonusy za porę dnia/i,
+  night: /po zachodzie Słońca/i,
+  nightSky: /w nocy pod otwartym niebem|bonusy za porę dnia/i,
+  roofed: /zamkniętych przestrzeniach|zadaszonym miejscu/i,
+  candleLit: /Świecunia pali się/i,
+  fightStart3: /pierwsze 3 tury walki/i,
+  fightStart5: /pierwszych 5 turach walki/i,
+  alliesNear: /co najmniej 2 innych sojuszników/i,
+  juggling: /Póki żonglujesz/i,
+  onHolyGround: /znajduje się w tej strefie/i,
+  farTarget: /oddalony o co najmniej 10 j/i,
+  melee: /walki wręcz/i,
+  charge: /„Szarża”/,
+  chargeAlone: /„Szarża” wobec celu który nie sąsiaduje/,
+  onlySwords: /samych mieczy/i,
+  twoHandedShot: /dwuręcznej broni dystansowej/i,
+  closeShot: /strzały oddane w zwarciu/i,
+  daggerThrow: /strzał podstawowy sztyletem/i,
+  poisoned: /efektem jednej z trucizn/i,
+  barricade: /przyległym do „?Rozkładanej Barykady/i,
+  beforeDamage: /nie wykonała jeszcze żadnej akcji wywołującej obrażenia/i,
+  freeHand: /nie używasz w drugiej dłoni/i,
+  againstEvil: /typów istot|Nieumarłym, Demonom i Istotom Pustki/i,
+  againstLarge: /cel\S+ duż\S+ lub większy/i,
+  againstElements: /Żywiołakom, Smokom i Demonom/i,
+  fiveImps: /przynajmniej 5 Impów/i,
+};
+
+/** "Awanse (5)", "(3 Awanse)". */
+const statesAdvances = (entry: HandbookEntry, count: number): boolean =>
+  new RegExp(`Awans\\p{L}* \\(${count}\\)|\\(${count} Awans`, "u").test(
+    plainText(entry),
   );
 
 const conditionIssues = (
@@ -443,6 +504,25 @@ const conditionIssues = (
       !grantText(entry).some((text) => amountIn(stripLinks(text), level))
     )
       issues.push(`when.level: text never states ${level}`);
+  }
+  if (
+    when.advances !== undefined &&
+    !(
+      positiveInt(when.advances) && statesAdvances(entry, Number(when.advances))
+    )
+  )
+    issues.push(
+      `when.advances: text never states Awanse (${String(when.advances)})`,
+    );
+  if (when.situation !== undefined) {
+    const words = Object.hasOwn(SITUATION_WORDS, String(when.situation))
+      ? SITUATION_WORDS[when.situation as SituationId]
+      : undefined;
+    if (!words) issues.push("when.situation: unknown situation");
+    else if (!grantText(entry).some((text) => words.test(stripLinks(text))))
+      issues.push(
+        `when.situation: text never speaks of ${String(when.situation)}`,
+      );
   }
   if (
     when.has !== undefined &&
@@ -758,13 +838,18 @@ export const grantIssues = (
         )
       ) {
         const stance = String(raw.when.activeStance ?? raw.when.active);
-        const base = stance === entryId ? undefined : grantsById[stance];
+        // „Forma Cienia” raises its own bonus with "Awanse".
+        const base =
+          stance === entryId && raw.when.advances === undefined
+            ? undefined
+            : grantsById[stance];
         const match =
           Array.isArray(base) &&
           base.find(
             (g) =>
               isObject(g) &&
               isObject(g.when) &&
+              g.when.advances === undefined &&
               g.kind === raw.kind &&
               (g.when?.activeStance ?? g.when?.active) === stance &&
               g.stat === raw.stat &&
@@ -772,6 +857,30 @@ export const grantIssues = (
               g.strikeOnly === raw.strikeOnly,
           );
         if (match) grant = { ...raw, amount: raw.amount + match.amount };
+      }
+      // The same for a damage bonus: "Zwiększa bonus do obrażeń … do +3".
+      if (
+        isObject(raw) &&
+        isObject(raw.when) &&
+        raw.when.advances !== undefined &&
+        raw.kind === "modifySchool" &&
+        /bonus .+ do \+\d/i.test(entry.text)
+      ) {
+        const plus = (it: unknown) =>
+          isObject(it) && it.kind === "modifySchool" && Array.isArray(it.ops)
+            ? Number(it.ops[0]?.formula)
+            : Number.NaN;
+        const base = grants.find((it) => it !== raw && !Number.isNaN(plus(it)));
+        grant = {
+          ...raw,
+          ops: [
+            {
+              op: "addValue",
+              value: "damage",
+              formula: String(plus(raw) + plus(base)),
+            },
+          ],
+        };
       }
       for (const msg of conditionIssues(grant, entry, byId, choices))
         issues.push(`${at}: ${msg}`);
@@ -848,7 +957,12 @@ export const grantIssues = (
       for (const msg of skillGrantIssues(grant, entry, skills, mentions))
         issues.push(`${at}: ${msg}`);
       if (isObject(grant)) {
-        const key = `${String(grant.kind)} ${String(grant.skillId)}`;
+        const { when } = grant;
+        const key = [
+          String(grant.kind),
+          String(grant.skillId),
+          ...(isObject(when) && when.situation ? [String(when.situation)] : []),
+        ].join(" ");
         if (keys.has(key)) issues.push(`${at}: duplicate ${key}`);
         keys.add(key);
       }
@@ -1077,8 +1191,10 @@ const DERIVED_STAT_WORDS: Record<DerivedStat, RegExp> = {
   throwHit: /strzałów podstawowych bronią miotaną/i,
   reactions: /dodatkow.+akcj.+reakcji|dodatkow\S+ reakcj/i,
   meleeHit: /atak/i,
-  meleeDamage: /(?=.*atak)(?=.*obraże[ńn])|zadawane .*obrażenia/i,
-  shotDamage: /(?=.*strzał)(?=.*obraże[ńn])|zadawane .*obrażenia/i,
+  meleeDamage:
+    /(?=.*atak)(?=.*obraże[ńn])|zadawane .*obrażenia|bonus do obrażeń/i,
+  shotDamage:
+    /(?=.*strzał)(?=.*obraże[ńn])|zadawane .*obrażenia|bonus do obrażeń/i,
   enchantedDamage: /obrażeni/i,
   magicSkills: /\bUM\b|Umiejętnoś\w* Magiczn/,
 };
@@ -1299,7 +1415,16 @@ export const statStated = (
     if (
       grant.kind === "derivedStat" &&
       /Hit$/.test(String(grant.stat)) &&
-      /akcji ofensywnych|ataków .*strzałów/i.test(clause)
+      /akcji ofensywnych|akcje ofensywne|sukces akcji przeciwko|ataków .*strzałów/i.test(
+        clause.replace(/(\d)\s?%/g, "$1"),
+      )
+    )
+      return amountIn(clause.replace(/(\d)\s?%/g, "$1"), amount);
+    if (
+      grant.kind === "derivedStat" &&
+      (/Hit$/.test(String(grant.stat)) || grant.stat === "blockChance") &&
+      EVERY_ACTION.test(clause) &&
+      !(grant.stat === "blockChance" && /nie licząc reakcji/i.test(clause))
     )
       return amountIn(clause, amount);
     if (

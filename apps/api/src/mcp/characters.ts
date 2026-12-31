@@ -271,7 +271,7 @@ function change(c: Character, a: z.infer<typeof actions>[number]) {
         o?.state.kind === "open" && o.state.affordable && !o.unmet.length,
         "Nie można kupić zdolności",
       );
-      return addAbility(c, catalogAbility(a.abilityId));
+      return addAbility(c, catalogAbility(a.abilityId, c.experience.level));
     }
     case "develop": {
       const s = c.characteristics[a.stat];

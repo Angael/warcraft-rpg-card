@@ -356,6 +356,14 @@ const data: ClassFile = {
           id: "talent:lowca:20:inicjacja",
           kind: "talent",
           name: "Inicjacja",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 5,
+              when: { situation: "charge" },
+            },
+          ],
           page: 281,
           text: "zwiększa szansę na trafienie krytyczne akcji „Szarża” o 5%. Zwiększa obrażenia „Szarży” o 1d4 punktów obrażeń.",
           classId: "class:lowca",
@@ -468,6 +476,16 @@ const data: ClassFile = {
               ofType: "strzał",
               ops: [{ op: "addValue", value: "damage", formula: "1" }],
               when: {
+                activeStance: "talent:lowca:25:aspekt_zelaznego_jastrzebia",
+              },
+            },
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 0,
+              per: { of: "BS", every: 10 },
+              when: {
+                situation: "farTarget",
                 activeStance: "talent:lowca:25:aspekt_zelaznego_jastrzebia",
               },
             },

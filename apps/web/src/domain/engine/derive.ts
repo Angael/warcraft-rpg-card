@@ -68,6 +68,7 @@ import {
   type DerivedStat,
   type GrantPointPool,
   type PoolResource,
+  type SituationId,
 } from "@wrpg/handbook";
 import { abilityCount } from "./abilityCounts";
 import {
@@ -81,8 +82,10 @@ import { type ScaleValues, hasScales, resolveScales } from "./grantScales";
 import {
   type GrantedEntry,
   type MovementKey,
+  OWNED_ORDER,
   type WalkResult,
   collectWalkedSkillGrants,
+  situationsOf,
   walkGrants,
 } from "./handbookGrants";
 import {
@@ -181,6 +184,10 @@ export interface DerivedAbility {
   values?: ChangedValue[];
   /** Per-source modifications (rename, notes, mechanics ops), in apply order. */
   modifications: AbilityModification[];
+  /** The level it was gained at, for its "Awanse"; absent when it was bought and the player did not say. */
+  gainedAt?: number;
+  /** How many levels ago that was; 0 while it is unknown. */
+  advances?: number;
   /**
    * Standing success chance bonus from `abilityChance` and `schoolChance` grants.
    */
@@ -275,6 +282,8 @@ export interface DerivedCharacter {
   unresolvedChoices: string[];
   /** Handbook grant choices the player has not picked yet (`<entryId>/<choiceId>`). */
   pendingChoices: string[];
+  /** The situations the character has a rule for, whether or not it changes a number now. */
+  situations: SituationId[];
 }
 
 const CREATION_ORDER = 0;
@@ -296,7 +305,6 @@ const RIDING_ACTIONS_SOURCE = "riding:actions";
 // tier. Other owned abilities (bought or legacy) come last, under their own id,
 // so a talent that is also an owned ability keeps its talent source. `picked`
 // lists the granted path options and talents (owned entries in their own right).
-const OWNED_ORDER = Number.MAX_SAFE_INTEGER;
 const grantedHandbookEntries = (
   inputs: EngineInputs,
   ownedHandbookIds: readonly string[],
@@ -407,17 +415,26 @@ const walkWith = (inputs: EngineInputs, doneQuests: ReadonlySet<string>) => {
   // A lost ability may itself grant bonuses. Resolve losses in source order
   // before following those grants, including any choices or nested abilities.
   const walk = (inactive: (id: string) => boolean) =>
-    walkGrants(entries, inputs.grantChoices, inputs.level, bought, inactive, {
-      gear: inputs.gearFacts?.conditions,
-      activeStanceId:
-        inputs.activeStanceId && !inactive(inputs.activeStanceId)
-          ? inputs.activeStanceId
-          : undefined,
-      activeIds: new Set(inputs.activeIds?.filter((id) => !inactive(id))),
-      rage: inputs.rage,
-      mounted: inputs.mounted,
-      pools: inputs.pools,
-    });
+    walkGrants(
+      entries,
+      inputs.grantChoices,
+      inputs.level,
+      bought,
+      inactive,
+      {
+        gear: inputs.gearFacts?.conditions,
+        activeStanceId:
+          inputs.activeStanceId && !inactive(inputs.activeStanceId)
+            ? inputs.activeStanceId
+            : undefined,
+        activeIds: new Set(inputs.activeIds?.filter((id) => !inactive(id))),
+        rage: inputs.rage,
+        mounted: inputs.mounted,
+        pools: inputs.pools,
+        situation: inputs.situation,
+      },
+      inputs.takenAt,
+    );
   const pending = (id: string) => isQuest(id) && !doneQuests.has(id);
   let inactive = pending;
   let walked = walk(inactive);
@@ -669,6 +686,11 @@ const deriveWith = (
     if (effective.text) ability.text = effective.text;
     if (effective.values) ability.values = effective.values;
     ability.modifications = effective.modifications;
+    const gainedAt = walked.gainedAt.get(ability.handbookId);
+    if (gainedAt !== undefined) {
+      ability.gainedAt = gainedAt;
+      ability.advances = Math.max(0, inputs.level - gainedAt);
+    }
     const name = effective.name ?? handbookNameOf(ability.handbookId);
     if (name) ability.name = name;
     if (ability.handbookId.startsWith("ability:")) {
@@ -1076,5 +1098,6 @@ const deriveWith = (
     ),
     unresolvedChoices,
     pendingChoices: handbookSkills.pendingChoices,
+    situations: situationsOf(walked.reachedIds),
   };
 };

@@ -416,7 +416,12 @@ const VALUES = {
 
 it("every action of the handbook has numbers this sheet can count", () => {
   for (const [id, entry] of Object.entries(ABILITY_TEXT_INDEX.abilities)) {
-    const read = readAbilityUses(id, entry, ENGINE_ABILITY_INDEX.mechanics[id]);
+    // An action of a form that is off, or of an "Awans" to come, has no button.
+    const read = readAbilityUses(
+      id,
+      entry,
+      ENGINE_ABILITY_INDEX.mechanics[id],
+    ).filter(({ needs }) => !needs?.on);
     const own = usesOf(mage, id);
     expect(own.length, id).toBe(read.length);
     read.forEach((use, i) => {

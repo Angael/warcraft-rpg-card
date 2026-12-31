@@ -207,6 +207,14 @@ const data: PathFile = {
           id: "pathOption:lotr:szef_kuchni:12:ciasna_kuchnia",
           kind: "pathOption",
           name: "Ciasna kuchnia",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 4,
+              when: { situation: "closeShot" },
+            },
+          ],
           page: 100,
           text: "[[strzały|keyword:strzal]] oddane w zwarciu posiadają +4% do szansy na [[trafienie krytyczne|keyword:trafienie_krytyczne]].",
           classPathId: "classPath:lotr:szef_kuchni",

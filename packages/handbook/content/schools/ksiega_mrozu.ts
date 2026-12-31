@@ -474,6 +474,14 @@ const data: SchoolFile = {
       id: "ability:ksiega_mrozu:lodowe_wlocznie",
       kind: "ability",
       name: "Lodowe Włócznie",
+      grants: [
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:ksiega_mrozu:lodowe_sople",
+          ops: [{ op: "setValue", value: "damage", formula: "1d6+1/10 INT" }],
+          when: { advances: 5 },
+        },
+      ],
       page: 378,
       text: "Jeśli wróg zostanie trafiony przez przynajmniej 3 pociski wystrzelone przez „Lodowe Sople” w przeciągu jednej tury, generujesz automatycznie 2 ładunki „Lodowych Sopli”, a w kolejnej turze twoje zdolności zadadzą obrażenia zwiększone o 1/20 INT.\n\n### Awanse (5)\n\npodnosi wartość obrażeń „Lodowych Sopli” do 1d6+1/10 INT (zamiast 1d4+1/10 INT).",
       circle: 3,

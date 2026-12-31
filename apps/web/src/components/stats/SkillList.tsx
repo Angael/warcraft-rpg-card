@@ -7,9 +7,14 @@
  * Keep out: skill maths (domain/engine/skills.ts).
  */
 import { AbilityProse } from "@/components/abilities/AbilityProse";
+import { OtherwiseLines, OtherwiseMark } from "@/components/shared/Otherwise";
 import { SkillBonusBreakdown } from "@/components/shared/skillBreakdown";
-import { deriveCharacter } from "@/domain/engine/characterDerived";
+import {
+  type CharacterDerived,
+  deriveCharacter,
+} from "@/domain/engine/characterDerived";
 import type { DerivedSkill } from "@/domain/engine/derive";
+import { type Otherwise, otherwise } from "@/domain/engine/situational";
 import {
   ADVANCED_SKILL_RANK_COSTS,
   BASIC_SKILL_RANK_COSTS,
@@ -168,11 +173,29 @@ function SkillEditor({
 const skillValue = (skill: DerivedSkill) =>
   skill.chances.length > 0 ? skill.chances.join(" / ") : signed(skill.bonus);
 
+/** The skill's number in the situations that change it. */
+const situationsOf = (
+  derived: CharacterDerived,
+  id: SkillReference["id"],
+): Otherwise[] => {
+  const skill = derived.skills[id];
+  return skill
+    ? otherwise(
+        derived,
+        (sheet) => sheet.skills[id]?.chanceBonus,
+        skill.chances[0] ?? skill.bonus,
+        skill.chances.length ? "%" : "",
+      )
+    : [];
+};
+
 function SkillRowBody({
   reference,
   skill,
+  lines,
   showEffects = false,
 }: {
+  lines: readonly Otherwise[];
   reference: SkillReference;
   skill: DerivedSkill;
   showEffects?: boolean;
@@ -199,7 +222,10 @@ function SkillRowBody({
           />
         </span>
       </span>
-      <span className={s.chance}>{skillValue(skill)}</span>
+      <span className={s.chance}>
+        {skillValue(skill)}
+        <OtherwiseMark lines={lines} />
+      </span>
       {effects.length > 0 ? (
         <span className={s.effects}>{effects.join(" ")}</span>
       ) : null}
@@ -214,7 +240,7 @@ export function SkillRows({
   category: SkillCategory;
   character: Character;
 }) {
-  const { skills } = deriveCharacter(character);
+  const derived = deriveCharacter(character);
   return (
     <div className={s.list}>
       {SKILL_REFERENCES.filter((entry) => entry.category === category).map(
@@ -222,7 +248,8 @@ export function SkillRows({
           <div key={reference.id} className={s.row}>
             <SkillRowBody
               reference={reference}
-              skill={skills[reference.id] as DerivedSkill}
+              skill={derived.skills[reference.id] as DerivedSkill}
+              lines={situationsOf(derived, reference.id)}
             />
           </div>
         ),
@@ -245,6 +272,7 @@ export const SkillList = memo(function SkillList({
       {SKILL_REFERENCES.filter((entry) => entry.category === category).map(
         (reference) => {
           const skill = derived.skills[reference.id] as DerivedSkill;
+          const lines = situationsOf(derived, reference.id);
           return (
             <Popover
               key={reference.id}
@@ -271,12 +299,14 @@ export const SkillList = memo(function SkillList({
                   <SkillRowBody
                     reference={reference}
                     skill={skill}
+                    lines={lines}
                     showEffects={showEffects}
                   />
                 </PlainButton>
               }
             >
               <SkillEditor reference={reference} skill={skill} />
+              <OtherwiseLines lines={lines} />
             </Popover>
           );
         },

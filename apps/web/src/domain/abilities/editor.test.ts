@@ -12,10 +12,11 @@ import {
 const CIOS = "school:orez:heroiczny_cios";
 
 describe("ability editor helpers", () => {
-  it("adds a book ability as its id only (never overridden)", () => {
-    expect(catalogAbility(CIOS)).toEqual({
+  it("adds a book ability as its id and level only (never overridden)", () => {
+    expect(catalogAbility(CIOS, 4)).toEqual({
       abilityId: CIOS,
       bought: true,
+      takenAtLevel: 4,
       grantedBySourceIds: [],
     });
   });
@@ -39,7 +40,7 @@ describe("ability editor helpers", () => {
   });
 
   it("sets, trims and clears a note", () => {
-    const withNote = withAbilityNote(catalogAbility(CIOS), "  +1 od MG  ");
+    const withNote = withAbilityNote(catalogAbility(CIOS, 1), "  +1 od MG  ");
     expect(withNote.helperNote).toBe("+1 od MG");
     expect("helperNote" in withAbilityNote(withNote, "   ")).toBe(false);
   });

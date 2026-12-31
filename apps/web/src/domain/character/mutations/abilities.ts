@@ -40,6 +40,18 @@ export const setAbilityNote = (
   );
 };
 
+/** Says at which level the ability at `index` was bought: its "Awanse" count from there. */
+export const setAbilityTakenAt = (
+  character: Character,
+  index: number,
+  takenAtLevel: number,
+): Character => {
+  const stored = character.abilities.abilities[index];
+  return stored
+    ? updateAbility(character, index, { ...stored, takenAtLevel })
+    : character;
+};
+
 /** Stars the ability at `index`, or takes the star off; index < 0 as in `setAbilityNote`. */
 export const setAbilityFavorite = (
   character: Character,

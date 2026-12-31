@@ -8,6 +8,7 @@ import { useOwnCampaign } from "@/campaign/ownCampaign";
 import { statusView } from "@/campaign/statusEffects";
 import { riddenMount } from "@/components/companions/useCompanions";
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
+import { OtherwiseLines, OtherwiseMark } from "@/components/shared/Otherwise";
 import {
   characterArmor,
   characterCourage,
@@ -21,6 +22,8 @@ import {
   deriveCharacter,
   deriveLasting,
 } from "@/domain/engine/characterDerived";
+import type { Breakdown } from "@/domain/engine/derive";
+import { type Otherwise, otherwise } from "@/domain/engine/situational";
 import { calculateShotRange, calculateThrowRange } from "@/lib/calculations";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { getSkillRankByKey } from "@/lib/skillReferenceData";
@@ -41,6 +44,8 @@ type StatLine = {
   unit?: string;
   breakdown: StatBreakdown;
   hint?: string;
+  /** What it is "w locie", "w ukryciu"…, when a rule says so. */
+  otherwise?: Otherwise[];
 };
 
 export function DerivedStats({ character }: { character: Character }) {
@@ -48,6 +53,12 @@ export function DerivedStats({ character }: { character: Character }) {
   const lasting = deriveLasting(character);
   const changed = (read: (sheet: CharacterDerived) => number) =>
     read(derived) !== read(lasting);
+  /** The same stat in the situations that change it. */
+  const inSituations = (
+    read: (sheet: CharacterDerived) => Breakdown | undefined,
+    shown: number,
+    unit = "",
+  ) => otherwise(derived, read, shown, unit);
   const { characteristics, movement, skillRanks } = derived;
   const explained = statBreakdowns(character, derived);
   const athleticsRank = getSkillRankByKey(skillRanks, "skill:atletyka");
@@ -71,6 +82,14 @@ export function DerivedStats({ character }: { character: Character }) {
         unit: "j",
         breakdown,
         hint,
+        // In water a character moves at another speed ("Pływanie"), so only the bonus is certain.
+        otherwise: otherwise(
+          derived,
+          (sheet) => sheet.movement.bonus[stat === "move" ? "movement" : stat],
+          own,
+          " j.",
+          ["water"],
+        ),
       };
     // Written by hand it may be "7 j." or a formula, and a bone mount's is relative to the living one.
     const written = ridden.view.block.stats[stat];
@@ -110,6 +129,10 @@ export function DerivedStats({ character }: { character: Character }) {
           label: "Pancerz",
           modified: changed((sheet) => sheet.armorBonus.total),
           value: characterArmor(character),
+          otherwise: inSituations(
+            (sheet) => sheet.armorBonus,
+            characterArmor(character),
+          ),
           breakdown: explained.armor,
           hint: GAME_TOOLTIPS.pancerz,
         },
@@ -127,6 +150,11 @@ export function DerivedStats({ character }: { character: Character }) {
           ),
           value: breakdown.result,
           unit: "%",
+          otherwise: inSituations(
+            (sheet) => sheet.derivedStats.blockChance.bonus,
+            Number.parseFloat(breakdown.result),
+            "%",
+          ),
           breakdown,
         })),
         {
@@ -134,18 +162,30 @@ export function DerivedStats({ character }: { character: Character }) {
           modified: changed((sheet) => sheet.resistanceBonus.total),
           value:
             character.combatStats.resistance + derived.resistanceBonus.total,
+          otherwise: inSituations(
+            (sheet) => sheet.resistanceBonus,
+            character.combatStats.resistance + derived.resistanceBonus.total,
+          ),
           breakdown: explained.resistance,
         },
         {
           label: "Szybkość",
           modified: changed((sheet) => sheet.speed.total),
           value: characterSpeed(character),
+          otherwise: inSituations(
+            (sheet) => sheet.speed,
+            characterSpeed(character),
+          ),
           breakdown: explained.speed,
           hint: GAME_TOOLTIPS.szybkosc,
         },
         {
           label: "Odwaga",
           value: characterCourage(character),
+          otherwise: inSituations(
+            (sheet) => sheet.derivedStats.courage.bonus,
+            characterCourage(character),
+          ),
           breakdown: explained.courage,
           hint: GAME_TOOLTIPS.odwaga,
         },
@@ -158,6 +198,10 @@ export function DerivedStats({ character }: { character: Character }) {
         {
           label: "Na turę",
           value: explained.reactions.result,
+          otherwise: inSituations(
+            (sheet) => sheet.derivedStats.reactions.bonus,
+            Number(explained.reactions.result),
+          ),
           breakdown: explained.reactions,
           modified: changed(
             (sheet) => sheet.derivedStats.reactions.bonus.total,
@@ -174,6 +218,11 @@ export function DerivedStats({ character }: { character: Character }) {
           label,
           modified: changed((sheet) => sheet.skills[key]?.chances[0] ?? 0),
           value: derived.skills[key]?.chances[0] ?? 0,
+          otherwise: inSituations(
+            (sheet) => sheet.skills[key]?.chanceBonus,
+            derived.skills[key]?.chances[0] ?? 0,
+            "%",
+          ),
           unit: "%",
           breakdown: explained[stat],
           hint: GAME_TOOLTIPS[key],
@@ -243,10 +292,13 @@ export function DerivedStats({ character }: { character: Character }) {
                 <Tooltip
                   key={line.id ?? line.label}
                   content={
-                    <FormulaBreakdown
-                      segment={line.breakdown}
-                      note={line.hint}
-                    />
+                    <>
+                      <FormulaBreakdown
+                        segment={line.breakdown}
+                        note={line.hint}
+                      />
+                      <OtherwiseLines lines={line.otherwise} />
+                    </>
                   }
                 >
                   {/* biome-ignore lint/a11y/noNoninteractiveTabindex: opens the tooltip from the keyboard */}
@@ -255,6 +307,7 @@ export function DerivedStats({ character }: { character: Character }) {
                     <dd data-modified={line.modified || undefined}>
                       {line.value}
                       {line.unit ? <small>{line.unit}</small> : null}
+                      <OtherwiseMark lines={line.otherwise} />
                     </dd>
                   </div>
                 </Tooltip>

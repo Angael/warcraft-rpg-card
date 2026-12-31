@@ -382,3 +382,10 @@
 .chance.modified {
   color: var(--tone-info);
 }
+
+/* The asterisk takes no width of its own, so the pointer needs some. */
+.otherwise {
+  display: inline-block;
+  padding: 0 10px 0 1px;
+  cursor: help;
+}

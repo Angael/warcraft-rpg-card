@@ -223,6 +223,14 @@ const data: PathFile = {
           id: "pathOption:lowca:lowca_grubego_zwierza:12:pewna_reka",
           kind: "pathOption",
           name: "Pewna Ręka",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 3,
+              when: { situation: "againstLarge" },
+            },
+          ],
           page: 81,
           text: "maksymalnie 3 razy na dzień masz możliwość przerzucenia rzutu na atak lub [[strzał podstawowy|keyword:strzal_podstawowy]], który jest wymierzony w cel duży lub większy [rzut na trafienie lub obrażenia]. Zwiększa szansę na [[trafienie krytyczne|keyword:trafienie_krytyczne]] wobec celów dużych lub większych o 3%.",
           fields: {

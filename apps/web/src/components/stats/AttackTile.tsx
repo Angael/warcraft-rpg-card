@@ -4,6 +4,7 @@ import {
   useUseTable,
 } from "@/components/abilities/use/useTable";
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
+import { OtherwiseLines, OtherwiseMark } from "@/components/shared/Otherwise";
 import battleClasses from "@/components/tabs/BattleTab.module.css";
 import {
   type AttackKind,
@@ -17,6 +18,7 @@ import {
   sourceLabel,
 } from "@/domain/engine/characterDerived";
 import { RIDING_ACTIONS_LABEL } from "@/domain/engine/riding";
+import { type Otherwise, otherwise } from "@/domain/engine/situational";
 import {
   type WeaponHitCalculation,
   calculateCriticalHitChance,
@@ -51,6 +53,8 @@ interface AttackPanelRow {
   value: string;
   modified?: boolean;
   tooltip?: ReactNode;
+  /** What it is in some situations, listed under the tooltip. */
+  otherwise?: Otherwise[];
 }
 
 interface AttackPanelCardProps {
@@ -162,6 +166,7 @@ function AttackPanelCard({
                 data-modified={row.modified || undefined}
               >
                 {row.value}
+                <OtherwiseMark lines={row.otherwise} />
               </Text>
             </div>
           );
@@ -174,7 +179,15 @@ function AttackPanelCard({
               key={`${title}-${row.label}`}
               {...(typeof row.tooltip === "string"
                 ? { label: row.tooltip, width: 420 }
-                : { content: row.tooltip, size: "sm" as const })}
+                : {
+                    content: (
+                      <>
+                        {row.tooltip}
+                        <OtherwiseLines lines={row.otherwise} />
+                      </>
+                    ),
+                    size: "sm" as const,
+                  })}
             >
               {content}
             </Tooltip>
@@ -203,6 +216,11 @@ export function AttackTile() {
   const isModified = (stat: "meleeHit" | "shotHit" | "throwHit") =>
     derived.derivedStats[stat].bonus.total !==
     lasting.derivedStats[stat].bonus.total;
+  const inSituations = (
+    stat: "meleeHit" | "shotHit" | "throwHit" | "criticalChance",
+    shown: number,
+  ) =>
+    otherwise(derived, (sheet) => sheet.derivedStats[stat].bonus, shown, "%");
   const { skillRanks } = derived;
   const explained = statBreakdowns(character, derived);
   const mbbRank = getSkillRankByKey(
@@ -264,6 +282,7 @@ export function AttackTile() {
                 value: meleeHit.totalChanceLabel,
                 modified: isModified("meleeHit"),
                 tooltip: hitTooltip(meleeHit),
+                otherwise: inSituations("meleeHit", meleeHit.totalChance),
               },
             ],
           },
@@ -296,6 +315,7 @@ export function AttackTile() {
                   value: shotHit.totalChanceLabel,
                   modified: isModified("shotHit"),
                   tooltip: hitTooltip(shotHit),
+                  otherwise: inSituations("shotHit", shotHit.totalChance),
                 },
                 {
                   label: "Zasięg",
@@ -346,6 +366,7 @@ export function AttackTile() {
                     value: throwHit.totalChanceLabel,
                     modified: isModified("throwHit"),
                     tooltip: hitTooltip(throwHit),
+                    otherwise: inSituations("throwHit", throwHit.totalChance),
                   },
                   {
                     label: "Zasięg",
@@ -439,6 +460,7 @@ export function AttackTile() {
               {
                 label: "Szansa",
                 value: `${formatMetric(criticalHitChance)}%`,
+                otherwise: inSituations("criticalChance", criticalHitChance),
                 tooltip: (
                   <FormulaBreakdown
                     segment={explained.criticalChance}

@@ -249,6 +249,13 @@ test("the sheet engine prices purchases and the browser restores the previous ve
     ],
   });
   expect(update.abilities).toContain(abilityId);
+  const { abilities, experience } = (
+    await call("get_character", { slug, section: "inputs" })
+  ).result;
+  expect(
+    abilities.find((a: { abilityId: string }) => a.abilityId === abilityId)
+      .takenAtLevel,
+  ).toBe(experience.level);
   expect(update.decisions.talentIds).toContain(talents[0].talentIds[0]);
   expect(
     (await call("explain_stat", { slug, stat: "speed" })).text,
@@ -545,6 +552,11 @@ test("manual edits round-trip player inputs, show diffs and debt, and can be und
         favorite: true,
       },
       { name: "Custom", description: "Gift", bought: true, puCost: 1000 },
+      {
+        abilityId: "ability:orez:heroiczny_cios",
+        bought: true,
+        takenAtLevel: 5,
+      },
     ],
     permanentBonuses: [{ name: "Bonus", description: "Gift", effect: "Free" }],
     modifiers: [

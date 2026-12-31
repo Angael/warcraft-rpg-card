@@ -303,6 +303,22 @@ const data: PathFile = {
           id: "pathOption:lotr:komandos:22:jak_duch",
           kind: "pathOption",
           name: "Jak Duch",
+          grants: [
+            { kind: "speed", amount: 5, when: { situation: "fromHiding" } },
+            {
+              kind: "derivedStat",
+              stat: "resistance",
+              amount: 2,
+              when: { situation: "hiddenMagic" },
+            },
+            {
+              kind: "movement",
+              movement: 1,
+              charge: 1,
+              run: 3,
+              when: { situation: "hiddenMagic" },
+            },
+          ],
           page: 98,
           text: "jeśli Łotr zaczyna walkę przebywając w „Ukryciu”, zyskuje na jej czas +5 [[Szybkości|keyword:szybkosc]]. „Ukrycie” magiczne ze zdolności Komandosa zapewnia +2 [[Odporności na Magię|keyword:odpornosc_na_magie]], jak również zwiększa zasięgi ruchów o +1/+1/+3 (dopóki jest aktywne).",
           classPathId: "classPath:lotr:komandos",

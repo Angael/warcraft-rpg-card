@@ -355,6 +355,14 @@ const data: PathFile = {
           id: "pathOption:wojownik:rycerz:8:szpica",
           kind: "pathOption",
           name: "Szpica",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 3,
+              when: { situation: "chargeAlone" },
+            },
+          ],
           page: 58,
           text: "jeśli wykonujesz akcję „Szarża” wobec celu który nie sąsiaduje z żadnym z twoich sojuszników, zadajesz dodatkowo 1+1/20 CHA obrażeń, a twoja szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] wobec tej akcji jest zwiększona o 3%.",
           classPathId: "classPath:wojownik:rycerz",

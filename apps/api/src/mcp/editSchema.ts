@@ -43,6 +43,7 @@ const ability = z.union([
   obj({
     abilityId: id.refine((k) => abilityIds.has(k), "Unknown ability ID"),
     bought: flag,
+    takenAtLevel: int.min(1).max(25).optional(),
     helperNote: text.optional(),
     favorite: flag.optional(),
   }),

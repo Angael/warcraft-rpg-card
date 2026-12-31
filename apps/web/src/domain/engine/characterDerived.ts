@@ -8,7 +8,7 @@ import type { Character } from "@/types/character";
 import { CHARACTER_IDENTITIES } from "@/types/enums";
 import type { EngineModifier } from "@/types/modifiers";
 import type { SkillsByKey } from "@/types/schemas/skills";
-import { ABILITY_TEXT_INDEX } from "@wrpg/handbook";
+import { ABILITY_TEXT_INDEX, type SituationId } from "@wrpg/handbook";
 import { current, isDraft } from "immer";
 import {
   type DerivedCharacter,
@@ -31,15 +31,42 @@ export interface CharacterDerived extends DerivedCharacter {
 
 const cache = new WeakMap<Character, CharacterDerived>();
 
+/** Whose sheet it is, for asking about its situations. */
+const owners = new WeakMap<CharacterDerived, Character>();
+const situations = new WeakMap<
+  CharacterDerived,
+  { situation: SituationId; derived: CharacterDerived }[]
+>();
+
+/** The sheet once more for each situation the character has a rule for ("w locie"), worked out when first asked. */
+export const situationSheets = (derived: CharacterDerived) => {
+  const cached = situations.get(derived);
+  if (cached) return cached;
+  const character = owners.get(derived);
+  const sheets = character
+    ? derived.situations.map((situation) => ({
+        situation,
+        derived: deriveCharacter(character, situation),
+      }))
+    : [];
+  situations.set(derived, sheets);
+  return sheets;
+};
+
 /**
  * derive() for a live character, cached per snapshot.
  * Store mutations run on Immer drafts: those are read as a plain snapshot and not cached.
  */
-export const deriveCharacter = (character: Character): CharacterDerived => {
-  if (isDraft(character)) return deriveCharacter(current(character));
-  const cached = cache.get(character);
+export const deriveCharacter = (
+  character: Character,
+  /** "W locie", "w ukryciu"…: the sheet as it is then (./situational.ts keeps these). */
+  situation?: SituationId,
+): CharacterDerived => {
+  if (isDraft(character)) return deriveCharacter(current(character), situation);
+  const cached = situation ? undefined : cache.get(character);
   if (cached) return cached;
   const inputs = inputsFromCharacter(character);
+  if (situation) inputs.situation = situation;
   const derived = derive(inputs);
   const equipmentEffects = inputs.modifiers.slice(
     character.modifiers?.length ?? 0,
@@ -86,7 +113,10 @@ export const deriveCharacter = (character: Character): CharacterDerived => {
       ),
     },
   };
-  cache.set(character, result);
+  if (!situation) {
+    cache.set(character, result);
+    owners.set(result, character);
+  }
   return result;
 };
 

@@ -36,6 +36,7 @@ import {
   HANDBOOK_GRANTS,
   MAGICAL_REWARDS,
   PERMANENT_FORMS,
+  type SituationId,
   THING_RULES,
   type ThingId,
 } from "@wrpg/handbook";
@@ -180,7 +181,8 @@ export const ownerOf = (id: string, also: readonly string[] = []) => {
   character.abilities.abilities = [
     ...bought,
     ...extra.filter((it) => it.startsWith("ability:")),
-  ].map((abilityId) => ({ abilityId, bought: true }));
+    // Long ago, so every "Awans" is earned.
+  ].map((abilityId) => ({ abilityId, bought: true, takenAtLevel: 1 }));
   return character;
 };
 
@@ -475,8 +477,11 @@ export const rich = (id: string): Character => {
 };
 
 /** The numbers a grant of each kind changes, by a name; only its bonus part, so other numbers do not feed it. */
-export const numbersOf = (character: Character): Record<string, number> => {
-  const derived: CharacterDerived = deriveCharacter(character);
+export const numbersOf = (
+  character: Character,
+  situation?: SituationId,
+): Record<string, number> => {
+  const derived: CharacterDerived = deriveCharacter(character, situation);
   const numbers: Record<string, number> = {
     armor: derived.armorBonus.total,
     speed: derived.speed.total,

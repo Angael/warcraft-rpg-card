@@ -179,6 +179,34 @@ const data: SchoolFile = {
       id: "ability:fortyfikacja:wojna_okopowa",
       kind: "ability",
       name: "Wojna okopowa",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "shotDamage",
+          amount: 1,
+          when: { situation: "barricade" },
+        },
+        {
+          kind: "modifySchool",
+          books: "all",
+          ofType: "strzał",
+          ops: [
+            { op: "addRange", amount: 1 },
+            { op: "addValue", value: "damage", formula: "1" },
+          ],
+          when: { situation: "barricade" },
+        },
+        {
+          kind: "modifySchool",
+          books: "all",
+          ofType: "pocisk",
+          ops: [
+            { op: "addRange", amount: 1 },
+            { op: "addValue", value: "damage", formula: "1" },
+          ],
+          when: { situation: "barricade" },
+        },
+      ],
       page: 396,
       text: "Kiedy Majster znajduje się na polu przyległym do Rozkładanej Barykady, zasięg jego strzału podstawowego i zdolności typu „strzał” i „pocisk” wzrasta o +1, a ich obrażenia o +1.\n\nKiedy postać wykonuje akcję „Celowanie” na polu przyległym do „Rozkładanej Barykady” może zapłacić 1 punkt Kondycji, by wykonać ją jako akcję darmową, która zwiększa dodatkowo szansę na [[trafienie krytyczne|keyword:trafienie_krytyczne]] kolejnego strzału podstawowego o +2 %.",
       circle: 2,
@@ -221,6 +249,15 @@ const data: SchoolFile = {
       id: "ability:fortyfikacja:przelamanie_defensywy",
       kind: "ability",
       name: "Przełamanie defensywy",
+      grants: [
+        {
+          kind: "abilityChance",
+          amount: 0,
+          abilityId: "ability:fortyfikacja:cios_techniczny",
+          per: { of: "INT", every: 5 },
+          when: { advances: 4 },
+        },
+      ],
       page: 396,
       text: "Jeśli wróg zniweczył „Cios Techniczny” Majstra przy pomocy „Parady” lub „bloku”, Majster ma szansę przełamać się przez część defensywny celu.\n\nJeśli rzut na szansę na sukces zdolności osiągnął więcej stopni sukcesu niż wrogi rzut na „Paradę”/„blok”, wróg otrzymuje połowę standardowych obrażeń od tej akcji ofensywnej (zamiast całkowicie negować obrażenia od tej akcji ofensywnej).\n\n### Awanse (4)\n\nzwiększa szansę na sukces „Ciosu Technicznego” o +1/5 INT.",
       circle: 3,

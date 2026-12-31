@@ -174,6 +174,12 @@ const CHARGE_SOURCES: Readonly<Record<string, readonly [string, string]>> = {
 };
 
 /** What builds up over a few uses or turns, and has no bar. */
+/** "Szansa akcji ofensywnych": the sheet does not know which abilities are attacks on somebody. */
+const OFFENSIVE: ManualEntry = {
+  part: "Szansa zdolności ofensywnych",
+  hint: "Ataki bronią mają tę premię. Do szans zdolności ofensywnych dolicz ją samodzielnie.",
+};
+
 const CHARGES: readonly string[] = [
   "ability:orkowie:szal_bitewny",
   "ability:ogry_mok_nathal:szal_bitewny",
@@ -200,7 +206,6 @@ const SHEET_NUMBERS: readonly string[] = [
   "ability:pandareni:dusza_podroznika",
   "ability:eteryczni:cialo_z_energii",
   "ability:murloki:dlugim_marszem_zycie_jest",
-  "ability:koboldy:swiecunia",
   "pathOption:wojownik:pogromca:1:harpun",
   "pathOption:wojownik:pogromca:10:orez_pogromcy_specjalizacja_orez",
   "pathOption:wojownik:kowal_wojenny:8:sila_przygotowania",
@@ -225,14 +230,11 @@ const SHEET_NUMBERS: readonly string[] = [
   "ability:gorzelnik:czysty_umysl_brak_zmartwien",
   "ability:ziemia:sila_z_ziemi",
   "ability:zakazana_ksiega_nekromancji:filakterium",
-  "ability:ksiega_magii_chaosu:wola_lamiaca_przeznaczenie",
-  "ability:wielka_ksiega_grzybow:zgrzybialy_osobnik",
   "talent:druid:15:oczy_ziemi",
   "talent:szaman:25:wybraniec_wladcy_zywiolow",
   "talent:czarnoksieznik:5:grymuar",
   "pathOption:wojownik:wojownik_zywiolow:7:barbarzynca",
   "pathOption:paladyn:smoczy_czempion:19:smocze_oltarze",
-  "pathOption:lotr:zawodowiec:1:sila_strzalu",
   "pathOption:mnich:droga_rownowagi:7:dobrze_wywazony_kij",
   "pathOption:mnich:droga_ostrza:1:szybkosc_ostrza",
   "pathOption:lowca:treser_cyrkowy:1:bicz_tresera",
@@ -245,6 +247,8 @@ const PARTS: Readonly<Record<string, string>> = {
   "pathOption:wojownik:pogromca:10:orez_pogromcy_specjalizacja_orez":
     "Obrażenia dwuręcznego Harpuna",
   "pathOption:lotr:szef_kuchni:1:noz_szefa_kuchni": "Czas Porcjowania Mięsa",
+  "pathOption:paladyn:rycerz_srebrnej_dloni:11:sprawiedliwosc_i_pomsta":
+    "Energia po śmierci wroga",
   "pathOption:mag:mag_dalaranu:1:ksiega_zaklec":
     "Pula PU i zmiana zaklęć w księdze",
   "talent:czarnoksieznik:5:grymuar": "Pula PU i wymiana zaklęć w Grymuarze",
@@ -271,7 +275,6 @@ const PARTS: Readonly<Record<string, string>> = {
   "pathOption:majster:tytaniczna_inzynieria:17:pradawna_wiedza": "Dar tytana",
   "ability:swiatlo:nauki_milosierdzia": "Kara do obrażeń",
   "ability:ziemia:sila_z_ziemi": "STA przy jedynym Mistrzostwie",
-  "ability:wielka_ksiega_grzybow:zgrzybialy_osobnik": "Energia po awansach",
   "pathOption:druid:grzybomanta:21:arcygrzybnia": "Życie z Grzybów",
   "pathOption:paladyn:rycerz_smierci:11:moc_krwi": "Życie za trafienie",
   "ability:vrykule_ymirjar:wola_nieumarlego": "Życie po Punkcie Przeznaczenia",
@@ -279,7 +282,6 @@ const PARTS: Readonly<Record<string, string>> = {
   "ability:orez:prawdziwa_szarza": "Gniew",
   "ability:ksiega_pojedynkow:temperament": "Gniew za trafienie",
   "ability:ksiega_harpunnika:zasoby_morz": "Gniew za trafienie",
-  "ability:koboldy:swiecunia": "Odwaga przy palącej się Świecuni",
   "pathOption:wojownik:pogromca:14:okrzyk_pogromcy": "Triumf",
   "pathOption:lowca:lowca_glow:1:zacieklosc": "Gniew",
   "pathOption:kaplan:wyznawca_swietego_swiatla:7:odrzucenie_mroku":
@@ -296,6 +298,11 @@ const PARTS: Readonly<Record<string, string>> = {
 
 /** Entries that need words of their own. */
 const WORDED: Readonly<Record<string, ManualEntry>> = {
+  "ability:kolcobestie:dar_agamaggana": OFFENSIVE,
+  "pathOption:wojownik:pogromca:3:pogromca_krakenow": OFFENSIVE,
+  "pathOption:czarnoksieznik:imp_onujacy_czarownik:4:prawdziwi_przyjaciele":
+    OFFENSIVE,
+  "talent:mnich:20:pospiech_do_sukcesu": OFFENSIVE,
   "pathOption:kaplan:opiekun_swietych_plomieni:18:infulat": {
     hint: "Dolicz 1/10 szansy Przekonywania do Energii i +5 do umiejętności interpersonalnych.",
   },
@@ -303,20 +310,12 @@ const WORDED: Readonly<Record<string, ManualEntry>> = {
     hint: "Przez dobę odejmuj 15% maksymalnego Życia i dolicz +1 do obrażeń od Ognia i Mocy Świętej.",
   },
   "talent:lowca:20:inicjacja": {
-    hint: "Do Szarży dolicz +1d4 obrażeń i 5% szansy na trafienie krytyczne.",
+    part: "Obrażenia Szarży",
+    hint: "Do Szarży dolicz +1d4 obrażeń.",
   },
   "ability:taureni_taureni_wysokogorscy:dar_cenariusa": {
     part: "Szansa Szarży",
     hint: "Szarża ma +15 do szansy zamiast +10.",
-  },
-  "pathOption:lowca:treser_cyrkowy:1:mistrzostwo_zonglowania": {
-    hint: "Gdy żonglujesz, odejmij 25 od szans innych akcji i 1/2/2 od ruchów.",
-  },
-  "pathOption:lotr:blazen:1:mistrzostwo_zonglowania": {
-    hint: "Gdy żonglujesz, odejmij 25 od szans innych akcji i 1/2/2 od ruchów.",
-  },
-  "pathOption:lotr:komandos:22:jak_duch": {
-    hint: "Dolicz +5 Szybkości po starcie z Ukrycia, a w magicznym Ukryciu +2 Odporności na Magię i ruch +1/+1/+3.",
   },
   "pathOption:paladyn:rycerz_srebrnej_dloni:11:wzor_cnot": {
     hint: "Przy 0 Szaleństwa dolicz +5 do szans akcji i 2% szansy na trafienie krytyczne.",
@@ -328,9 +327,6 @@ const WORDED: Readonly<Record<string, ManualEntry>> = {
   "pathOption:czarnoksieznik:sluzebnik_legionu:5:rytual_ofiarny": {
     hint: "Przez dobę dolicz +5 do wszystkich Cech.",
   },
-  "pathOption:majster:krasnoludzka_inzynieria:7:specjalizacja_bron_biala": {
-    hint: "W walce wręcz dolicz 3% szansy na trafienie krytyczne.",
-  },
   "ability:wladza_nad_zwierzetami:drapieznik_doskonaly": {
     hint: "Przy ofensywnym Towarzyszu dolicz sobie 3% szansy na trafienie krytyczne.",
   },
@@ -341,15 +337,8 @@ const WORDED: Readonly<Record<string, ManualEntry>> = {
     hint: "Dolicz +2 Odporności na Magię, a w dwóch kolejnych turach odejmij po 1.",
   },
   "talent:lowca:25:aspekt_zelaznego_jastrzebia": {
-    part: "Zasięg i trafienie krytyczne z daleka",
-    hint: "Dolicz +2 j. zasięgu, a od 10 j. także 1/10 BS do szansy na trafienie krytyczne.",
-  },
-  "ability:swiatlo_kaplana:pontyfikat": {
-    hint: "Po 4 awansach dolicz 1/20 CHA % szansy na trafienie krytyczne.",
-  },
-  "ability:inzynieria_ogolna:zawodowy_inzynier": {
-    part: "Awanse",
-    hint: "Po 3 i 9 awansach dodaj po 1 Punkcie Przygotowania.",
+    part: "Zasięg",
+    hint: "Dolicz +2 j. zasięgu strzałów.",
   },
   "ability:nagi_myrmidon:sila_nazjatar": {
     part: "Zwiadowca i Anomalia",
@@ -359,23 +348,8 @@ const WORDED: Readonly<Record<string, ManualEntry>> = {
     part: "Szarża i duży ruch",
     hint: "Szarża zadaje 1d4+1/10 AGY więcej. Gdy masz ruch co najmniej 5/8/13, dolicz do niego +1/+2/+4.",
   },
-  "pathOption:czarnoksieznik:imp_onujacy_czarownik:4:prawdziwi_przyjaciele": {
-    hint: "Przy co najmniej 5 Impach dolicz +10 Odwagi i +5 do szans akcji ofensywnych.",
-  },
-  "pathOption:paladyn:sloncowierca:21:straznik_dnia": {
-    hint: "W świetle dnia dolicz +1 Pancerza i 1/20 SPT do obrażeń zdolności.",
-  },
-  "pathOption:paladyn:sloncowierca:16:sloneczny_wojownik": {
-    hint: "W świetle dnia dolicz +6 do szans akcji i 3% szansy na trafienie krytyczne.",
-  },
-  "talent:mnich:20:pospiech_do_sukcesu": {
-    hint: "Przez 3 pierwsze tury walki dolicz +5 do szans akcji ofensywnych, 2% szansy na trafienie krytyczne i +1 Odporności na Magię.",
-  },
   "pathOption:mnich:droga_rownowagi:10:wiatr_wiatr_jak_podloga": {
     hint: "Masz 15% szansy na blok strzałów i pocisków.",
-  },
-  "ability:gnolle:taktyka_stadna": {
-    hint: "Gdy w promieniu 4 j. masz co najmniej 2 sojuszników, dolicz +1 Pancerza i +4 do Uniku.",
   },
   "talent:druid:25:konstelacja": {
     hint: "Powyżej 2/3 Energii dolicz 2+1/20 SPT do obrażeń zdolności.",

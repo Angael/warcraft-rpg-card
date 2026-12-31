@@ -30,6 +30,7 @@ import {
   type GrantScale,
   type GrantScaleSource,
   type PoolGrant,
+  SITUATIONS,
   choiceKey,
 } from "@wrpg/handbook";
 
@@ -180,6 +181,13 @@ const conditionSuffix = (when: GrantCondition | undefined): string => {
   const on = when?.activeStance ?? when?.active;
   const stance = on ? ` (${abilityName(on)})` : "";
   const mount = when?.mounted ? " (na wierzchowcu)" : "";
+  const advances =
+    when?.advances === undefined ? "" : ` (Awanse: ${when.advances})`;
+  // "land" is how a number reads by itself.
+  const situation =
+    when?.situation && when.situation !== "land"
+      ? ` (${SITUATIONS[when.situation].charAt(0).toLowerCase()}${SITUATIONS[when.situation].slice(1)})`
+      : "";
   const share = when?.share ? ` (${shareLabel(when.share)})` : "";
   return (
     level +
@@ -187,6 +195,8 @@ const conditionSuffix = (when: GrantCondition | undefined): string => {
     stance +
     mount +
     share +
+    advances +
+    situation +
     (gear ? ` (${GEAR_LABEL[gear] ?? `w użyciu: ${abilityName(gear)}`})` : "")
   );
 };

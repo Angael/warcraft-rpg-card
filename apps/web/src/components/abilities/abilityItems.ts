@@ -9,7 +9,11 @@
  * ability's note, never a replaced text.
  */
 import type { AbilityListItem } from "@/components/abilities/AbilityList";
-import { derivedAbilityView } from "@/components/abilities/derivedAbilityView";
+import {
+  type DerivedAbilityView,
+  derivedAbilityView,
+  situationalStats,
+} from "@/components/abilities/derivedAbilityView";
 import { circleLabel, isCircleClosed } from "@/domain/abilities/abilityBook";
 import { abilityMentions } from "@/domain/abilities/abilityMentions";
 import {
@@ -42,12 +46,13 @@ export const derivedViewOf = (
   ability: DerivedAbility,
   derived: CharacterDerived,
   lasting: CharacterDerived,
-) => ({
+): DerivedAbilityView => ({
   ...derivedAbilityView(
     ability,
     derived.modifierLabels,
     abilityMentions(derived, ability.handbookId),
   ),
+  otherwise: situationalStats(derived, ability.handbookId),
   missingGear: derived.missingGear[ability.handbookId],
   chanceChanged:
     ability.chanceBonus.total !==

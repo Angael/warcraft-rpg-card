@@ -10,6 +10,7 @@ import type { AbilityMention } from "@/domain/abilities/abilityMentions";
  */
 import {
   type CharacterDerived,
+  situationSheets,
   sourceLabel,
 } from "@/domain/engine/characterDerived";
 import type { DerivedAbility } from "@/domain/engine/derive";
@@ -25,6 +26,7 @@ import {
   type AbilityMechanics,
   type AbilityMechanicsOp,
   type ResourceId,
+  SITUATIONS,
   type TimeUnit,
   stripLinks,
 } from "@wrpg/handbook";
@@ -189,6 +191,14 @@ export interface AbilityModificationLine {
   unapplied: string[];
 }
 
+/** A stat in one situation: a new value, or for the chance the change alone. */
+export interface OtherwiseStat {
+  label: string;
+  value?: string;
+  change?: number;
+  from?: string;
+}
+
 export interface DerivedAbilityView {
   missingGear?: CharacterDerived["missingGear"][string];
   /** Effective name when a modification renames the ability. */
@@ -208,6 +218,12 @@ export interface DerivedAbilityView {
   chanceBonuses: ChanceBonus[];
   /** A stance or another temporary bonus changes the chance now. */
   chanceChanged?: boolean;
+  /** The level it was gained at and the advances since; no level while the player has not said it. */
+  gainedAt?: number;
+  advances?: number;
+  isBought?: boolean;
+  /** What a stat is in some situations, by its label in lower case ("szansa", "obrażenia"). */
+  otherwise?: Record<string, OtherwiseStat[]>;
 }
 
 /** The chance bonuses an ability would have once bought, so its price tag shows the chance the player will get. */
@@ -324,10 +340,73 @@ export const derivedAbilityView = (
         })),
     ],
     legacy: ability.legacy,
+    isBought: ability.bought,
+    ...(ability.gainedAt === undefined
+      ? {}
+      : { gainedAt: ability.gainedAt, advances: ability.advances }),
     ...(ability.lost?.length ? { lostBy: ability.lost.map(label) } : {}),
     chanceBonuses: ability.chanceBonus.parts.map((part) => ({
       label: label(part.sourceId),
       amount: part.amount,
     })),
   };
+};
+
+/** What the text needs to say which "Awanse" work; nothing while the purchase level is unknown. */
+export const advancesOfView = (
+  view: Pick<DerivedAbilityView, "gainedAt" | "advances"> | undefined,
+) =>
+  view?.gainedAt === undefined
+    ? undefined
+    : { from: view.gainedAt, count: view.advances ?? 0 };
+
+/** The stats of an ability that are different in some situation the character has a rule for ("w nocy"). */
+export const situationalStats = (
+  derived: CharacterDerived,
+  abilityId: string,
+): Record<string, OtherwiseStat[]> | undefined => {
+  const now = derived.abilities[abilityId];
+  if (!now) return undefined;
+  const result: Record<string, OtherwiseStat[]> = {};
+  const add = (stat: string, line: OtherwiseStat) => {
+    result[stat.toLowerCase()] = [...(result[stat.toLowerCase()] ?? []), line];
+  };
+  const statsNow = derivedAbilityView(now, derived.modifierLabels).stats;
+  for (const { situation, derived: sheet } of situationSheets(derived)) {
+    const then = sheet.abilities[abilityId];
+    if (!then) continue;
+    const label = SITUATIONS[situation];
+    const change = then.chanceBonus.total - now.chanceBonus.total;
+    if (change)
+      add("szansa", {
+        label,
+        change,
+        from: then.chanceBonus.parts
+          .filter(
+            ({ sourceId, amount }) =>
+              !now.chanceBonus.parts.some(
+                (part) => part.sourceId === sourceId && part.amount === amount,
+              ),
+          )
+          .map(
+            ({ sourceId, amount }) =>
+              `${sourceLabel(sourceId, derived.modifierLabels)} ${signed(amount)}`,
+          )
+          .join(", "),
+      });
+    const statsThen = derivedAbilityView(then, derived.modifierLabels).stats;
+    for (const stat of new Set(
+      [...statsNow, ...statsThen].map(({ label: name }) => name),
+    )) {
+      const before = statsNow.find((it) => it.label === stat);
+      const after = statsThen.find((it) => it.label === stat);
+      const value = after?.value ?? before?.changed?.was;
+      if (!value || value === before?.value) continue;
+      const from = after?.changed?.sources
+        .filter((source) => !before?.changed?.sources.includes(source))
+        .join(", ");
+      add(stat, { label, value, ...(from ? { from } : {}) });
+    }
+  }
+  return Object.keys(result).length ? result : undefined;
 };

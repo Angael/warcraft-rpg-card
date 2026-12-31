@@ -374,6 +374,7 @@ const data: SchoolFile = {
       id: "ability:ksiega_magii_chaosu:wola_lamiaca_przeznaczenie",
       kind: "ability",
       name: "Wola Łamiąca Przeznaczenie",
+      grants: [{ kind: "destinyPoints", amount: 1, when: { advances: 5 } }],
       page: 412,
       text: "Kiedy używasz punktu przeznaczenia, rzucasz na nowy wynik 2 razy i wybierasz korzystniejszy rezultat.\n\n### Awanse (5)\n\nZyskujesz dodatkowy Punkt Przeznaczenia.",
       circle: 2,

@@ -111,6 +111,32 @@ const data: PathFile = {
           id: "pathOption:czarnoksieznik:imp_onujacy_czarownik:4:prawdziwi_przyjaciele",
           kind: "pathOption",
           name: "Prawdziwi Przyjaciele",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "courage",
+              amount: 10,
+              when: { situation: "fiveImps" },
+            },
+            {
+              kind: "derivedStat",
+              stat: "meleeHit",
+              amount: 5,
+              when: { situation: "fiveImps" },
+            },
+            {
+              kind: "derivedStat",
+              stat: "shotHit",
+              amount: 5,
+              when: { situation: "fiveImps" },
+            },
+            {
+              kind: "derivedStat",
+              stat: "throwHit",
+              amount: 5,
+              when: { situation: "fiveImps" },
+            },
+          ],
           page: 152,
           text: "jeśli kontrolujesz przynajmniej 5 Impów, twoja Odwaga rośnie o 10, a szansa na sukces akcji ofensywnych wzrasta o 5.",
           classPathId: "classPath:czarnoksieznik:imp_onujacy_czarownik",

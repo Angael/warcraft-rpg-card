@@ -79,6 +79,7 @@ const data: RaceFile = {
         {
           kind: "ability",
           abilityId: "ability:wielka_ksiega_grzybow:zgrzybialy_osobnik",
+          advancesFrom: 8,
         },
       ],
     },

@@ -128,7 +128,8 @@ const numberStated = (text: string, value: number) => {
 
 const VALUE_WORDS: Record<AbilityValue, RegExp> = {
   damage: /obraże[nń]/i,
-  healing: /lecz|uzdrow|przywraca|przywróci/i,
+  // „Bariera Energii” prints its shield as "Wartość leczenia".
+  healing: /lecz|uzdrow|przywraca|przywróci|wartość osłony/i,
   shield: /osłon/i,
 };
 
@@ -218,9 +219,10 @@ const opIssues = (op: unknown, text: string): string[] => {
         return [`${op.op}: unknown value ${String(value)}`];
       if (
         typeof formula !== "string" ||
-        !/^\d[\d+/dA-Z ]*$/.test(formula) ||
+        // "-1" is written "zmniejszona o 1".
+        !/^(?:-\d+|\d[\d+/dA-Z ]*)$/.test(formula) ||
         !new RegExp(
-          `(^|[^0-9d])${formula.replace(/[+/]/g, "\\$&")}(?![0-9d/])`,
+          `(^|[^0-9d])${formula.replace(/^-/, "").replace(/[+/]/g, "\\$&")}(?![0-9d/])`,
         ).test(text)
       )
         return [`${op.op}: text never states ${String(formula)}`];
@@ -314,6 +316,12 @@ const opsAndNoteIssues = (
     issues.push("note is not verbatim from the text");
   return issues;
 };
+
+/** "Tracą karę …, a bonusy … podwajają się": the numbers are those of the ability it speaks of. */
+const numbersFrom = (entry: HandbookEntry, ability?: HandbookEntry): string =>
+  ability && /podwajają się/i.test(plainText(entry))
+    ? `${plainText(entry)}\n${plainText(ability)}`
+    : plainText(entry);
 
 /**
  * Issues of one unlock, `ability` (on a class/path option/talent) or `modifyAbility` grant, or
@@ -470,9 +478,21 @@ export const unlockGrantIssues = (
       if (!namesAll(entry, ability.name))
         return [`abilityChance: text does not name "${ability.name}"`];
     }
-    if (!Number.isInteger(amount) || (amount as number) <= 0)
-      return ["abilityChance: amount must be positive"];
-    return chanceClauseStates(text, amount as number)
+    if (grant.per !== undefined) {
+      const shape = scaleShapeIssue(grant);
+      if (shape) return [`abilityChance: ${shape}`];
+      return text.split(/[.;\n]/).some((it) => scaleStated(it, grant))
+        ? []
+        : ["abilityChance: text never states how it grows"];
+    }
+    if (!Number.isInteger(amount) || !amount)
+      return ["abilityChance: amount must be a non-zero integer"];
+    if (Number(amount) < 0 && !/spada|zmniejsz/i.test(text))
+      return ["abilityChance: text never lowers a chance"];
+    return chanceClauseStates(
+      numbersFrom(entry, byId.get(String(grant.abilityId))),
+      Math.abs(amount as number),
+    )
       ? []
       : [
           `abilityChance: no clause speaks of success chance with +${String(amount)}`,
@@ -560,7 +580,9 @@ export const unlockGrantIssues = (
     )
       issues.push(`${at}: needs ops, a rename or a note`);
     issues.push(
-      ...opsAndNoteIssues(grant, text).map((issue) => `${at}: ${issue}`),
+      ...opsAndNoteIssues(grant, numbersFrom(entry, ability)).map(
+        (issue) => `${at}: ${issue}`,
+      ),
     );
     if (grant.rename !== undefined) {
       if (typeof grant.rename !== "string" || !namesAll(entry, grant.rename))

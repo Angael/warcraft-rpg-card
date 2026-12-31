@@ -159,7 +159,7 @@ export function edit(old: Character, fields: unknown) {
           skills: "Use skillRanks or skills.<id>.boughtLevels.",
           equipment: "Use equipment.currency, gear or alchemy.",
           abilities:
-            "Use a known abilityId with bought and optional helperNote and favorite, or a custom ability without an ID.",
+            "Use a known abilityId with bought and optional takenAtLevel, helperNote and favorite, or a custom ability without an ID.",
         } as Record<string, string>
       )[String(issue.path[0])] ??
       "Use get_character section inputs. Change totals via characteristics, gear or modifiers.";

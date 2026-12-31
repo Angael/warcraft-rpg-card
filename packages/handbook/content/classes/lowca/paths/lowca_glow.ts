@@ -192,6 +192,14 @@ const data: PathFile = {
           id: "pathOption:lowca:lowca_glow:3:specjalizacja_sztylety",
           kind: "pathOption",
           name: "Specjalizacja: Sztylety",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 5,
+              when: { situation: "daggerThrow" },
+            },
+          ],
           page: 85,
           text: "kiedy wykonujesz [[strzał podstawowy|keyword:strzal_podstawowy]] sztyletem, jego szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] jest większa o 5%.",
           classPathId: "classPath:lowca:lowca_glow",

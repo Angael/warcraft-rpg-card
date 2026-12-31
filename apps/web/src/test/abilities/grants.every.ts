@@ -18,6 +18,7 @@ import {
   type GrantScale,
   HANDBOOK_GRANTS,
   PERMANENT_FORMS,
+  type SituationId,
   choiceKey,
   isStatGrant,
 } from "@wrpg/handbook";
@@ -74,9 +75,15 @@ const ready = ({ id, grant, pick }: Given) => {
 
 const near = (a: number, b: number) => Math.abs(a - b) < 1e-6;
 
-const change = (character: Character, { id, grant }: Given) => {
-  const numbers = numbersOf(character);
-  const without = withoutGrant(id, grant, () => numbersOf({ ...character }));
+const change = (
+  character: Character,
+  { id, grant }: Given,
+  situation?: SituationId,
+) => {
+  const numbers = numbersOf(character, situation);
+  const without = withoutGrant(id, grant, () =>
+    numbersOf({ ...character }, situation),
+  );
   return Object.fromEntries(
     [...new Set([...Object.keys(numbers), ...Object.keys(without)])].flatMap(
       (key) => {
@@ -169,7 +176,7 @@ describe("a numeric bonus is on the sheet", () => {
       expect(rank).toBeGreaterThanOrEqual(grant.rank);
       return;
     }
-    const real = change(after, it);
+    const real = change(after, it, when?.situation);
     for (const [key, size] of Object.entries(wanted ?? {})) {
       // A term of a formula ("1/20 STA") is counted together with the formula's own.
       if (grant.kind === "derivedStat" && key === "chargeDamage" && grant.per) {
@@ -183,8 +190,11 @@ describe("a numeric bonus is on the sheet", () => {
         )?.[1];
       if (size === undefined) expect(by, key).toBeTruthy();
       else if (!("fixed" in grant)) expect(by ?? 0, key).toBeCloseTo(size);
-      else expect(numbersOf(after)[key], key).toBe(size);
+      else expect(numbersOf(after, when?.situation)[key], key).toBe(size);
     }
+    // "W locie" is listed beside the number, never counted into it.
+    if (when?.situation && when.situation !== "land")
+      expect(change(after, it)).toEqual({});
     const isEnding =
       when?.active || when?.activeStance || when?.gear || when?.share;
     const isAlways =

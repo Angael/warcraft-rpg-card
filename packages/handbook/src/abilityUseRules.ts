@@ -3055,7 +3055,8 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       },
       {
         id: "free",
-        label: "Darmowa po 4 awansach",
+        label: "Darmowa",
+        needs: { advances: 4 },
         cost: [{ amount: 1, resource: "energy" }],
         once: [{ amount: 1, resource: "energy" }],
       },
@@ -3115,6 +3116,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       {
         at: "Awanse (4)",
         verb: "Osłoń",
+        needs: { advances: 4 },
         certain: true,
         byHand: ["Mech-Plecak"],
       },
@@ -3290,6 +3292,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     ],
   },
   "ability:wsparcie:wyzsze_napiecia": {
+    needs: { advances: 3 },
     verb: "Dopłać",
     certain: true,
     limits: [],
@@ -3916,6 +3919,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       {
         at: "postać może użyć zdolności",
         verb: "Zadaj cios",
+        needs: { advances: 3 },
         cost: [
           { resource: "energy", amount: 2 },
           { resource: "stamina", amount: 1 },
@@ -3928,6 +3932,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       { at: "Przemienia Druida", verb: "Aktywuj", stays: { single: true } },
       {
         at: "Za każdą turę zakończoną w locie",
+        needs: { on: "ability:dzikosc:forma_wrony" },
         verb: "Rozlicz lot",
         cost: [{ resource: "stamina", amount: 1 }],
         limits: [{ times: 1, every: 1, unit: "turn" }],
