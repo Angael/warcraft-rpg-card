@@ -18,6 +18,8 @@ import type { Resource } from "@/types/schemas";
 import type { TrackedResourceKey } from "@wrpg/campaign";
 import { produce } from "immer";
 
+export type { TrackedResourceKey };
+
 export const updateTrackedResource = (
   character: Character,
   resource: TrackedResourceKey,

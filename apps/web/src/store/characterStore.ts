@@ -46,6 +46,7 @@ import {
   updatePreparationPoints as updatePreparationPointsMutation,
   updateTrackedResource,
 } from "@/domain/character/mutations";
+import type { TrackedResourceKey } from "@/domain/character/mutations/resources";
 /**
  * Why: expose active character data and actions to the sheet.
  * Every change re-derives the cached fields (domain/save › refreshDerivedFields):
@@ -89,12 +90,8 @@ import type {
   GearItem,
   Resource,
 } from "@/types/schemas";
-import {
-  type ExtraPu,
-  type ResourceEdit,
-  type TrackedResourceKey,
-  reconcileResourceEdits,
-} from "@wrpg/campaign";
+import type { ExtraPu } from "@wrpg/campaign";
+import { type ResourceEdit, reconcileResourceEdits } from "@wrpg/campaign";
 import { produce } from "immer";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
