@@ -8,6 +8,9 @@ const meta = {
     active: 3,
     canOpen: (index) => index <= 3,
     onOpen: () => {},
+    onBack: () => {},
+    onNext: () => {},
+    missing: null,
     steps: [
       { title: "Rasa", pick: { id: "race:gnomy", name: "Gnomy" } },
       { title: "Pochodzenie", skipped: true },
@@ -27,6 +30,10 @@ export const Start: Story = {
   args: {
     active: 0,
     canOpen: () => false,
+    onBack: undefined,
+    missing: "Wybierz rasę",
     steps: meta.args.steps.map(({ title }) => ({ title })),
   },
 };
+/** The last step ends the wizard. */
+export const LastStep: Story = { args: { active: 5, onCreate: () => {} } };

@@ -31,3 +31,11 @@ export const optionArt = (id: string): OptionArt => {
     borrowed: true,
   };
 };
+
+/** Loads the pictures of a step before it opens. */
+export const preloadArt = (ids: readonly string[]) => {
+  for (const id of ids) {
+    const { src, emblem } = optionArt(id);
+    for (const url of [src, emblem]) if (url) new Image().src = url;
+  }
+};

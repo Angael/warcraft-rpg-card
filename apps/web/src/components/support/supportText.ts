@@ -21,11 +21,23 @@ export const SUPPORT_LEVELS: Record<
   SupportLevel,
   { label: string; icon: LucideIcon; tone: Tone }
 > = {
-  untested: { label: "Nietestowane", icon: CircleDashed, tone: "neutral" },
-  started: { label: "Częściowo sprawdzone", icon: Contrast, tone: "info" },
-  works: { label: "Wszystko działa", icon: Check, tone: "success" },
-  notes: { label: "Działa z uwagami", icon: TriangleAlert, tone: "warning" },
-  broken: { label: "Nie działa dobrze", icon: X, tone: "danger" },
+  untested: {
+    label: "Nietestowane w aplikacji",
+    icon: CircleDashed,
+    tone: "neutral",
+  },
+  started: {
+    label: "Częściowo sprawdzone w aplikacji",
+    icon: Contrast,
+    tone: "info",
+  },
+  works: { label: "Wszystko działa w aplikacji", icon: Check, tone: "success" },
+  notes: {
+    label: "Działa w aplikacji z uwagami",
+    icon: TriangleAlert,
+    tone: "warning",
+  },
+  broken: { label: "Źle działa w aplikacji", icon: X, tone: "danger" },
 };
 
 export const KNOWN_GROUPS = [
@@ -49,6 +61,13 @@ export const supportLabel = (support: Support): string =>
     ? ", są znane problemy"
     : "");
 
+const THIS: Partial<Record<string, string>> = {
+  race: "tę rasę",
+  origin: "to pochodzenie",
+  class: "tę klasę",
+  classPath: "tę ścieżkę",
+};
+
 /** One sentence: what was checked and what was not. */
 export const supportSummary = (
   id: SupportedId,
@@ -59,7 +78,7 @@ export const supportSummary = (
   const names = tested.map(nameOf).join(", ");
   switch (level) {
     case "untested":
-      return "Nikt jeszcze nie sprawdził tego wyboru w grze. Może działać dobrze, ale możesz też trafić na błędy.";
+      return `Nie sprawdziliśmy jeszcze, jak ta aplikacja obsługuje ${THIS[id.split(":")[0]!]}. Zasady są z podręcznika, ale karta może coś źle policzyć.`;
     case "started":
       if (isClassId(id))
         return `Rozegrane ścieżki: ${tested.length} z ${parts} (${names}). Pozostałe czekają na sprawdzenie.`;
@@ -73,8 +92,8 @@ export const supportSummary = (
           ? "Rozegrana od 1 do 25 poziomu. Wszystko działa."
           : "Rozegrane wszystkie ścieżki. Wszystko działa.";
     case "notes":
-      return "Sprawdzone w grze. Da się wygodnie grać, ale warto wiedzieć o kilku rzeczach.";
+      return "Sprawdziliśmy to w aplikacji. Da się wygodnie grać, ale warto wiedzieć o kilku rzeczach.";
     case "broken":
-      return "Sprawdzone w grze. Ważna część tej postaci nie działa w aplikacji.";
+      return "Sprawdziliśmy to w aplikacji. Ważna część tej postaci w niej nie działa.";
   }
 };

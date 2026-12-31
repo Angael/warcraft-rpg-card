@@ -3,12 +3,11 @@
  * browser. Names from the handbook show their card on hover; a click opens them in a new tab, so the table stays open.
  * Use in: the left leaf of GmScreen. Keep out: which rules (ruleCrib).
  */
-import { PlainButton } from "@/ui";
+import { PlainButton, ScrollShade } from "@/ui";
 import { InlineText } from "@/wiki/components/Entry";
 import { type MouseEvent, useState } from "react";
 import { CRIBS } from "../ruleCrib";
 import s from "./RuleCrib.module.css";
-import { ScrollShade } from "./ScrollShade";
 
 const KEY = "wrpg:gm-crib";
 const readPicked = () => {

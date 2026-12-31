@@ -118,12 +118,17 @@ export function IdentityDetails({
     <article>
       <header className={s.header}>
         <OptionPicture id={entryId} name={name} className={s.picture} />
+        <SupportMark
+          key={entryId}
+          id={entryId}
+          look="art"
+          className={s.support}
+        />
         <Title order={2} className={s.name}>
           {name}
         </Title>
       </header>
       <div className={s.body}>
-        <SupportMark key={entryId} id={entryId} className={s.support} />
         {fields.length > 0 ? (
           <dl className={s.fields}>
             {fields.map(([field, value]) => (
@@ -139,6 +144,7 @@ export function IdentityDetails({
             key={choice.key}
             choice={choice}
             value={picks[choice.key]}
+            values={values}
             onChange={onPick}
           />
         ))}

@@ -1,7 +1,7 @@
 /**
- * Why: shows how well the app supports a race, origin, class or path: an icon that opens a short note
- * with what works, what does not and what the player keeps count of.
- * Use in: the creation wizard; `compact` on a picture tile, the full one (icon and name) next to a heading.
+ * Why: shows how well the app supports a race, origin, class or path: an icon that shows a short note
+ * on hover, focus or tap: what works, what does not and what the player keeps count of.
+ * Use in: the creation wizard; `seal` on a picture tile, `art` on the big picture, `line` in a list.
  * Keep out: working out the level (domain/support) and the data (data/support).
  */
 import { PLAYTESTS } from "@/data/support";
@@ -9,8 +9,7 @@ import type { SupportedId } from "@/data/support/types";
 import { identityName } from "@/domain/character/creationOptions";
 import { classPathName } from "@/domain/engine/progression";
 import { type Support, supportOf } from "@/domain/support/support";
-import { PlainButton, Popover, Stack, Text, cx, toneVar } from "@/ui";
-import { ChevronDown } from "lucide-react";
+import { PlainButton, Stack, Text, Tooltip, cx, toneVar } from "@/ui";
 import type { CSSProperties } from "react";
 import s from "./SupportMark.module.css";
 import {
@@ -71,39 +70,33 @@ export function SupportNote({
 
 export function SupportMark({
   id,
-  compact,
+  look = "line",
   support = supportOf(id, PLAYTESTS),
   className,
 }: {
   id: SupportedId;
-  /** Icon only, for a corner of a picture. */
-  compact?: boolean;
+  /** `seal`: icon only, a corner of a tile; `art`: icon and name on a picture; `line`: on the page. */
+  look?: "seal" | "art" | "line";
   /** Stories: a level the real data does not have yet. */
   support?: Support;
   className?: string;
 }) {
   const label = supportLabel(support);
   return (
-    <Popover
-      title={label}
+    <Tooltip
       width={340}
-      placement={compact ? "bottom-end" : "bottom-start"}
-      trigger={
-        <PlainButton
-          className={cx(s.mark, compact ? s.compact : s.full, className)}
-          aria-label={`Wsparcie w aplikacji, ${nameOf(id)}: ${label}`}
-        >
-          <SupportIcon support={support} />
-          {compact ? null : (
-            <>
-              {label}
-              <ChevronDown size={14} aria-hidden />
-            </>
-          )}
-        </PlainButton>
-      }
+      placement="bottom-end"
+      openDelay={80}
+      title={label}
+      label={<SupportNote id={id} support={support} />}
     >
-      <SupportNote id={id} support={support} />
-    </Popover>
+      <PlainButton
+        className={cx(s.mark, s[look], className)}
+        aria-label={`${nameOf(id)}: ${label}`}
+      >
+        <SupportIcon support={support} />
+        {look === "seal" ? null : label}
+      </PlainButton>
+    </Tooltip>
   );
 }

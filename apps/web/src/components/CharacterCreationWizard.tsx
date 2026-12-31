@@ -11,6 +11,7 @@ import {
   WizardStepContent,
   identityProse,
 } from "@/components/creation/WizardStepContent";
+import { preloadArt } from "@/components/creation/wizardArt";
 import {
   CLASS_STARTER_KITS,
   type StarterKitSelections,
@@ -21,6 +22,7 @@ import {
   recommendedCharacteristics,
 } from "@/domain/character/creation";
 import {
+  classOptions,
   creationChoices,
   creationChoicesOf,
   defaultClassChoices,
@@ -32,9 +34,9 @@ import {
 import { classPathName } from "@/domain/engine/progression";
 import { useCharacterStore } from "@/store/characterStore";
 import { isClassId, isClassPathId, isOriginId, isRaceId } from "@/types/enums";
-import { Button, Text } from "@/ui";
-import { ArrowLeft, ArrowRight, Upload } from "lucide-react";
-import { memo, useCallback, useMemo, useRef, useState } from "react";
+import { Button, Text, TextInput } from "@/ui";
+import { Search, Upload } from "lucide-react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import s from "./CharacterCreationWizard.module.css";
 import { useCharacterImport } from "./characters/useCharacterImport";
 
@@ -49,6 +51,7 @@ const TITLES = [
 const ORIGIN_STEP = 1;
 const LAST_STEP = TITLES.length - 1;
 
+const idOf = ({ id }: { id: string }) => id;
 const named = (id: string) =>
   id ? { id, name: classPathName(id) ?? identityName(id) } : undefined;
 
@@ -69,6 +72,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
   const [classId, setClassId] = useState("");
   const [pathId, setPathId] = useState("");
   const [picks, setPicks] = useState<Record<string, string>>({});
+  const [search, setSearch] = useState("");
   const [characterName, setCharacterName] = useState("");
   const [includeStarterKit, setIncludeStarterKit] = useState(true);
   const [starterKitSelections, setStarterKitSelections] =
@@ -184,6 +188,13 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     [input, classId],
   );
 
+  // The next step's pictures are there before it opens.
+  useEffect(() => {
+    if (active === 0)
+      preloadArt([...originOptionsOf(raceId), ...classOptions()].map(idOf));
+  }, [active, raceId]);
+  useEffect(() => preloadArt(pathOptionsOf(classId).map(idOf)), [classId]);
+
   const goTo = (step: number) => {
     setActive(step);
     window.scrollTo({ top: 0 });
@@ -218,6 +229,13 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
     { title: "Podsumowanie" },
   ];
   const blocked = missing(active);
+  // The title already says "Wybierz rasę"; a pick inside it or a step that may be left out needs a word.
+  const hint =
+    active === ORIGIN_STEP && !originId
+      ? "Ten krok możesz pominąć"
+      : blocked === TITLES[active]
+        ? null
+        : blocked;
 
   return (
     <div className={s.wizard}>
@@ -226,16 +244,39 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
         active={active}
         canOpen={canOpen}
         onOpen={goTo}
+        onBack={active > 0 ? () => move(-1) : undefined}
+        onNext={() => move(1)}
+        missing={blocked}
+        onCreate={active === LAST_STEP ? handleCreate : undefined}
       />
       <header className={s.head}>
         <h1 ref={title} tabIndex={-1} className={s.title}>
           {TITLES[active]}
         </h1>
-        {active === 0 ? <ImportInstead /> : null}
+        {active === 0 ? (
+          <>
+            <TextInput
+              type="search"
+              aria-label="Szukaj rasy"
+              placeholder="Szukaj rasy"
+              leftSection={<Search size={16} />}
+              className={s.search}
+              value={search}
+              onChange={(event) => setSearch(event.currentTarget.value)}
+            />
+            <ImportInstead />
+          </>
+        ) : null}
+        {hint ? (
+          <Text size="sm" color="muted" className={s.hint}>
+            {hint}
+          </Text>
+        ) : null}
       </header>
       <WizardStepContent
         key={active}
         active={active}
+        search={search}
         raceId={raceId}
         onRaceChange={onRaceChange}
         originId={originId}
@@ -260,38 +301,6 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
         missing={blocked}
         nextStep={() => move(1)}
       />
-      <div className={s.bar}>
-        {active > 0 ? (
-          <Button
-            variant="default"
-            size="md"
-            leftSection={<ArrowLeft size={16} />}
-            onClick={() => move(-1)}
-          >
-            Wstecz
-          </Button>
-        ) : null}
-        <Text size="sm" color="muted" className={s.status}>
-          {blocked ??
-            (active === ORIGIN_STEP && !originId
-              ? "Możesz pominąć ten krok"
-              : "")}
-        </Text>
-        {active < LAST_STEP ? (
-          <Button
-            size="md"
-            disabled={Boolean(blocked)}
-            rightSection={<ArrowRight size={16} />}
-            onClick={() => move(1)}
-          >
-            Dalej
-          </Button>
-        ) : (
-          <Button size="md" tone="success" onClick={handleCreate}>
-            Utwórz postać
-          </Button>
-        )}
-      </div>
     </div>
   );
 });
@@ -300,7 +309,7 @@ export const CharacterCreationWizard = memo(function CharacterCreationWizard({
 function ImportInstead() {
   const characterImport = useCharacterImport();
   return (
-    <div>
+    <div className={s.import}>
       <Button
         variant="subtle"
         size="sm"

@@ -1,9 +1,11 @@
 /**
- * Why: where the player is in the wizard and who the character already is: each finished step shows its
- * pick, so the row slowly turns into the character. A finished step can be opened again.
+ * Why: where the player is in the wizard, who the character already is and the way back and on: each
+ * finished step shows its pick, so the row slowly turns into the character. A finished step can be
+ * opened again; the arrows at the ends go one step.
  * Use in: CharacterCreationWizard.
  */
-import { PlainButton } from "@/ui";
+import { Button, IconButton, PlainButton } from "@/ui";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { OptionPicture } from "./OptionPicture";
 import s from "./WizardRail.module.css";
 
@@ -15,19 +17,47 @@ export interface RailStep {
   skipped?: boolean;
 }
 
+interface WizardRailProps {
+  steps: readonly RailStep[];
+  active: number;
+  canOpen: (index: number) => boolean;
+  onOpen: (index: number) => void;
+  /** Unset on the first step. */
+  onBack?: () => void;
+  onNext: () => void;
+  /** What the step still needs; the way on is closed. */
+  missing: string | null;
+  /** The last step ends the wizard. */
+  onCreate?: () => void;
+}
+
 export function WizardRail({
   steps,
   active,
   canOpen,
   onOpen,
-}: {
-  steps: readonly RailStep[];
-  active: number;
-  canOpen: (index: number) => boolean;
-  onOpen: (index: number) => void;
-}) {
+  onBack,
+  onNext,
+  missing,
+  onCreate,
+}: WizardRailProps) {
   return (
-    <nav aria-label="Kroki kreatora">
+    <nav
+      aria-label="Kroki kreatora"
+      className={s.nav}
+      data-last={onCreate ? true : undefined}
+    >
+      <IconButton
+        variant="light"
+        size={48}
+        className={s.arrow}
+        tooltip={null}
+        aria-label="Wstecz"
+        disabled={!onBack}
+        onClick={onBack}
+      >
+        <ChevronLeft size={26} />
+      </IconButton>
       <ol className={s.rail}>
         {steps.map(({ title, pick, skipped }, index) => (
           <li
@@ -59,6 +89,29 @@ export function WizardRail({
           </li>
         ))}
       </ol>
+      {onCreate ? (
+        <Button
+          size="md"
+          tone="success"
+          className={s.create}
+          onClick={onCreate}
+        >
+          Utwórz postać
+        </Button>
+      ) : (
+        <IconButton
+          variant="filled"
+          tone="accent"
+          size={48}
+          className={s.arrow}
+          tooltip={null}
+          aria-label="Dalej"
+          disabled={Boolean(missing)}
+          onClick={onNext}
+        >
+          <ChevronRight size={26} />
+        </IconButton>
+      )}
     </nav>
   );
 }

@@ -51,11 +51,16 @@ it.each(characters)(
   async (character) => {
     const user = await openApp("/create");
     const next = () =>
-      user.click(screen.getByText("Dalej", { selector: "button, button *" }));
+      user.click(screen.getByRole("button", { name: "Dalej" }));
 
     const races = await inGroup("Rasa");
     expect(screen.queryByRole("combobox")).toBeNull();
-    await user.click(races.getByRole("radio", { name: character.race }));
+    const race = races.getByRole("radio", { name: character.race });
+    await user.click(race);
+    // Clicked again it is unpicked, so the choice starts over.
+    await user.click(race);
+    expect(race.getAttribute("aria-checked")).toBe("false");
+    await user.click(race);
     if (character.loa) {
       const loa = await inGroup("Loa");
       await user.click(loa.getByRole("radio", { name: /^Gonk\b/ }));
@@ -102,7 +107,7 @@ it.each(characters)(
     await user.click(value("BS"));
     await next();
 
-    const summary = within(screen.getByRole("main"));
+    const summary = within(await screen.findByRole("main"));
     await user.click(summary.getByRole("textbox", { name: "Imię postaci" }));
     await user.paste("Postać testowa");
     for (const name of character.abilities)

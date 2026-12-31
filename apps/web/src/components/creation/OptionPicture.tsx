@@ -25,8 +25,8 @@ export function OptionPicture({
           data-borrowed={borrowed}
           src={src}
           alt=""
-          loading="lazy"
-          decoding="async"
+          // Only the races are many; a lazy tile of a small gallery would flash black.
+          loading={id.startsWith("race:") ? "lazy" : "eager"}
         />
       ) : null}
       {borrowed || !src ? (

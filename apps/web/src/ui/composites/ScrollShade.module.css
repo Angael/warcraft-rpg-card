@@ -21,8 +21,8 @@
   z-index: 2;
   height: 34px;
   background: linear-gradient(
-    color-mix(in srgb, black 72%, transparent),
-    color-mix(in srgb, black 28%, transparent) 38%,
+    var(--scroll-shade),
+    color-mix(in srgb, var(--scroll-shade) 38%, transparent) 38%,
     transparent
   );
   opacity: 0;
@@ -36,4 +36,13 @@
 .host[data-above]::before,
 .host[data-below]::after {
   opacity: 1;
+}
+.onPage::before,
+.onPage::after {
+  height: 22px;
+  background: radial-gradient(
+    50% 100% at 50% 0,
+    var(--scroll-shade),
+    transparent
+  );
 }

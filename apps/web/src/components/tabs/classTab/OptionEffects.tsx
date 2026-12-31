@@ -41,6 +41,21 @@ export const AbilityTooltip = ({
   </Tooltip>
 );
 
+/** An ability's name in a list, underlined because it opens the ability's card. */
+export const AbilityName = ({
+  abilityId,
+  values,
+  children,
+}: {
+  abilityId: string;
+  values?: FormulaValues | null;
+  children: React.ReactNode;
+}) => (
+  <AbilityTooltip abilityId={abilityId} values={values}>
+    <span className={s.ability}>{children}</span>
+  </AbilityTooltip>
+);
+
 /** Effects of a path option or talent as a marker list; nothing when it has no grant data. */
 export const OptionEffects = ({
   entryId,
@@ -61,13 +76,13 @@ export const OptionEffects = ({
     <MarkerList size="sm">
       {summaries.map((summary, index) =>
         summary.abilityId ? (
-          <AbilityTooltip
+          <AbilityName
             key={index}
             abilityId={summary.abilityId}
             values={values}
           >
-            <span className={s.ability}>{summary.label}</span>
-          </AbilityTooltip>
+            {summary.label}
+          </AbilityName>
         ) : (
           <span key={index} className={s.effect}>
             {summary.label}

@@ -10,6 +10,10 @@
   --min: 138px;
 }
 
+.few {
+  --min: 230px;
+}
+
 .wide {
   --min: 210px;
   --ratio: 4 / 3;
@@ -40,6 +44,7 @@
 .picture {
   position: absolute;
   inset: 0;
+  transition: filter var(--dur-med) var(--ease-out);
 }
 
 .picture img {
@@ -81,9 +86,32 @@
   right: 0;
 }
 
+/* Something is picked: it keeps its light, the rest step back. */
+.grid[data-picking] .tile:not([data-picked]) .picture {
+  filter: grayscale(0.85) brightness(0.8) contrast(0.8);
+}
+
+.grid[data-picking] .tile:not([data-picked]) .name {
+  opacity: 0.8;
+}
+
+.grid[data-picking]
+  .tile:not([data-picked]):is(:hover, :focus-within)
+  .picture {
+  filter: none;
+}
+
+.tile[data-picked] {
+  z-index: 1;
+}
+
 .tile[data-picked] .pick {
-  box-shadow: 0 0 0 2px var(--bg-solid), 0 0 0 5px var(--tone-accent),
-    var(--shadow-card);
+  box-shadow: 0 0 0 3px var(--bg-solid), 0 0 0 7px var(--tone-accent), 0 10px
+    30px 4px color-mix(in srgb, var(--tone-accent) 45%, transparent);
+}
+
+.tile[data-picked] .name {
+  font-size: 1.22rem;
 }
 
 .pick:focus-visible {

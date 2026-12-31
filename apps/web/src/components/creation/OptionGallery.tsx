@@ -16,10 +16,14 @@ interface OptionGalleryProps {
   label: string;
   options: readonly IdentityOption<SupportedId>[];
   value: string;
+  /** The picked tile clicked again gives "": nothing picked. */
   onChange: (id: string) => void;
   /** `small`: many options (races); `wide`: landscape pictures (classes). */
   shape?: "small" | "tall" | "wide";
 }
+
+/** Up to this many options get big portraits. */
+const FEW = 4;
 
 /** How many tiles the first row holds now: ↑ and ↓ move by a row. */
 const columnsOf = (tiles: HTMLElement[]) => {
@@ -58,7 +62,8 @@ export function OptionGallery({
       ref={group}
       role="radiogroup"
       aria-label={label}
-      className={cx(s.grid, s[shape])}
+      className={cx(s.grid, s[shape], options.length <= FEW && s.few)}
+      data-picking={picked >= 0 || undefined}
     >
       {options.map(({ id, name }, index) => {
         const { emblem } = optionArt(id);
@@ -74,7 +79,7 @@ export function OptionGallery({
               role="radio"
               aria-checked={id === value}
               tabIndex={index === Math.max(picked, 0) ? 0 : -1}
-              onClick={() => onChange(id)}
+              onClick={() => onChange(id === value ? "" : id)}
               onKeyDown={(event) => onKeyDown(event, index)}
             >
               <OptionPicture id={id} name={name} className={s.picture} />
@@ -85,7 +90,7 @@ export function OptionGallery({
                 {name}
               </span>
             </PlainButton>
-            <SupportMark id={id} compact className={s.mark} />
+            <SupportMark id={id} look="seal" className={s.mark} />
           </div>
         );
       })}

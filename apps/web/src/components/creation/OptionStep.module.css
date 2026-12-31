@@ -1,28 +1,38 @@
+/* The wizard gives the height (CharacterCreationWizard.module.css); both columns scroll inside it. */
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(360px, 32%, 480px);
-  gap: 24px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) clamp(360px, 34%, 500px);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
 }
 
-/* Stays beside a long gallery; its own scroll starts only when it is taller than the window. */
+/* Room for the lifted tile and the ring of the picked one. */
+.gallery {
+  margin: -12px;
+}
+
+.galleryScroller {
+  padding: 12px;
+}
+
 .details {
-  position: sticky;
-  top: var(--app-sticky-top, 96px);
-  max-height: calc(
-    100dvh -
-    var(--app-sticky-top, 96px) -
-    var(--wizard-bar, 80px) -
-    16px
-  );
-  overflow-y: auto;
-  scrollbar-width: thin;
+  display: flex;
+  align-self: start;
+  max-height: 100%;
+  overflow: hidden;
 }
 
-.details[data-empty] {
+.detailsShade {
+  flex: 1;
+  min-width: 0;
+}
+
+.empty {
   display: grid;
   place-items: center;
-  min-height: 320px;
+  max-height: 420px;
   border-style: dashed;
   background: none;
   box-shadow: none;
@@ -33,4 +43,8 @@
   font-family: var(--font-display);
   font-size: var(--fs-xl);
   line-height: 1.35;
+}
+
+.unpick {
+  margin-right: auto;
 }

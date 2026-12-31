@@ -2,27 +2,32 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  cursor: pointer;
+  cursor: help;
 }
 
-.full {
+.line {
   min-height: 32px;
   font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--text-secondary);
 }
 
-.full:hover {
-  color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.art {
+  min-height: 36px;
+  padding: 4px 10px 4px 6px;
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text-on-art);
+  background: var(--bg-art-scrim);
+  box-shadow: 0 0 0 1px var(--border-on-art);
 }
 
-/* The finger gets 44px, the eye a small seal. */
-.compact {
+/* The finger gets 48px, the eye a small seal. */
+.seal {
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
 }
 
 .icon {
@@ -43,14 +48,22 @@
   background: var(--bg-solid);
 }
 
-.compact .icon[data-level="untested"] {
-  color: var(--text-on-art);
-  background: var(--bg-art-scrim);
-  box-shadow: none;
+.seal .icon {
+  width: 28px;
+  height: 28px;
+  transition: scale var(--dur-fast);
 }
 
-.compact:hover .icon {
-  transform: scale(1.12);
+.seal .icon[data-level="untested"],
+.art .icon[data-level="untested"] {
+  color: var(--text-on-art);
+  background: var(--bg-art-scrim);
+  box-shadow: 0 0 0 1.5px var(--text-on-art-muted);
+}
+
+.mark:hover .icon,
+.mark:focus-visible .icon {
+  scale: 1.12;
 }
 
 .groupTitle {

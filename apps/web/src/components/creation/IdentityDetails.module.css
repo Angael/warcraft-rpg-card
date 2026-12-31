@@ -4,7 +4,6 @@
   align-items: flex-end;
   height: clamp(200px, 30dvh, 300px);
   overflow: hidden;
-  border-radius: inherit;
   color: var(--text-on-art);
 }
 
@@ -38,7 +37,10 @@
 }
 
 .support {
-  justify-self: start;
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 8px;
 }
 
 .fields {

@@ -52,7 +52,11 @@ export const Levels: Story = {
       {LEVELS.map((level) => (
         <Stack key={level} gap="xs">
           <Group>
-            <SupportMark id="class:wojownik" support={sample(level)} compact />
+            <SupportMark
+              id="class:wojownik"
+              support={sample(level)}
+              look="seal"
+            />
             <SupportMark id="class:wojownik" support={sample(level)} />
           </Group>
           <SupportNote id="class:wojownik" support={sample(level)} />

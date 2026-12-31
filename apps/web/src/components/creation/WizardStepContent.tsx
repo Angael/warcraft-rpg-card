@@ -8,6 +8,7 @@ import { RACE_IDS } from "@/components/shared/handbookArt";
 import type { ClassStarterKit, StarterKitSelections } from "@/data/starterKits";
 import type { SupportedId } from "@/data/support/types";
 import { classSchoolIds } from "@/domain/abilities/handbookAbilities";
+import { characteristicUse } from "@/domain/character/characteristicUse";
 import {
   type BaseCharacteristics,
   recommendedCharacteristics,
@@ -23,11 +24,9 @@ import { formulaValuesOf } from "@/domain/character/formulaValues";
 import { startingNumbers } from "@/domain/character/startingNumbers";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import type { Character } from "@/types/character";
-import { CHARACTERISTICS } from "@/types/enums";
-import { Card, EmptyState, MarkerList, TextInput, Title } from "@/ui";
+import { Card, EmptyState, MarkerList, ScrollShade, Title } from "@/ui";
 import { handbook } from "@/wiki/lib/handbookIndex";
-import { Search } from "lucide-react";
-import { memo, useMemo, useState } from "react";
+import { memo, useMemo } from "react";
 import { CharacteristicAssigner } from "./CharacteristicAssigner";
 import {
   DetailSection,
@@ -57,6 +56,8 @@ const searchable = (text: string) =>
 
 export interface WizardStepContentProps {
   active: number;
+  /** Narrows the races by name. */
+  search: string;
   raceId: string;
   onRaceChange: (raceId: string) => void;
   originId: string;
@@ -89,11 +90,24 @@ export interface WizardStepContentProps {
 export const WizardStepContent = memo(function WizardStepContent(
   props: WizardStepContentProps,
 ) {
-  const { active, picks, onPick, missing, nextStep, preview, classId } = props;
-  const [search, setSearch] = useState("");
+  const {
+    active,
+    picks,
+    onPick,
+    missing,
+    nextStep,
+    preview,
+    recommendedPreview,
+    classId,
+  } = props;
   const values = useMemo(
     () => (classId ? formulaValuesOf(preview) : null),
     [classId, preview],
+  );
+  // Which abilities there are does not depend on the split.
+  const use = useMemo(
+    () => (active === 4 ? characteristicUse(recommendedPreview) : null),
+    [active, recommendedPreview],
   );
   const step = { missing, onNext: nextStep };
   const details = <Id extends SupportedId>(
@@ -120,36 +134,23 @@ export const WizardStepContent = memo(function WizardStepContent(
 
   switch (active) {
     case 0: {
-      const query = searchable(search.trim());
+      const query = searchable(props.search.trim());
       const found = RACES.filter(({ name }) =>
         searchable(name).includes(query),
       );
-      return (
-        <>
-          <TextInput
-            type="search"
-            aria-label="Szukaj rasy"
-            placeholder="Szukaj rasy"
-            leftSection={<Search size={16} />}
-            className={s.search}
-            value={search}
-            onChange={(event) => setSearch(event.currentTarget.value)}
-          />
-          {found.length ? (
-            <OptionStep
-              label="Rasa"
-              shape="small"
-              options={found}
-              value={props.raceId}
-              onChange={props.onRaceChange}
-              details={details(RACES, props.raceId)}
-              invitation="Wskaż portret, by poznać rasę"
-              {...step}
-            />
-          ) : (
-            <EmptyState>Żadna rasa nie pasuje do „{search}”.</EmptyState>
-          )}
-        </>
+      return found.length ? (
+        <OptionStep
+          label="Rasa"
+          shape="small"
+          options={found}
+          value={props.raceId}
+          onChange={props.onRaceChange}
+          details={details(RACES, props.raceId)}
+          invitation="Wskaż portret, by poznać rasę"
+          {...step}
+        />
+      ) : (
+        <EmptyState>Żadna rasa nie pasuje do „{props.search}”.</EmptyState>
       );
     }
     case 1: {
@@ -161,7 +162,7 @@ export const WizardStepContent = memo(function WizardStepContent(
           value={props.originId}
           onChange={props.setOriginId}
           details={details(origins, props.originId)}
-          invitation="Pochodzenie jest opcjonalne. Wskaż jedno albo przejdź dalej"
+          invitation="Wskaż pochodzenie, by je poznać"
           {...step}
         />
       );
@@ -221,39 +222,49 @@ export const WizardStepContent = memo(function WizardStepContent(
       );
     }
     case 4: {
-      const derived = deriveCharacter(preview).characteristics;
+      const derived = deriveCharacter(preview);
       return (
-        <div className={s.split}>
-          <CharacteristicAssigner
-            values={props.baseCharacteristics}
-            recommended={recommendedCharacteristics(classId)}
-            className={identityName(classId)}
-            totals={
-              Object.fromEntries(
-                CHARACTERISTICS.map((c) => [c, derived[c].total]),
-              ) as BaseCharacteristics
-            }
-            onChange={props.setBaseCharacteristics}
-          />
-          <Card padding="lg" className={s.numbers}>
-            <Title order={3} className={s.heading}>
-              Co z tego wychodzi
-            </Title>
-            <StartingNumbers
-              numbers={startingNumbers(preview)}
-              compared={startingNumbers(props.recommendedPreview)}
+        <ScrollShade
+          onPage
+          className={s.column}
+          scrollerClassName={s.columnScroller}
+        >
+          <div className={s.split}>
+            <CharacteristicAssigner
+              use={use}
+              values={props.baseCharacteristics}
+              recommended={recommendedCharacteristics(classId)}
+              className={identityName(classId)}
+              derived={derived}
+              um={formulaValuesOf(preview)?.UM}
+              onChange={props.setBaseCharacteristics}
             />
-          </Card>
-        </div>
+            <Card padding="lg" className={s.numbers}>
+              <Title order={3} className={s.heading}>
+                Co z tego wychodzi
+              </Title>
+              <StartingNumbers
+                numbers={startingNumbers(preview)}
+                compared={startingNumbers(props.recommendedPreview)}
+              />
+            </Card>
+          </div>
+        </ScrollShade>
       );
     }
     default:
       return (
-        <WizardSummaryStep
-          characterName={props.characterName}
-          setCharacterName={props.setCharacterName}
-          preview={preview}
-        />
+        <ScrollShade
+          onPage
+          className={s.column}
+          scrollerClassName={s.columnScroller}
+        >
+          <WizardSummaryStep
+            characterName={props.characterName}
+            setCharacterName={props.setCharacterName}
+            preview={preview}
+          />
+        </ScrollShade>
       );
   }
 });

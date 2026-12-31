@@ -1,11 +1,11 @@
 /**
- * Why: one "pick by picture" step of the wizard: the gallery and what the picked option is. Beside the
- * gallery on a wide screen; on tablets and phones a tap opens the details in a sheet, where "Dalej"
- * waits under the thumb.
+ * Why: one "pick by picture" step of the wizard: the gallery and what the picked option is. On a wide
+ * screen they stand side by side and each scrolls by itself, so the page does not; on tablets and
+ * phones a tap opens the details in a sheet, where "Dalej" waits under the thumb.
  * Use in: the race, origin, class and path steps. Keep out: wizard state.
  */
 import { useMediaQuery } from "@/lib/useMediaQuery";
-import { Button, Card, Sheet, Text } from "@/ui";
+import { Button, Card, ScrollShade, Sheet, Text } from "@/ui";
 import { ArrowRight } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { OptionGallery } from "./OptionGallery";
@@ -33,23 +33,37 @@ export function OptionStep({
   const narrow = useMediaQuery("(max-width: 992px)");
   const [open, setOpen] = useState(false);
   const name = gallery.options.find(({ id }) => id === gallery.value)?.name;
-  const pick = (id: string) => {
-    gallery.onChange(id);
-    setOpen(true);
-  };
 
   if (narrow)
     return (
       <>
-        <OptionGallery {...gallery} onChange={pick} />
+        <OptionGallery
+          {...gallery}
+          // A tap on the picked one opens it again; the sheet has the way to unpick.
+          onChange={(id) => {
+            if (id) gallery.onChange(id);
+            setOpen(true);
+          }}
+        />
         <Sheet
           opened={open && Boolean(details)}
           onClose={() => setOpen(false)}
           title={name}
           footer={
             <>
+              <Button
+                variant="subtle"
+                size="md"
+                className={s.unpick}
+                onClick={() => {
+                  setOpen(false);
+                  gallery.onChange("");
+                }}
+              >
+                Odznacz
+              </Button>
               {missing ? (
-                <Text size="sm" color="muted" style={{ marginRight: "auto" }}>
+                <Text size="sm" color="muted">
                   {missing}
                 </Text>
               ) : null}
@@ -70,18 +84,27 @@ export function OptionStep({
     );
   return (
     <div className={s.layout}>
-      <OptionGallery {...gallery} />
-      <Card
-        padding={0}
-        className={s.details}
-        data-empty={!details || undefined}
+      <ScrollShade
+        onPage
+        className={s.gallery}
+        scrollerClassName={s.galleryScroller}
       >
-        {details ?? (
+        <OptionGallery {...gallery} />
+      </ScrollShade>
+      {details ? (
+        <Card padding={0} className={s.details}>
+          {/* A new pick starts at its picture. */}
+          <ScrollShade key={gallery.value} className={s.detailsShade}>
+            {details}
+          </ScrollShade>
+        </Card>
+      ) : (
+        <Card padding={0} className={s.empty}>
           <Text color="muted" align="center" className={s.invitation}>
             {invitation}
           </Text>
-        )}
-      </Card>
+        </Card>
+      )}
     </div>
   );
 }
