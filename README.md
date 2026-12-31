@@ -38,12 +38,17 @@ From the repository root with Node.js 24 and pnpm 10 installed, run
 
 ```sh
 pnpm install
-pnpm --filter @wrpg/web dev
+pnpm dev
 ```
 
-Open [localhost:5173](http://localhost:5173). Characters are saved in this browser.
+Open the address Vite prints, usually [localhost:5173](http://localhost:5173). No environment variables or other setup are needed: accounts, cloud saves, campaigns, the admin panel and MCP all work.
 
-For **Google sign-in and cloud saves**, install Bun, copy `apps/api/.env.example` to `apps/api/.env`, and set `GOOGLE_CLIENT_ID` to your Google OAuth web client ID. Register `http://localhost:5173/api/auth/google/callback` as an authorized redirect URI. Replace the web-only command above with `pnpm dev` to start both the web app and API.
+- **Sign-in** asks only for a name. `Admin` has the admin panel. Use a separate browser profile for each person at the table.
+- **Data** is in `apps/api/data`, separate for each worktree. Delete the folder to start over.
+- **Ports** are picked automatically, so several worktrees can run at once.
+- **MCP** is at `/mcp` with the key from [`devLogin.ts`](apps/api/src/devLogin.ts).
+
+To use **Google sign-in** instead, copy `apps/api/.env.example` to `apps/api/.env`, set `GOOGLE_CLIENT_ID` to your Google OAuth web client ID and register `http://localhost:5173/api/auth/google/callback` as an authorized redirect URI. Production always requires it.
 
 ## Stack
 

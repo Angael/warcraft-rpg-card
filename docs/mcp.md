@@ -3,6 +3,8 @@
 The Bun API serves Streamable HTTP at `/mcp`. Set only `MCP_API_KEY` on
 the server and restart the API. Generate a random secret of at least 32
 characters with `openssl rand -hex 32`. Leave it blank to disable MCP.
+Only `pnpm dev` without `GOOGLE_CLIENT_ID` uses a fixed local key instead
+(`DEV_MCP_KEY` in `apps/api/src/devLogin.ts`).
 
 **Anyone with this key can read every account's cloud characters**, including
 notes, background, companion and ability notes, create saves on any account and
