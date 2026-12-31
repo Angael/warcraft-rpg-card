@@ -50,7 +50,7 @@ export default defineConfig({
   webServer: [
     {
       // The real API with an empty in-memory database and a test sign-in, for tests with several players.
-      command: "bun ../api/e2e/server.ts",
+      command: "pnpm --filter @wrpg/api exec bun e2e/server.ts",
       env: { PORT: String(apiPort) },
       url: `${apiURL}/api/health`,
       reuseExistingServer: !ci,

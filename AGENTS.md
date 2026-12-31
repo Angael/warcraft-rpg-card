@@ -50,6 +50,10 @@ These files are rules, not background. Put new detail there and keep this file s
 - Player picks inside a grant (class characteristic, starter ability, skill package, Loa, path-level choices) persist in `grantChoices[choiceKey(entryId, choiceId)]` as the option id.
 - Saves store handbook ids only: abilities (`ability:<school>:<slug>`, `talent:…`, `pathOption:…`), `pathOptionIds`, `talentIds`, identities. v1 ids exist only in the save migrators.
 
+## Running the app
+- `pnpm install && pnpm dev` runs everything (web, API, sign-in, campaigns, MCP) with no env files; keep it that way. A new env variable needs a working development default.
+- Open the URL Vite prints: ports move when another worktree holds them. "Zaloguj" asks only for a name (`Admin` is the admin). A script signs in with `POST /api/auth/dev`, form field `name`.
+
 ## Validation commands
 - Package manager: `pnpm`.
 - Default post-change validation: `pnpm lint:fix`. It reformats JSON: list byte-compared fixture dirs in `biome.json` › `files.ignore`.
