@@ -5,21 +5,23 @@ description: Use only when user deliberately invokes this skill, play one race �
 
 # Agent playtest
 
-Play one combination as a player would and write down everything that would trip them up. One run covers one combination and ends with one report in `reports/`. A playtest reports; it does not fix the app, the handbook data or the tests.
+Play one combination as a player would and write down everything that would trip them up. One run covers one combination and ends with one file in `apps/web/src/data/support/playtests/`. A playtest reports; it does not fix the app, the handbook data or the tests.
+
+That file is the only record. The creation wizard reads its `playtest` export and shows players how well the app supports each race, origin, class and path; its `notes` export is for you and the developer. Types and field descriptions: `apps/web/src/data/support/types.ts`. Don't write Markdown reports, and use no arrow characters (a test rejects them in app text).
 
 ## Pick the combination
 
 ```sh
 node .claude/skills/agent-playtest/scripts/status.ts   # --all lists the whole queue
 gh pr list --state open --json number,title,files \
-  --jq '.[] | select(any(.files[]; .path | contains("agent-playtest/reports/"))) | "#\(.number) \(.title)"'
+  --jq '.[] | select(any(.files[]; .path | contains("data/support/playtests/"))) | "#\(.number) \(.title)"'
 ```
 
-The script derives coverage from the reports and the order from [ORDER.md](ORDER.md). Take what the user named; otherwise an unfinished report, otherwise the first in order. Skip a combination that an open PR already reports on. If the user only asked what is covered or what is next, answer from the script and stop.
+The script reads the playtests and the order in `apps/web/src/data/support/queue.ts`. Take what the user named; otherwise an unfinished one, otherwise the first in the queue. Skip a combination that an open PR already covers. If the user only asked what is covered or what is next, answer from the script and stop.
 
-Read the reports it lists for the same race or class first. Books, class talents and racial abilities are shared, so don't redo what an earlier report checked: spend the time on what is new here, and link the earlier finding instead of repeating it.
+Read the files it lists for the same race or class first. Books, class talents and racial abilities are shared, so don't redo what an earlier run checked: spend the time on what is new here, and name the earlier file instead of repeating its finding.
 
-When the user asks to retest a covered combination, update its report instead of adding a second one.
+When the user asks to retest a covered combination, update its file instead of adding a second one.
 
 ## Know what is expected
 
@@ -53,9 +55,9 @@ Read the text for facts and look at the screenshots for looks. Always create the
 
 ## Play it
 
-These steps are what every report has to cover, not a script. Change the order, follow what looks suspicious, try odd builds and spend the time where this class is interesting. Write findings into the report as you go, so an interrupted run leaves a usable `partial` report.
+These steps are what every run has to cover, not a script. Change the order, follow what looks suspicious, try odd builds and spend the time where this class is interesting. Write findings into the file as you go, so an interrupted run leaves a usable `partial` one.
 
-Play it as someone who wants to enjoy this class, and have opinions. The user wants your own ideas too: what would make this class simpler or more fun to run in the app, what you would show, merge, automate or drop. Ideas need no proof and no rulebook quote; they go under "Inne" in the report.
+Play it as someone who wants to enjoy this class, and have opinions. The user wants your own ideas too: what would make this class simpler or more fun to run in the app, what you would show, merge, automate or drop. Ideas need no proof and no rulebook quote; they go in `notes.ideas`.
 
 1. **Create.** Go through the wizard with this race, origin, class and path. Is every choice the handbook asks for offered, once, with enough explanation to choose? Does the summary match what you picked?
 2. **Check the numbers at level 1.** Work out from the source text, before looking at the sheet or `derive.ts`: characteristics, max health, energy, stamina, any class resource, movement, starting skills and PU. Then compare. Open the breakdown tooltips and check that every bonus names its source and none is missing or counted twice.
@@ -74,22 +76,34 @@ Answer the last question honestly: would you bring this character to a session w
 
 ## Before you write a finding
 
-Reproduce it once more from a clean reload, and quote the source text with its page. A wrong number needs the expected calculation. If the handbook itself is ambiguous, say so instead of calling it a bug. Search the issues (`gh issue list --search`) and the other reports for the same thing, and link it if it is there. Don't open new issues unless the user asks.
+Reproduce it once more from a clean reload, and quote the source text with its page. A wrong number needs the expected calculation. If the handbook itself is ambiguous, say so instead of calling it a bug. Search the issues (`gh issue list --search`) and the other playtests for the same thing, and link it if it is there. Don't open new issues unless the user asks.
 
 Say what you didn't get to. A guess marked as a guess is useful; an ability listed as checked when it wasn't is worse than a gap.
 
-## Report
+## Write it down
 
-Copy [report-template.md](report-template.md) to `reports/<race>[-<origin>]--<class>-<path>.md`, for example `reports/ludzie-upadle_krolestwa--wojownik-gladiator.md`. Write it in Polish, short and concrete; a developer should be able to act on a finding without replaying the character.
+The file is `<race>[-<origin>]--<class>-<path>.ts`; copy the shape of `ludzie-upadle_krolestwa--wojownik-gladiator.ts`. Write in Polish, short and concrete.
 
-- `status` is `partial` until all eight steps are done, then `done`.
-- `levels` lists every level you stopped at.
-- `verdict` is `playable`, `playable-with-notes` (works, but with manual work or errors a player can live with) or `not-playable` (something breaks the character or its signature mechanic).
-- "Inne" is for ideas, simplifications and impressions that are not findings. Don't leave it empty.
-- `books` lists handbook school ids whose abilities you checked in full, so later runs can skip them, for example `abilitySchool:orez, abilitySchool:furia`.
-- `commit` is the `main` commit the app was played at (`git merge-base HEAD origin/main`).
-- Finding headings start with `[open]` or `[fixed]`; the script counts the open ones. On a retest change the tag and keep the text.
+`playtest` is what players see:
 
-Run `status.ts` again: it validates the frontmatter. If you learned that the order should change, edit ORDER.md in the same change.
+- `status`: `partial` until all eight steps are done, then `done`. `sketch` is a guess from reading code and never counts as tested. Set `done` only for a character you played; green tests or clean code prove nothing here.
+- `verdict` (only when `done`): `playable` (everything works; no open problem in `known`), `with-notes` (errors or manual work a player can live with) or `not-playable` (something breaks the character or its signature mechanic).
+- `known`: what is true in the app now. `works` is `partly`, `no` or `manual` (works, but the player keeps count). `text` is for a player choosing a character: one or two plain sentences, what happens and what to do about it; no code words, ids or issue numbers.
+- `affects`: the narrowest true option. A path's own feature → the path; a class book, class ability or talent → the class; a racial ability → the race or origin. A problem of the whole app (a long list, a confusing dialog) goes only in `notes`.
 
-Finish by committing only the report (and ORDER.md) on a branch and opening a PR titled `Playtest: <race> × <path>`, unless the user asked for something else. Coverage counts for the next run once it is merged. Tell the user the verdict, the worst findings and what comes next.
+The wizard works the marks out from this (`apps/web/src/domain/support/support.ts`), so there is no mark to set: one run vouches for its path, a class counts as tested once all its paths are, a race or origin after two different classes.
+
+`notes` is for the developer, who should be able to act on a finding without replaying the character:
+
+- `findings`: open ones have a `known` id when players see them. On a retest set `state: "fixed"`, say in `fix` what you checked in the running app, and delete the entry from `known`. Keep the finding's text.
+- `levels`: every level you stopped at. `commit`: the `main` commit the app was played at (`git merge-base HEAD origin/main`).
+- `books`: school ids whose abilities you checked in full, so later runs can skip them.
+- `ideas`: simplifications and impressions that are not findings. Don't leave it empty.
+
+Before you finish:
+
+1. `pnpm --filter @wrpg/web exec vitest run src/domain/support` checks ids and that both exports agree; `pnpm lint:fix` checks the types.
+2. Open `/create` and read your texts in the marks next to the race, origin, class and path, as a player would.
+3. If the order should change, edit `queue.ts` in the same change. Rows stay in the queue after they are played. Add a second class for a race there when you want its mark to become complete.
+
+Commit only the playtest file (and `queue.ts`) on a branch and open a PR titled `Playtest: <race> × <path>`, unless the user asked for something else. Players see the marks once it is merged. Tell the user the verdict, the worst findings and what comes next.

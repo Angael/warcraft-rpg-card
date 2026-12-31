@@ -11,6 +11,7 @@ import {
   BASE_CHARACTERISTIC_POOL,
   createCharacterFromWizardInput,
   recommendedCharacteristics,
+  stepCharacteristic,
   swapCharacteristics,
 } from "./creation";
 import { classOptions } from "./creationOptions";
@@ -171,5 +172,21 @@ describe("class starter kits", () => {
           ),
       );
     }
+  });
+});
+
+describe("stepCharacteristic", () => {
+  const recommended = recommendedCharacteristics("class:wojownik");
+  it("trades with the nearest value and keeps the pool", () => {
+    // Warrior: WS 24, STR and STA 22, AGY and CHA 20… The less needed of two equal ones gives way.
+    const up = stepCharacteristic(recommended, "PER", 1, recommended)!;
+    expect(up.PER).toBe(20);
+    expect(Object.values(up).sort()).toEqual(Object.values(recommended).sort());
+    const down = stepCharacteristic(recommended, "WS", -1, recommended)!;
+    expect(down.WS).toBe(22);
+  });
+  it("stops at the ends of the scale", () => {
+    expect(stepCharacteristic(recommended, "WS", 1, recommended)).toBeNull();
+    expect(stepCharacteristic(recommended, "BS", -1, recommended)).toBeNull();
   });
 });

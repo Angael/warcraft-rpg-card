@@ -38,7 +38,7 @@ export interface PathOptionCardProps {
 }
 
 /** An option that is just another entry's ability ("„Mobilność (pasywna)”", a Mage talent) is shown as it. */
-const describedBy = (entryId: string): string => {
+export const describedBy = (entryId: string): string => {
   const entry = handbookAbility(entryId);
   const [grant, ...rest] = handbookGrantsFor(entryId);
   if (!entry || grant?.kind !== "ability" || rest.length > 0) return entryId;

@@ -39,6 +39,7 @@ These files are rules, not background. Put new detail there and keep this file s
 - Creation options (races/origins/classes/paths): `src/domain/character/creationOptions.ts`; starter kits (app data, the handbook only has prose): `src/data/starterKits.ts`.
 - Save versions and pure migration steps: `src/domain/save/saveV2.ts`, `src/domain/save/migrations/*`.
 - v1 saves: `src/domain/save/migrateV1.ts` + frozen tables in `src/domain/save/v1/`. Migrator-only; never import them from sheet code, never regenerate them.
+- How well the app supports each race, origin, class and path: `src/data/support` (one file per playtest, written only by `/agent-playtest`), turned into a level by `src/domain/support/support.ts` and shown by `components/support/SupportMark.tsx`. Never mark anything as working without a playtest.
 
 ## ID-first rules (strict)
 - Use ID types from `src/types/enums.ts` (`RaceId`, `OriginId`, `ClassId`) and `HandbookSchoolId` from `src/domain/engine/derive.ts`; they are handbook entry ids (`race:…`, `class:…`, `abilitySchool:…`).
@@ -49,6 +50,10 @@ These files are rules, not background. Put new detail there and keep this file s
 - Custom ability (no `abilityId`, e.g. GM-granted) => persists its own name/description/type/cost.
 - Player picks inside a grant (class characteristic, starter ability, skill package, Loa, path-level choices) persist in `grantChoices[choiceKey(entryId, choiceId)]` as the option id.
 - Saves store handbook ids only: abilities (`ability:<school>:<slug>`, `talent:…`, `pathOption:…`), `pathOptionIds`, `talentIds`, identities. v1 ids exist only in the save migrators.
+
+## Running the app
+- `pnpm install && pnpm dev` runs everything (web, API, sign-in, campaigns, MCP) with no env files; keep it that way. A new env variable needs a working development default.
+- Open the URL Vite prints: ports move when another worktree holds them. "Zaloguj" asks only for a name (`Admin` is the admin). A script signs in with `POST /api/auth/dev`, form field `name`.
 
 ## Validation commands
 - Package manager: `pnpm`.

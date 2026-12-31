@@ -1,0 +1,51 @@
+.levels,
+.options {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.levels > li {
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr);
+  gap: 8px;
+  padding-block: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.level {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.15;
+  color: var(--text-link);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.options {
+  gap: 7px;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+.plain {
+  font-weight: 600;
+}
+
+.gives {
+  display: block;
+  color: var(--text-muted);
+}
+
+.gives span {
+  font-weight: 500;
+}

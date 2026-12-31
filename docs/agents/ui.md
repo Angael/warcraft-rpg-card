@@ -18,3 +18,4 @@ Paths starting with `src/`, `domain/`, `components/`, `campaign/`, `lib/` are re
 - `SimpleGrid minColWidth` stretches items over the row; open-ended card galleries add `keepEmptyColumns`.
 - A `@container x` rule never restyles the element that is container `x`: put the layout on an inner wrapper. Cards of one list must not each pick a layout by their own width; let the view or viewport decide.
 - An editor with a debounced save must `flush()` on unmount, never `clear()`.
+- A view that fits the window (the wizard: `data-fill` in `App.tsx`) scrolls in its columns, never the page and a column at once. A scrolling column is a `ScrollShade` (`@/ui`): it throws a shadow at the edge with more behind it.

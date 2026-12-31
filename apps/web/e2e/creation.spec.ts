@@ -26,14 +26,14 @@ test(`creates ${character.race} · ${character.characterClass} · ${character.pa
 
   const next = page.getByRole("button", { name: "Dalej", exact: true });
   await page
-    .getByRole("combobox", { name: "Rasa", exact: true })
-    .selectOption({ label: character.race });
+    .getByRole("radiogroup", { name: "Rasa", exact: true })
+    .getByRole("radio", { name: character.race, exact: true })
+    .click();
 
   await page
     .getByRole("radiogroup", { name: "Loa" })
     .getByRole("radio", { name: /^Gonk\b/ })
     .click();
-  await next.click();
   await next.click();
   await page
     .getByRole("radiogroup", { name: "Klasa", exact: true })
@@ -80,7 +80,9 @@ test(`creates ${character.race} · ${character.characterClass} · ${character.pa
     .getByRole("textbox", { name: "Imię postaci" })
     .fill("Postać testowa");
   for (const ability of character.abilities) {
-    await expect(summary.getByText(ability, { exact: true })).toBeVisible();
+    await expect(
+      summary.getByRole("button", { name: new RegExp(`^${ability}`) }),
+    ).toBeVisible();
   }
 
   await summary.getByRole("button", { name: "Utwórz postać" }).click();

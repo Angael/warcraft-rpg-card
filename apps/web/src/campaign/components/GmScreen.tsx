@@ -12,7 +12,7 @@
  * Portalled to <body>; it keeps room under the board, so nothing stays covered.
  * Use in: GmBoard only. Keep out: the list and dragging (GmBoard), what a row shows (ParticipantRow).
  */
-import { PlainButton, Tooltip, cx } from "@/ui";
+import { PlainButton, ScrollShade, Tooltip, cx } from "@/ui";
 import { MAX_NPCS } from "@wrpg/campaign";
 import { ChevronDown, GripHorizontal, Plus } from "lucide-react";
 import {
@@ -30,7 +30,6 @@ import { DEFAULT_NAMES } from "../addCreature";
 import s from "./GmScreen.module.css";
 import { type CreatureKind, KIND_ICONS } from "./Portrait";
 import { RuleCrib } from "./RuleCrib";
-import { ScrollShade } from "./ScrollShade";
 import { FREE_ABOVE, MIN_HEIGHT, createScreenResize } from "./screenResize";
 
 const OPEN_KEY = "wrpg:gm-bench-open";

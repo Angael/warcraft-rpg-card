@@ -8,6 +8,8 @@
   font-weight: 600;
   color: var(--tone-info);
   cursor: help;
+  /* Above the invisible radio of a ChoiceList row, so the name still opens its card. */
+  position: relative;
   text-decoration: underline dotted;
   text-underline-offset: 3px;
 }

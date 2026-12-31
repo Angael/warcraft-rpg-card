@@ -112,6 +112,7 @@ function AppFrame() {
     <div
       className={classes.pageBg}
       data-has-tabbar={onSheet || hasCampaignTabs || false}
+      data-fill={location.pathname === "/create" || undefined}
     >
       <div className={classes.rootShell}>
         <AppTopBar />
