@@ -135,13 +135,7 @@ export function CharacteristicAssigner({
     setSelected(selected ? null : characteristic);
   };
 
-  const highest = Math.max(
-    1,
-    ...CHARACTERISTICS.map(
-      (c) =>
-        (use?.uses[c].direct.length ?? 0) + (use?.uses[c].viaUm.length ?? 0),
-    ),
-  );
+  const highest = Math.max(1, ...CHARACTERISTICS.map((c) => countOf(use, c)));
 
   return (
     <Stack gap="md">
@@ -254,11 +248,16 @@ export function CharacteristicAssigner({
   );
 }
 
-const SHOWN_NAMES = 14;
-const list = (names: readonly string[]) =>
-  names.length > SHOWN_NAMES
-    ? `${names.slice(0, SHOWN_NAMES).join(", ")} i ${names.length - SHOWN_NAMES} innych`
+const list = (names: readonly string[], shown = 14) =>
+  names.length > shown + 1
+    ? `${names.slice(0, shown).join(", ")} i ${names.length - shown} innych`
     : names.join(", ");
+
+/** How many abilities scale with the characteristic. */
+const countOf = (
+  use: CharacteristicUse | null | undefined,
+  c: Characteristic,
+) => use?.uses[c].reduce((sum, { names }) => sum + names.length, 0) ?? 0;
 
 /** What UM is made of and whether this character needs it; then what the bars count. */
 function UseSummary({ use, um }: { use: CharacteristicUse; um?: number }) {
@@ -285,15 +284,7 @@ function UseSummary({ use, um }: { use: CharacteristicUse; um?: number }) {
         )}
       </p>
       <p className={s.legend}>
-        <span>Ile Twoich zdolności liczy się z cechy:</span>
-        <span className={s.key} data-kind="direct">
-          wprost
-        </span>
-        {names.length ? (
-          <span className={s.key} data-kind="um">
-            przez UM
-          </span>
-        ) : null}
+        Słupek pokazuje, ile z tych zdolności skaluje się z cechą.
       </p>
     </div>
   );
@@ -304,29 +295,32 @@ function UseBar({
   use,
   highest,
 }: { c: Characteristic; use: CharacteristicUse; highest: number }) {
-  const { direct, viaUm } = use.uses[c];
-  const count = direct.length + viaUm.length;
+  const count = countOf(use, c);
   if (!count) return <div className={s.use} />;
-  const size = (names: readonly string[]) =>
-    ({ "--part": names.length / highest }) as CSSProperties;
   return (
     <Tooltip
-      title={`Zdolności z ${c}: ${count}`}
-      label={[
-        direct.length ? `Wprost: ${list(direct)}` : "",
-        viaUm.length ? `Przez UM: ${list(viaUm)}` : "",
-      ]
-        .filter(Boolean)
-        .join("\n\n")}
+      width={360}
+      title={`Skaluje się z ${c}: ${count}`}
+      label={
+        <ul className={s.sources}>
+          {use.uses[c].map(({ source, names }) => (
+            <li key={source}>
+              <span className={s.sourceCount}>{names.length}</span>
+              <span>
+                <strong>{source}</strong>
+                <span className={s.sourceNames}>{list(names, 5)}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      }
     >
       <div className={s.use}>
         <span className={s.count}>{count}</span>
-        {viaUm.length ? (
-          <span className={s.bar} data-kind="um" style={size(viaUm)} />
-        ) : null}
-        {direct.length ? (
-          <span className={s.bar} data-kind="direct" style={size(direct)} />
-        ) : null}
+        <span
+          className={s.bar}
+          style={{ "--part": count / highest } as CSSProperties}
+        />
       </div>
     </Tooltip>
   );

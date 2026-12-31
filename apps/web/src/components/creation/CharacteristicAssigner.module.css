@@ -52,33 +52,36 @@
 }
 
 .legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 14px;
   font-size: var(--fs-sm);
   color: var(--text-muted);
 }
 
-.key {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+/* Where the abilities come from, in the bar's hint. */
+.sources {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: normal;
 }
 
-.key::before {
-  content: "";
-  width: 11px;
-  height: 11px;
-  border-radius: 3px;
-  background: var(--use);
+.sources > li {
+  display: grid;
+  grid-template-columns: 1.6em minmax(0, 1fr);
+  gap: 8px;
 }
 
-[data-kind="direct"] {
-  --use: var(--tone-accent);
+.sourceCount {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--text-link);
 }
 
-[data-kind="um"] {
-  --use: color-mix(in srgb, var(--tone-info) 72%, transparent);
+.sourceNames {
+  display: block;
+  color: var(--text-muted);
 }
 
 .use {
@@ -106,7 +109,7 @@
   height: calc(92px * var(--part));
   min-height: 3px;
   border-radius: 4px;
-  background: var(--use);
+  background: var(--tone-accent);
 }
 
 .name {
