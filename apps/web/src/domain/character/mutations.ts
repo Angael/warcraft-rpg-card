@@ -36,6 +36,7 @@ export {
   updateTrackedResource,
 } from "@/domain/character/mutations/resources";
 export {
+  GM_BONUS_RESOURCES,
   type GmBonusResource,
   resourceMaxBonus,
   setTemporaryCharacteristic,
