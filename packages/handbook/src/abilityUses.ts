@@ -394,7 +394,11 @@ export const readAbilityUses = (
         ? limits.filter(isOccasional)
         : limits;
   const stay = ownStays !== undefined ? ownStays : stays;
-  if (stay) use.stays = stay;
+  // Own interpretation: "Podtrzymywane" with one printed Szansa is tested with it every turn. The handbook says so of
+  // "Burza z piorunami" only in passing ("Burzowe Wichry": "rzut celem użycia lub podtrzymania").
+  if (stay)
+    use.stays =
+      keptUp && stay.upkeep && !use.certain ? { ...stay, rolled: true } : stay;
   if (per) use.per = per;
   else if (per === null) use.per = undefined;
   if (entry.summons && calls !== null) use.calls = calls ?? true;

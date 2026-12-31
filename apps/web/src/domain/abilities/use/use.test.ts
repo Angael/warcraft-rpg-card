@@ -321,6 +321,19 @@ describe("what stays on", () => {
     }
   });
 
+  it("everything printed as sustained asks how the test went, unless it is certain", () => {
+    const sustained = Object.entries(ABILITY_TEXT_INDEX.abilities).filter(
+      ([, entry]) => /podtrzymywane/i.test(entry?.fields?.Typ ?? ""),
+    );
+    const untested = sustained.flatMap(([id, entry]) =>
+      entry && !readAbilityUses(id, entry, undefined)[0]?.stays?.rolled
+        ? [id]
+        : [],
+    );
+    expect(sustained).toHaveLength(12);
+    expect(untested).toEqual(["ability:ksiega_tarczownika:sciana_mocy"]);
+  });
+
   it("the picked price decides how it is kept up, and the save remembers it", () => {
     const use = useOf("ability:powietrze:burza_z_piorunami");
     const inStorm = withOption(use, "storm");

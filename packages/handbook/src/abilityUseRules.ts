@@ -3175,7 +3175,6 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       single: true,
       turns: 3,
       upkeep: [{ amount: 4, resource: "rage" }],
-      rolled: true,
     },
   },
   "ability:orez:nagla_smierc": {
@@ -3200,7 +3199,6 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       turns: 3,
       single: true,
       upkeep: [{ amount: 3, resource: "energy" }],
-      rolled: true,
     },
   },
   "ability:ksiega_magii_chaosu:ostrzal_spaczonej_magii": {
@@ -3245,7 +3243,6 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       turns: 6,
       single: true,
       upkeep: [{ amount: 1, resource: "energy" }],
-      rolled: true,
     },
   },
   "ability:ksiega_moczarow:kompost": {
@@ -4234,14 +4231,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       },
     ],
   },
-  // The Mędrzec's "Burzowe Wichry" names a test of keeping the storm up; its own text gives one Szansa for both.
   "ability:powietrze:burza_z_piorunami": {
-    stays: {
-      single: true,
-      turns: 5,
-      upkeep: [{ resource: "energy", amount: 3 }],
-      rolled: true,
-    },
     options: [
       {
         id: "usual",
@@ -4358,7 +4348,6 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
       turns: 4,
       single: true,
       upkeep: [{ amount: 1, resource: "runicPower" }],
-      rolled: true,
     },
   },
   "ability:zakazana_ksiega_nekromancji:wejrzenie_w_cienie": {
