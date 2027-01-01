@@ -48,7 +48,17 @@ export interface UseStay {
   /** It wears off after so many basic attacks that hit. */
   hits?: number;
   /** What a path option or a talent the character owns changes in it. */
-  improved?: { by: string; minutes?: number; hits?: number }[];
+  improved?: {
+    by: string;
+    minutes?: number;
+    hits?: number;
+    stance?: true;
+    withForm?: true;
+  }[];
+  /** It is a "stan": one at a time, with no turns to count. */
+  stance?: true;
+  /** It goes when the character leaves their animal form. */
+  withForm?: true;
   /** There can be only one: while it is on, the button ends it and does not start another. */
   single?: true;
 }

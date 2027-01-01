@@ -1,12 +1,14 @@
-import { usesOf } from "@/domain/abilities/use/uses";
-import { deriveCharacter } from "@/domain/engine/characterDerived";
-import { handbookSchoolOf, isOfType } from "@/domain/engine/handbookUnlocks";
 /**
  * Why: what an ability gives beside numbers: another ability, a book, a circle, a resource, points, a cheaper or longer
  * reaching ability. Each such grant is taken away for a moment, and the sheet has to notice: an ability is not there, a
  * pool is gone, a price goes back to the printed one.
  * Use in: `pnpm test:abilities`.
  */
+import { changedWords, reword } from "@/domain/abilities/changedText";
+import { handbookAbility } from "@/domain/abilities/handbookAbilities";
+import { usesOf } from "@/domain/abilities/use/uses";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
+import { handbookSchoolOf, isOfType } from "@/domain/engine/handbookUnlocks";
 import { offeredTalentLevels } from "@/domain/engine/progression";
 import type { Character } from "@/types/character";
 import {
@@ -226,5 +228,35 @@ describe("a changed price is the one paid", () => {
         expect(amount, id).toBe(Math.max(op.minimum ?? 0, was + op.amount));
       else if (op.op === "setCost") expect(amount, id).toBe(op.amount);
       else expect(amount, id).toBe(0);
+  });
+});
+
+describe("the maximum a card prints is the one on the bar", () => {
+  const printed = given.flatMap(({ id, grant }) =>
+    grant.kind === "pool" &&
+    grant.formula !== undefined &&
+    /^[\dA-Z+/ -]+(?:poziomu[\dA-Z+/ -]*)?$/.test(grant.formula)
+      ? [[nameOf(id), id, grant.formula] as const]
+      : [],
+  );
+  it.each(printed)("%s", (_name, id, formula) => {
+    const text = handbookAbility(id)?.description ?? "";
+    // Once, or the change would touch another number.
+    expect(text.split(formula)).toHaveLength(2);
+    const derived = deriveCharacter(ownerOf(id));
+    const pool = Object.values(derived.resources).find(
+      (it) => it && "entryId" in it && it.entryId === id,
+    );
+    if (!pool) return;
+    const raised = {
+      ...derived,
+      resources: {
+        triumph: { ...pool, formula, bonus: { total: 2, parts: [] } },
+      },
+    };
+    const changed = reword(text, changedWords(raised as never, id));
+    expect(changed).toContain(
+      /^\d+$/.test(formula) ? String(Number(formula) + 2) : `${formula} + 2`,
+    );
   });
 });

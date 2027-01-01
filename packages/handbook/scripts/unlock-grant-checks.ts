@@ -13,7 +13,8 @@
  * `givenAbilityIssues` (every entry that gives a named ability). Modifications have none: most
  * "koszt"/"zasięg" sentences are situational; the sheet shows those next to the changed ability.
  */
-import type { AbilityValue, Grant } from "../src/grants.ts";
+import { CREATURE_VARIANTS } from "../src/creatureVariants.ts";
+import type { AbilityValue, Grant, ModifyAbilityGrant } from "../src/grants.ts";
 import {
   ABILITY_VALUES,
   GRANT_ENTRY_KINDS,
@@ -295,6 +296,58 @@ const namesTalentTier = (
   return ownClassId === owner.id && /dodatkowy talent/i.test(match[0]);
 };
 
+const numbersOf = (text: string): string[] => text.match(/\d+(?:d\d+)?/g) ?? [];
+
+/** What a `words` change can find on the target's card: its prose, its stat lines and the texts that replace its prose. */
+const printedOn = (
+  target: HandbookEntry,
+  replacements: readonly string[],
+): string => {
+  const { fields = {} } = target as { fields?: Record<string, string> };
+  return [
+    stripLinks(target.text ?? ""),
+    ...Object.entries(fields).map(
+      ([label, value]) => `${label}: ${stripLinks(value)}`,
+    ),
+    ...replacements,
+  ].join("\n");
+};
+
+const wordIssues = (
+  { words = [], summons = [] }: Pick<ModifyAbilityGrant, "words" | "summons">,
+  text: string,
+  target: HandbookEntry,
+  byId: Map<string, HandbookEntry>,
+  replacements: readonly string[],
+): string[] => {
+  const printed = printedOn(target, replacements);
+  return [
+    ...words.flatMap(({ was, now }) => [
+      ...(printed.includes(was) ? [] : [`words: "${was}" is not printed`]),
+      ...numbersOf(now)
+        .filter(
+          (number) =>
+            !numbersOf(was).includes(number) &&
+            !numbersOf(text).includes(number),
+        )
+        .map((number) => `words: text never states ${number}`),
+    ]),
+    ...summons.flatMap(({ text: phrase, creatures }) => [
+      ...(words.some(({ now }) => now.includes(phrase)) ||
+      printed.includes(phrase)
+        ? []
+        : [`summons: "${phrase}" is not in the changed text`]),
+      ...creatures
+        .filter(
+          (id) =>
+            byId.get(id)?.kind !== "creature" &&
+            !Object.hasOwn(CREATURE_VARIANTS, id),
+        )
+        .map((id) => `summons: ${id} is not a creature`),
+    ]),
+  ];
+};
+
 const normalizeQuotes = (s: string) =>
   s.replace(/[„”“"]/g, '"').replace(/\s+/g, " ");
 
@@ -332,6 +385,8 @@ export const unlockGrantIssues = (
   entry: HandbookEntry,
   byId: Map<string, HandbookEntry>,
   allowTierReference = false,
+  /** Texts of transformations by the ability they replace ("Forma Kobry" for „Forma Kota”). */
+  replacements: ReadonlyMap<string, readonly string[]> = new Map(),
 ): string[] | undefined => {
   if (!isObject(grant)) return undefined;
   const text = plainText(entry);
@@ -569,13 +624,28 @@ export const unlockGrantIssues = (
   }
   if (kind === "modifyAbility") {
     const ability = byId.get(String(grant.abilityId));
-    if (ability?.kind !== "ability")
+    const { words, summons } = grant as Partial<ModifyAbilityGrant>;
+    if (
+      !ability ||
+      (ability.kind !== "ability" &&
+        !(words && ["pathOption", "talent"].includes(ability.kind)))
+    )
       return [`modifyAbility: unknown ability ${String(grant.abilityId)}`];
     const at = `modifyAbility ${ability.id}`;
     const issues: string[] = [];
-    if (!namesAll(entry, ability.name))
+    if (!namesAll(entry, ability.name) && !words)
       issues.push(`${at}: text does not name "${ability.name}"`);
+    issues.push(
+      ...wordIssues(
+        { words, summons },
+        text,
+        ability,
+        byId,
+        replacements.get(ability.id) ?? [],
+      ).map((issue) => `${at}: ${issue}`),
+    );
     if (
+      words === undefined &&
       grant.ops === undefined &&
       grant.rename === undefined &&
       grant.note === undefined &&

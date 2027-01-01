@@ -17,7 +17,8 @@ import s from "./SummonPhrase.module.css";
 function SummonPanel({ summon }: { summon: AbilitySummon }) {
   const creatures = summonedCreatures(summon);
   const [creatureId, setCreatureId] = useState(creatures[0]?.id ?? "");
-  const entry = getEntry(creatureId);
+  const like = creatures.find(({ id }) => id === creatureId)?.like;
+  const entries = [creatureId, like ?? ""].flatMap((id) => getEntry(id) ?? []);
   return (
     <div className={s.panel}>
       {creatures.length > 1 ? (
@@ -32,10 +33,12 @@ function SummonPanel({ summon }: { summon: AbilitySummon }) {
           }))}
         />
       ) : null}
-      {entry ? (
+      {entries[0] ? (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: scrolls from the keyboard
-        <section className={s.entry} aria-label={entry.name} tabIndex={0}>
-          <EntryPreview entry={entry} />
+        <section className={s.entry} aria-label={entries[0].name} tabIndex={0}>
+          {entries.map((entry) => (
+            <EntryPreview key={entry.id} entry={entry} />
+          ))}
         </section>
       ) : null}
       <Link className={s.wiki} to={entryHref(creatureId)}>

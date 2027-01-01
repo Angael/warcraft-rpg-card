@@ -6,30 +6,6 @@ export const playtest: Playtest = {
   date: "2027-01-01",
   known: [
     {
-      id: "regeneracja",
-      affects: ["class:druid"],
-      kind: "error",
-      text: "Z Dzikim Odnowieniem zwróć sobie 6 Energii za Regenerację. Lecz się do wyjścia z formy lub utraty przytomności.",
-    },
-    {
-      id: "jad",
-      affects: ["classPath:druid:druid_kla"],
-      kind: "error",
-      text: "Z Gruczołami Jadowymi licz 1d6 Jadu zamiast 1d4 z karty Kobry.",
-    },
-    {
-      id: "weze",
-      affects: ["classPath:druid:druid_kla"],
-      kind: "error",
-      text: "Przywołanym Sadzonkom ustaw ruch 4 i szarżę 7. Jak węże nakładają Jad po zadaniu obrażeń.",
-    },
-    {
-      id: "formy",
-      affects: ["class:druid"],
-      kind: "error",
-      text: "Zakończ poprzednią formę, bo premie się sumują.",
-    },
-    {
       id: "strzal",
       affects: ["classPath:druid:druid_kla"],
       kind: "manual",
@@ -42,7 +18,7 @@ export const notes: PlaytestNotes = {
   levels: [1, 4, 5, 9, 10, 12, 15, 17, 20, 22, 25],
   books: [],
   summary:
-    "Zabrałabym Sirę na sesję z samą aplikacją po dodaniu notatki do Kobry i Regeneracji. Każda wężowa forma osobno liczy się dobrze, ale przy zmianie trzeba samemu wyłączyć poprzednią.",
+    "Zabrałabym Sirę na sesję z samą aplikacją. Wężowe formy liczą się dobrze, także przy zmianie jednej na drugą, a Jad i Strzał Kobry prowadzi się samemu.",
   build: [
     "Zalecane cechy druida. Za pierwsze 6 PU kupiłam Kota, Niedźwiedzia, Morsa, Oplątujące korzenie, Słoneczny Blask i Rozwidloną Błyskawicę.",
     "Po otwarciu Kręgu III dokupiłam Dziki ryk, Mocarne Uderzenie i Dziką Regenerację za 6 PU. Bez rozwoju cech i umiejętności, żeby widzieć same premie form. Pozostały 44 PU i 27 podstawowych.",
@@ -51,8 +27,7 @@ export const notes: PlaytestNotes = {
   findings: [
     {
       title: "Dzikie Odnowienie zostawia koszt i licznik trzech tur",
-      state: "open",
-      known: "regeneracja",
+      state: "fixed",
       kind: "błąd, wysoka",
       where: "Talent druida 25, Dzika Regeneracja w walce (#164)",
       actual:
@@ -61,11 +36,11 @@ export const notes: PlaytestNotes = {
         "„Usuwa koszt Energii zdolności” i „do momentu utraty przytomności lub wyjścia z formy zwierzęcej” (s. 329, bazowa zdolność s. 324).",
       repro:
         "Druid Pazura, Dzika Regeneracja, Dzikie Odnowienie. Włącz Kobrę, użyj Regeneracji, potwierdź sukces, zakończ Kobrę i przejdź do kolejnej tury.",
+      fix: "Z talentem karta mówi „stan”, nie ma kosztu ani licznika. Sprawdzone w aplikacji 2027-01-01 na 25 poziomie, przy 1400 i 400 px: po sukcesie w Kobrze „Aktywny”, po zmianie na Żmiję nadal, po zakończeniu Żmii gaśnie. Przy utracie przytomności kończy go gracz przyciskiem.",
     },
     {
       title: "Węże mają ruch zwykłych Sadzonek",
-      state: "open",
-      known: "weze",
+      state: "fixed",
       kind: "błąd, wysoka dla wariantu z przywołaniem",
       where: "Poziom 12, Zdolności i Towarzysze",
       actual:
@@ -74,11 +49,11 @@ export const notes: PlaytestNotes = {
         "„Zamiast Sadzonek, zdolność przyzywa śpiące Węże (…) których zasięg ruchu wynosi 4/7/-, a po zadaniu obrażeń, nakładają Jad Węża” (s. 135, Sadzonka s. 241, czar s. 325).",
       repro:
         "Wybierz „Węże, to muszą być węże”, użyj Sadzonek i otwórz Towarzyszy.",
+      fix: "Karta przywołuje „3 śpiące Węże”. Sprawdzone w aplikacji 2027-01-01 na 12 poziomie, przy 1400 i 400 px: trzy Węże po 8 Życia i 2 Pancerza, ruch 4/7/−, z Jadem Węża na karcie istoty, koszt 3 Energii.",
     },
     {
       title: "Gruczoły Jadowe nie zmieniają kości na karcie Kobry",
-      state: "open",
-      known: "jad",
+      state: "fixed",
       kind: "błąd, średnia",
       where: "Forma Kobry i Wężowe Formy, także w walce",
       actual:
@@ -86,11 +61,11 @@ export const notes: PlaytestNotes = {
       source: "„zwiększa obrażenia Jadu Węża do 1d6” (s. 135)",
       repro:
         "Kup Kota, wybierz Gruczoły Jadowe na 17 poziomie i otwórz ponownie Zdolności.",
+      fix: "Obie karty mówią 1d6. Sprawdzone w aplikacji 2027-01-01 na 25 poziomie, przy 1400 i 400 px; na 15 poziomie test nadal widzi 1d4.",
     },
     {
       title: "Po zmianie formy zostają premie poprzedniej",
-      state: "open",
-      known: "formy",
+      state: "fixed",
       kind: "błąd, wysoka",
       where: "Zdolności i Statystyki, także po przeładowaniu (#160)",
       actual:
@@ -99,9 +74,11 @@ export const notes: PlaytestNotes = {
         "„zamianę efektów obecnej zdolności na inne, a nie ich kumulację” (s. 249), premie form s. 135 i 321.",
       repro:
         "Kup Kota i Niedźwiedzia. Aktywuj Żmiję, potem Kobrę, otwórz Statystyki i odśwież.",
+      fix: "Nowa przemiana kończy poprzednią, u każdej klasy. Sprawdzone w aplikacji 2027-01-01 na 4 poziomie, przy 1400 i 400 px: po Żmii i Kobrze 19 Życia, 0 Pancerza, Unik 33%, ruch 3/5/10, a „Cofnij” przywraca Żmiję.",
     },
   ],
   remarks: [
+    "2027-01-01 cztery naprawione wpisy sprawdzono na postaciach wczytanych z testu, bez ponownego grania całości. Opis walki i decyzje pokazują stan sprzed poprawek.",
     "Każdy wybór zapisany i ponownie otwarty po przeładowaniu. Formularz tworzenia i karta mają osiem startowych umiejętności, w tym MBB i Sztukę Magiczną na 1.",
     "Grom z III kręgu Powietrza niedostępny, obca Kula Ognia dopiero po włączeniu wszystkich ksiąg. Jeleń ostrzega o STA i Jeździectwie. Zakup Ryku przy 0 PU pokazuje saldo −2, usunięcie oddaje 2.",
     "Na 25 poziomie osobno Kobra 4/6/11, Żmija 3/7/11, poza nimi 3/5/9. Życie 4,8+30+10 = 44, w Żmii 46. Energia 5,4+13,5+4 = 22.",
@@ -205,7 +182,7 @@ export const notes: PlaytestNotes = {
       "ścieżka 12",
       "3 Energii, 45%, 11 j.",
       "częściowo",
-      "popraw ruch trzech istot i dopisz Jad",
+      "Jad na celu",
     ],
     [
       "Drzewiec",
@@ -217,9 +194,9 @@ export const notes: PlaytestNotes = {
     [
       "Gruczoły Jadowe",
       "ścieżka 17",
-      "1d6 tylko na pasywnej",
-      "ręcznie",
-      "zmień kość także przy Strzale",
+      "1d6 na karcie Kobry i Wężowych Form",
+      "częściowo",
+      "kość Jadu przy Strzale",
     ],
     [
       "Zwierzęca Dusza",
@@ -238,9 +215,9 @@ export const notes: PlaytestNotes = {
     [
       "Dzikie Odnowienie i Dzika Regeneracja",
       "talent 25, Dzikość III",
-      "40%, 6 Energii zamiast 0",
+      "40%, bez kosztu, do wyjścia z formy",
       "częściowo",
-      "5 Życia na początku tury, do wyjścia z formy lub utraty przytomności",
+      "5 Życia na początku tury i koniec przy utracie przytomności",
     ],
   ],
   stats: [

@@ -237,6 +237,27 @@ const data: PathFile = {
           level: 12,
           grants: [
             { kind: "ability", abilityId: "ability:odnowienie:sadzonki" },
+            {
+              kind: "modifyAbility",
+              abilityId: "ability:odnowienie:sadzonki",
+              words: [
+                { was: "3 Sadzonki", now: "3 śpiące Węże" },
+                {
+                  was: "Kiedy Sadzonki obudzą się",
+                  now: "Kiedy Węże obudzą się",
+                },
+              ],
+              summons: [
+                {
+                  text: "3 śpiące Węże",
+                  creatures: [
+                    "pathOption:druid:druid_kla:12:weze_to_musza_byc_weze",
+                  ],
+                  count: 3,
+                },
+              ],
+              note: "Zamiast Sadzonek, zdolność przyzywa śpiące Węże o tych samych statystykach, których zasięg ruchu wynosi 4/7/-, a po zadaniu obrażeń, nakładają Jad Węża.",
+            },
           ],
         },
         {
@@ -295,6 +316,30 @@ const data: PathFile = {
           text: "zwiększa obrażenia Jadu Węża do 1d6.",
           classPathId: "classPath:druid:druid_kla",
           level: 17,
+          grants: [
+            {
+              kind: "modifyAbility",
+              abilityId: "ability:dzikosc:forma_kota",
+              words: [
+                {
+                  was: "1d4 prawdziwych obrażeń",
+                  now: "1d6 prawdziwych obrażeń",
+                },
+              ],
+              note: "zwiększa obrażenia Jadu Węża do 1d6.",
+            },
+            {
+              kind: "modifyAbility",
+              abilityId: "pathOption:druid:druid_kla:1:wezowe_formy",
+              words: [
+                {
+                  was: "1d4 prawdziwych obrażeń",
+                  now: "1d6 prawdziwych obrażeń",
+                },
+              ],
+              note: "zwiększa obrażenia Jadu Węża do 1d6.",
+            },
+          ],
         },
       ],
     },

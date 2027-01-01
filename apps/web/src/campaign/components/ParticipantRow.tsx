@@ -300,7 +300,7 @@ export function ParticipantRow({
 
       <div className={s.statuses}>
         {unconscious ? <UnconsciousMark /> : null}
-        <StanceMark id={character?.activeStanceId} />
+        <StanceMark character={character} />
         {statuses.map((status) => (
           <StatusMark
             key={status.id}

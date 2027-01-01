@@ -1,3 +1,4 @@
+import { changedSummons } from "@/domain/abilities/changedText";
 import {
   type AttackKind,
   chargeNow,
@@ -59,6 +60,8 @@ export interface OwnStay {
   rolled?: true;
   single?: true;
   hits?: number;
+  /** It goes with the animal form (./forms.ts). */
+  withForm?: true;
 }
 
 export interface OwnUse
@@ -217,7 +220,10 @@ const improvedStay = (
   const better: UseStay = { ...stays };
   for (const { by, ...change } of improved)
     if (owned.has(by)) Object.assign(better, change);
-  return better;
+  // A "stan" has no time of its own.
+  return better.stance
+    ? { ...better, turns: undefined, minutes: undefined }
+    : better;
 };
 
 /** "3+1/20 SPT" for this character; undefined when it needs a number the sheet does not have. */
@@ -358,6 +364,7 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
   });
 
   const ability = derived.abilities[abilityId];
+  const summons = changedSummons(ability) ?? entry?.summons;
   const standing = STANDING_THINGS[abilityId];
   const creature = standing && getCatalogCreature(abilityId);
   const owned = listOwned(character);
@@ -439,6 +446,7 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
         const number = numberOf(times, values, character.madness);
         return number ? [{ ...limit, times: number }] : [];
       }),
+      ...(stays?.stance ? { isStance: true, verb: "Aktywuj" } : {}),
       ...(isHeld ? { stays: { single: true as const } } : {}),
       ...(stays
         ? {
@@ -463,9 +471,9 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
             ],
           }
         : {}),
-      ...(calls && entry?.summons
+      ...(calls && summons
         ? {
-            calls: entry.summons.flatMap((summon) => {
+            calls: summons.flatMap((summon) => {
               const creatures = summon.creatures.flatMap(
                 (id) => getCatalogCreature(id) ?? [],
               );

@@ -16,6 +16,7 @@ import {
 } from "@/components/abilities/derivedAbilityView";
 import { circleLabel, isCircleClosed } from "@/domain/abilities/abilityBook";
 import { abilityMentions } from "@/domain/abilities/abilityMentions";
+import { changedSummons, changedWords } from "@/domain/abilities/changedText";
 import {
   type HandbookAbility,
   handbookAbility,
@@ -52,6 +53,8 @@ export const derivedViewOf = (
     derived.modifierLabels,
     abilityMentions(derived, ability.handbookId),
   ),
+  words: changedWords(derived, ability.handbookId),
+  summons: changedSummons(ability),
   otherwise: situationalStats(derived, ability.handbookId),
   missingGear: derived.missingGear[ability.handbookId],
   chanceChanged:

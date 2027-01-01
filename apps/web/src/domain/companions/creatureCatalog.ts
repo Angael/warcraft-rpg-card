@@ -11,6 +11,7 @@ import type {
  */
 import { CHARACTERISTICS, type Characteristic, type Size } from "@/types/enums";
 import {
+  CREATURE_VARIANTS,
   HANDBOOK_ENTRIES,
   type HandbookEntry,
   STANDING_THINGS,
@@ -35,6 +36,8 @@ export interface CatalogCreature {
   mount?: { group: MountGroup; role: string; price?: string };
   /** A thing put up by an ability (totem, station…), not a living creature. */
   standing?: StandingKind;
+  /** The creature whose stat block this one shares; its own entry holds only what is different. */
+  like?: string;
 }
 
 /** Raised from a dead mount, whose numbers it builds on. */
@@ -347,8 +350,41 @@ const STANDING: readonly CatalogCreature[] = HANDBOOK_ENTRIES.flatMap(
   },
 );
 
+/** Creatures described only by another one ("o tych samych statystykach"): called only from their ability too. */
+const VARIANTS: readonly CatalogCreature[] = HANDBOOK_ENTRIES.flatMap(
+  ({ id, page }) => {
+    const variant = CREATURE_VARIANTS[id];
+    const like = CATALOG_CREATURES.find((it) => it.id === variant?.of);
+    if (!variant || !like) return [];
+    const { name, move, charge, ability } = variant;
+    return [
+      {
+        id,
+        name,
+        group: like.group,
+        page,
+        like: like.id,
+        block: {
+          ...like.block,
+          stats: { ...like.block.stats, move, charge },
+          abilities: [
+            ability,
+            ...like.block.abilities.map((it) => ({
+              ...it,
+              text: it.text.replaceAll(like.name, name),
+            })),
+          ],
+        },
+      },
+    ];
+  },
+);
+
 const BY_ID = new Map(
-  [...CATALOG_CREATURES, ...STANDING].map((entry) => [entry.id, entry]),
+  [...CATALOG_CREATURES, ...STANDING, ...VARIANTS].map((entry) => [
+    entry.id,
+    entry,
+  ]),
 );
 export const getCatalogCreature = (id: string | undefined) =>
   id ? BY_ID.get(id) : undefined;

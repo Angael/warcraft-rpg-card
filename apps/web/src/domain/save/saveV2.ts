@@ -866,7 +866,8 @@ export const characterFromSave = (save: SaveV21): Character => {
   if (save.migration) character.migration = structuredClone(save.migration);
   const filled = fillDerivedFields(character);
   const { activeStanceId: stanceId } = filled;
-  if (stanceId && !(isStance(stanceId) && listOwned(filled).has(stanceId))) {
+  const owned = listOwned(filled);
+  if (stanceId && !(isStance(stanceId, owned) && owned.has(stanceId))) {
     return withCharges(
       fillDerivedFields({ ...character, activeStanceId: undefined }),
     );
