@@ -2,9 +2,10 @@ import { AbilitiesTable } from "@/components/AbilitiesTable";
 import { MagicSkillStat } from "@/components/stats/MagicSkillStat";
 import { resolveAbility } from "@/domain/abilities/handbookAbilities";
 import { useCharacterStore } from "@/store/characterStore";
-import { Readout, Stack, UiTile } from "@/ui";
+import { FactStrip, Readout, UiTile } from "@/ui";
 import { Sparkles } from "lucide-react";
 import { useMemo } from "react";
+import s from "./AbilitiesTab.module.css";
 
 export function AbilitiesTab() {
   const abilities = useCharacterStore(
@@ -20,18 +21,18 @@ export function AbilitiesTab() {
     [abilities],
   );
   return (
-    <Stack gap="lg">
-      <MagicSkillStat />
-
-      <UiTile
-        title="Zdolności"
-        titleIcon={<Sparkles size={18} />}
-        rightSection={
+    <UiTile
+      className={s.tile}
+      title="Zdolności"
+      titleIcon={<Sparkles size={18} />}
+      rightSection={
+        <FactStrip>
+          <MagicSkillStat />
           <Readout label="Wykorzystane PU" value={totalPuUsed} align="end" />
-        }
-      >
-        <AbilitiesTable />
-      </UiTile>
-    </Stack>
+        </FactStrip>
+      }
+    >
+      <AbilitiesTable />
+    </UiTile>
   );
 }
