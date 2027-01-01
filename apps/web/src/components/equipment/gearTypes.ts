@@ -6,6 +6,7 @@ import {
   BowArrow,
   FlaskRound,
   Hand,
+  Leaf,
   type LucideIcon,
   Package2,
   Shield,
@@ -33,11 +34,27 @@ export const ARMOR_SLOT_ICON: Record<ArmorSlot, LucideIcon> = {
   Nogi: TrousersIcon,
 };
 
-/** Armour shows its body part, everything else its type. */
-export const gearIcon = ({ type, slot }: Pick<GearItem, "type" | "slot">) =>
-  type === "armor" && slot ? ARMOR_SLOT_ICON[slot] : GEAR_TYPE_INFO[type].icon;
+/** Armour shows its body part, a plant a leaf, everything else its type. */
+export const gearIcon = ({
+  type,
+  slot,
+  alchemyId,
+}: Pick<GearItem, "type" | "slot" | "alchemyId">) =>
+  gearGroup({ type, alchemyId }) === "ingredient"
+    ? Leaf
+    : type === "armor" && slot
+      ? ARMOR_SLOT_ICON[slot]
+      : GEAR_TYPE_INFO[type].icon;
 
-export type GearSection = { label: string; types: readonly GearType[] };
+/** Plants for brewing have a group of their own; potions of the handbook lie with the player's own ones. */
+export type GearGroup = GearType | "ingredient";
+export const gearGroup = ({
+  type,
+  alchemyId,
+}: Pick<GearItem, "type" | "alchemyId">): GearGroup =>
+  alchemyId?.startsWith("ingredient:") ? "ingredient" : type;
+
+export type GearSection = { label: string; types: readonly GearGroup[] };
 
 /** The two columns of the inventory: what one fights in, and the rest. */
 export const COMBAT_SECTIONS: readonly GearSection[] = [
@@ -47,4 +64,5 @@ export const COMBAT_SECTIONS: readonly GearSection[] = [
 export const OTHER_SECTIONS: readonly GearSection[] = [
   { label: "Inne", types: ["other"] },
   { label: "Mikstury", types: ["potion"] },
+  { label: "Składniki", types: ["ingredient"] },
 ];

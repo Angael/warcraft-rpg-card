@@ -26,7 +26,6 @@ import { type FormulaValues, resolveFormulas } from "@/lib/formula";
 import { useCharacterStore } from "@/store/characterStore";
 import { ARMOR_SLOTS, type GearItem, type GearType } from "@/types/schemas";
 import {
-  Button,
   IconButton,
   Menu,
   MenuItem,
@@ -35,8 +34,6 @@ import {
   TextPad,
   type TextPadMark,
   Textarea,
-  closeToast,
-  showToast,
 } from "@/ui";
 import type { GearRewardId } from "@wrpg/handbook";
 import { ChevronDown, NotebookPen, Trash2 } from "lucide-react";
@@ -46,6 +43,7 @@ import { GearMove } from "./GearMove";
 import s from "./GearRow.module.css";
 import { GearTypeMenu } from "./GearTypeMenu";
 import { ARMOR_SLOT_ICON } from "./gearTypes";
+import { useRemoveGear } from "./useRemoveGear";
 
 const SLOTS = Object.fromEntries(
   ARMOR_SLOTS.map((slot) => [slot, slot]),
@@ -173,7 +171,6 @@ export function GearRow({
   bags?: readonly Bag[];
 }) {
   const updateGear = useCharacterStore((state) => state.updateGear);
-  const removeGear = useCharacterStore((state) => state.removeGear);
   const [notesOpen, setNotesOpen] = useState(false);
   const [renaming, setRenaming] = useState(false);
   const row = useRef<HTMLLIElement>(null);
@@ -219,29 +216,7 @@ export function GearRow({
     setNotesOpen(true);
     requestAnimationFrame(() => notesField.current?.focus());
   };
-  const remove = () => {
-    const { gear } = useCharacterStore.getState().character;
-    const index = gear.findIndex((other) => other.id === id);
-    removeGear(id);
-    const toast = `gear-removed-${id}`;
-    showToast({
-      id: toast,
-      title: `Usunięto: ${name}`,
-      autoClose: 8000,
-      message: (
-        <Button
-          size="compact-sm"
-          variant="light"
-          onClick={() => {
-            useCharacterStore.getState().addGear(item, index);
-            closeToast(toast);
-          }}
-        >
-          Cofnij
-        </Button>
-      ),
-    });
-  };
+  const remove = useRemoveGear(item, name);
 
   const damage = item.damage ?? "";
   const result = damageResult(damage, values);

@@ -16,6 +16,7 @@ import {
   takeFromStore,
   thingOf,
 } from "@/domain/abilities/things/things";
+import { updateAlchemyPreparationPoints } from "@/domain/character/mutations/alchemy";
 import type { Character } from "@/types/character";
 import {
   type ResourceField,
@@ -314,7 +315,9 @@ const chargesPaid = (before: Character, after: Character): Paid[] =>
   });
 
 const isResource = (pool: Pool): pool is ResourceField =>
-  !thingOf(pool) && !pool.startsWith("coin:");
+  !thingOf(pool) &&
+  !pool.startsWith("coin:") &&
+  pool !== "alchemyPreparationPoints";
 
 const withPoints = (character: Character, paid: Paid[], sign: 1 | -1) => {
   if (!paid.length) return character;
@@ -323,7 +326,14 @@ const withPoints = (character: Character, paid: Paid[], sign: 1 | -1) => {
     if (isResource(pool))
       // The same pool may be here twice: its price and what a lower maximum cut.
       values[pool] = (values[pool] ?? inPool(character, pool)) + sign * amount;
-  return withResourceValues(character, values);
+  const next = withResourceValues(character, values);
+  const alchemy = paid.find(({ pool }) => pool === "alchemyPreparationPoints");
+  return alchemy
+    ? updateAlchemyPreparationPoints(
+        next,
+        next.alchemy.alchemyPreparationPoints + sign * alchemy.amount,
+      )
+    : next;
 };
 
 /** Gives back what was paid, whatever else has changed in the pools since. */

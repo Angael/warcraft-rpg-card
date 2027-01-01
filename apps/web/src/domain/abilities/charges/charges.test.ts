@@ -1,6 +1,7 @@
 /** Charges by themselves: where they come from, how they grow and when they go; and the things a use makes and takes. */
 import sali from "@/domain/character/__fixtures__/v1-saves/sali.json";
 import { createGear } from "@/domain/character/gear";
+import { maxAlchemyPreparation } from "@/domain/character/mutations/alchemy";
 import { parseStoredCharacterAsync } from "@/domain/save/persist";
 import type { Character } from "@/types/character";
 import { CHARGE_IDS, type ChargeId } from "@wrpg/handbook";
@@ -248,6 +249,83 @@ describe("things of the backpack", () => {
       "ready",
     );
     expect(undoUse(on.character, on.undo).gear).toEqual(made.character.gear);
+  });
+
+  const poisoner = (level: number, ...pathOptionIds: string[]): Character => {
+    const owner = owning(POISON);
+    return {
+      ...owner,
+      classId: "class:lotr",
+      pathId: "classPath:lotr:truciciel",
+      talentIds: [],
+      pathOptionIds: pathOptionIds as Character["pathOptionIds"],
+      experience: { ...owner.experience, level },
+      alchemy: { ...owner.alchemy, alchemyPreparationPoints: 0 },
+    };
+  };
+  const LASTING = "pathOption:lotr:truciciel:9:wytrzymale_trucizny";
+
+  it("a Truciciel's poison lasts an hour, and 10 hits with Wytrzymałe Trucizny", () => {
+    for (const id of [POISON, "talent:lotr:15:szybka_trutka"]) {
+      const stays = (character: Character) =>
+        usesOf(character, id).at(-1)?.stays;
+      expect(stays(owning(POISON))).toMatchObject({ minutes: 1, hits: 6 });
+      expect(stays(poisoner(1))).toMatchObject({ minutes: 60, hits: 6 });
+      expect(stays(poisoner(9, LASTING))).toMatchObject({
+        minutes: 60,
+        hits: 10,
+      });
+    }
+  });
+
+  it("a poisoned bolt is lost also when it misses", () => {
+    const start = poisoner(4);
+    const rich = {
+      ...start,
+      gear: [createGear({ name: "Trucizna Martwicza", count: 1 })],
+    };
+    const [, apply] = usesOf(rich, POISON);
+    if (!apply) throw new Error("no action");
+    const on = press(rich, apply).character;
+    const shot = press(on, basicAttack("shot", "Kusza"), {}, "failure");
+    expect(shot.character.uses?.[apply.key]?.on).toMatchObject({
+      minutes: 60,
+      hits: 5,
+    });
+  });
+
+  it("poisons and Herbalizm take the alchemist's points first, then the ordinary ones", () => {
+    const start = chargesAfterTime(poisoner(4), {
+      minutes: 480,
+      newDay: true,
+    });
+    const full = start.alchemy.alchemyPreparationPoints;
+    expect(full).toBe(maxAlchemyPreparation(start));
+    expect(full).toBeGreaterThan(0);
+    for (const id of [
+      POISON,
+      "ability:ksiega_tajemnic_alchemicznych:herbalizm",
+    ]) {
+      const [use] = usesOf(start, id);
+      const paid = press(start, use);
+      expect(paid.character.alchemy.alchemyPreparationPoints).toBe(full - 1);
+      expect(paid.character.resources.preparationPoints).toBe(1);
+      expect(
+        undoUse(paid.character, paid.undo).alchemy.alchemyPreparationPoints,
+      ).toBe(full);
+      const empty = poisoner(4);
+      const [last] = usesOf(empty, id);
+      expect(press(empty, last).character.resources.preparationPoints).toBe(0);
+    }
+  });
+
+  it("a night in a campaign gives the alchemist's points back, an hour does not", () => {
+    const at = { clock: 600, day: 1 };
+    const now = { ...poisoner(4), tally: { at } };
+    const points = (moment: Moment) =>
+      chargesAt(now, moment).alchemy.alchemyPreparationPoints;
+    expect(points({ clock: 660, day: 1 })).toBe(0);
+    expect(points({ clock: 1080, day: 2 })).toBe(maxAlchemyPreparation(now));
   });
 
   it("without a poison there is nothing to put on the weapon", () => {

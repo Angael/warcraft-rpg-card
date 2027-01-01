@@ -20,7 +20,7 @@ export function AlchemyBrewDialog({
   opened,
   onClose,
 }: AlchemyBrewDialogProps) {
-  const alchemy = useCharacterStore((state) => state.character.alchemy);
+  const gear = useCharacterStore((state) => state.character.gear);
   const brewRecipe = useCharacterStore((state) => state.brewAlchemyRecipe);
   const [quantity, setQuantity] = useState(1);
   const [result, setResult] = useState<ReturnType<typeof brewRecipe> | null>(
@@ -40,7 +40,7 @@ export function AlchemyBrewDialog({
 
   if (!recipe) return null;
 
-  const ingredients = recipeIngredients(recipe, alchemy);
+  const ingredients = recipeIngredients(recipe, gear);
   const hasEnoughIngredients = ingredients.every(
     ({ available, amount }) => available >= amount * quantity,
   );
@@ -57,13 +57,13 @@ export function AlchemyBrewDialog({
           <Text size="xs" weight="semibold" color="muted">
             Wymagane składniki
           </Text>
-          {ingredients.map(({ id, name, amount, available }) => {
+          {ingredients.map(({ id, name, amount, available, owned }) => {
             const required = amount * quantity;
             const isEnough = available >= required;
 
             return (
               <Text key={id} size="sm" color={isEnough ? "success" : "danger"}>
-                {required}x {name} (masz: {available})
+                {required}x {name} (masz: {owned})
               </Text>
             );
           })}

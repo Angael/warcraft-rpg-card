@@ -518,6 +518,12 @@ test("manual edits round-trip player inputs, show diffs and debt, and can be und
         enabledBonuses: [0],
       },
       { id: "cap", name: "Cap", type: "armor", slot: "Głowa", armorValue: 2 },
+      {
+        id: "root",
+        alchemyId: "ingredient:korzen_ziemny",
+        name: "Korzeń Ziemny",
+        count: 3,
+      },
     ],
     equipment: { currency: { gold: 3, copper: 6 } },
     companions: [
@@ -571,7 +577,6 @@ test("manual edits round-trip player inputs, show diffs and debt, and can be und
       },
     ],
     alchemy: {
-      ingredientStockById: { "ingredient:korzen_ziemny": 3 },
       herbalismPrepSpentTotal: 4,
     },
     quests: {
@@ -616,7 +621,6 @@ test("manual edits round-trip player inputs, show diffs and debt, and can be und
   });
   expect(result.gear[1]).toMatchObject({ carriedBy: "horse", stowed: true });
   expect(result.skills["skill:akrobatyka"].boughtLevels).toHaveLength(2);
-  expect((await read("equipment")).items[0].quantity).toBe(3);
   const clear = {
     gear: [],
     notes: [],
@@ -625,7 +629,6 @@ test("manual edits round-trip player inputs, show diffs and debt, and can be und
     permanentBonuses: [],
     modifiers: [],
     resources: { custom: [] },
-    alchemy: { ingredientStockById: {} },
     skillRanks: { "skill:akrobatyka": 0 },
     quests: {},
     experience: { level: 1 },
@@ -652,7 +655,6 @@ test("manual edits round-trip player inputs, show diffs and debt, and can be und
   });
   expect(reset.skills["skill:akrobatyka"]).toBeUndefined();
   expect(reset.quests).toBeUndefined();
-  expect((await read("equipment")).items).toEqual([]);
 });
 
 test("rebuilding a sheet removes lost decisions in the preview and leaves the original intact", async () => {
@@ -734,6 +736,8 @@ test("invalid inputs reject the entire batch with the action index", async () =>
     { characteristics: { STA: { total: 30 } } },
     { resources: { health: { max: 1 } } },
     { gear: [{ id: "a", name: "A", bad: true }] },
+    { gear: [{ id: "a", name: "A", alchemyId: "recipe:bad" }] },
+    { alchemy: { ingredientStockById: {} } },
     { raceId: "race:nope" },
     { pathId: "bad" },
     { experience: { level: "11" } },

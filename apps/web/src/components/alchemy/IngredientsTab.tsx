@@ -1,5 +1,6 @@
 import { IngredientCard } from "@/components/alchemy/IngredientCard";
 import { ALCHEMY_INGREDIENTS } from "@/domain/alchemy/handbookAlchemy";
+import { isOwned } from "@/domain/character/alchemyStock";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
 import { Group, Segmented, Stack, TextInput } from "@/ui";
@@ -8,9 +9,7 @@ import { useMemo, useState, useTransition } from "react";
 import classes from "./HerbalismHelperPanel.module.css";
 
 export function IngredientsTab() {
-  const ingredientStockById = useCharacterStore(
-    (state) => state.character.alchemy.ingredientStockById,
-  );
+  const gear = useCharacterStore((state) => state.character.gear);
   const [ingredientInput, setIngredientInput] = useState("");
   const [ingredientQuery, setIngredientQuery] = useState("");
   const [ingredientVisibility, setIngredientVisibility] = useState<
@@ -21,8 +20,7 @@ export function IngredientsTab() {
   const filteredIngredients = useMemo(() => {
     const visible = ALCHEMY_INGREDIENTS.filter(
       (ingredient) =>
-        ingredientVisibility !== "owned" ||
-        (ingredientStockById[ingredient.id] ?? 0) > 0,
+        ingredientVisibility !== "owned" || isOwned(gear, ingredient.id),
     );
     return fuzzySearch(visible, ingredientQuery, (ingredient) => [
       ingredient.name,
@@ -31,7 +29,7 @@ export function IngredientsTab() {
         ? ingredient.whereToFind.join(" ")
         : "",
     ]);
-  }, [ingredientQuery, ingredientStockById, ingredientVisibility]);
+  }, [ingredientQuery, gear, ingredientVisibility]);
 
   return (
     <Stack gap="sm">

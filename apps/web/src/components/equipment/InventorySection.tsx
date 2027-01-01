@@ -1,6 +1,6 @@
 /**
  * Why: the heading and list frame every group of the inventory shares, so gear and alchemy read as one list.
- * Use in: InventoryTile (sections of the backpack and mounts' bags), AlchemyInventoryList.
+ * Use in: InventoryTile (sections of the backpack and mounts' bags).
  */
 import type { ReactNode } from "react";
 import s from "./InventorySection.module.css";

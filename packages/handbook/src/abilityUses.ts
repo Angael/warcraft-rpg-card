@@ -47,6 +47,8 @@ export interface UseStay {
   rolled?: true;
   /** It wears off after so many basic attacks that hit. */
   hits?: number;
+  /** What a path option or a talent the character owns changes in it. */
+  improved?: { by: string; minutes?: number; hits?: number }[];
   /** There can be only one: while it is on, the button ends it and does not start another. */
   single?: true;
 }
@@ -70,6 +72,8 @@ export interface AbilityUse {
    * makes abilities cheaper.
    */
   takes?: UseCost[];
+  /** Poisons and Herbalizm: the points of „Zestaw Małego Alchemika” pay for it first, for they pay for nothing else. */
+  isAlchemy?: true;
   /** What a success puts in the backpack, times what `per` asks for. */
   makes?: { thing: ThingId; amount?: Amount };
   /** Parts of the price the sheet has no place for, as printed. */

@@ -24,6 +24,7 @@ export interface ManualEntry {
 }
 
 const POINTS: readonly string[] = [
+  "ability:draenei:meczenski_zywot",
   "ability:wysokie_elfy_wysokie_elfy_srebrne_przymierze:tajemna_czystosc",
   "ability:orkowie_spaczeni_orkowie:buzujaca_krew",
   "ability:taureni_taunka:rozgrzanie",

@@ -67,6 +67,7 @@ const VISUALS: Partial<Record<Pool, ResourceKey>> = {
   triumph: "triumph",
   runicPower: "runicPower",
   preparationPoints: "preparation",
+  alchemyPreparationPoints: "preparation",
 };
 
 const priceTag = (pool: Pool, text: string) => {

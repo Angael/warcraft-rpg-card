@@ -8,6 +8,10 @@
  */
 import { isForm } from "@/domain/abilities/abilityTypes";
 import type { Moment } from "@/domain/abilities/use/useStatus";
+import {
+  maxAlchemyPreparation,
+  updateAlchemyPreparationPoints,
+} from "@/domain/character/mutations/alchemy";
 import { progressionOf } from "@/domain/engine/progression";
 import { compileFormula } from "@/lib/handbookRules";
 import type { Character } from "@/types/character";
@@ -171,8 +175,9 @@ export const withCharges = (character: Character): Character => {
 const chargesOf = (character: Character): ChargeId[] =>
   character.resources.custom.flatMap(({ id }) => (isChargeId(id) ? [id] : []));
 
+/** Also „Zestaw Małego Alchemika”: its points come back with a new day just as a day's charge does. */
 export const hasCharges = (character: Character) =>
-  chargesOf(character).length > 0;
+  chargesOf(character).length > 0 || maxAlchemyPreparation(character) > 0;
 
 /** Points of a charge now; undefined when the character does not have it. */
 export const chargeNow = (
@@ -394,40 +399,50 @@ export interface PassedTime {
   newSession?: boolean;
 }
 
+const withFullAlchemy = (character: Character) => {
+  const max = maxAlchemyPreparation(character);
+  return max > character.alchemy.alchemyPreparationPoints
+    ? updateAlchemyPreparationPoints(character, max)
+    : character;
+};
+
 /** Time with no fight in it. */
 export const chargesAfterTime = (
   character: Character,
   { minutes, newDay = false, newSession = false }: PassedTime,
 ): Character =>
-  counted(character, (rule, _id, current) => {
-    const { until } = rule;
-    const left =
-      typeof until === "object"
-        ? newDay
-          ? 0
-          : until.one
-            ? Math.max(0, current - Math.floor(minutes / until.minutes))
-            : minutes >= until.minutes
-              ? 0
-              : current
-        : until === "fight" && (newDay || minutes)
-          ? 0
-          : until === "day" && newDay
+  counted(
+    newDay ? withFullAlchemy(character) : character,
+    (rule, _id, current) => {
+      const { until } = rule;
+      const left =
+        typeof until === "object"
+          ? newDay
             ? 0
-            : until === "halfDay" && newDay
-              ? Math.floor(current / 2)
-              : current;
-    const numbers = (of: readonly string[]) =>
-      of.reduce((sum, stat) => sum + numberOf(`1/1 ${stat}`, character), 0);
-    const gained = sumOf(character, rule, (gain) =>
-      gain.on === "session"
-        ? newSession
-        : gain.on === "day" &&
-          newDay &&
-          (!gain.ifSum || numbers(gain.ifSum.of) >= gain.ifSum.least),
-    );
-    return left + gained - current;
-  });
+            : until.one
+              ? Math.max(0, current - Math.floor(minutes / until.minutes))
+              : minutes >= until.minutes
+                ? 0
+                : current
+          : until === "fight" && (newDay || minutes)
+            ? 0
+            : until === "day" && newDay
+              ? 0
+              : until === "halfDay" && newDay
+                ? Math.floor(current / 2)
+                : current;
+      const numbers = (of: readonly string[]) =>
+        of.reduce((sum, stat) => sum + numberOf(`1/1 ${stat}`, character), 0);
+      const gained = sumOf(character, rule, (gain) =>
+        gain.on === "session"
+          ? newSession
+          : gain.on === "day" &&
+            newDay &&
+            (!gain.ifSum || numbers(gain.ifSum.of) >= gain.ifSum.least),
+      );
+      return left + gained - current;
+    },
+  );
 
 const turnEnded = (character: Character): Character => {
   const { spent = 0, damaged = false, used = false } = character.tally ?? {};

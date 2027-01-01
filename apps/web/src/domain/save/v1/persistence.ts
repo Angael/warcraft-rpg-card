@@ -28,7 +28,6 @@ import {
   calculateRun,
   getCharacteristicTotal,
 } from "@/lib/calculations";
-import { createDefaultCharacterAlchemyState } from "@/types/alchemy";
 import {
   CHARACTER_SCHEMA_VERSION,
   V1_SCHEMA_VERSION,
@@ -42,6 +41,7 @@ import type {
   V1PathDecisionRecord,
   V1TalentDecisionRecord,
 } from "@/types/v1Decisions";
+import { createAlchemyWithStock } from "../legacyInventory";
 import type { AlchemyWithQuestMarks } from "../saveV2";
 import { identityFromV1 } from "./engineInputs";
 
@@ -112,7 +112,7 @@ const normalizeRecordOfNonNegativeInts = (
 const normalizeAlchemyState = (value: unknown): AlchemyWithQuestMarks => {
   if (!value || typeof value !== "object") {
     return {
-      ...createDefaultCharacterAlchemyState(),
+      ...createAlchemyWithStock(),
       completedQuestIds: [],
       knownRecipeIds: withAlwaysKnownAlchemyRecipeIds([]),
     };
