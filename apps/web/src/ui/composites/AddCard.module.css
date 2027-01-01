@@ -9,6 +9,7 @@
     padding: 16px;
     border: 1.5px dashed var(--border-strong);
     border-radius: 16px;
+    background: var(--bg-solid);
     color: var(--text-secondary);
     text-align: center;
     transition: border-color var(--dur-med) var(--ease-out), background-color
@@ -16,7 +17,7 @@
   }
   .card:hover:not(:disabled) {
     border-color: var(--accent-5);
-    background: color-mix(in srgb, var(--accent-5) 7%, transparent);
+    background: color-mix(in srgb, var(--accent-5) 9%, var(--bg-solid));
     color: var(--text);
   }
   .card:focus-visible {
@@ -53,7 +54,7 @@
     flex-direction: column;
   }
   .main:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--accent-5) 7%, transparent);
+    background: color-mix(in srgb, var(--accent-5) 9%, var(--bg-solid));
     color: var(--text);
   }
   .main:hover:not(:disabled) .icon {
@@ -79,11 +80,11 @@
       var(--dur-med) var(--ease-out);
   }
   .secondary:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--accent-5) 7%, transparent);
+    background: color-mix(in srgb, var(--accent-5) 9%, var(--bg-solid));
     color: var(--tone-accent);
   }
   .split.card:hover {
-    background: none;
+    background: var(--bg-solid);
   }
   .split[data-compact] .main,
   .split[data-compact] .main {

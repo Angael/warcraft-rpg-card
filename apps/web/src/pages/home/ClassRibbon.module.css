@@ -1,83 +1,120 @@
+/* Runs to the edges of the chapter's panel, where swiped crests go out of sight. */
+.window {
+  margin: 0 calc(var(--chapter-pad) * -1) calc(var(--chapter-pad) * -1);
+  padding: 4px var(--chapter-pad) calc(var(--chapter-pad) - 6px);
+}
+
 .ribbon {
   display: grid;
   grid-template-columns: repeat(11, minmax(0, 1fr));
   gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .item {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 12px 4px 10px;
+  gap: 8px;
+  padding: 10px 4px;
   border-radius: var(--r-lg);
   color: var(--text-secondary);
   text-decoration: none;
-  transition: background-color var(--dur-med) var(--ease-out);
+  transition: color var(--dur-med) var(--ease-out);
 }
 
-.halo {
+/* The crest stands in a pool of light, hidden until it is pointed at. */
+.crest {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: 100%;
+  max-width: 96px;
+  aspect-ratio: 1;
+}
+
+.crest::before {
+  content: "";
   position: absolute;
-  top: 10px;
-  left: 50%;
-  width: 84px;
-  height: 84px;
-  translate: -50% 0;
+  z-index: -1;
+  inset: -14%;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--accent-4) 55%, transparent),
-    transparent 68%
-  );
   opacity: 0;
-  transform: scale(0.6);
-  transition: opacity var(--dur-med) var(--ease-out), transform 300ms
+  transform: scale(0.72);
+  transition: opacity var(--dur-med) var(--ease-out), transform 360ms
     var(--ease-out);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--accent-5) 72%, transparent),
+    color-mix(in srgb, var(--accent-3) 34%, transparent) 58%,
+    transparent
+  );
 }
 
 .emblem {
-  position: relative;
   width: 100%;
-  max-width: 96px;
   height: auto;
-  aspect-ratio: 1;
-  filter: drop-shadow(0 6px 8px rgba(52, 38, 16, 0.28));
-  transition: transform 300ms var(--ease-out), filter 300ms var(--ease-out);
+  filter: drop-shadow(0 5px 6px rgba(52, 38, 16, 0.26));
+  transition: transform 360ms var(--ease-out), filter 360ms var(--ease-out);
 }
 
+/* The name, with a short gilded rule that grows out from under its middle. */
 .name {
   position: relative;
+  padding-bottom: 5px;
   font-size: var(--fs-sm);
   font-weight: 700;
   text-align: center;
   line-height: 1.2;
 }
 
-.item:hover,
-.item:focus-visible {
-  background: var(--bg-hover);
-  color: var(--text);
+.name::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent-6);
+  transform: scaleX(0);
+  transition: transform 300ms var(--ease-out);
 }
 
-.item:hover .halo,
-.item:focus-visible .halo,
-.item[aria-current] .halo {
+.item:hover,
+.item:focus-visible,
+.item[aria-current] {
+  color: var(--text-link);
+}
+
+.item:hover .crest::before,
+.item:focus-visible .crest::before {
   opacity: 1;
-  transform: scale(1);
+  transform: none;
 }
 
 .item:hover .emblem,
 .item:focus-visible .emblem {
-  transform: translateY(-4px) scale(1.06) rotate(-2deg);
-  filter: drop-shadow(0 12px 14px rgba(52, 38, 16, 0.35));
+  transform: translateY(-4px) scale(1.07);
+  filter: drop-shadow(0 12px 10px rgba(52, 38, 16, 0.34));
 }
 
-.item[aria-current] .name {
-  color: var(--text-link);
+.item:active .emblem {
+  transform: scale(1.02);
+}
+
+.item:hover .name::after,
+.item:focus-visible .name::after,
+.item[aria-current] .name::after {
+  transform: none;
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+/* The player's own class is marked quietly: the glow alone. */
+.item[aria-current] .crest::before {
+  opacity: 0.65;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -98,41 +135,18 @@
   }
 }
 
-/* Below ~1100px eleven columns get cramped: scroll sideways with snap instead. */
+/* Below ~1100px eleven columns get cramped: a row to swipe instead. */
 @media (max-width: 1100px) {
   .ribbon {
     display: flex;
     gap: 2px;
-    margin-inline: calc(var(--page-pad, 12px) * -1);
-    padding-inline: var(--page-pad, 12px);
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: var(--page-pad, 12px);
-    scrollbar-width: none;
-    mask-image: linear-gradient(
-      90deg,
-      transparent,
-      black 12px,
-      black calc(100% - 28px),
-      transparent
-    );
-  }
-
-  .ribbon::-webkit-scrollbar {
-    display: none;
   }
 
   .ribbon > li {
-    flex: 0 0 92px;
-    scroll-snap-align: start;
+    width: 92px;
   }
 
-  .halo {
-    width: 72px;
-    height: 72px;
-  }
-
-  .emblem {
-    max-width: 76px;
+  .crest {
+    max-width: 74px;
   }
 }

@@ -101,12 +101,11 @@
   opacity: 0.7;
 }
 .strip {
-  display: flex;
-  gap: 8px;
   max-width: 100%;
-  overflow-x: auto;
   padding: 3px;
-  scrollbar-width: none;
+}
+.stripRow {
+  gap: 8px;
 }
 .thumb {
   flex: 0 0 auto;

@@ -55,11 +55,11 @@
   width: 100%;
   border: 1px solid rgba(145, 83, 28, 0.34);
   background: linear-gradient(
-    135deg,
-    rgba(255, 182, 90, 0.2),
-    rgba(220, 98, 45, 0.16) 45%,
-    rgba(110, 44, 23, 0.2)
-  );
+      135deg,
+      rgba(255, 182, 90, 0.2),
+      rgba(220, 98, 45, 0.16) 45%,
+      rgba(110, 44, 23, 0.2)
+    ), var(--bg-solid);
   color: #61331a;
   transition: transform 180ms ease, box-shadow 220ms ease, border-color 180ms
     ease, background-position 220ms ease;
@@ -80,11 +80,11 @@
   box-shadow: 0 0 0 1px rgba(220, 88, 36, 0.65), 0 0 24px
     rgba(240, 110, 45, 0.4), 0 8px 24px rgba(184, 72, 30, 0.25);
   background: linear-gradient(
-    140deg,
-    rgba(255, 209, 112, 0.35),
-    rgba(247, 128, 55, 0.28) 40%,
-    rgba(163, 58, 28, 0.33)
-  );
+      140deg,
+      rgba(255, 209, 112, 0.35),
+      rgba(247, 128, 55, 0.28) 40%,
+      rgba(163, 58, 28, 0.33)
+    ), var(--bg-solid);
   color: #4a2212;
 }
 
@@ -107,7 +107,8 @@
       rgba(255, 196, 127, 0.25),
       transparent 50%
     ),
-    linear-gradient(145deg, rgba(255, 247, 233, 0.86), rgba(255, 240, 214, 0.7));
+    linear-gradient(145deg, rgba(255, 247, 233, 0.86), rgba(255, 240, 214, 0.7)),
+    var(--bg-solid);
   transition: transform 170ms ease, border-color 170ms ease, box-shadow 220ms
     ease;
 }

@@ -1,9 +1,11 @@
 /**
  * Why: the one heading style of the `/` page sections (display serif, ornamental rule, optional subtitle and
  * a trailing link), so every section on the page reads as part of the same book.
+ * `Chapter` is that heading with its content on one panel.
  * Use in: src/pages/home sections.
  */
-import type { ReactNode } from "react";
+import { cx } from "@/ui";
+import type { ComponentProps, ReactNode } from "react";
 import s from "./SectionHead.module.css";
 
 export function SectionHead({
@@ -29,6 +31,23 @@ export function SectionHead({
       </div>
       {action ? <div className={s.action}>{action}</div> : null}
     </header>
+  );
+}
+
+/** A section of the page on a parchment panel of its own, so the map under the page never runs through its text. */
+export function Chapter({
+  className,
+  children,
+  ...head
+}: ComponentProps<typeof SectionHead> & {
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className={cx(s.chapter, className)} aria-labelledby={head.id}>
+      <SectionHead {...head} />
+      {children}
+    </section>
   );
 }
 

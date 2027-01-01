@@ -7,8 +7,15 @@
  * Use in: any small set of pictures (≈1–8) that should all be visible, opening a `Lightbox` on click.
  * Keep out: large photo grids (the row partition is exhaustive, fine for a few images only) and data.
  */
-import { type CSSProperties, useLayoutEffect, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type ReactNode,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { cx } from "../primitives";
+import { Carousel, useCarousel } from "./Carousel";
 import s from "./ImageMosaic.module.css";
 import { MOSAIC_GAP as GAP, partitionRows } from "./mosaicRows";
 
@@ -100,9 +107,7 @@ export function ImageMosaic({
   if (width > 0 && width < stripBelow) {
     return (
       <div ref={ref} className={className} style={vars}>
-        <div className={s.strip}>
-          {images.map((_, i) => tile(i, { height: stripHeight, flex: "none" }))}
-        </div>
+        <Strip>{images.map((_, i) => tile(i, { height: stripHeight }))}</Strip>
       </div>
     );
   }
@@ -137,5 +142,14 @@ export function ImageMosaic({
         })}
       </div>
     </div>
+  );
+}
+
+function Strip({ children }: { children: ReactNode }) {
+  const carousel = useCarousel();
+  return (
+    <Carousel carousel={carousel} as="div" rowClassName={s.strip}>
+      {children}
+    </Carousel>
   );
 }

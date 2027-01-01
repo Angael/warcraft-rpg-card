@@ -15,8 +15,9 @@ async function restingBox(page: Page) {
     .poll(() =>
       picture(page).evaluate((image) =>
         document.getAnimations().every(({ effect }) => {
-          const target = (effect as KeyframeEffect | null)?.target;
-          return !target?.contains(image);
+          const { target, pseudoElement } = effect as KeyframeEffect;
+          // The map behind the page (body::after) is tied to scrolling and never ends.
+          return Boolean(pseudoElement) || !target?.contains(image);
         }),
       ),
     )

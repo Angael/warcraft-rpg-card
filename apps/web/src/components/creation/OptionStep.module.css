@@ -34,7 +34,7 @@
   place-items: center;
   max-height: 420px;
   border-style: dashed;
-  background: none;
+  background: var(--bg-solid);
   box-shadow: none;
 }
 

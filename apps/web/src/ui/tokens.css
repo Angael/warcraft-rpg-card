@@ -137,16 +137,13 @@
       rgba(150, 178, 156, 0.32),
       transparent
     ), linear-gradient(140deg, #f1ebde, var(--bg-page-solid) 50%, #dee0d0);
-  --page-ink: rgba(96, 62, 24, 0.26); /* the map engraved on it */
+  --page-ink: rgba(96, 62, 24, 0.13); /* the map engraved on it */
 
   /* Backgrounds (may be gradients: use with `background`, not `background-color`) */
-  --bg-panel: linear-gradient(
-    165deg,
-    rgba(255, 254, 251, 0.9),
-    rgba(255, 248, 236, 0.95)
-  );
+  /* Opaque: the map under the page must not show through a card. */
+  --bg-panel: linear-gradient(165deg, #fdfbf6, #fef7ea);
   --bg-inset: rgba(139, 101, 52, 0.055); /* recessed block inside a panel */
-  --bg-inset-2: rgba(255, 253, 248, 0.88); /* raised sheet inside an inset */
+  --bg-inset-2: #fffdf8; /* raised sheet inside an inset */
   --bg-float: linear-gradient(165deg, #fffdf8, #fff6e8);
   --bg-field: #fffdf8;
   --bg-hover: rgba(111, 79, 52, 0.06);
@@ -266,13 +263,9 @@
   --text-muted: #6f6656;
   --text-faint: rgba(93, 74, 45, 0.72);
 
-  --bg-panel: linear-gradient(
-    165deg,
-    rgba(255, 254, 251, 0.9),
-    rgba(255, 248, 236, 0.95)
-  );
+  --bg-panel: linear-gradient(165deg, #fdfbf6, #fef7ea);
   --bg-inset: rgba(139, 101, 52, 0.055);
-  --bg-inset-2: rgba(255, 253, 248, 0.88);
+  --bg-inset-2: #fffdf8;
   --bg-float: linear-gradient(165deg, #fffdf8, #fff6e8);
   --bg-field: #fffdf8;
   --bg-hover: rgba(111, 79, 52, 0.06);

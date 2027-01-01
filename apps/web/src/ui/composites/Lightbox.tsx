@@ -18,6 +18,7 @@ import { ChevronLeft, ChevronRight, Maximize, Minimize, X } from "lucide-react";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../primitives";
 import { OutsidePressMark } from "../primitives/OutsidePressMark";
+import { Carousel, useCarousel } from "./Carousel";
 import s from "./Lightbox.module.css";
 import { ZoomButton, ZoomControls, ZoomStage } from "./ZoomStage";
 import { type Zoom, useZoom } from "./useZoom";
@@ -146,15 +147,6 @@ function Viewer({
     return () => window.removeEventListener("keydown", listen);
   }, []);
 
-  // Keep the active filmstrip thumb in view.
-  const stripRef = useRef<HTMLDivElement>(null);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: index change is the trigger
-  useEffect(() => {
-    stripRef.current
-      ?.querySelector<HTMLElement>('[aria-current="true"]')
-      ?.scrollIntoView({ block: "nearest", inline: "center" });
-  }, [index]);
-
   return (
     <FloatingPortal>
       <OutsidePressMark />
@@ -250,24 +242,11 @@ function Viewer({
                 <p className={s.caption}>{current.caption}</p>
               ) : null}
               {many ? (
-                <div className={s.strip} ref={stripRef}>
-                  {images.map((img, i) => (
-                    <button
-                      key={img.src}
-                      type="button"
-                      className={s.thumb}
-                      aria-current={i === index}
-                      aria-label={img.alt}
-                      onClick={() => onIndexChange(i)}
-                    >
-                      <img
-                        src={img.previewSrc ?? img.src}
-                        alt=""
-                        decoding="async"
-                      />
-                    </button>
-                  ))}
-                </div>
+                <Filmstrip
+                  images={images}
+                  index={index}
+                  onIndexChange={onIndexChange}
+                />
               ) : null}
             </footer>
             {/* Warm the neighbours so paging is instant. */}
@@ -287,5 +266,37 @@ function Viewer({
         </FloatingFocusManager>
       </FloatingOverlay>
     </FloatingPortal>
+  );
+}
+
+function Filmstrip({
+  images,
+  index,
+  onIndexChange,
+}: Pick<LightboxProps, "images" | "index" | "onIndexChange">) {
+  // One thumb a step, so the shown one can stand in the middle.
+  const carousel = useCarousel({ align: "center", slidesToScroll: 1 });
+  const { api } = carousel;
+  useEffect(() => api?.scrollTo(index), [api, index]);
+  return (
+    <Carousel
+      carousel={carousel}
+      as="div"
+      className={s.strip}
+      rowClassName={s.stripRow}
+    >
+      {images.map((img, i) => (
+        <button
+          key={img.src}
+          type="button"
+          className={s.thumb}
+          aria-current={i === index}
+          aria-label={img.alt}
+          onClick={() => onIndexChange(i)}
+        >
+          <img src={img.previewSrc ?? img.src} alt="" decoding="async" />
+        </button>
+      ))}
+    </Carousel>
   );
 }

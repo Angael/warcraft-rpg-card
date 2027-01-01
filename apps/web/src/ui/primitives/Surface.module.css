@@ -147,8 +147,8 @@
     cursor: pointer;
     text-decoration: none;
     user-select: none;
-    transition: background var(--dur-fast), filter var(--dur-fast), transform
-      80ms;
+    transition: background var(--dur-fast), border-color var(--dur-fast), filter
+      var(--dur-fast), transform 80ms;
   }
   .button:focus-visible {
     outline: 2px solid var(--focus-ring);
@@ -166,7 +166,8 @@
     background: color-mix(in srgb, var(--tone) 18%, transparent);
   }
   .button.v-default:hover:not(:disabled) {
-    background: var(--bg-hover);
+    border-color: color-mix(in srgb, var(--accent-6) 55%, var(--border-strong));
+    background: color-mix(in srgb, var(--accent-5) 9%, var(--bg-field));
   }
   .button:disabled,
   .button[aria-disabled="true"] {
