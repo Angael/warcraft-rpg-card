@@ -38,6 +38,7 @@ import {
   branchIds,
   canHold,
   duplicateIds,
+  hasFeature,
   newNoteId,
   usedBytesOf,
 } from "@wrpg/campaign";
@@ -319,6 +320,14 @@ export function GmNotes({
             onAddNote={() => addNote(selected.id)}
             onAddFiles={() => pickFiles()}
             onDuplicate={() => duplicate(selected)}
+            today={
+              hasFeature(view.state.world, "calendar")
+                ? view.state.world?.day
+                : undefined
+            }
+            onPin={(day) =>
+              editNotes(campaignId, { type: "pin", id: selected.id, day })
+            }
           />
         ) : notes.length ? (
           <TableBoard

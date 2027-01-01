@@ -1,5 +1,6 @@
 import { Card } from "@/ui";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MOCK_WORLD } from "../world/mockWorld";
 import { TimePassedForm } from "./TimePassed";
 
 const meta = {
@@ -22,6 +23,11 @@ export const Player: Story = {};
 
 /** The GM's: for the whole party. */
 export const Party: Story = { args: { forParty: true } };
+
+/** With the calendar and the clock on it says what comes. */
+export const WithCalendar: Story = {
+  args: { forParty: true, world: MOCK_WORLD },
+};
 
 export const Sending: Story = {
   args: { forParty: true, sending: true },

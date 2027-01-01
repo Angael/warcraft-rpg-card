@@ -26,10 +26,18 @@ import {
   withOffers,
   withParticipants,
 } from "./state.ts";
+import {
+  NEW_WORLD,
+  type WorldAction,
+  applyWorldAction,
+  parseWorldAction,
+  worldAfter,
+} from "./world.ts";
 
 type NpcKind = Exclude<Participant["kind"], "character">;
 
 export type CampaignAction =
+  | WorldAction
   /** Before a fight: everybody rolls for initiative. The fight itself starts with `startCombat`. */
   | { type: "callInitiative" }
   /** No fight after all. */
@@ -172,6 +180,8 @@ export const parseAction = (body: unknown): CampaignAction | null => {
   if (!body || typeof body !== "object") return null;
   const a = body as Json;
   const { type } = a;
+  const world = parseWorldAction(a);
+  if (world !== undefined) return world;
   switch (type) {
     case "callInitiative":
     case "cancelInitiative":
@@ -392,6 +402,8 @@ const PLAYER_ACTIONS: ReadonlySet<CampaignAction["type"]> = new Set([
   "takeCompanion",
   "receiveCompanion",
   "dropOffer",
+  "putEvent",
+  "removeEvent",
 ]);
 
 /** `ownIds`: the participants that are this player's own characters. */
@@ -404,6 +416,7 @@ export const isAllowed = (
   return (
     PLAYER_ACTIONS.has(action.type) &&
     "participantId" in action &&
+    action.participantId !== null &&
     actor.ownIds.includes(action.participantId)
   );
 };
@@ -464,10 +477,20 @@ export const applyAction = (
     ![...participants, ...bench].some((p) => p.id === id);
 
   switch (action.type) {
+    case "setFeature":
+    case "setWorldTime":
+    case "setWeather":
+    case "putEvent":
+    case "removeEvent": {
+      const before = state.world ?? NEW_WORLD;
+      const world = applyWorldAction(before, action);
+      return world === before ? state : { ...state, world };
+    }
     case "timePassed": {
       const { type: _type, ...passed } = action;
       return {
         ...state,
+        ...(state.world ? { world: worldAfter(state.world, passed) } : {}),
         lastTimePassed: passed,
         clock: (state.clock ?? 0) + passed.minutes,
         ...(passed.newDay ? { days: (state.days ?? 0) + 1 } : {}),

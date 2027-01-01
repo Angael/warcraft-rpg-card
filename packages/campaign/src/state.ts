@@ -7,6 +7,7 @@
  * Use in: actions.ts and the API's storage. Everything here is pure: a change returns a new state.
  */
 import type { ResourceField } from "./resources.ts";
+import { type CampaignWorld, worldForPlayers } from "./world.ts";
 
 export type StatusTone = "danger" | "warning" | "success" | "info" | "magic";
 export const STATUS_TONES: readonly StatusTone[] = [
@@ -133,6 +134,8 @@ export interface CampaignState {
   fights?: number;
   /** Absent when nobody hands anything over. */
   offers?: CompanionOffer[];
+  /** The date, the hour, the weather and the planned events. Absent until the GM turns on any of them. */
+  world?: CampaignWorld;
 }
 
 /** Leaves the list out when it is empty. */
@@ -309,18 +312,25 @@ export const healthCondition = ({
 };
 
 /**
- * Hides the bench, the health of creatures other than allies and the GM's notes from players. Instead of
+ * Hides the bench, the health of creatures other than allies, the GM's notes and secret events from players. Instead of
  * another creature's health they get its `condition`.
  */
-export const stateForPlayers = (state: CampaignState): CampaignState => ({
-  ...state,
-  participants: state.participants.map(
-    ({ health, condition: _condition, gmNote: _gmNote, ...p }) =>
-      !health
-        ? p
-        : p.kind === "ally"
-          ? { ...p, health }
-          : { ...p, condition: healthCondition(health) },
-  ),
-  bench: [],
-});
+export const stateForPlayers = ({
+  world: fullWorld,
+  ...state
+}: CampaignState): CampaignState => {
+  const world = worldForPlayers(fullWorld);
+  return {
+    ...state,
+    ...(world ? { world } : {}),
+    participants: state.participants.map(
+      ({ health, condition: _condition, gmNote: _gmNote, ...p }) =>
+        !health
+          ? p
+          : p.kind === "ally"
+            ? { ...p, health }
+            : { ...p, condition: healthCondition(health) },
+    ),
+    bench: [],
+  };
+};

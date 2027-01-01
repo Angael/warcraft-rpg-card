@@ -1,0 +1,17 @@
+.fields {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.day {
+  width: 64px;
+  flex: none;
+}
+.month {
+  flex: 1 1 120px;
+  min-width: 0;
+}
+.year {
+  width: 84px;
+  flex: none;
+}

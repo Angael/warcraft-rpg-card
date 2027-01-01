@@ -110,6 +110,23 @@ test("order and nesting survive, a repeated edit does nothing", async () => {
   expect(await titles()).toEqual(["C"]);
 });
 
+test("a note's day is stored and reaches players only with the note", async () => {
+  const { gm, ala, read, edit, add } = await notesTable();
+  const plan = await add("Plan");
+  await edit({ type: "pin", id: plan, day: 12_126 });
+  await edit({ type: "update", id: plan, text: "Nowa treść" });
+  expect((await read(gm)).notes[0].day).toBe(12_126);
+  expect((await read(ala)).notes).toEqual([]);
+  expect(
+    (await edit({ type: "pin", id: plan, day: 1 }, ala)).status,
+  ).toBeGreaterThanOrEqual(400);
+
+  await edit({ type: "share", id: plan, shared: true });
+  expect((await read(ala)).notes[0].day).toBe(12_126);
+  await edit({ type: "pin", id: plan, day: null });
+  expect((await read(gm)).notes[0].day).toBeUndefined();
+});
+
 test("a picture is private until shared and its type comes from its bytes", async () => {
   const { app, gm, ala, stranger, path, read, edit, upload, stored } =
     await notesTable();

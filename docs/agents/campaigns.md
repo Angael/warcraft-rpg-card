@@ -21,6 +21,14 @@ Read [#86](https://github.com/Angael/warcraft-rpg-card/issues/86) before campaig
 - The fight is driven only from `FightBar` (page header; GM's stays under the top bar while scrolling): one main button starts it and ends turns, a click on a waiting picture gives the turn; rows have no such button. Every participant is one DOM element there for the whole fight, moved by CSS and `tokenMotion.ts`; never remount or reorder them, and animate only opacity and transforms. A new round shows `RoundCurtain`. Health is typed in a popover (`ResourceValue`), a creature without a maximum pulls it out (`MaxPull`); health of enemies and NPCs is coloured by condition, the same as the players' heart; an ally's is plain, because players read its numbers.
 - `gmPlace.ts` says whether the user is now a GM of a campaign or a character (the last one opened): the top bar shows it and leads back to it, and `FormulaText` leaves formulas as they are for a GM. The GM's switch to the players' view is in the top bar (`playerView.ts`), never on the page.
 
+## The world: calendar, time of day, weather
+
+- `packages/campaign/src/world.ts` owns the state and who may change what; web is `campaign/world`, `pages/campaigns/CampaignCalendarPage.tsx` and the strip on the campaign page (`WorldStrip`). Each of the three is switched by the GM in the campaign settings ("Dodatki"), separately and off at first. Off hides it from everybody and never deletes it; `worldForPlayers` also keeps it out of what players are sent.
+- A day is one whole number, 0 = 1 January of the year the Dark Portal opened. Months and weekdays are the real ones. Show it with `worldText.ts`.
+- Time moves in one place, `TimePassed` (`timePassed` moves the date, the hour and renewal together). Setting the date or the hour by hand is a correction and renews nothing.
+- Players add events and change only their own; only the GM's own events can be secret. A note carries its `day` itself (`pin` edit), so who may see it on the calendar is the same rule as in the notes.
+- Weather is the GM's choice with their own words for its effects: never random, never a modifier the app adds by itself. Feasts come from the handbook's table (`feasts.ts`).
+
 ## The GM's screen
 
 - A dark place on the light page (the GM's screen, `GmScreen`) is `data-surface="night"` (`tokens.css`): it re-points the semantic tokens, so components inside need no dark styles of their own. `data-surface="day"` inside it puts the light tokens back: the creatures' cards on the GM's screen are the same paper as on the table, so a dragged card never changes colours.

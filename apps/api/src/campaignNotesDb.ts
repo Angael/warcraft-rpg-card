@@ -18,11 +18,11 @@ interface NoteRow {
   file_size: number | null;
   width: number | null;
   height: number | null;
-  /** JSON: a picture's map, drawing and whether the players get the drawing. */
+  /** JSON: a picture's map, drawing and whether the players get the drawing; the day any note is pinned to. */
   extra: string | null;
 }
 
-type Extra = Pick<CampaignNote, "map" | "drawing" | "drawingHidden"> & {
+type Extra = Pick<CampaignNote, "map" | "drawing" | "drawingHidden" | "day"> & {
   delivery?: { recipient: string; sharedAt: string };
 };
 // Keep the public shared_at column empty for private deliveries.
@@ -32,12 +32,14 @@ const extraOf = ({
   drawingHidden,
   recipient,
   sharedAt,
+  day,
 }: CampaignNote) =>
-  map || drawing || drawingHidden || recipient
+  map || drawing || drawingHidden || recipient || day !== undefined
     ? JSON.stringify({
         map,
         drawing,
         drawingHidden,
+        day,
         ...(recipient && sharedAt ? { delivery: { recipient, sharedAt } } : {}),
       } satisfies Extra)
     : null;

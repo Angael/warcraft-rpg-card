@@ -51,6 +51,7 @@ import { CharacterCreationWizard } from "@/components/CharacterCreationWizard";
 import { SheetView } from "@/components/shell/SheetView";
 import { IntegrationsPage } from "@/pages/IntegrationsPage";
 import { AdminPage } from "@/pages/admin/AdminPage";
+import { CampaignCalendarPage } from "@/pages/campaigns/CampaignCalendarPage";
 import { CampaignPage } from "@/pages/campaigns/CampaignPage";
 import { CampaignSettingsPage } from "@/pages/campaigns/CampaignSettingsPage";
 import { CampaignStartPage } from "@/pages/campaigns/CampaignStartPage";
@@ -151,6 +152,7 @@ function AppFrame() {
               path: "/campaigns/:id/notes/:noteId?",
               page: <OldNotesRedirect />,
             },
+            { path: "/campaigns/:id/calendar", page: <CampaignCalendarPage /> },
             { path: "/campaigns/:id/start", page: <CampaignStartPage /> },
             {
               path: "/campaigns/:id/settings",

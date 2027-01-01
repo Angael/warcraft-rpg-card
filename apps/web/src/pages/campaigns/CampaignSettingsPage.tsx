@@ -1,6 +1,6 @@
 /**
  * Why: the page at `/campaigns/:id/settings`: what is done once in a while, so it does not clutter the table.
- * The GM renames the campaign, invites players, sets who is away, removes characters and deletes the
+ * The GM renames the campaign, invites players, turns the optional parts on and off (calendar, hour, weather), sets who is away, removes characters and deletes the
  * campaign; a player sees who runs it and can leave.
  * Use in: App route. Keep out: anything needed during play (CampaignPage).
  */
@@ -18,6 +18,7 @@ import {
   inviteLink,
 } from "@/campaign/components/CopyInviteButton";
 import { CharacterPortrait } from "@/campaign/components/Portrait";
+import { FeatureSwitches } from "@/campaign/world/components/FeatureSwitches";
 import { characterSubtitle } from "@/components/characters/CharacterRow";
 import {
   Button,
@@ -259,6 +260,26 @@ function SettingsContent({
             </Text>
           ) : null}
           <ul className={s.members}>{members.map(member)}</ul>
+        </Section>
+      ) : null}
+
+      {isGm ? (
+        <Section title="Dodatki">
+          <Text size="sm" color="secondary">
+            Włącz to, czego potrzebuje wasz stół. Wyłączone znika u wszystkich,
+            a po włączeniu wraca bez zmian.
+          </Text>
+          <FeatureSwitches
+            campaignId={view.id}
+            world={view.state.world}
+            onChange={(feature, on) =>
+              void sendCampaignAction(view.id, {
+                type: "setFeature",
+                feature,
+                on,
+              }).then((ok) => setFailed(!ok))
+            }
+          />
         </Section>
       ) : null}
 

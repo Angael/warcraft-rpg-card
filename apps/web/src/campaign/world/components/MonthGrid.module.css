@@ -1,0 +1,168 @@
+.calendar {
+  container: month / inline-size;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--bg-solid);
+  box-shadow: var(--shadow-card);
+}
+.weekdays,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.weekdays {
+  padding-block: 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-muted);
+}
+.short {
+  display: none;
+}
+
+.day {
+  --kind: var(--tone-info);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 104px;
+  min-width: 0;
+  padding: 6px;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.day:nth-child(7n) {
+  border-right: 0;
+}
+.day:nth-child(n + 36) {
+  border-bottom: 0;
+}
+.day:hover {
+  background: var(--bg-hover);
+}
+.day[data-feast] {
+  background: color-mix(in srgb, var(--tone-accent) 7%, transparent);
+}
+.day[data-feast]:hover {
+  background: color-mix(in srgb, var(--tone-accent) 13%, transparent);
+}
+.day[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--tone-accent);
+}
+.day:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -4px;
+}
+.day[data-past] .lines,
+.day[data-past] .marks,
+.day[data-other] {
+  opacity: 0.55;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.number {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.day[aria-current] .number {
+  background: var(--accent-9);
+  color: var(--text-on-tone);
+}
+.feast {
+  color: var(--text-link);
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+}
+.line > svg {
+  flex: none;
+  color: var(--kind);
+}
+.line > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.line[data-secret] > span {
+  font-style: italic;
+}
+.more {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.marks {
+  display: none;
+}
+[data-kind="meeting"] {
+  --kind: var(--tone-info);
+}
+[data-kind="deadline"] {
+  --kind: var(--tone-danger);
+}
+[data-kind="other"] {
+  --kind: var(--tone-success);
+}
+[data-kind="note"] {
+  --kind: var(--text-muted);
+}
+
+@container month (max-width: 640px) {
+  .long {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+  .day {
+    align-items: center;
+    height: 58px;
+    padding: 5px 2px;
+  }
+  .top {
+    position: relative;
+  }
+  .feast {
+    position: absolute;
+    left: 100%;
+    width: 11px;
+  }
+  .lines {
+    display: none;
+  }
+  .marks {
+    display: flex;
+    gap: 3px;
+  }
+  .marks i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--kind);
+  }
+}

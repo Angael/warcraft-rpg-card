@@ -13,6 +13,7 @@ import { addCreature } from "@/campaign/addCreature";
  * (hidden creatures, then hidden materials); materials are dragged between the two (TableBoard, portaled into GmBoard).
  * To the GM that address is their notes (GmNotes). The switch to the players' view is in the top bar (playerView): on the
  * page itself there is nothing the players do not have.
+ * With the calendar, the hour or the weather turned on, one line over the table says them (WorldStrip), and the GM passes time there.
  * Use in: App routes. Keep out: turn rules (packages/campaign), the live connection (campaignStore) and what
  * is done once in a while: invites, removing, leaving (CampaignSettingsPage).
  */
@@ -46,6 +47,7 @@ import { usePlayerView } from "@/campaign/playerView";
 import { TimePassedPopover } from "@/campaign/renewal/TimePassed";
 import { elapsedTitle, timePassedRules } from "@/campaign/renewal/renewal";
 import { statusView } from "@/campaign/statusEffects";
+import { WorldStrip } from "@/campaign/world/components/WorldStrip";
 import {
   Button,
   EmptyState,
@@ -64,6 +66,7 @@ import {
   type Participant,
   type ResourceValues,
   countNpcs,
+  hasFeature,
   newNpcId,
   notesForPlayers,
   viewForPlayer,
@@ -161,6 +164,23 @@ function CampaignContent({
   const target = [...participants, ...bench].find((p) => p.id === sheet?.id);
   const openCharacter = target && campaign.characters[target.id]?.character;
 
+  const { world } = view.state;
+  const timeMoves = hasFeature(world, "calendar") || hasFeature(world, "time");
+  /** Beside what it moves: the date and the hour when they are on, otherwise among the GM's rare buttons. */
+  const passing = (size: number) => (
+    <TimePassedPopover
+      forParty
+      world={world}
+      settingsUrl={world ? undefined : settingsUrl}
+      onPass={(elapsed) => passTime(view.id, elapsed)}
+      trigger={
+        <IconButton size={size} tooltip="Upływ czasu">
+          <Hourglass size={18} />
+        </IconButton>
+      }
+    />
+  );
+
   const renderParticipant = (participant: Participant, row?: BoardRowProps) => {
     const { id } = participant;
     const character = campaign.characters[id]?.character;
@@ -209,15 +229,7 @@ function CampaignContent({
           tools={
             isGm && view.characters.length ? (
               <>
-                <TimePassedPopover
-                  forParty
-                  onPass={(elapsed) => passTime(view.id, elapsed)}
-                  trigger={
-                    <IconButton size={40} tooltip="Upływ czasu">
-                      <Hourglass size={18} />
-                    </IconButton>
-                  }
-                />
+                {timeMoves ? null : passing(40)}
                 <IconButton
                   size={40}
                   tooltip="Przyznaj PD lub PU"
@@ -242,6 +254,13 @@ function CampaignContent({
         )}
       </header>
 
+      <WorldStrip
+        view={view}
+        onSend={(action) => void send(action)}
+        passing={
+          isGm && timeMoves && view.characters.length ? passing(36) : null
+        }
+      />
       <CampaignProblems offline={campaign.offline} failed={failed} />
       {isGm ? (
         <AwardXpDialog

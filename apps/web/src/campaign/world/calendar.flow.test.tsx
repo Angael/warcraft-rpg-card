@@ -1,0 +1,101 @@
+// @vitest-environment happy-dom
+/** The GM turns the calendar on, plans a secret, then turns it off; a player sees only what is on and not hidden. */
+import { mockApi, openApp } from "@/test/renderApp";
+import { screen, waitFor } from "@testing-library/react";
+import {
+  type CampaignAction,
+  type CampaignState,
+  type CampaignView,
+  EMPTY_CAMPAIGN_STATE,
+  applyAction,
+  stateForPlayers,
+} from "@wrpg/campaign";
+import { expect, it, vi } from "vitest";
+
+const serve = (role: "gm" | "player", start = EMPTY_CAMPAIGN_STATE) => {
+  const server = { state: start as CampaignState };
+  let version = 1;
+  const view = (): CampaignView => ({
+    id: "stol",
+    name: "Stół",
+    role,
+    gmName: "MG",
+    version,
+    notesVersion: 0,
+    state: role === "gm" ? server.state : stateForPlayers(server.state),
+    characters: [],
+  });
+  vi.stubGlobal(
+    "EventSource",
+    class extends EventTarget {
+      static CLOSED = 2;
+      close() {}
+    },
+  );
+  vi.stubGlobal("CompressionStream", undefined);
+  mockApi((path, init) => {
+    if (path === "/api/auth/me")
+      return Response.json({
+        user: { id: "1", email: "ja@example.test", name: "Ja", picture: null },
+      });
+    if (path === "/api/characters") return Response.json([]);
+    if (path === "/api/campaigns")
+      return Response.json([
+        {
+          id: "stol",
+          name: "Stół",
+          role,
+          gmName: "MG",
+          characterCount: 0,
+          inCombat: false,
+          mySlugs: [],
+        },
+      ]);
+    if (path === "/api/campaigns/stol/notes")
+      return Response.json({ version: 0, notes: [] });
+    if (path === "/api/campaigns/stol/actions") {
+      const action = JSON.parse(String(init?.body)) as CampaignAction;
+      server.state = applyAction(server.state, action, () => "id");
+      version += 1;
+      return Response.json(view());
+    }
+    if (path === "/api/campaigns/stol") return Response.json(view());
+    return undefined;
+  });
+  return server;
+};
+
+it("is turned on, used and turned off by the GM without losing anything", async () => {
+  const server = serve("gm");
+  const user = await openApp("/campaigns/stol/settings");
+  const toggle = await screen.findByRole<HTMLInputElement>("switch", {
+    name: "Kalendarz",
+  });
+  expect(toggle.checked).toBe(false);
+  await screen.findAllByRole("link", { name: "Ustawienia" });
+  expect(screen.queryByRole("link", { name: "Kalendarz" })).toBeNull();
+  await user.click(toggle);
+  await screen.findAllByRole("link", { name: "Kalendarz" });
+  await user.click(screen.getByRole("link", { name: "Zmień w kalendarzu" }));
+
+  await user.click(await screen.findByRole("button", { name: /^17 stycznia/ }));
+  await user.click(screen.getByRole("button", { name: "Dodaj wydarzenie" }));
+  await user.type(await screen.findByLabelText("Co się wydarzy"), "Atak");
+  await user.click(screen.getByRole("switch", { name: "Widzę tylko ja" }));
+  await user.click(screen.getByRole("button", { name: "Dodaj" }));
+  await waitFor(() => expect(server.state.world?.events).toHaveLength(1));
+  expect(stateForPlayers(server.state).world?.events).toEqual([]);
+
+  await user.click(screen.getAllByRole("link", { name: "Ustawienia" })[0]);
+  await user.click(await screen.findByRole("switch", { name: "Kalendarz" }));
+  await waitFor(() =>
+    expect(screen.queryByRole("link", { name: "Kalendarz" })).toBeNull(),
+  );
+  expect(server.state.world?.events).toHaveLength(1);
+});
+
+it("tells a player that the campaign has no calendar while it is off", async () => {
+  serve("player");
+  await openApp("/campaigns/stol/calendar");
+  await screen.findByText("Ta kampania nie ma kalendarza");
+});

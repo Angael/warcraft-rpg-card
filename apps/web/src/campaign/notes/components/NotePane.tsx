@@ -40,6 +40,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
+import { PinDay } from "../../world/components/PinDay";
 import { usePictureEditor } from "../drawing/usePictureEditor";
 import { materialsPath, notePath } from "../noteActions";
 import { pathOf } from "../noteTree";
@@ -233,6 +234,8 @@ export function NotePane({
   onAddNote,
   onAddFiles,
   onDuplicate,
+  today,
+  onPin,
 }: {
   campaignId: string;
   notes: readonly CampaignNote[];
@@ -250,6 +253,9 @@ export function NotePane({
   onAddNote: () => void;
   onAddFiles: () => void;
   onDuplicate: () => void;
+  /** Today in the campaign's calendar; absent: it has none. */
+  today?: number;
+  onPin?: (day: number | null) => void;
 } & Delivery) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const isShared = note.sharedAt !== null;
@@ -336,6 +342,14 @@ export function NotePane({
 
       {/* After the content, so Tab goes from the title straight into the text; the grid shows it beside the title. */}
       <div className={s.actions}>
+        {isFolder || today === undefined || !onPin ? null : (
+          <PinDay
+            campaignId={campaignId}
+            day={note.day}
+            today={today}
+            onPin={onPin}
+          />
+        )}
         {note.recipient ? (
           <Button
             size="compact-md"
