@@ -4,20 +4,20 @@ export const playtest: Playtest = {
   race: "origin:draenei:draenei_z_exodaru",
   path: "classPath:lotr:truciciel",
   status: "done",
-  verdict: "not-playable",
+  verdict: "with-notes",
   date: "2027-01-01",
   known: [
     {
-      id: "dawka",
+      id: "bron",
       affects: ["classPath:lotr:truciciel"],
       works: "partly",
-      text: "Zapisz przy każdej broni godzinę zatrucia i liczbę ataków. Karta gubi truciznę przed upływem godziny, a z Wytrzymałymi Truciznami odlicza 6 ataków zamiast 10.",
+      text: "Karta liczy jedną zatrutą broń naraz i nie zapamiętuje rodzaju trucizny. Drugi sztylet i bronie sojuszników licz osobno.",
     },
     {
-      id: "zestaw",
+      id: "receptury",
       affects: ["classPath:lotr:truciciel"],
       works: "partly",
-      text: "Wytwarzanie trucizn i Herbalizm zużywają tylko zwykłe Przygotowanie. Punkty z Zestawu Małego Alchemika rozliczaj ręcznie.",
+      text: "Przed warzeniem sprawdź wymagania mikstury. Alchemia nie zawsze ostrzega o brakującej zdolności lub kręgu.",
     },
     {
       id: "meczenski",
@@ -32,15 +32,14 @@ export const notes: PlaytestNotes = {
   levels: [1, 4, 5, 9, 10, 13, 15, 16, 20, 21, 25],
   books: [],
   summary:
-    "Na sesję zabrałbym też rozpiskę zatrutych broni. Licznik wygasza truciznę za wcześnie, a przy pełnej puli alchemicznej mogę utknąć bez możliwości wytworzenia dawki.",
+    "Po poprawkach trucizny i pula alchemiczna liczą się same, więc zabrałbym tę postać na sesję z samą aplikacją. Na kartce zostaje druga zatruta broń.",
   build: [
     "Nara, zalecane cechy, MBB, dwa sztylety. Wybory w tabeli decyzji.",
     "Walka oburącz, Sprint, Gwiazdy Cieni i Wypatroszenie za 1 + 1 + 1 + 2 PU. Plan Zapasowy za szósty punkt.",
   ],
   findings: [
     {
-      known: "dawka",
-      state: "open",
+      state: "fixed",
       title:
         "Trucizna znika po 10 minutach, licznik kończy się po sześciu atakach",
       kind: "błąd, wysoka",
@@ -51,10 +50,10 @@ export const notes: PlaytestNotes = {
         "s. 92: „utrzymują się przez godzinę”, „obejmuje 10 ataków podstawowych bronią do walki wręcz lub 10 sztuk amunicji”. Bazowe 6 i minuta na s. 282.",
       repro:
         "Wytrzymałe Trucizny na 9. Wytwórz, zatruj broń, sprawdź licznik. Upływ czasu, 10 min. Powtórzone po odświeżeniu.",
+      fix: "Sprawdzone na tej samej postaci 2027-01-01: dawka startuje od 10 trafień i godziny, po 10 minutach i odświeżeniu nadal działa z 9 trafieniami, po kolejnej godzinie znika. Ten sam czas i liczbę ataków dostaje Szybka Trutka (test).",
     },
     {
-      known: "zestaw",
-      state: "open",
+      state: "fixed",
       title:
         "Cztery wolne punkty alchemiczne nie wystarczą nawet na jedną dawkę",
       kind: "błąd, wysoka",
@@ -65,8 +64,32 @@ export const notes: PlaytestNotes = {
         "s. 92: „Pula ta może być wykorzystana jedynie na wytwarzanie trucizn i w ramach «Herbalizmu»”, „podwaja pulę Punktów Przygotowania”.",
       repro:
         "Poziom 25, Przygotowany Truciciel. Po odświeżeniu sprawdź obie akcje przy zerze zwykłych PP.",
+      fix: "Sprawdzone na tej samej postaci 2027-01-01: przy 0 zwykłych i 4 alchemicznych Wytwórz zostawia 3, cofnięcie oddaje 4, a Szukaj zabiera kolejny. Zwykłe punkty schodzą dopiero po alchemicznych (test).",
     },
     {
+      state: "fixed",
+      title: "Nowy dzień nie odnawiał puli alchemicznej",
+      kind: "błąd, wysoka",
+      where: "Zasoby, Upływ czasu, Noc",
+      actual:
+        "Noc oddawała zwykłe Przygotowanie, a alchemiczne zostawało na zużytej wartości. Uzupełniał je tylko Reset.",
+      source:
+        "s. 92: „otrzymujesz dodatkową pulę Punktów Przygotowania”, odnawianą tak jak zwykłe.",
+      fix: "Sprawdzone 2027-01-01 bez kampanii: Noc podnosi zwykłe z 0 do 2 i alchemiczne z 2 do 4. Nowy dzień w kampanii sprawdza test.",
+    },
+    {
+      known: "bron",
+      state: "open",
+      title: "Jeden licznik na wszystkie zatrute bronie",
+      kind: "brak funkcji, średnia",
+      where: "Zdolności i Tryb Walki, Użycie Trucizny (#164)",
+      actual:
+        "Trucizna na Bronie działa raz naraz, bez nazwy broni i rodzaju trucizny. Przy dwóch sztyletach lub czterech broniach z Przygotowanego Truciciela resztę liczy gracz.",
+      source:
+        "s. 282: „Na raz możesz mieć 1 truciznę na broni”, s. 92: „zatruć do 4 broni”.",
+    },
+    {
+      known: "receptury",
       state: "open",
       title: "Alchemia pomija wymagania księgi",
       kind: "brak ostrzeżenia, średnia",
@@ -133,13 +156,19 @@ export const notes: PlaytestNotes = {
       "częściowo",
       "Cztery rodzaje do wyboru. Pamiętam broń, rodzaj i czy cel stracił Życie.",
     ],
-    ["Trwałe Trucizny", "ścieżka 1", "godzina", "ręcznie", "Koniec działania."],
+    [
+      "Trwałe Trucizny",
+      "ścieżka 1",
+      "godzina",
+      "obsłużona",
+      "Godzina na liczniku.",
+    ],
     [
       "Zestaw Małego Alchemika",
       "ścieżka 4",
       "pasywna",
       "częściowo",
-      "Osobna pula, ręczny wydatek.",
+      "Osobna pula, schodzi pierwsza i wraca po nocy.",
     ],
     [
       "Częsty Konsument",
@@ -152,8 +181,8 @@ export const notes: PlaytestNotes = {
       "Wytrzymałe Trucizny",
       "ścieżka 9",
       "pasywna",
-      "ręcznie",
-      "10 ataków lub sztuk amunicji.",
+      "obsłużona",
+      "10 ataków lub sztuk amunicji na liczniku.",
     ],
     [
       "Cichy, ale zabójczy",
@@ -264,7 +293,7 @@ export const notes: PlaytestNotes = {
     ],
     [4, "Zestaw", "automatycznie", "Osobna pula i kolejne dwie receptury I"],
     [5, "4 talenty", "Częsty Konsument", "Zadanie 0/10"],
-    [9, "2 opcje", "Wytrzymałe Trucizny", "Opis 10, licznik 6"],
+    [9, "2 opcje", "Wytrzymałe Trucizny", "Opis i licznik 10"],
     [10, "3 talenty", "Cichy, ale zabójczy", "Zabójstwo III"],
     [13, "2 opcje", "Lepsze Trucizny", "Cztery wzmocnienia w opisie"],
     [15, "4 talenty", "Szybka Trutka", "2 zwykłe PP po odnowieniu"],
@@ -295,7 +324,7 @@ export const notes: PlaytestNotes = {
   ],
   ideas: [
     "Przy zatruciu wybieram sztylet, amunicję lub imię sojusznika. Przy broni chcę widzieć rodzaj, pozostałe ataki i godzinę końca.",
-    "Najpierw zużywaj alchemiczne PP. Po poszukiwaniu pokaż gatunki dostępne dla wpisanego wyniku i jednym kliknięciem dodaj zbiór oraz postęp Zielarza.",
+    "Po poszukiwaniu pokaż gatunki dostępne dla wpisanego wyniku i jednym kliknięciem dodaj zbiór oraz postęp Zielarza.",
     "Przy obrażeniach daj Draenei mały przycisk zwrotu Energii z limitem na turę.",
   ],
   unchecked: [

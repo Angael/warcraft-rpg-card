@@ -1,4 +1,8 @@
-import { type AttackKind, chargeNow } from "@/domain/abilities/charges/charges";
+import {
+  type AttackKind,
+  chargeNow,
+  listOwned,
+} from "@/domain/abilities/charges/charges";
 import { type Pool, inStore, storeFor } from "@/domain/abilities/things/things";
 import { abilitiesOn } from "@/domain/abilities/use/useStatus";
 import { formulaValuesOf } from "@/domain/character/formulaValues";
@@ -169,6 +173,8 @@ export const inPool = (character: Character, pool: Pool): number => {
   if (stored !== undefined) return stored;
   const { resources } = character;
   switch (pool) {
+    case "alchemyPreparationPoints":
+      return character.alchemy.alchemyPreparationPoints;
     case "destinyPoints":
     case "preparationPoints":
       return resources[pool];
@@ -185,6 +191,26 @@ export const inPool = (character: Character, pool: Pool): number => {
         0
       );
   }
+};
+
+/** Preparation from the alchemist's own pool, as long as it has enough. */
+const fromAlchemy = (character: Character, prices: Price[]): Price[] =>
+  prices.map((price) =>
+    price.pool === "preparationPoints" &&
+    character.alchemy.alchemyPreparationPoints >= price.amount
+      ? { ...price, pool: "alchemyPreparationPoints" }
+      : price,
+  );
+
+/** How long it stays on for a character with these entries. */
+const improvedStay = (
+  { improved = [], ...stays }: UseStay,
+  owned: ReadonlySet<string>,
+): UseStay => {
+  const better: UseStay = { ...stays };
+  for (const { by, ...change } of improved)
+    if (owned.has(by)) Object.assign(better, change);
+  return better;
 };
 
 /** "3+1/20 SPT" for this character; undefined when it needs a number the sheet does not have. */
@@ -325,6 +351,7 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
   });
 
   const ability = derived.abilities[abilityId];
+  const owned = listOwned(character);
   const possible = actionsOf(abilityId, derived).filter(({ needs }) =>
     isMet(needs, character, ability),
   );
@@ -338,11 +365,13 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
       options,
       per,
       limits,
-      stays,
+      stays: plainStays,
       calls,
       at,
+      isAlchemy,
       ...rest
     } = use;
+    const stays = plainStays && improvedStay(plainStays, owned);
     const matching = options?.filter(
       ({ id, needs }) =>
         isOption(id, character) !== false && isMet(needs, character, ability),
@@ -361,7 +390,10 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
       abilityId,
       name: at ?? entry?.name ?? "",
       ...parts,
-      prices: [...parts.prices, ...plainPricesOf(takes)],
+      prices: [
+        ...(isAlchemy ? fromAlchemy(character, parts.prices) : parts.prices),
+        ...plainPricesOf(takes),
+      ],
       ...(left && left.length > 1
         ? {
             options: left.map(

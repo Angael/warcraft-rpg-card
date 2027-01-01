@@ -18,8 +18,12 @@ import {
 } from "@wrpg/handbook";
 
 export type Coin = "silver" | "gold";
-/** Where a price is paid from: a resource, things of the backpack or coins. */
-export type Pool = ResourceField | `gear:${ThingId}` | `coin:${Coin}`;
+/** Where a price is paid from: a resource, the alchemist's own preparation, things of the backpack or coins. */
+export type Pool =
+  | ResourceField
+  | "alchemyPreparationPoints"
+  | `gear:${ThingId}`
+  | `coin:${Coin}`;
 
 export const thingOf = (pool: string): ThingId | undefined => {
   const id = pool.startsWith("gear:") ? pool.slice(5) : "";

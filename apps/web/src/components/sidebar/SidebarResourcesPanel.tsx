@@ -20,10 +20,9 @@ import {
   resourceVisual,
 } from "@/components/shared/resourceVisuals";
 import { classResourcePools, customPools } from "@/domain/character/extraPools";
+import { maxAlchemyPreparation } from "@/domain/character/mutations/alchemy";
 import { hasHealth, restedHealth } from "@/domain/character/vital";
 import { restingPools } from "@/domain/engine/pools";
-import { grantedPathOptionIds } from "@/domain/engine/progression";
-import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
 import { chargeHint } from "@/lib/chargeHint";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { maxBreakdown } from "@/lib/maxBreakdown";
@@ -213,9 +212,6 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   const updateAlchemyPreparationPoints = useCharacterStore(
     (state) => state.updateAlchemyPreparationPoints,
   );
-  const getCharacteristicTotal = useCharacterStore(
-    (state) => state.getCharacteristicTotal,
-  );
 
   // Maxima come from the engine (#35): grants from the handbook plus modifiers
   // (GM bonuses). They are never typed in.
@@ -241,10 +237,7 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   const maxPreparationPoints = derived.resources.preparationPoints.max;
   const maxDestinyPoints = derived.resources.destinyPoints.max;
   const alchemyPreparationPoints = character.alchemy.alchemyPreparationPoints;
-  const alchemyPreparationMax = calculateAlchemyPreparationPoints(
-    getCharacteristicTotal("INT"),
-    grantedPathOptionIds(character),
-  );
+  const alchemyPreparationMax = maxAlchemyPreparation(character);
 
   const [isEditOpen, setIsEditOpen] = useState(false);
   const own = useOwnRenewal();
@@ -444,6 +437,10 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             <PointsRow
               label="Przygotowanie (Alchemia)"
               tooltip={GAME_TOOLTIPS.punktyPrzygotowaniaAlchemia}
+              pool={{
+                pool: "alchemyPreparationPoints",
+                tone: preparationTone,
+              }}
               value={alchemyPreparationPoints}
               max={alchemyPreparationMax}
               onChange={updateAlchemyPreparationPoints}

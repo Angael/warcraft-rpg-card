@@ -2,7 +2,13 @@
  * How abilities are used where the printed lines do not say it (abilityUses.ts reads the rest). Keyed by entry id.
  * Every value comes from the entry's own text; `at` repeats its heading or list item word for word.
  */
-import type { UseEntry } from "./abilityUses.ts";
+import type { UseEntry, UseStay } from "./abilityUses.ts";
+
+/** What the Truciciel's path changes in a poison on a weapon ("Trucizny na Bronie", s. 92). */
+const BETTER_POISONS: UseStay["improved"] = [
+  { by: "pathOption:lotr:truciciel:1:trwale_trucizny", minutes: 60 },
+  { by: "pathOption:lotr:truciciel:9:wytrzymale_trucizny", hits: 10 },
+];
 
 export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   // Races and origins
@@ -2355,7 +2361,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     certain: true,
     takes: [{ resource: "trucizna", amount: 1 }],
     limits: [{ unit: "minute", times: 3, every: 1 }],
-    stays: { minutes: 1, hits: 6 },
+    stays: { minutes: 1, hits: 6, improved: BETTER_POISONS },
   },
   "ability:zabojstwo:trucizny_na_bronie": {
     actions: [
@@ -2364,12 +2370,18 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
         verb: "Wytwórz",
         makes: { thing: "trucizna" },
         cost: [{ resource: "preparation", amount: 1 }],
+        isAlchemy: true,
       },
       {
         at: "Użycie Trucizny",
         verb: "Zatruj broń",
         takes: [{ resource: "trucizna", amount: 1 }],
-        stays: { single: true, minutes: 1, hits: 6 },
+        stays: {
+          single: true,
+          minutes: 1,
+          hits: 6,
+          improved: BETTER_POISONS,
+        },
       },
     ],
   },
@@ -4503,6 +4515,7 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
   "talent:krwowego_kultysty:5:pole_krwi": { stays: { turns: 3 } },
   "ability:ksiega_tajemnic_alchemicznych:herbalizm": {
     cost: [{ resource: "preparation", amount: 1 }],
+    isAlchemy: true,
     certain: false,
     verb: "Szukaj",
   },

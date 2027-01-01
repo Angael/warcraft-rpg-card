@@ -18,6 +18,7 @@ export const POOLS = [
   "triumph",
   "runicPower",
   "preparationPoints",
+  "alchemyPreparationPoints",
   "destinyPoints",
 ] as const;
 type KnownPool = (typeof POOLS)[number];
@@ -266,6 +267,7 @@ export const POOL_NAMES: Record<KnownPool, string> = {
   triumph: "Triumf",
   runicPower: "Moc Runiczna",
   preparationPoints: "Przygotowanie",
+  alchemyPreparationPoints: "Przygotowanie (Alchemia)",
   destinyPoints: "Przeznaczenie",
 };
 

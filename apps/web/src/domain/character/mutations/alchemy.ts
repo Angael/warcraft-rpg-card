@@ -214,14 +214,18 @@ export const setAlchemyHerbalismPrepSpentTotal = (
     draft.alchemy.herbalismPrepSpentTotal = Math.max(0, Math.floor(amount));
   });
 
+/** The pool of „Zestaw Małego Alchemika”; 0 without it. */
+export const maxAlchemyPreparation = (character: Character): number =>
+  calculateAlchemyPreparationPoints(
+    deriveCharacter(character).characteristics.INT.total,
+    grantedPathOptionIds(character),
+  );
+
 export const updateAlchemyPreparationPoints = (
   character: Character,
   points: number,
 ): Character => {
-  const max = calculateAlchemyPreparationPoints(
-    deriveCharacter(character).characteristics.INT.total,
-    grantedPathOptionIds(character),
-  );
+  const max = maxAlchemyPreparation(character);
   return produce(character, (draft) => {
     draft.alchemy.alchemyPreparationPoints = Math.min(
       Math.max(0, max),
