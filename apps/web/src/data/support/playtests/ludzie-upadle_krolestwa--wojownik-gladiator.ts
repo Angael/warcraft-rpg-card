@@ -23,13 +23,7 @@ export const playtest: Playtest = {
       id: "stan",
       affects: ["class:wojownik"],
       works: "manual",
-      text: "Premie ze Stanu bitewnego i okrzyków doliczasz samodzielnie i pamiętasz, kiedy się kończą.",
-    },
-    {
-      id: "wielocios",
-      affects: ["class:wojownik"],
-      works: "partly",
-      text: "„Wielocios” pokazuje w nagłówku koszt dla broni dwuręcznej (5 Gniewu). Z bronią jednoręczną płacisz 3.",
+      text: "Premie z okrzyków doliczasz samodzielnie. Stan bitewny włącz na karcie, wtedy liczy się sam.",
     },
     {
       id: "triumf",
@@ -41,7 +35,7 @@ export const playtest: Playtest = {
       id: "determinacja",
       affects: ["race:ludzie"],
       works: "manual",
-      text: "Ładunki „Determinacji” liczysz samodzielnie. Możesz dodać na nie własny zasób.",
+      text: "„Determinacja” ma własny pasek. Ładunek po niezdanym teście umiejętności dodajesz samodzielnie.",
     },
     {
       id: "silni_duchem",
@@ -216,7 +210,7 @@ export const notes: PlaytestNotes = {
     },
     {
       title: "„Wielocios” pokazuje koszt broni dwuręcznej",
-      state: "open",
+      state: "fixed",
       kind: "UX, niska",
       where: "`ability:furia:wielocios`, nagłówek karty",
       actual:
@@ -224,7 +218,7 @@ export const notes: PlaytestNotes = {
       source:
         "„5 Gniewu (broń dwuręczna)/ 3 Gniewu (broń jednoręczna)” (s. 253)",
       repro: "kup zdolność, otwórz tryb walki.",
-      known: "wielocios",
+      fix: "Sprawdzone w aplikacji 2027-01-01: nagłówek mówi „Warianty”, a pod opisem są oba koszty, 5 i 3 Gniewu.",
     },
     {
       title: "„Kulturystyka” nie zwiększa obciążenia",
@@ -583,6 +577,7 @@ export const notes: PlaytestNotes = {
     "Rozbieżności bez zakładania issue: przeszukano GitHuba po nazwach, z pasujących są tylko #64, #21 i #86.",
   ],
   remarks: [
+    "2027-01-01, po #172, sprawdzono w aplikacji tylko wpisy z `known` na postaci wczytanej z testu: Determinacja ma pasek, Stan bitewny podnosi reakcje, blok i trafienie, a Okrzyk obronny pokazuje „Trwa 3”, ale nie zmienia reakcji. Reszta raportu opisuje stan z `date`.",
     "Teksty, koszty, zasięgi, obrażenia i szanse trzech ksiąg wojownika porównano ze źródłem. „OK” znaczy, że karta się zgadza. Brak przycisku użycia, licznika odnowień i przełącznika stanów to znana luka (#86), więc nie ma jej w Uwagach.",
     "Dalinar, cechy ze zdolności rasy, pochodzenia, klasy i ścieżki. Życie: 1/5 STA + poziom×STA/20 + 10. Gniew: 1/5 SPT + poziom×SPT/50 + 4.",
     "Po każdym wyborze przeładowano stronę; wybór i liczby zostawały. Żadna premia nie przyszła przed swoim poziomem. Obniżenie poziomu do 3 i powrót na 25 zachowuje wybory.",

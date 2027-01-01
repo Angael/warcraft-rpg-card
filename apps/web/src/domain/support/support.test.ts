@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { PLAYTESTS } from "@/data/support";
 import { PLAYTEST_QUEUE } from "@/data/support/queue";
@@ -151,6 +151,32 @@ describe("playtest files", () => {
     const pathKnown = supportOf(playtest.path, [playtest]).known;
     if (playtest.verdict === "playable") expect(problems).toEqual([]);
     else if (playtest.status === "done") expect(pathKnown).not.toEqual([]);
+  });
+});
+
+// A played character has a test of its numbers, and everything players are warned about is pinned there: when the app
+// changes, the test fails and the report is corrected with it.
+describe("playtest tests", () => {
+  // Played before tests were required (#178, #179, #180). Take a name off when its test is written; never add one.
+  const waiting = [
+    "sethrakowie--druid-druid_kla",
+    "taureni-taureni_wysokogorscy--szaman-mowca_duchow",
+    "draenei-draenei_z_exodaru--lotr-truciciel",
+  ];
+  const tests = path.resolve(import.meta.dirname, "../../test/playtests");
+  it.each(
+    Object.entries(files).filter(
+      ([file, { playtest }]) =>
+        playtest.status !== "sketch" &&
+        !waiting.includes(path.basename(file, ".ts")),
+    ),
+  )("%s has one, with every known issue", (file, { playtest }) => {
+    const test = path.join(tests, `${path.basename(file, ".ts")}.test.ts`);
+    expect(existsSync(test), test).toBe(true);
+    const text = readFileSync(test, "utf8");
+    expect(
+      playtest.known.filter(({ id }) => !text.includes(`"known: ${id}:`)),
+    ).toEqual([]);
   });
 });
 

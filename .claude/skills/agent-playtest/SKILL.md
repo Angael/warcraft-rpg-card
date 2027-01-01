@@ -5,9 +5,9 @@ description: Use only when user deliberately invokes this skill, play one race �
 
 # Agent playtest
 
-Play one combination as a player would and write down everything that would trip them up. One run covers one combination and ends with one file in `apps/web/src/data/support/playtests/`. A playtest reports; it does not fix the app, the handbook data or the tests.
+Play one combination as a player would and write down everything that would trip them up. One run covers one combination and ends with two files: the report in `apps/web/src/data/support/playtests/` and a fast test of the same name in `apps/web/src/test/playtests/`, which keeps the report true when the app changes later. A playtest does not fix the app, the handbook data or other tests.
 
-That file is the only record. The creation wizard reads its `playtest` export and shows players how well the app supports each race, origin, class and path; its `notes` export is for you and the developer. Types and field descriptions: `apps/web/src/data/support/types.ts`. Don't write Markdown reports, and use no arrow characters (a test rejects them in app text).
+The report is the only record. The creation wizard reads its `playtest` export and shows players how well the app supports each race, origin, class and path; its `notes` export is for you and the developer. Types and field descriptions: `apps/web/src/data/support/types.ts`. Don't write Markdown reports, and use no arrow characters (a test rejects them in app text).
 
 ## Pick the combination
 
@@ -21,7 +21,7 @@ The script reads the playtests and the order in `apps/web/src/data/support/queue
 
 Read the files it lists for the same race or class first. Books, class talents and racial abilities are shared, so don't redo what an earlier run checked: spend the time on what is new here, and name the earlier file instead of repeating its finding.
 
-When the user asks to retest a covered combination, update its file instead of adding a second one.
+When the user asks to retest a covered combination, update its two files instead of adding new ones. Run its test first: a failing one shows what changed since.
 
 ## Know what is expected
 
@@ -55,7 +55,7 @@ Read the text for facts and look at the screenshots for looks. Always create the
 
 ## Play it
 
-These steps are what every run has to cover, not a script. Change the order, follow what looks suspicious, try odd builds and spend the time where this class is interesting. Write findings into the file as you go, so an interrupted run leaves a usable `partial` one.
+These steps are what every run has to cover, not a script. Change the order, follow what looks suspicious, try odd builds and spend the time where this class is interesting. Write findings into the report and what you checked into the test as you go, so an interrupted run leaves a usable `partial` pair.
 
 Play it as someone who wants to enjoy this class, and have opinions. The user wants your own ideas too: what would make this class simpler or more fun to run in the app, what you would show, merge, automate or drop. Ideas need no proof and no rulebook quote; they go in `notes.ideas`.
 
@@ -82,7 +82,7 @@ Say what you didn't get to. A guess marked as a guess is useful; an ability list
 
 ## Write it down
 
-The file is `<race>[-<origin>]--<class>-<path>.ts`; copy the shape of `ludzie-upadle_krolestwa--wojownik-gladiator.ts`. Write in Polish, short and concrete.
+The report is `<race>[-<origin>]--<class>-<path>.ts`; copy the shape of `ludzie-upadle_krolestwa--wojownik-gladiator.ts`. Write in Polish, short and concrete.
 
 `playtest` is what players see:
 
@@ -100,10 +100,31 @@ The wizard works the marks out from this (`apps/web/src/domain/support/support.t
 - `books`: school ids whose abilities you checked in full, so later runs can skip them.
 - `ideas`: simplifications and impressions that are not findings. Don't leave it empty.
 
+## Pin it with tests
+
+Every run ends with `apps/web/src/test/playtests/<the report's name>.test.ts`; copy the shape of `ludzie-upadle_krolestwa--wojownik-gladiator.test.ts`. Later changes to the app then either keep the report true or fail the test. The test adds to playing in the browser and never replaces it: write into it only what you have seen on the screen.
+
+`src/test/playtest.ts` builds the character without a browser. `played(build)` takes the picks and purchases level by level and returns `at(level)`, which throws when a pick is not offered, a level still asks for one or a purchase is not allowed. `sheetOf` gives the sheet's numbers, `cardOf` an ability's card, `offerOf` its place in the buy book, `holding` and `using` put an item in use and press "Użyj". Extend the helper when a class needs more; don't build characters by hand.
+
+What goes in:
+
+- **Numbers** at level 1 and at each stop where the path, a talent or a development changes them. Expected values come from your calculation from the source text, never copied from the output; put the calculation in a comment when it is not obvious.
+- **Decisions:** the whole build up to 25, so every level is walked. Add a variant for an option that changes numbers and that you checked.
+- **Cards and books:** the signature abilities (chance, cost, range, damage), what talents and path options change on them, one circle or book that opens and one that stays closed.
+- **Fixed findings** on a retest: an ordinary `it` for the right behaviour.
+- **Every `known` entry**, in a test whose title starts with `known: <id>:`; `support.test.ts` requires it. For a bug or manual work use `it.fails` with the behaviour the rules want: it goes red when somebody fixes it, and then the report has to change too. When the text describes what the app does ("the card shows the night separately"), assert that with an ordinary `it`.
+- **Wrong numbers with no `known` entry** (about the app in general) the same way, without the `known:` prefix.
+
+`it.fails` also passes when the test breaks by accident. Build the character outside it, keep one `expect` inside, and once run it as a plain `it` to see it fail on the expected value.
+
+Keep it fast: plain `*.test.ts`, no DOM, no mocks, the whole file well under a second of test time. When a known issue only exists in the rendered UI, write a small `*.flow.test.tsx` in the nearest component folder, and an `it.todo("known: <id>: see <file>")` in the playtest's test. A purely visual one gets an `it.todo` that says so. Don't repeat what an earlier playtest or a unit test already pins for the shared book or race.
+
+When a playtest's test fails after a change to the app, look at it in the running app. If the app is right now, correct the test and, in the same change, the report: delete or reword the `known` entry and set its finding to `fixed`. If it is wrong, the change broke something. Never just update the expected value.
+
 Before you finish:
 
-1. `pnpm --filter @wrpg/web exec vitest run src/domain/support` checks ids and that both exports agree; `pnpm lint:fix` checks the types.
+1. `pnpm --filter @wrpg/web exec vitest run src/domain/support src/test/playtests` checks ids, that both exports agree and that every `known` entry has its test; `pnpm lint:fix` checks the types.
 2. Open `/create` and read your texts in the marks next to the race, origin, class and path, as a player would.
 3. If the order should change, edit `queue.ts` in the same change. Rows stay in the queue after they are played. Add a second class for a race there when you want its mark to become complete.
 
-Commit only the playtest file (and `queue.ts`) on a branch and open a PR titled `Playtest: <race> × <path>`, unless the user asked for something else. Players see the marks once it is merged. Tell the user the verdict, the worst findings and what comes next.
+Commit only the report, its test (with changes to `src/test/playtest.ts`) and `queue.ts` on a branch and open a PR titled `Playtest: <race> × <path>`, unless the user asked for something else. Players see the marks once it is merged. Tell the user the verdict, the worst findings and what comes next.
