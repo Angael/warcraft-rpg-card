@@ -45,18 +45,10 @@ import { useOpenMemberCharacter } from "@/campaign/ownCampaign";
 import { participantName } from "@/campaign/participantName";
 import { usePlayerView } from "@/campaign/playerView";
 import { TimePassedPopover } from "@/campaign/renewal/TimePassed";
-import { elapsedTitle, timePassedRules } from "@/campaign/renewal/renewal";
+import { timeGains } from "@/campaign/renewal/localTime";
 import { statusView } from "@/campaign/statusEffects";
 import { WorldStrip } from "@/campaign/world/components/WorldStrip";
-import {
-  Button,
-  EmptyState,
-  Group,
-  IconButton,
-  Text,
-  cx,
-  showToast,
-} from "@/ui";
+import { Button, EmptyState, Group, IconButton, Text, cx } from "@/ui";
 import {
   type CampaignAction,
   type CampaignNote,
@@ -78,20 +70,12 @@ import { CampaignProblems, LiveCampaignGate } from "./CampaignGate";
 import { GmNotes } from "./GmNotes";
 import s from "./campaigns.module.css";
 
-/** The GM passes time for the whole party; a toast sums up what that renewed. */
-const passTime = async (id: string, elapsed: Elapsed): Promise<boolean> => {
-  try {
-    await passCampaignTime(id, elapsed);
-  } catch {
-    return false;
-  }
-  showToast({
-    tone: "success",
-    title: elapsedTitle(elapsed),
-    message: `Zasoby postaci odnowione: ${timePassedRules(elapsed).join(", ")}.`,
-  });
-  return true;
-};
+/** The GM passes time for the whole party; the panel has already said what it gives. */
+const passTime = (id: string, elapsed: Elapsed): Promise<boolean> =>
+  passCampaignTime(id, elapsed).then(
+    () => true,
+    () => false,
+  );
 
 type TableSlots = { on: HTMLElement | null; under: HTMLElement | null };
 
@@ -169,11 +153,17 @@ function CampaignContent({
   /** Beside what it moves: the date and the hour when they are on, otherwise among the GM's rare buttons. */
   const timePanel = (trigger: ReactElement) => (
     <TimePassedPopover
-      forParty
       world={world}
       settingsUrl={world ? undefined : settingsUrl}
       onPass={(elapsed) => passTime(view.id, elapsed)}
-      onSetClock={(minute) => void send({ type: "setWorldTime", minute })}
+      onMove={(to) => void send({ type: "setWorldTime", ...to })}
+      gainsOf={(elapsed) =>
+        timeGains(
+          Object.values(campaign.characters).map(({ character }) => character),
+          elapsed,
+          view.state.clock,
+        )
+      }
       trigger={trigger}
     />
   );

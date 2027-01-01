@@ -1,6 +1,6 @@
 /**
  * Why: one icon for each part of the day and each mark (the picture and colour an event or the GM's own weather was given), so they
- * are the same in the strip, the calendar and the editors.
+ * are the same in the strip, the calendar and the editors; and the eye that says whether players see an event.
  * Use in: campaign/world. Keep out: the names (worldText) and the pictures of the weather (WeatherScene).
  */
 import type { Mark, MarkColor, MarkIcon } from "@wrpg/campaign";
@@ -14,6 +14,7 @@ import {
   Crown,
   Droplets,
   Eye,
+  EyeOff,
   Flag,
   Flame,
   Gem,
@@ -131,4 +132,18 @@ export function MarkSign({
   // An event written before events had icons has none.
   const Icon = MARKS[icon] ?? Star;
   return <Icon size={size} style={{ color: MARK_TONES[color] }} aria-hidden />;
+}
+/** Whether the players see the GM's event: an eye, or a crossed one. For the GM only. */
+export function SeenSign({
+  isSecret = false,
+  size = 15,
+}: { isSecret?: boolean; size?: number }) {
+  const Icon = isSecret ? EyeOff : Eye;
+  return (
+    <Icon
+      size={size}
+      role="img"
+      aria-label={isSecret ? "Niewidoczne dla graczy" : "Widoczne dla graczy"}
+    />
+  );
 }

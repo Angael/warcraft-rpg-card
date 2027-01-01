@@ -14,6 +14,7 @@ import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Character } from "@/types/character";
 import { type Elapsed, applyAction, timePassedValues } from "@wrpg/campaign";
+import { TIME_POOLS, type TimeGain } from "./TimeGains";
 import { sheetRenewalOf } from "./ownRenewal";
 import { type ResourceSnapshot, renewalOf } from "./renewal";
 import { announceRenewal } from "./renewalStore";
@@ -78,6 +79,27 @@ export const withTimePassed = (
   return rested.uses
     ? { ...rested, uses: usesAfterTime(rested.uses, elapsed) }
     : rested;
+};
+
+/** What so much time gives each of them, by pool: only the pools somebody has and time can change. */
+export const timeGains = (
+  heroes: readonly Character[],
+  elapsed: Elapsed,
+  clock?: number,
+): TimeGain[] => {
+  const sides = heroes.map((hero) => ({
+    name: hero.name,
+    before: resourceSnapshotOf(hero),
+    after: resourceSnapshotOf(withTimePassed(hero, elapsed, clock)),
+  }));
+  return TIME_POOLS.flatMap((pool) => {
+    const of = sides.flatMap(({ name, before, after }) => {
+      const from = before[pool];
+      const to = after[pool];
+      return from && to ? [{ name, by: to.current - from.current }] : [];
+    });
+    return of.length ? [{ pool, of }] : [];
+  });
 };
 
 /** Passes time on the open sheet and shows it. False when nothing needed renewing. */

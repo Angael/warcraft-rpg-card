@@ -282,19 +282,3 @@ export const renewalSentence = (
         `${names[change.pool] ?? POOL_NAMES[change.pool as KnownPool] ?? "Własny zasób"} ${signedDelta(change)}`,
     )
     .join(", ")}.`;
-
-/** What passing this much time renews, by the rules (renewal.ts › timePassedValues), for the GM's summary. */
-export const timePassedRules = ({
-  minutes,
-  newDay,
-  newSession,
-}: Elapsed): string[] => {
-  const health = Math.floor(minutes / (8 * 60));
-  return [
-    ...(minutes ? [`Energia +${minutes * 10}`, `Kondycja +${minutes}`] : []),
-    ...(health ? [`Zdrowie +${health}`] : []),
-    ...(newDay ? ["Przygotowanie do pełna"] : []),
-    ...(newSession ? ["Przeznaczenie do pełna"] : []),
-    "Gniew wygasa",
-  ];
-};

@@ -12,7 +12,11 @@ const meta = {
     selected: MOCK_TODAY + 3,
     events: MOCK_WORLD.events,
     notes: MOCK_DATED_NOTES,
+    isGm: true,
+    canEdit: () => true,
     onSelect: () => {},
+    onEdit: () => {},
+    onOpenNote: () => {},
   },
 } satisfies Meta<typeof MonthGrid>;
 export default meta;

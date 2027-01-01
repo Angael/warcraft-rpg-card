@@ -24,7 +24,7 @@ import {
 } from "@wrpg/campaign";
 import { ChevronDown, Trash2 } from "lucide-react";
 import { type CSSProperties, type FormEvent, useState } from "react";
-import { MARK_COLOR_NAMES, MARK_ICON_NAMES } from "../worldText";
+import { MARK_COLOR_NAMES, MARK_ICON_NAMES, dayAndMonth } from "../worldText";
 import { DateField } from "./DateField";
 import s from "./EventDialog.module.css";
 import { MarkPicker } from "./MarkPicker";
@@ -77,7 +77,7 @@ export function EventDialog({
       opened
       onClose={onClose}
       size="md"
-      title={event ? "Wydarzenie" : "Nowe wydarzenie"}
+      title={event ? "Wydarzenie" : `Nowe wydarzenie: ${dayAndMonth(day)}`}
     >
       <form onSubmit={save}>
         <Stack gap="md">
@@ -107,7 +107,10 @@ export function EventDialog({
               onChange={({ currentTarget }) => setTitle(currentTarget.value)}
             />
           </div>
-          <DateField label="Data" day={day} onChange={setDay} />
+          {/* A new one goes where it was added; here it can be put off. */}
+          {event ? (
+            <DateField label="Data" day={day} onChange={setDay} />
+          ) : null}
           <Textarea
             label="Szczegóły"
             minRows={8}

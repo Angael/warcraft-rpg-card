@@ -24,6 +24,7 @@
 }
 
 .day {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -50,10 +51,14 @@
 .day[data-feast]:hover {
   background: color-mix(in srgb, var(--tone-accent) 13%, transparent);
 }
-.day[aria-pressed="true"] {
+.day[data-selected] {
   box-shadow: inset 0 0 0 2px var(--tone-accent);
 }
-.day:focus-visible {
+.pick {
+  position: absolute;
+  inset: 0;
+}
+.pick:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: -4px;
 }
@@ -63,6 +68,11 @@
   opacity: 0.55;
 }
 
+.top,
+.more,
+.marks {
+  pointer-events: none;
+}
 .top {
   display: flex;
   align-items: center;
@@ -79,7 +89,7 @@
   font-weight: 700;
   font-variant-numeric: lining-nums tabular-nums;
 }
-.day[aria-current] .number {
+.day[data-today] .number {
   background: var(--accent-9);
   color: var(--text-on-tone);
 }
@@ -90,14 +100,32 @@
 .lines {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
+  margin-inline: -3px;
+  /* Between the lines one still picks the day. */
+  pointer-events: none;
 }
 .line {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 4px;
+  width: 100%;
+  padding: 1px 3px;
+  border-radius: var(--r-sm);
   font-size: var(--fs-xs);
   line-height: 1.35;
+  text-align: left;
+}
+button.line {
+  pointer-events: auto;
+}
+button.line:hover {
+  background: color-mix(in srgb, var(--tone-accent) 16%, transparent);
+}
+button.line:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
 }
 .line > svg {
   flex: none;
@@ -108,8 +136,8 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.line[data-secret] > span {
-  font-style: italic;
+.line > [role="img"] {
+  margin-left: auto;
 }
 .more {
   font-size: var(--fs-xs);

@@ -1,12 +1,13 @@
 // @vitest-environment happy-dom
 /** The GM turns the calendar on, plans a secret, then turns it off; a player sees only what is on and not hidden. */
 import { mockApi, openApp } from "@/test/renderApp";
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import {
   type CampaignAction,
   type CampaignState,
   type CampaignView,
   EMPTY_CAMPAIGN_STATE,
+  NEW_WORLD,
   applyAction,
   stateForPlayers,
 } from "@wrpg/campaign";
@@ -94,6 +95,19 @@ it("is turned on, used and turned off by the GM without losing anything", async 
     secret: true,
   });
   expect(stateForPlayers(server.state).world?.events).toEqual([]);
+  // On its day it opens itself, and is then shown to the players.
+  await user.click(
+    within(screen.getByLabelText("Styczeń 33")).getByRole("button", {
+      name: "Atak Niewidoczne dla graczy",
+    }),
+  );
+  await user.click(
+    await screen.findByRole("switch", { name: "Widoczne dla graczy" }),
+  );
+  await user.click(screen.getByRole("button", { name: "Zapisz" }));
+  await waitFor(() =>
+    expect(stateForPlayers(server.state).world?.events).toHaveLength(1),
+  );
 
   await user.click(screen.getAllByRole("link", { name: "Ustawienia" })[0]);
   await user.click(await screen.findByRole("switch", { name: "Kalendarz" }));
@@ -107,4 +121,29 @@ it("tells a player that the campaign has no calendar while it is off", async () 
   serve("player");
   await openApp("/campaigns/stol/calendar");
   await screen.findByText("Ta kampania nie ma kalendarza");
+});
+
+it("the GM moves the clock without renewing anything, also back", async () => {
+  const server = serve("gm", {
+    ...EMPTY_CAMPAIGN_STATE,
+    world: { ...NEW_WORLD, features: { time: true }, minute: 9 * 60 },
+  });
+  const user = await openApp("/campaigns/stol");
+  await user.click(await screen.findByRole("button", { name: "Czas: 09:00" }));
+  const panel = within(await screen.findByRole("dialog", { name: "Czas" }));
+  await user.click(panel.getByRole("radio", { name: "Do pory dnia" }));
+  await user.click(panel.getByRole("button", { name: "Świt" }));
+  // Time only goes forward, so dawn is tomorrow's.
+  panel.getByRole("button", { name: /^Mija 21 godz\. · nowy dzień$/ });
+  await user.click(
+    panel.getByRole("switch", { name: "Bez regeneracji zasobów" }),
+  );
+  await user.click(panel.getByRole("switch", { name: /^Cofnij zegar/ }));
+  await user.click(panel.getByRole("button", { name: "Ustaw 06:00" }));
+  await screen.findByRole("button", { name: "Czas: 06:00" });
+  expect(server.state.world).toMatchObject({
+    day: NEW_WORLD.day,
+    minute: 6 * 60,
+  });
+  expect(server.state.clock ?? 0).toBe(0);
 });

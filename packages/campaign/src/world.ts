@@ -400,16 +400,19 @@ export const nightMinutes = (world: CampaignWorld | undefined): number =>
       )
     : 8 * 60;
 
-/** How long it is to the next such hour; it crosses into a new day at dawn, as a night does. */
-export const timeUntil = (
-  { minute: now }: Pick<CampaignWorld, "minute">,
-  minute: number,
-): { minutes: number; newDay: boolean } => {
-  const ahead = (minute - now + MINUTES_PER_DAY) % MINUTES_PER_DAY;
-  const minutes = ahead || MINUTES_PER_DAY;
-  const dawn = now < DAWN ? DAWN : DAWN + MINUTES_PER_DAY;
-  return { minutes, newDay: now + minutes >= dawn };
-};
+/** A new day begins at dawn: whether so much time from now brings one. */
+export const reachesDawn = (
+  { minute }: Pick<CampaignWorld, "minute">,
+  minutes: number,
+): boolean =>
+  minute + minutes >= (minute < DAWN ? DAWN : DAWN + MINUTES_PER_DAY);
+
+/** How long it is to the next such hour; a whole day when it is that hour now. */
+export const minutesUntil = (
+  { minute }: Pick<CampaignWorld, "minute">,
+  target: number,
+): number =>
+  (target - minute + MINUTES_PER_DAY) % MINUTES_PER_DAY || MINUTES_PER_DAY;
 
 /** Only the parts that are on, without the GM's secret events. Undefined when all are off. */
 export const worldForPlayers = (

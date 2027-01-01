@@ -8,7 +8,7 @@ import {
   renewalPoolProps,
 } from "@/campaign/renewal/RenewalMarks";
 import { TimePassedPopover } from "@/campaign/renewal/TimePassed";
-import { passTimeOnSheet } from "@/campaign/renewal/localTime";
+import { passTimeOnSheet, timeGains } from "@/campaign/renewal/localTime";
 import type { Pool } from "@/campaign/renewal/renewal";
 import { useOwnRenewal } from "@/campaign/renewal/useOwnRenewal";
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
@@ -284,6 +284,9 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             </IconButton>
             <TimePassedPopover
               placement="right-start"
+              gainsOf={(elapsed) =>
+                timeGains([character], elapsed, state?.clock)
+              }
               onPass={(elapsed) => {
                 if (!passTimeOnSheet(elapsed, state?.clock))
                   showToast({

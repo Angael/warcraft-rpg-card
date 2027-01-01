@@ -34,6 +34,7 @@ import {
 } from "@/ui";
 import {
   type CampaignAction,
+  type CampaignNote,
   type CampaignView,
   type CampaignWorld,
   type WorldEvent,
@@ -134,6 +135,12 @@ function Calendar({
     pin(id);
     navigate(notePath(view.id, id));
   };
+  const canEdit = (event: WorldEvent) => isGm || isOwn(event);
+  const edit = (event: WorldEvent) => {
+    select(event.day);
+    setEditing(event);
+  };
+  const openNote = ({ id }: CampaignNote) => navigate(notePath(view.id, id));
   const edited = editing === "new" ? undefined : (editing ?? undefined);
 
   return (
@@ -207,7 +214,11 @@ function Calendar({
           selected={selected}
           events={events}
           notes={notes ?? []}
+          isGm={isGm}
+          canEdit={canEdit}
           onSelect={select}
+          onEdit={edit}
+          onOpenNote={openNote}
         />
         <DayPanel
           day={selected}
@@ -220,10 +231,10 @@ function Calendar({
           authorOf={({ byId }) =>
             view.characters.find((c) => c.participantId === byId)?.name
           }
-          canEdit={(event) => isGm || isOwn(event)}
+          canEdit={canEdit}
           onAdd={isGm || participantId ? () => setEditing("new") : undefined}
-          onEdit={setEditing}
-          onOpenNote={({ id }) => navigate(notePath(view.id, id))}
+          onEdit={edit}
+          onOpenNote={openNote}
           onSelect={select}
           gm={
             isGm

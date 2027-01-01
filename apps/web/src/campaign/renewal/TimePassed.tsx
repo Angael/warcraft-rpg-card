@@ -1,11 +1,11 @@
 /**
  * Why: "time passes" in one small panel, for the GM (the whole party, through the API) and for a player on their
- * own sheet (renewed in place). Quick picks for what happens at a table (a short rest, an hour, a march, a night)
- * and an exact amount; one button applies it.
- * Use in: the GM's campaign header (`TimePassedPopover` + campaignStore › passCampaignTime) and the sheet's
+ * own sheet (renewed in place). First how to say it: how long (quick picks for what happens at a table and an exact amount), or
+ * until which hour; then one button applies it. It shows now and then, and what will renew (`gainsOf`).
+ * Use in: the GM's campaign page (`TimePassedPopover` + campaignStore › passCampaignTime) and the sheet's
  * resources (with localTime › passTimeOnSheet). `TimePassedForm` is the body alone, for stories.
- * With the campaign's calendar or clock on (`world`) a night lasts at least to dawn, and it shows now and what will be. With the
- * clock it is the one panel of time: it also passes time until a part of the day, and corrects the hour (`onSetClock`).
+ * With the campaign's clock on (`world`) hours can be chosen, a night lasts at least to dawn, and a new day comes by itself at
+ * dawn. "Bez regeneracji zasobów" only moves the date and the hour (`onMove`), also back: that is how the GM corrects them.
  * Keep out: the rules of what renews (packages/campaign › timePassedValues) and the moment it shows (renewal*).
  */
 import { useSubmit } from "@/lib/useSubmit";
@@ -26,13 +26,14 @@ import {
   type Elapsed,
   MAX_TIME_MINUTES,
   hasFeature,
+  minutesUntil,
   nightMinutes,
-  timeUntil,
+  reachesDawn,
   weekdayOf,
   worldAfter,
 } from "@wrpg/campaign";
-import { ArrowRight, Hourglass, Sunrise } from "lucide-react";
-import { type FormEvent, type ReactElement, useState } from "react";
+import { ArrowRight, Hourglass, Sunrise, Sunset } from "lucide-react";
+import { type FormEvent, type ReactElement, useId, useState } from "react";
 import { Link } from "react-router";
 import { PartOfDayIcon } from "../world/components/WorldIcons";
 import {
@@ -45,6 +46,7 @@ import {
   partOfDay,
   weekday,
 } from "../world/worldText";
+import { type TimeGain, TimeGains } from "./TimeGains";
 import s from "./TimePassed.module.css";
 import { elapsedTitle, formatDuration } from "./renewal";
 
@@ -52,15 +54,14 @@ type Unit = "min" | "h" | "day";
 const UNIT_MINUTES: Record<Unit, number> = { min: 1, h: 60, day: 24 * 60 };
 type Preset = "rest" | "hour" | "march" | "night" | "session";
 
+type Mode = "amount" | "until";
+type Moment = Pick<CampaignWorld, "day" | "minute">;
+
 /** The campaign's moment now and after the time that passes: "20:30 → 21:30". */
-function Moves({ world, elapsed }: { world: CampaignWorld; elapsed: Elapsed }) {
+function Moves({ world, after }: { world: CampaignWorld; after: Moment }) {
   const hasTime = hasFeature(world, "time");
   const hasCalendar = hasFeature(world, "calendar");
-  if (!hasTime && !hasCalendar) return null;
-  const moment = (
-    label: string,
-    { day, minute }: Pick<CampaignWorld, "day" | "minute">,
-  ) => (
+  const moment = (label: string, { day, minute }: Moment) => (
     // biome-ignore lint/a11y/useSemanticElements: two readings side by side, not a set of fields
     <div
       role="group"
@@ -82,10 +83,45 @@ function Moves({ world, elapsed }: { world: CampaignWorld; elapsed: Elapsed }) {
     <div className={s.moves}>
       {moment("Teraz", world)}
       <ArrowRight size={20} aria-hidden />
-      {moment("Będzie", worldAfter(world, elapsed))}
+      {moment("Będzie", after)}
     </div>
   );
 }
+
+const MODES = [
+  { value: "amount", label: "Ile czasu", Icon: Hourglass },
+  { value: "until", label: "Do pory dnia", Icon: Sunset },
+] as const;
+
+function ModePicker({
+  mode,
+  onChange,
+}: { mode: Mode; onChange: (mode: Mode) => void }) {
+  const name = useId();
+  return (
+    <div className={s.modes} role="radiogroup" aria-label="Jak mija czas">
+      {MODES.map(({ value, label, Icon }) => (
+        <label key={value} className={s.mode}>
+          <input
+            type="radio"
+            name={name}
+            checked={mode === value}
+            onChange={() => onChange(value)}
+          />
+          <Icon size={20} aria-hidden />
+          {label}
+        </label>
+      ))}
+    </div>
+  );
+}
+
+const PART_KEYS = Object.keys(PARTS_OF_DAY) as PartOfDay[];
+/** Which hour comes next: the first guess of "until". */
+const nextPart = (minute: number) =>
+  PARTS_OF_DAY[
+    PART_KEYS.find((part) => PARTS_OF_DAY[part].at * 60 > minute) ?? "dawn"
+  ].at * 60;
 
 const PRESETS: Record<Preset, { label: string } & Elapsed> = {
   rest: { label: "10 min", minutes: 10, newDay: false },
@@ -95,140 +131,202 @@ const PRESETS: Record<Preset, { label: string } & Elapsed> = {
   session: { label: "Sesja", minutes: 0, newDay: false, newSession: true },
 };
 
-/** What renews, in one breath: the rules of renewal.ts › timePassedValues. */
-export const TIME_RULES_NOTE =
-  "Co minutę: Energia +10, Kondycja +1. Co 8 godz.: Zdrowie +1. Co 30 min: Triumf +1. Nowy dzień odnawia Przygotowanie, nowa sesja Przeznaczenie. Gniew poza walką wygasa.";
-
 export function TimePassedForm({
   onPass,
+  onMove,
+  gainsOf,
   sending = false,
   error,
-  forParty = false,
   world,
 }: {
   onPass: (elapsed: Elapsed) => void;
+  /** Sets the campaign's moment and renews nothing; absent: it cannot be chosen. */
+  onMove?: (to: Moment) => void;
+  /** What so much time gives back. */
+  gainsOf?: (elapsed: Elapsed) => readonly TimeGain[];
   sending?: boolean;
   error?: string | null;
-  /** The GM's: it renews every character of the campaign. */
-  forParty?: boolean;
   /** The campaign's date and hour, moved by the time that passes. */
   world?: CampaignWorld;
 }) {
-  const presets = {
-    ...PRESETS,
-    night: { ...PRESETS.night, minutes: nightMinutes(world) },
-  };
+  const hasTime = hasFeature(world, "time");
+  const moves = hasTime || hasFeature(world, "calendar") ? world : undefined;
+  const night = nightMinutes(world);
+  const [mode, setMode] = useState<Mode>("amount");
   const [amount, setAmount] = useState(1);
   const [unit, setUnit] = useState<Unit>("h");
-  const [newDay, setNewDay] = useState(false);
-  const [newSession, setNewSession] = useState(false);
-  const minutes = Math.min(
-    MAX_TIME_MINUTES,
-    Math.max(0, amount) * UNIT_MINUTES[unit],
+  const [until, setUntil] = useState(() =>
+    clockOf(nextPart(world?.minute ?? 0)),
   );
-  const preset =
-    (Object.keys(PRESETS) as Preset[]).find(
-      (key) =>
-        presets[key].minutes === minutes &&
-        presets[key].newDay === newDay &&
-        !!presets[key].newSession === newSession,
-    ) ?? "custom";
+  const [dayCalled, setDayCalled] = useState(false);
+  const [sessionCalled, setSessionCalled] = useState(false);
+  const [skips, setSkips] = useState(false);
+  const [goesBack, setGoesBack] = useState(false);
 
-  const pick = (chosen: Elapsed) => {
-    const inHours = chosen.minutes % 60 === 0;
-    setUnit(inHours ? "h" : "min");
-    setAmount(inHours ? chosen.minutes / 60 : chosen.minutes);
-    setNewDay(chosen.newDay);
-    setNewSession(!!chosen.newSession);
-  };
+  const target = minuteOf(until);
+  const minutes =
+    world && mode === "until"
+      ? target === null
+        ? 0
+        : minutesUntil(world, target)
+      : Math.min(MAX_TIME_MINUTES, Math.max(0, amount) * UNIT_MINUTES[unit]);
+  // The clock knows when it dawns.
+  const newDay = world && hasTime ? reachesDawn(world, minutes) : dayCalled;
+  const newSession = sessionCalled && !skips;
   const elapsed: Elapsed = {
     minutes,
     newDay,
     ...(newSession ? { newSession } : {}),
   };
-  const isNothing = minutes < 1 && !newDay && !newSession;
+  const canGoBack =
+    !!world &&
+    skips &&
+    mode === "until" &&
+    target !== null &&
+    target < world.minute;
+  const after: Moment | undefined =
+    moves &&
+    (canGoBack && goesBack
+      ? { day: moves.day, minute: target }
+      : worldAfter(moves, elapsed));
+  const isNothing =
+    skips && moves
+      ? after?.day === moves.day && after.minute === moves.minute
+      : minutes < 1 && !newDay && !newSession;
+
+  const minutesOf = (key: Preset) =>
+    key === "night" ? night : PRESETS[key].minutes;
+  const presets = (Object.keys(PRESETS) as Preset[]).filter(
+    (key) => !(skips && key === "session"),
+  );
+  const preset =
+    presets.find(
+      (key) =>
+        minutesOf(key) === minutes &&
+        (hasTime || PRESETS[key].newDay === newDay) &&
+        !!PRESETS[key].newSession === newSession,
+    ) ?? "custom";
+  const pick = (key: Preset) => {
+    const chosen = minutesOf(key);
+    const inHours = chosen % 60 === 0;
+    setUnit(inHours ? "h" : "min");
+    setAmount(inHours ? chosen / 60 : chosen);
+    setDayCalled(PRESETS[key].newDay);
+    setSessionCalled(!!PRESETS[key].newSession);
+  };
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (!isNothing && !sending) onPass(elapsed);
+    if (isNothing || sending) return;
+    if (skips && after) onMove?.({ day: after.day, minute: after.minute });
+    else onPass(elapsed);
   };
 
   return (
     <form className={s.form} onSubmit={submit}>
-      {world ? <Moves world={world} elapsed={elapsed} /> : null}
-      <Segmented<Preset | "custom">
-        aria-label="Szybki wybór"
-        fullWidth
-        size="sm"
-        value={preset}
-        onChange={(key) => {
-          if (key !== "custom") pick(presets[key]);
-        }}
-        options={(Object.keys(PRESETS) as Preset[]).map((key) => ({
-          value: key,
-          label: PRESETS[key].label,
-        }))}
-      />
-      {world && hasFeature(world, "time") ? (
-        // biome-ignore lint/a11y/useSemanticElements: a row of buttons, not a set of fields
-        <div className={s.parts} role="group" aria-label="Mija czas do">
-          {(Object.keys(PARTS_OF_DAY) as PartOfDay[]).map((part) => {
-            const until = timeUntil(world, PARTS_OF_DAY[part].at * 60);
-            return (
-              <PlainButton
-                key={part}
-                className={s.part}
-                aria-pressed={
-                  until.minutes === minutes && until.newDay === newDay
-                }
-                onClick={() => pick(until)}
-              >
-                <PartOfDayIcon part={part} />
-                {PARTS_OF_DAY[part].name}
-              </PlainButton>
-            );
-          })}
-        </div>
-      ) : null}
-      <div className={s.exact}>
-        <NumberInput
-          aria-label="Ile czasu"
-          className={s.amount}
-          value={amount}
-          min={0}
-          max={MAX_TIME_MINUTES / UNIT_MINUTES[unit]}
-          onChange={(value) => setAmount(Math.max(0, Math.floor(value || 0)))}
+      {moves && after ? <Moves world={moves} after={after} /> : null}
+      {hasTime ? <ModePicker mode={mode} onChange={setMode} /> : null}
+      {hasTime && mode === "until" ? (
+        <>
+          {/* biome-ignore lint/a11y/useSemanticElements: a row of buttons, not a set of fields */}
+          <div className={s.parts} role="group" aria-label="Pora dnia">
+            {PART_KEYS.map((part) => {
+              const { name, at } = PARTS_OF_DAY[part];
+              return (
+                <PlainButton
+                  key={part}
+                  className={s.part}
+                  aria-pressed={target === at * 60}
+                  onClick={() => setUntil(clockOf(at * 60))}
+                >
+                  <PartOfDayIcon part={part} />
+                  {name}
+                </PlainButton>
+              );
+            })}
+          </div>
+          <TextInput
+            type="time"
+            aria-label="Do godziny"
+            value={until}
+            onChange={({ currentTarget }) => setUntil(currentTarget.value)}
+          />
+        </>
+      ) : (
+        <>
+          <Segmented<Preset | "custom">
+            aria-label="Szybki wybór"
+            fullWidth
+            size="sm"
+            value={preset}
+            onChange={(key) => {
+              if (key !== "custom") pick(key);
+            }}
+            options={presets.map((key) => ({
+              value: key,
+              label: PRESETS[key].label,
+            }))}
+          />
+          <div className={s.exact}>
+            <NumberInput
+              aria-label="Ile czasu"
+              className={s.amount}
+              value={amount}
+              min={0}
+              max={MAX_TIME_MINUTES / UNIT_MINUTES[unit]}
+              onChange={(value) =>
+                setAmount(Math.max(0, Math.floor(value || 0)))
+              }
+            />
+            <Segmented<Unit>
+              aria-label="Jednostka"
+              size="sm"
+              value={unit}
+              onChange={(next) => {
+                setUnit(next);
+                // Whole days bring a new one; without a clock one can still say otherwise.
+                if (next === "day" || unit === "day")
+                  setDayCalled(next === "day");
+                setAmount(
+                  Math.min(amount, MAX_TIME_MINUTES / UNIT_MINUTES[next]),
+                );
+              }}
+              options={[
+                { value: "min", label: "minut" },
+                { value: "h", label: "godzin" },
+                { value: "day", label: "dni" },
+              ]}
+            />
+          </div>
+        </>
+      )}
+      {gainsOf ? <TimeGains gains={gainsOf(elapsed)} off={skips} /> : null}
+      {hasTime ? null : (
+        <Switch
+          label="Nowy dzień"
+          checked={dayCalled}
+          onChange={(event) => setDayCalled(event.currentTarget.checked)}
         />
-        <Segmented<Unit>
-          aria-label="Jednostka"
-          size="sm"
-          value={unit}
-          onChange={(next) => {
-            setUnit(next);
-            // Whole days bring a new one; the GM can still say otherwise.
-            if (next === "day" || unit === "day") setNewDay(next === "day");
-            setAmount(Math.min(amount, MAX_TIME_MINUTES / UNIT_MINUTES[next]));
-          }}
-          options={[
-            { value: "min", label: "minut" },
-            { value: "h", label: "godzin" },
-            { value: "day", label: "dni" },
-          ]}
-        />
-      </div>
-      <Switch
-        label="Nowy dzień"
-        checked={newDay}
-        onChange={(event) => setNewDay(event.currentTarget.checked)}
-      />
+      )}
       <Switch
         label="Nowa sesja"
+        disabled={skips}
         checked={newSession}
-        onChange={(event) => setNewSession(event.currentTarget.checked)}
+        onChange={(event) => setSessionCalled(event.currentTarget.checked)}
       />
-      <Text size="xs" color="muted">
-        {forParty ? "Dla wszystkich postaci kampanii. " : ""}
-        {TIME_RULES_NOTE}
-      </Text>
+      {moves && onMove ? (
+        <Switch
+          label="Bez regeneracji zasobów"
+          checked={skips}
+          onChange={(event) => setSkips(event.currentTarget.checked)}
+        />
+      ) : null}
+      {canGoBack ? (
+        <Switch
+          label="Cofnij zegar, ten sam dzień"
+          checked={goesBack}
+          onChange={(event) => setGoesBack(event.currentTarget.checked)}
+        />
+      ) : null}
       {error ? (
         <Text size="sm" color="danger">
           {error}
@@ -241,43 +339,11 @@ export function TimePassedForm({
         disabled={isNothing}
         leftSection={newDay ? <Sunrise size={16} /> : <Hourglass size={16} />}
       >
-        {isNothing
-          ? "Mija 0 min"
-          : elapsedTitle(elapsed, `Mija ${formatDuration(minutes)}`)}
-      </Button>
-    </form>
-  );
-}
-
-/** A mistake on the clock: nothing passes and nothing renews. */
-function ClockFix({
-  minute,
-  onSet,
-}: { minute: number; onSet: (minute: number) => void }) {
-  const [draft, setDraft] = useState(clockOf(minute));
-  const typed = minuteOf(draft);
-  return (
-    <form
-      className={s.fix}
-      onSubmit={(event) => {
-        event.preventDefault();
-        if (typed !== null) onSet(typed);
-      }}
-    >
-      <TextInput
-        type="time"
-        label="Tylko popraw zegar"
-        description="Czas nie mija, nic się nie odnawia."
-        value={draft}
-        onChange={({ currentTarget }) => setDraft(currentTarget.value)}
-      />
-      <Button
-        type="submit"
-        size="md"
-        variant="default"
-        disabled={typed === null || typed === minute}
-      >
-        Ustaw
+        {skips && after
+          ? `Ustaw ${hasTime ? clockOf(after.minute) : dayAndMonth(after.day)}`
+          : isNothing
+            ? "Mija 0 min"
+            : elapsedTitle(elapsed, `Mija ${formatDuration(minutes)}`)}
       </Button>
     </form>
   );
@@ -287,17 +353,16 @@ function ClockFix({
 export function TimePassedPopover({
   trigger,
   onPass,
-  onSetClock,
-  forParty,
+  onMove,
+  gainsOf,
   world,
   settingsUrl,
   placement,
 }: {
   trigger: ReactElement;
   onPass: (elapsed: Elapsed) => boolean | Promise<boolean>;
-  /** Corrects the hour, while the campaign's clock is on. */
-  onSetClock?: (minute: number) => void;
-  forParty?: boolean;
+  onMove?: (to: Moment) => void;
+  gainsOf?: (elapsed: Elapsed) => readonly TimeGain[];
   world?: CampaignWorld;
   /** Where the GM turns on the calendar and the clock; absent: nothing is said of them. */
   settingsUrl?: string;
@@ -314,9 +379,9 @@ export function TimePassedPopover({
       {(close) => (
         <TimePassedBody
           onPass={onPass}
-          onSetClock={onSetClock}
+          onMove={onMove}
+          gainsOf={gainsOf}
           close={close}
-          forParty={forParty}
           world={world}
           settingsUrl={settingsUrl}
         />
@@ -327,17 +392,16 @@ export function TimePassedPopover({
 
 function TimePassedBody({
   onPass,
-  onSetClock,
+  onMove,
+  gainsOf,
   close,
-  forParty,
   world,
   settingsUrl,
 }: {
   onPass: (elapsed: Elapsed) => boolean | Promise<boolean>;
   close: () => void;
-  /** Corrects the hour, while the campaign's clock is on. */
-  onSetClock?: (minute: number) => void;
-  forParty?: boolean;
+  onMove?: (to: Moment) => void;
+  gainsOf?: (elapsed: Elapsed) => readonly TimeGain[];
   world?: CampaignWorld;
   settingsUrl?: string;
 }) {
@@ -352,18 +416,16 @@ function TimePassedBody({
         onPass={(elapsed) => void pass(elapsed)}
         sending={sending}
         error={error}
-        forParty={forParty}
+        onMove={
+          onMove &&
+          ((to) => {
+            onMove(to);
+            close();
+          })
+        }
+        gainsOf={gainsOf}
         world={world}
       />
-      {world && onSetClock && hasFeature(world, "time") ? (
-        <ClockFix
-          minute={world.minute}
-          onSet={(minute) => {
-            onSetClock(minute);
-            close();
-          }}
-        />
-      ) : null}
       {settingsUrl ? (
         <Button
           size="compact-md"

@@ -14,8 +14,9 @@ import {
   dateOf,
   dayIn,
   dayOf,
+  minutesUntil,
   nightMinutes,
-  timeUntil,
+  reachesDawn,
   weekdayOf,
   worldAfter,
   worldForPlayers,
@@ -81,7 +82,8 @@ test("with the clock on time moves the hour, and the date with it", () => {
 test("time passes until an hour, and past dawn it is a new day", () => {
   const to = (from: number, hour: number) => {
     const world = { ...on("time", "calendar"), minute: from * 60 };
-    const elapsed = timeUntil(world, hour * 60);
+    const minutes = minutesUntil(world, hour * 60);
+    const elapsed = { minutes, newDay: reachesDawn(world, minutes) };
     const { day, minute } = worldAfter(world, elapsed);
     return [elapsed.newDay, day - NEW_WORLD.day, minute / 60];
   };

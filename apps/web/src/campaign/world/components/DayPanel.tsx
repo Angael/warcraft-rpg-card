@@ -4,23 +4,14 @@
  * Use in: CampaignCalendarPage, beside the month (under it on a narrow page).
  * Keep out: the editors themselves (EventDialog, FindNoteDialog) and sending.
  */
-import {
-  Button,
-  IconButton,
-  PlainButton,
-  SplitButton,
-  Text,
-  Title,
-} from "@/ui";
+import { Button, PlainButton, SplitButton, Text, Title, cx } from "@/ui";
 import { entryHref } from "@/wiki/lib/kinds";
 import type { CampaignNote, WorldEvent } from "@wrpg/campaign";
 import {
   CalendarCheck2,
   CalendarPlus,
-  EyeOff,
   NotebookPen,
   PartyPopper,
-  Pencil,
   Search,
 } from "lucide-react";
 import { Link } from "react-router";
@@ -28,7 +19,7 @@ import { NoteKindIcon } from "../../notes/components/NoteKindIcon";
 import { FEASTS_TABLE, feastsOn } from "../feasts";
 import { dayAndMonth, relativeDay, weekday } from "../worldText";
 import s from "./DayPanel.module.css";
-import { MarkSign } from "./WorldIcons";
+import { MarkSign, SeenSign } from "./WorldIcons";
 
 export function DayPanel({
   day,
@@ -67,6 +58,21 @@ export function DayPanel({
   };
 }) {
   const feasts = feastsOn(day);
+  const seen = (event: WorldEvent) =>
+    gm ? <SeenSign isSecret={event.secret} size={16} /> : null;
+  const inFull = (event: WorldEvent) => (
+    <>
+      <MarkSign mark={event} size={18} />
+      <span className={s.words}>
+        <strong>{event.title}</strong>
+        {authorOf(event) ? (
+          <span className={s.facts}>{authorOf(event)}</span>
+        ) : null}
+        {event.text ? <span className={s.text}>{event.text}</span> : null}
+      </span>
+      {seen(event)}
+    </>
+  );
   return (
     <div className={s.side}>
       <section className={s.panel} aria-label="Wybrany dzień">
@@ -104,30 +110,17 @@ export function DayPanel({
         {events.length ? (
           <ul className={s.list} aria-label="Wydarzenia">
             {events.map((event) => (
-              <li key={event.id} className={s.event}>
-                <MarkSign mark={event} size={18} />
-                <div className={s.words}>
-                  <strong>{event.title}</strong>
-                  {authorOf(event) ? (
-                    <span className={s.facts}>{authorOf(event)}</span>
-                  ) : null}
-                  {event.secret ? (
-                    <span className={s.facts}>
-                      <EyeOff size={13} aria-hidden /> Niewidoczne dla graczy
-                    </span>
-                  ) : null}
-                  {event.text ? <p className={s.text}>{event.text}</p> : null}
-                </div>
+              <li key={event.id}>
                 {canEdit(event) ? (
-                  <IconButton
-                    size={32}
-                    tooltip="Zmień"
-                    aria-label={`Zmień: ${event.title}`}
+                  <PlainButton
+                    className={cx(s.event, s.opens)}
                     onClick={() => onEdit(event)}
                   >
-                    <Pencil size={15} />
-                  </IconButton>
-                ) : null}
+                    {inFull(event)}
+                  </PlainButton>
+                ) : (
+                  <div className={s.event}>{inFull(event)}</div>
+                )}
               </li>
             ))}
           </ul>
@@ -203,6 +196,7 @@ export function DayPanel({
                       {relativeDay(event.day, today)} · {dayAndMonth(event.day)}
                     </span>
                   </span>
+                  {seen(event)}
                 </PlainButton>
               </li>
             ))}

@@ -16,7 +16,6 @@ import {
   renewalReasonsOf,
   renewalSentence,
   takeReasons,
-  timePassedRules,
 } from "./renewal";
 
 const pool = (current: number, max = 10) => ({ current, max });
@@ -208,27 +207,12 @@ describe("labels", () => {
     );
   });
 
-  it("sum up for the GM what passing time renews", () => {
-    expect(timePassedRules({ minutes: 60, newDay: false })).toEqual([
-      "Energia +600",
-      "Kondycja +60",
-      "Gniew wygasa",
-    ]);
-    expect(
-      timePassedRules({ minutes: 0, newDay: false, newSession: true }),
-    ).toEqual(["Przeznaczenie do pełna", "Gniew wygasa"]);
+  it("name everything that passed", () => {
     expect(elapsedTitle({ minutes: 480, newDay: true, newSession: true })).toBe(
       "Minęło 8 godz. · nowy dzień · nowa sesja",
     );
     expect(elapsedTitle({ minutes: 0, newDay: false, newSession: true })).toBe(
       "Nowa sesja",
     );
-    expect(timePassedRules({ minutes: 480, newDay: true })).toEqual([
-      "Energia +4800",
-      "Kondycja +480",
-      "Zdrowie +1",
-      "Przygotowanie do pełna",
-      "Gniew wygasa",
-    ]);
   });
 });

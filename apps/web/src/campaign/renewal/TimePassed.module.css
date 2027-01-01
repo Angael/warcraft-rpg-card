@@ -70,13 +70,49 @@
   outline-offset: -2px;
 }
 
-.fix {
-  display: flex;
-  align-items: flex-end;
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
 }
-.fix > :first-child {
-  flex: 1;
+.mode {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--bg-field);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+/* The native radio covers the whole tile, invisible. */
+.mode input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.mode:hover {
+  border-color: var(--tone-accent);
+}
+.mode:has(:checked) {
+  border-color: var(--tone-accent);
+  background: color-mix(in srgb, var(--tone-accent) 12%, var(--bg-field));
+  box-shadow: 0 0 0 1px var(--tone-accent);
+  color: var(--text);
+}
+.mode:has(:checked) svg {
+  color: var(--tone-accent);
+}
+.mode:has(:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }
