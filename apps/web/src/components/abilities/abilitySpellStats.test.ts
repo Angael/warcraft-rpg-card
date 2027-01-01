@@ -116,3 +116,16 @@ it("shows both weapon prices and the common combo cost without treating the firs
     ["broń jednoręczna", "6 Energii, 4 ładunki Zabójczej Kombinacji"],
   ]);
 });
+
+it("drops the full stop a talent's price is printed with", () => {
+  const { side, type } = splitSpellStats([
+    stat("Typ", "inne."),
+    stat("Koszt", "2 Energii."),
+    stat("Zasięg", "10 j."),
+  ]);
+  expect([type?.value, side.cost?.value, side.range?.value]).toEqual([
+    "inne",
+    "2 Energii",
+    "10 j.",
+  ]);
+});

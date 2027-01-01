@@ -1,7 +1,7 @@
 /**
  * Why: what the buy book offers (#35): the character's books or the full catalog with each
- * ability's circle, PU price, purchase requirements and access (open,
- * locked and why, affordable), from the handbook text index and the engine's
+ * ability's circle, PU price, purchase requirements and access (open, or
+ * closed and why: the GM may still allow it, so it can be bought with a warning), from the handbook text index and the engine's
  * book access (unlocked/lost books, max circle, circle III unlocks). Pure, so
  * the rules are tested without React.
  * Use in: AbilityEditorModal.
@@ -19,6 +19,7 @@ import {
 } from "@/domain/abilities/handbookAbilities";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import type { DerivedCharacter } from "@/domain/engine/derive";
+import { circleThreeLevel } from "@/domain/engine/handbookUnlocks";
 import { progressionOf } from "@/domain/engine/progression";
 import { calculatePuPools, generalPuCostOf } from "@/lib/puSpending";
 import type { Character } from "@/types/character";
@@ -30,20 +31,9 @@ import {
 
 export { bookSchoolIds } from "./bookAccess";
 
-/**
- * Classes whose own books open Krąg III only through an unlock (a talent or
- * path "pozwala na wykupienie zdolności Kręgu III"); the other classes buy
- * their own Krąg III freely (class pages of the handbook).
- */
-export const CIRCLE_III_BY_UNLOCK_CLASSES: readonly string[] = [
-  "class:wojownik",
-  "class:lotr",
-  "class:druid",
-  "class:mag",
-];
-
 export type OfferState =
   | { kind: "open"; affordable: boolean }
+  /** Not for this character by the rules. Never a ban: the sheet warns, and the GM may allow it. */
   | { kind: "locked"; reason: string };
 
 export interface BookOffer {
@@ -82,19 +72,35 @@ const ROMAN = ["", "I", "II", "III"];
 export const circleLabel = (circle: number) =>
   `Krąg ${ROMAN[circle] ?? circle}`;
 
-/** The circle a character may buy in a book (1–3). */
+/**
+ * The circle a character may buy in a book (1–3). Krąg III needs a talent or a path that opens it, unless the book's own
+ * note gives it at a level (handbook p. 248).
+ */
 export const maxCircleOf = (
   schoolId: HandbookSchoolId,
   own: boolean,
-  classId: string | undefined,
-  derived: Pick<DerivedCharacter, "schoolMaxCircle" | "schoolCircles">,
+  derived: Pick<
+    DerivedCharacter,
+    "level" | "schoolMaxCircle" | "schoolCircles"
+  >,
 ): number => {
-  const circleIii = Boolean(derived.schoolCircles[schoolId]?.parts.length);
-  if (own)
-    return circleIii || !CIRCLE_III_BY_UNLOCK_CLASSES.includes(classId ?? "")
-      ? 3
-      : 2;
-  return circleIii ? 3 : (derived.schoolMaxCircle[schoolId] ?? 2);
+  if (derived.schoolCircles[schoolId]?.parts.length) return 3;
+  const from = circleThreeLevel(schoolId);
+  const reach = own ? (from ? 3 : 2) : (derived.schoolMaxCircle[schoolId] ?? 2);
+  return from && derived.level < from ? Math.min(reach, 2) : reach;
+};
+
+/** Why a circle above the reach is closed: some open by themselves later. */
+const closedReason = (
+  schoolId: HandbookSchoolId,
+  own: boolean,
+  circle: number,
+  derived: Parameters<typeof maxCircleOf>[2],
+) => {
+  const from = circle === 3 && circleThreeLevel(schoolId);
+  return from && (own || derived.schoolMaxCircle[schoolId] === 3)
+    ? `${circleLabel(circle)} od ${from} poziomu`
+    : `${circleLabel(circle)} niedostępny`;
 };
 
 /**
@@ -104,15 +110,14 @@ export const maxCircleOf = (
 export const isCircleClosed = (
   { schoolId, circle }: Pick<HandbookAbility, "schoolId" | "circle">,
   classId: string | undefined,
-  derived: Parameters<typeof maxCircleOf>[3] &
+  derived: Parameters<typeof maxCircleOf>[2] &
     Parameters<typeof bookSchoolIds>[0]["derived"],
 ): boolean => {
   const book = bookSchoolIds({ classId, derived }).find(
     (open) => open.schoolId === schoolId,
   );
   return Boolean(
-    book &&
-      (circle ?? 0) > maxCircleOf(book.schoolId, book.own, classId, derived),
+    book && (circle ?? 0) > maxCircleOf(book.schoolId, book.own, derived),
   );
 };
 
@@ -149,15 +154,15 @@ export const buildAbilityBook = (
   input: AbilityBookInput,
   scope: "character" | "all" = "character",
 ): BookSection[] => {
-  const schools =
-    scope === "all"
-      ? allSchoolIds
-      : bookSchoolIds(input).map(({ schoolId }) => schoolId);
+  const reachable = new Set(
+    bookSchoolIds(input).map(({ schoolId }) => schoolId),
+  );
+  const schools = scope === "all" ? allSchoolIds : [...reachable];
   return schools.flatMap((schoolId) => {
     const school = handbookSchool(schoolId);
     if (!school) return [];
     const own = school.classId === input.classId;
-    const maxCircle = maxCircleOf(schoolId, own, input.classId, input.derived);
+    const maxCircle = maxCircleOf(schoolId, own, input.derived);
     const circles = new Map<number, BookOffer[]>();
     for (const ability of schoolAbilities(schoolId)) {
       const circle = ability.circle ?? 0;
@@ -167,15 +172,14 @@ export const buildAbilityBook = (
         text,
       }));
       let state: OfferState;
-      if (
-        scope === "character" &&
-        Object.hasOwn(input.derived.lostAbilities, ability.id)
-      )
+      if (Object.hasOwn(input.derived.lostAbilities, ability.id))
         state = { kind: "locked", reason: "Utracona" };
-      else if (scope === "character" && circle > maxCircle)
+      else if (!reachable.has(schoolId))
+        state = { kind: "locked", reason: "Księga niedostępna" };
+      else if (circle > maxCircle)
         state = {
           kind: "locked",
-          reason: `${circleLabel(circle)} niedostępny`,
+          reason: closedReason(schoolId, own, circle, input.derived),
         };
       else
         state = {

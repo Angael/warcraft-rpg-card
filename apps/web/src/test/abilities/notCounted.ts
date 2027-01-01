@@ -203,7 +203,6 @@ export const NOT_COUNTED = {
     "pathOption:szaman:goblinska_szkola_szamanizmu:3:zywiolaki_wspomagane",
     "pathOption:szaman:kultysta_mlota_zmierzchu:9:tysiaclecia_zniewolenia",
     "pathOption:szaman:medrzec_glebin:14:burzowe_wichry",
-    "pathOption:szaman:mowca_duchow:8:totemista",
     "pathOption:szaman:mowca_duchow:8:wierzchowiec_duchow",
     "pathOption:szaman:mroczny_szaman:7:ewolucyjny_odrzut",
     "pathOption:szaman:wiedzma:19:rytual_plag",

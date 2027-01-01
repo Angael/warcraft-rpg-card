@@ -1,5 +1,6 @@
 .dock {
   --dock-tone: var(--tone-accent);
+  --mark: 42px;
   position: relative;
   display: inline-flex;
   align-items: flex-start;
@@ -35,11 +36,52 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: var(--mark);
+  height: var(--mark);
   border-radius: 50%;
   background: var(--dock-tone);
   color: var(--bg-solid);
+}
+
+/* Unrolls sideways out of the round mark and rolls back into it. */
+.fold {
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+  max-width: 420px;
+  transition: max-width var(--dur-med) var(--ease-out), opacity var(--dur-med)
+    ease, margin var(--dur-med) var(--ease-out), visibility 0s;
+}
+
+.close {
+  flex: none;
+  margin: -2px -4px 0 2px;
+}
+
+.dock[data-collapsed] {
+  padding: 5px;
+  gap: 0;
+  border-radius: 28px;
+}
+
+.dock[data-collapsed]::after {
+  animation: none;
+}
+
+.dock[data-collapsed] .fold {
+  height: var(--mark);
+}
+
+.dock[data-collapsed]:not(:hover, :focus-within) .fold {
+  max-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, 0s, 0s, var(--dur-med);
+}
+
+.dock[data-collapsed]:is(:hover, :focus-within) .fold {
+  height: auto;
+  margin: 3px 7px 3px 10px;
 }
 
 .body {
@@ -123,13 +165,10 @@
 /* Narrow phones: a tighter card. */
 @media (max-width: 420px) {
   .dock {
+    --mark: 34px;
     gap: 6px;
     max-width: calc(100vw - 16px);
     padding-right: 8px;
-  }
-  .iconWrap {
-    width: 34px;
-    height: 34px;
   }
   .link {
     padding-inline: 7px;
@@ -198,5 +237,8 @@
   .dock,
   .dock::after {
     animation: none;
+  }
+  .fold {
+    transition: none;
   }
 }

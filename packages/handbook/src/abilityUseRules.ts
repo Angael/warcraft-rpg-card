@@ -2810,6 +2810,19 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     stays: { turns: 3 },
     limits: [{ times: 1, every: 5, unit: "turn" }],
   },
+  "talent:szaman:15:wzmocnienie_totemow": {
+    prolongs: {
+      turns: 2,
+      of: [
+        "ability:ogien:totem_ognistego_jezyka",
+        "ability:ziemia:totem_ziemiochwytny",
+        "ability:woda:totem_zyciodajny",
+        "ability:woda:totem_przeplywu_many",
+        "ability:woda:totem_uzdrawiajacej_glebi",
+        "ability:powietrze:totem_furii_wichru",
+      ],
+    },
+  },
   "talent:szaman:25:totemiczny_golem": {
     calls: true,
     per: { label: "Istoty", max: 1 },

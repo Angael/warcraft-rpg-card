@@ -13,6 +13,8 @@ import { CHARACTERISTICS, type Characteristic, type Size } from "@/types/enums";
 import {
   HANDBOOK_ENTRIES,
   type HandbookEntry,
+  STANDING_THINGS,
+  type StandingKind,
   stripLinks,
 } from "@wrpg/handbook";
 
@@ -31,6 +33,8 @@ export interface CatalogCreature {
   summonedBy?: string;
   block: CompanionBlock;
   mount?: { group: MountGroup; role: string; price?: string };
+  /** A thing put up by an ability (totem, station…), not a living creature. */
+  standing?: StandingKind;
 }
 
 /** Raised from a dead mount, whose numbers it builds on. */
@@ -309,7 +313,43 @@ export const CATALOG_CREATURES: readonly CatalogCreature[] = CREATURES.map(
   },
 );
 
-const BY_ID = new Map(CATALOG_CREATURES.map((entry) => [entry.id, entry]));
+const STANDING_GROUPS: Record<StandingKind, string> = {
+  totem: "Totemy",
+  station: "Mechanizmy",
+  statue: "Statuetki",
+  other: "Przywołane",
+};
+/** Totems, stations and the like: called only from their ability, so no list to pick from has them. */
+const STANDING: readonly CatalogCreature[] = HANDBOOK_ENTRIES.flatMap(
+  ({ id, name, page }) => {
+    const thing = STANDING_THINGS[id];
+    return thing
+      ? [
+          {
+            id,
+            name: thing.name ?? name.replace(/^Mechanizm: /, ""),
+            group: STANDING_GROUPS[thing.kind],
+            page,
+            standing: thing.kind,
+            block: {
+              type: "",
+              size: capitalize(thing.size ?? ""),
+              stats: {
+                health: String(thing.health),
+                ...(thing.armor ? { armor: String(thing.armor) } : {}),
+              },
+              characteristics: {},
+              abilities: [],
+            },
+          },
+        ]
+      : [];
+  },
+);
+
+const BY_ID = new Map(
+  [...CATALOG_CREATURES, ...STANDING].map((entry) => [entry.id, entry]),
+);
 export const getCatalogCreature = (id: string | undefined) =>
   id ? BY_ID.get(id) : undefined;
 

@@ -4,19 +4,18 @@ export const playtest: Playtest = {
   race: "race:sethrakowie",
   path: "classPath:druid:adept_astromancji",
   status: "done",
-  verdict: "with-notes",
   date: "2026-12-26",
   known: [
     {
       id: "pora_dnia",
       affects: ["classPath:druid:adept_astromancji"],
-      works: "manual",
+      kind: "manual",
       text: "Karta podaje osobno szansę i obrażenia pod gołym niebem w nocy i w dzień. Sam wybierasz, która liczba teraz obowiązuje.",
     },
     {
       id: "efekty",
       affects: ["class:druid"],
-      works: "manual",
+      kind: "manual",
       text: "Czas trwania czarów z Księgi Równowagi i ich skutki na wrogach pamiętasz samodzielnie.",
     },
   ],

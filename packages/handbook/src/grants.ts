@@ -170,6 +170,8 @@ export interface GrantCondition {
   situation?: SituationId;
   /** An entry passed to the grant walk, or a bought ability id. */
   has?: string;
+  /** None of these entries, as `has` would find them ("jeśli posiadasz Mistrzostwo tylko w jednym Żywiole"). */
+  lacks?: readonly string[];
   pick?: { key: string; option: string };
   /** The key has a stored pick different from option. */
   notPick?: { key: string; option: string };
@@ -342,8 +344,8 @@ export interface AbilityChanceGrant {
  */
 export type ModifySchoolGrant = {
   kind: "modifySchool";
-  /** Only abilities of this type ("zdolności typu Pocisk"). */
-  ofType?: "pocisk" | "strzał" | "uderzenie";
+  /** Only abilities of this type ("zdolności typu Pocisk"); `totem`: the ones that call a totem, by their name. */
+  ofType?: "pocisk" | "strzał" | "uderzenie" | "totem";
   ops?: AbilityMechanicsOp[];
   note?: string;
 } & (
@@ -702,6 +704,7 @@ export interface ArmorGrant {
 export const DERIVED_STATS = [
   "courage",
   "chargeDamage",
+  "chargeHit",
   "maxLoad",
   "criticalChance",
   "magicSkills",

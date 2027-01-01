@@ -292,6 +292,21 @@ export const usesAfterHit = (
   return left.length ? Object.fromEntries(left) : undefined;
 };
 
+/** What is on of these abilities lasts so many turns longer. */
+export const usesProlonged = (
+  uses: UseRecords | undefined,
+  { of, turns }: { of: readonly string[]; turns: number },
+): UseRecords | undefined =>
+  uses &&
+  Object.fromEntries(
+    Object.entries(uses).map(([key, record]) => [
+      key,
+      record.on?.turns && of.includes(key.split("#")[0] ?? key)
+        ? { ...record, on: { ...record.on, turns: record.on.turns + turns } }
+        : record,
+    ]),
+  );
+
 /** Time that passes on the sheet alone, with no campaign clock to count it, moves the stamps back instead. */
 export const usesAfterTime = (
   uses: UseRecords | undefined,

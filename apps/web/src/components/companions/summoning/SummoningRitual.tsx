@@ -1,16 +1,13 @@
 /**
  * Why: calling creatures is the great moment of a summoner. A spark leaves the words that called them, a circle opens
- * in the dark, the creatures rise out of it and fly to their cards: in the battle view to those beside the abilities,
- * elsewhere on the companions tab, which has opened meanwhile. A click or any key ends it at once. With less motion
- * the cards are just there.
- * Use in: App, once: it outlives the change of the tab. Started by `summon` (./summoning), which has already saved them.
+ * in the dark, the creatures rise out of it and fly to their small cards on the ability that called them. The player
+ * stays where they are. A click or any key ends it at once. With less motion the cards are just there.
+ * Use in: App, once: it outlives a change of the tab. Started by `summon` (./summoning), which has already saved them.
  */
-import { TAB_TO_PATH } from "@/components/shell/sheetPaths";
 import { lessMotion } from "@/lib/lessMotion";
 import { Button, closeToast, showToast, toneVar } from "@/ui";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useLocation, useNavigate } from "react-router";
 import { CompanionPortrait } from "../CompanionDetails";
 import { MagicCircle } from "./MagicCircle";
 import s from "./SummoningRitual.module.css";
@@ -21,11 +18,13 @@ import {
   useSummoning,
 } from "./summoning";
 
-/** Moments of the ritual in ms: the page is dark enough to change the tab, the creatures leave the circle. */
-const DARK = 520;
-const LEAVE = 2050;
-const FLIGHT = 640;
-const BETWEEN = 90;
+/** Moments of the ritual in ms: the page is dark enough to hide the new cards, the creatures leave the circle. */
+const DARK = 300;
+const LEAVE = 1450;
+const FLIGHT = 520;
+const BETWEEN = 80;
+/** Cards that do not stand by then are not on this page (the tab was changed). */
+const PATIENCE = 600;
 /** More than this would not fit in the circle; the rest just wait on their cards. */
 const SHOWN = 6;
 
@@ -47,22 +46,20 @@ const SPARKS = [
   [89, 1200, 260],
 ] as const;
 
-/** On the companions tab only its own board counts: the page left behind may still show the same creatures. */
-const cardOf = (id: string, isHere: boolean) =>
-  document.querySelector<HTMLElement>(
-    `${isHere ? "" : "[data-companion-board] "}[data-companion="${id}"]`,
-  );
+const cardOf = (id: string) =>
+  document.querySelector<HTMLElement>(`[data-companion="${id}"]`);
 
-/** Runs `then` once the new cards are on the page. */
+/** Runs `then` once the new cards are on the page, with those that are there when it takes too long. */
 const whenCardsStand = (
   ids: string[],
-  isHere: boolean,
   then: (cards: HTMLElement[]) => void,
 ) => {
   let frame = 0;
+  const since = performance.now();
   const look = () => {
-    const cards = ids.flatMap((id) => cardOf(id, isHere) ?? []);
-    if (cards.length === ids.length) then(cards);
+    const cards = ids.flatMap((id) => cardOf(id) ?? []);
+    if (cards.length === ids.length || performance.now() - since > PATIENCE)
+      then(cards);
     else frame = requestAnimationFrame(look);
   };
   frame = requestAnimationFrame(look);
@@ -100,12 +97,6 @@ const announce = (summoning: Summoning) =>
 
 function Ritual({ summoning }: { summoning: Summoning }) {
   const { arrivals, from } = summoning;
-  const navigate = useNavigate();
-  const { pathname } = useLocation();
-  // Read once: the ritual itself may change the tab.
-  const isHere = useRef(pathname === TAB_TO_PATH.battle).current;
-  const go = useRef(navigate);
-  go.current = navigate;
   const circle = useRef<HTMLDivElement>(null);
   const flyers = useRef<HTMLDivElement>(null);
   const [isLeaving, setLeaving] = useState(false);
@@ -115,19 +106,14 @@ function Ritual({ summoning }: { summoning: Summoning }) {
     const running: Animation[] = [];
     const timers: number[] = [];
     let stopLooking = () => {};
-    let hasLeft = false;
     const at = (moment: number, what: () => void) =>
       timers.push(window.setTimeout(what, moment));
 
-    const openTab = (then: (cards: HTMLElement[]) => void) => {
-      if (hasLeft) return;
-      hasLeft = true;
-      if (!isHere) go.current(TAB_TO_PATH.companions);
-      const ids = arrivals.map(({ id }) => id);
-      stopLooking = whenCardsStand(ids, isHere, (cards) => {
-        if (!isHere) cards[0]?.scrollIntoView?.({ block: "start" });
-        then(cards);
-      });
+    const findCards = (then: (cards: HTMLElement[]) => void) => {
+      stopLooking = whenCardsStand(
+        arrivals.map(({ id }) => id),
+        then,
+      );
     };
     const end = () => {
       announce(summoning);
@@ -189,18 +175,18 @@ function Ritual({ summoning }: { summoning: Summoning }) {
       FLIGHT * 0.94 + Math.min(index, SHOWN) * BETWEEN;
 
     if (isStill || !circle.current?.animate) {
-      openTab(end);
+      end();
     } else {
       const began = performance.now();
       at(DARK, () =>
-        openTab((cards) => {
+        findCards((cards) => {
           const left = Math.max(0, LEAVE - (performance.now() - began));
           cards.forEach((card, i) => land(card, left + landing(i)));
           at(left, () => {
             setLeaving(true);
             [...(flyers.current?.children ?? [])].forEach((flyer, i) => {
               // Looked up again: the page may have drawn its cards anew since.
-              const card = cardOf(arrivals[i]?.id ?? "", isHere);
+              const card = cardOf(arrivals[i]?.id ?? "");
               if (card) fly(flyer as HTMLElement, card, i * BETWEEN);
             });
           });
@@ -214,7 +200,6 @@ function Ritual({ summoning }: { summoning: Summoning }) {
       if (event instanceof KeyboardEvent && event.repeat) return;
       for (const animation of running) animation.cancel();
       for (const timer of timers) window.clearTimeout(timer);
-      openTab(() => {});
       end();
     };
     window.addEventListener("keydown", skip);
@@ -223,10 +208,9 @@ function Ritual({ summoning }: { summoning: Summoning }) {
       window.removeEventListener("keydown", skip);
       window.removeEventListener("pointerdown", skip);
       for (const timer of timers) window.clearTimeout(timer);
-      // After a skip the tab still has to scroll to the cards.
-      if (useSummoning.getState().now) stopLooking();
+      stopLooking();
     };
-  }, [arrivals, isHere, isStill, summoning]);
+  }, [arrivals, isStill, summoning]);
 
   const [first] = arrivals;
   if (isStill || !first) return null;
@@ -258,7 +242,7 @@ function Ritual({ summoning }: { summoning: Summoning }) {
               style={{
                 left: `${left}%`,
                 animationDuration: `${length}ms`,
-                animationDelay: `${700 + late}ms`,
+                animationDelay: `${500 + late}ms`,
               }}
             />
           ))}
@@ -274,10 +258,11 @@ function Ritual({ summoning }: { summoning: Summoning }) {
             <div key={id} className={s.flyer}>
               <div
                 className={s.riser}
-                style={{ animationDelay: `${880 + i * 110}ms` }}
+                style={{ animationDelay: `${640 + i * 80}ms` }}
               >
                 <CompanionPortrait
                   image={creature.image}
+                  standing={creature.standing}
                   className={s.portrait}
                 />
               </div>

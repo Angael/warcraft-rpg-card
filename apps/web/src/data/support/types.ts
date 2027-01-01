@@ -16,8 +16,13 @@ export type SupportedId = RaceId | OriginId | ClassId | ClassPathId;
  */
 export type PlaytestStatus = "sketch" | "partial" | "done";
 
-/** `playable`: everything works. `with-notes`: playable, with errors or manual work. `not-playable`: the signature mechanic breaks. */
-export type PlaytestVerdict = "playable" | "with-notes" | "not-playable";
+/**
+ * What a known issue is; the colour of the mark follows from it.
+ * `error` (red): a wrong number, a button that does the wrong thing, or something the character has and the app does not.
+ * `note` (yellow): the player has to count something and the card does not say so, or has nowhere to write it.
+ * `manual` (still green): the card says clearly that the player counts it.
+ */
+export type IssueKind = "error" | "note" | "manual";
 
 /** One thing the player should know before picking the option. */
 export interface KnownIssue {
@@ -25,8 +30,7 @@ export interface KnownIssue {
   id: string;
   /** The options it stands next to, as narrow as it is true: a class book concerns the class, not one path. */
   affects: readonly [SupportedId, ...SupportedId[]];
-  /** `partly`: works with an error or a gap. `no`: does not work. `manual`: works, but the player keeps count. */
-  works: "partly" | "no" | "manual";
+  kind: IssueKind;
   /** For the player: one or two short, plain sentences, no code words. */
   text: string;
 }
@@ -37,12 +41,17 @@ export interface Playtest {
   race: RaceId | OriginId;
   path: ClassPathId;
   status: PlaytestStatus;
-  /** Only once `done`. */
-  verdict?: PlaytestVerdict;
   /** RRRR-MM-DD of the last run. */
   date: string;
   /** What is true now. Delete an entry when it is fixed and checked in the app. */
   known: readonly KnownIssue[];
+}
+
+export interface Proposal {
+  /** `small`: fits beside the playtest. `large`: needs a new mechanism, a save change or the owner's decision. */
+  size: "small" | "large";
+  /** The best solution as the player would see it, and where in the code it goes. With a choice to make: the options and the one you would take. */
+  text: string;
 }
 
 export interface Finding {
@@ -60,6 +69,8 @@ export interface Finding {
   repro?: string;
   /** What fixed it, and whether that was checked in the running app. */
   fix?: string;
+  /** Open findings: what to do about it. Required in runs after 2027-01-01. */
+  proposal?: Proposal;
 }
 
 /** Working notes of the run, for the agent and the developer; tree-shaken out of the app. */

@@ -1,6 +1,6 @@
 /**
  * Why: the ability editor: the character's books and owned abilities as a Finder (groups by book and
- * circle, marks for bought/granted/locked) with the selected ability beside it, where it is bought,
+ * circle, marks for bought/granted; what is closed by the rules shows on demand, with a warning) with the selected ability beside it, where it is bought,
  * removed or annotated. It stays open through changes. Custom abilities (e.g. from the GM) are
  * written in the same place. A wide Dialog on desktop; on touch layouts a Sheet that shows the list
  * or the ability, keeping the list's scroll.
@@ -20,6 +20,7 @@ import {
   buildEditorGroups,
   countEntries,
   filterEditorGroups,
+  withoutClosed,
 } from "@/components/abilities/abilityEditorEntries";
 import { buildAbilityItems } from "@/components/abilities/abilityItems";
 import {
@@ -94,11 +95,15 @@ const rowMeta = ({ ability, catalog, ownership, offer, lostBy }: EditorEntry) =>
 
 /** Right side of a row that can be bought: warning sign, price, what a pool pays. */
 function OfferPrice({ offer }: { offer: BookOffer }) {
-  const open = offer.state.kind === "open";
-  const warning =
-    open && offer.unmet.length
-      ? `Niespełnione wymagania: ${offer.unmet.map(({ text }) => text).join("; ")}`
-      : undefined;
+  const { state, unmet } = offer;
+  const warning = [
+    state.kind === "locked" ? `Brak dostępu: ${state.reason}` : "",
+    unmet.length
+      ? `Niespełnione wymagania: ${unmet.map(({ text }) => text).join("; ")}`
+      : "",
+  ]
+    .filter(Boolean)
+    .join(". ");
   return (
     <span className={s.price}>
       {warning ? (
@@ -110,7 +115,7 @@ function OfferPrice({ offer }: { offer: BookOffer }) {
       ) : null}
       <span className={s.priceText}>
         {formatPu(offer.price)} PU
-        {open && offer.generalPrice < offer.price ? (
+        {offer.generalPrice < offer.price ? (
           <span className={s.fromPool}>
             z puli: {formatPu(offer.price - offer.generalPrice)}
           </span>
@@ -165,15 +170,16 @@ function AbilityEditor({
     () => abilityPoolViews(calculateAbilityPuPools(character, derived)),
     [character, derived],
   );
-  const groups = useMemo(
-    () =>
-      buildEditorGroups(
-        buildAbilityBook(bookInput, allBooks ? "all" : "character"),
-        buildAbilityItems(abilities, derived),
-        derived,
-      ),
-    [bookInput, derived, abilities, allBooks],
-  );
+  const groups = useMemo(() => {
+    const items = buildAbilityItems(abilities, derived);
+    return buildEditorGroups(
+      allBooks
+        ? buildAbilityBook(bookInput, "all")
+        : withoutClosed(buildAbilityBook(bookInput), items),
+      items,
+      derived,
+    );
+  }, [bookInput, derived, abilities, allBooks]);
   const books = groups.filter((group) => group.schoolId && group.level === 1);
   // A book lost while the editor is open falls back to all of them.
   const book = books.some((group) => group.schoolId === bookId) ? bookId : "";
@@ -226,7 +232,7 @@ function AbilityEditor({
     if (!entry.item) return;
     // One click undoes a purchase; ask only when something can't be had back by buying it again.
     const recoverable =
-      (entry.offer?.state.kind === "open" && entry.ownership !== "legacy") ||
+      (entry.offer && entry.ownership !== "legacy") ||
       entry.ownership === "granted";
     if (
       (!recoverable || entry.ability.helperNote) &&

@@ -25,3 +25,4 @@ export * from "./abilityUses.ts";
 export * from "./charges.ts";
 export * from "./things.ts";
 export * from "./situations.ts";
+export * from "./standing.ts";

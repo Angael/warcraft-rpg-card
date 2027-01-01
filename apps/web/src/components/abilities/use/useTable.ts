@@ -117,7 +117,10 @@ export const useUseTable = (): UseTable => {
       undoUse(
         {
           ...current,
-          companions: current.companions.filter(({ id }) => !gone.has(id)),
+          companions: [
+            ...current.companions.filter(({ id }) => !gone.has(id)),
+            ...(what.replaced ?? []),
+          ],
         },
         what.undo,
       ),
@@ -160,11 +163,14 @@ export const useUseTable = (): UseTable => {
       };
       if (called?.length && from) {
         const box = from.getBoundingClientRect();
-        done.companionIds = summon(
+        const { ids, replaced } = summon(
+          use.abilityId,
           called,
           { x: box.left + box.width / 2, y: box.top + box.height / 2 },
           () => takeBack(done),
         );
+        done.companionIds = ids;
+        done.replaced = replaced;
       }
       useLastUse.setState({ last: done });
     },

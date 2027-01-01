@@ -1,6 +1,6 @@
 /**
  * Why: one look for "how do I have this ability" in the editor: a mark for list rows and a badge for
- * the detail pane (bought, granted, custom, kept from an old save; open or locked when not owned).
+ * the detail pane (bought, granted, custom, kept from an old save; not owned: open, or closed by the rules and why).
  * What grants an ability is the badge's hint.
  * Use in: AbilityEditorModal, AbilityDetail.
  */
@@ -14,9 +14,9 @@ import {
   CircleCheck,
   Gift,
   History,
-  Lock,
   type LucideIcon,
   Pencil,
+  TriangleAlert,
 } from "lucide-react";
 import s from "./OwnershipBadge.module.css";
 
@@ -39,8 +39,9 @@ export function OwnershipMark({ entry }: { entry: EditorEntry }) {
       <Icon size={18} aria-hidden style={{ color: `var(--tone-${tone})` }} />
     );
   }
-  const Icon = entry.offer?.state.kind === "locked" ? Lock : Circle;
-  return <Icon size={18} aria-hidden style={{ color: "var(--text-faint)" }} />;
+  return (
+    <Circle size={18} aria-hidden style={{ color: "var(--text-faint)" }} />
+  );
 }
 
 export function OwnershipBadge({ entry }: { entry: EditorEntry }) {
@@ -63,7 +64,11 @@ export function OwnershipBadge({ entry }: { entry: EditorEntry }) {
   }
   if (entry.offer?.state.kind === "locked")
     return (
-      <Badge variant="light" tone="neutral" leftSection={<Lock size={12} />}>
+      <Badge
+        variant="light"
+        tone="warning"
+        leftSection={<TriangleAlert size={12} />}
+      >
         {entry.offer.state.reason}
       </Badge>
     );

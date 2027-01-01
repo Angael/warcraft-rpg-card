@@ -54,6 +54,7 @@ import {
 import { UseButton } from "@/components/abilities/use/UseButton";
 import { stockOf } from "@/components/abilities/use/UseParts";
 import type { UseTable } from "@/components/abilities/use/useTable";
+import { CalledCompanions } from "@/components/companions/CalledCompanions";
 import {
   FormulaBreakdown,
   FormulaText,
@@ -67,6 +68,7 @@ import {
 import { RESOURCE_VISUALS } from "@/components/shared/resourceVisuals";
 import { hasAdvances } from "@/domain/abilities/advances";
 import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
+import { statusOf } from "@/domain/abilities/use/useStatus";
 import { usesOf } from "@/domain/abilities/use/uses";
 import type { QuestState } from "@/domain/quests/quests";
 import {
@@ -566,9 +568,9 @@ export function AbilityCard({
   // "+2 wybrane mikstury pierwszego poziomu": the name is the whole rule, so it is printed once.
   const prose = repeatsName(text.prose, ability.name) ? "" : text.prose;
 
-  // Nothing to use in an ability a path took away, or one of a circle that is closed now.
+  // Nothing to use in an ability a path took away. A closed circle only warns: the GM may have allowed it.
   const grows = hasAdvances(prose);
-  const isUsable = !derived?.lostBy && !derived?.closedCircle;
+  const isUsable = !derived?.lostBy;
   const uses = useMemo(
     () =>
       table && ability.abilityId && isUsable
@@ -700,6 +702,18 @@ export function AbilityCard({
 
       {derived ? (
         <AbilityModifications modifications={derived.modifications} />
+      ) : null}
+      {table && ability.abilityId ? (
+        <CalledCompanions
+          abilityId={ability.abilityId}
+          isOver={uses.some(
+            (own) =>
+              own.calls &&
+              own.stays &&
+              statusOf(own, table.character.uses?.[own.key], table.now).kind !==
+                "on",
+          )}
+        />
       ) : null}
 
       <AbilityNote

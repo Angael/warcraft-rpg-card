@@ -17,6 +17,7 @@ import { createGear } from "@/domain/character/gear";
 import { restedHealth } from "@/domain/character/vital";
 import { handbookChoiceOptions } from "@/domain/engine/handbookGrants";
 import { restingPools } from "@/domain/engine/pools";
+import { pathLevelsOf } from "@/domain/engine/progression";
 import { refreshDerivedFields } from "@/domain/save/saveV2";
 import { ruleText } from "@/lib/handbookRules";
 import { getSkillNameByKey } from "@/lib/skillReferenceData";
@@ -31,6 +32,7 @@ import {
   type Size,
   isClassId,
 } from "@/types/enums";
+import type { GearItem } from "@/types/schemas";
 import { choiceKey } from "@wrpg/handbook";
 
 /** The values the handbook hands out, one per characteristic: "14, 16, 18…". */
@@ -127,6 +129,27 @@ export const readyToPlay = (character: Character): Character => {
   });
 };
 
+/** "Tracisz dostęp do pancerzy skórzanych i lekkich": the armour of the class the path may not wear from level 1. */
+const mayNotWear = (
+  pathId: string,
+  armorKind: GearItem["armorKind"],
+): boolean => {
+  const word = { light: "lekkich", leather: "skórzanych" } as Record<
+    string,
+    string | undefined
+  >;
+  const lost = pathLevelsOf(pathId)
+    .filter(({ level, choose }) => level === 1 && choose === undefined)
+    .flatMap(({ options }) => options)
+    .map(
+      (id) =>
+        /traci(?:sz)? dostęp do pancerzy ([^.,]+)/iu.exec(ruleText(id))?.[1],
+    )
+    .join(" ");
+  const own = armorKind && word[armorKind];
+  return Boolean(own && lost.includes(own));
+};
+
 export interface CreateCharacterFromWizardInput {
   characterName: string;
   raceId: RaceId | "";
@@ -178,7 +201,13 @@ export const createCharacterFromWizardInput = (
       gear: resolveStarterKitItems(
         input.starterKit,
         input.starterKitSelections ?? {},
-      ).map(({ listNote: _listNote, ...item }) => createGear(item)),
+      ).map(({ listNote: _listNote, ...item }) => {
+        const gear = createGear(item);
+        // The kit is the class's: what the path may not wear stays in the backpack.
+        return mayNotWear(input.pathId, gear.armorKind)
+          ? { ...gear, stowed: true }
+          : gear;
+      }),
     };
   }
 

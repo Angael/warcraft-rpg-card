@@ -85,9 +85,11 @@ export function AbilityDetail({
   const prose = repeatsName(text.prose, ability.name) ? "" : text.prose;
   const grows = hasAdvances(prose);
   const hint = actionHint(entry);
-  const canBuy = !ownership && offer?.state.kind === "open";
-  // Unmet requirements only warn: the GM may allow the purchase.
-  const buyAnyway = canBuy && offer.unmet.length > 0;
+  const canBuy = !ownership && offer !== undefined;
+  // A closed book or circle and unmet requirements only warn: the GM may allow the purchase.
+  const closed =
+    canBuy && offer.state.kind === "locked" ? offer.state.reason : undefined;
+  const buyAnyway = canBuy && (Boolean(closed) || offer.unmet.length > 0);
 
   return (
     <Card padding="lg" className={s.root}>
@@ -160,6 +162,12 @@ export function AbilityDetail({
       </div>
 
       <LostNotice sources={entry.lostBy} />
+      {closed ? (
+        <Text size="sm" weight="semibold" color="warning">
+          Ta postać nie ma dostępu do tej zdolności. Kup ją tylko za zgodą
+          mistrza gry.
+        </Text>
+      ) : null}
 
       {ownership ? null : (
         <AbilityRequirements

@@ -101,6 +101,26 @@ const ownedFields = (
   };
 };
 
+/** Only what the rules give this character; the rest waits behind „Wszystkie księgi i kręgi”. */
+export const withoutClosed = (
+  sections: readonly BookSection[],
+  items: readonly AbilityListItem[],
+): BookSection[] => {
+  const owned = new Set(items.map(({ ability }) => ability.abilityId));
+  return sections.map((section) => ({
+    ...section,
+    circles: section.circles
+      .map((circle) => ({
+        ...circle,
+        offers: circle.offers.filter(
+          ({ ability, state }) =>
+            state.kind === "open" || owned.has(ability.id),
+        ),
+      }))
+      .filter(({ offers }) => offers.length),
+  }));
+};
+
 export const buildEditorGroups = (
   sections: readonly BookSection[],
   items: readonly AbilityListItem[],

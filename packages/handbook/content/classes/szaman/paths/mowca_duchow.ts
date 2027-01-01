@@ -114,6 +114,12 @@ const data: PathFile = {
               schoolId: "abilitySchool:odnowienie",
               maxCircle: 2,
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:odnowienie"],
+              maxCircle: 2,
+            },
           ],
         },
         {
@@ -183,6 +189,15 @@ const data: PathFile = {
           text: "zwiększa punkty Życia twoich Totemów o 5, a ich Pancerz o 1. Przywołanie Totemu kosztuje o 1 punkt Energii mniej.",
           classPathId: "classPath:szaman:mowca_duchow",
           level: 8,
+          grants: [
+            {
+              kind: "modifySchool",
+              books: "all",
+              ofType: "totem",
+              ops: [{ op: "addCost", resource: "energy", amount: -1 }],
+              note: "zwiększa punkty Życia twoich Totemów o 5, a ich Pancerz o 1.",
+            },
+          ],
         },
       ],
     },

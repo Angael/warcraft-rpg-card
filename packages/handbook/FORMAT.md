@@ -202,7 +202,7 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
   - `armor` `{ amount, unlessArmorInSlot? }`: "zwiększa Pancerz o 1"; halves count. `unlessArmorInSlot: "Głowa"`: "jeśli postać nie nosi
     elementu pancerza na Głowie".
   - `derivedStat` `{ stat, amount, per?, useHigherOf? }`: a standing change of a number with its own formula: `courage`
-    (Odwaga), `chargeDamage` (Szarża's damage), `maxLoad` (Maksymalne Obciążenie), `criticalChance` ("szansa na
+    (Odwaga), `chargeDamage` (Szarża's damage), `chargeHit` (its chance), `maxLoad` (Maksymalne Obciążenie), `criticalChance` ("szansa na
     trafienie krytyczne o 3%" is 3) or `magicSkills` (UM). `useHigherOf` is "może zastąpić STA wartość SPT we wzorze"
     (only for courage, with `from: "SPT"`). The highest eligible characteristic wins.
   - `per` `{ of, every, times?, max? }` on `characteristic`, `skillChance`, `resourceMax`, `destinyPoints`, `speed`,
@@ -245,6 +245,7 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
   - `has`: a handbook entry id among the entries supplied to the grant walk (such as a picked
     path option or talent) or a bought ability. Abilities reached by following grants do not
     qualify on that basis alone.
+  - `lacks`: none of these entries is there, for "jeżeli masz tylko jedno Mistrzostwo".
   - `pick: { key, option }`: the saved pick at `choiceKey(entryId, choiceId)` equals the option.
   - `notPick: { key, option }`: the saved pick exists and differs from the option. Demoniczny
     Rozwój and Poszerzenie Kompetencji use this to unlock the remaining second circles.
@@ -310,8 +311,8 @@ One stored pick counts per offered level. If several stored ids match, the last 
 Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifications"):
 - `schoolAccess` `{ schoolId, maxCircle? }`: "zyskujesz dostęp do Księgi X". `maxCircle: 1` when
   the text limits it to circle I; omitted means circles I–II. A bare "dostęp do Księgi X" is read
-  as I–II like a class's own books (TODO(rules): the handbook doesn't say). Circle III always
-  needs `schoolCircle`.
+  as I–II like a class's own books (TODO(rules): the handbook doesn't say). Circle III
+  needs `schoolCircle`, in every class (s. 248), unless the book's own circle note opens it at a level.
 - `schoolCircle` `{ schoolId, circle: 3 }`: "pozwala na wykupienie zdolności Kręgu III".
 - `schoolLoss` `{ schoolId, refund? }`: "traci dostęp do Księgi X" (a class book too). Access and
   loss apply in source order (creation, then path levels and talent tiers by level), so a later
@@ -344,7 +345,7 @@ Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifi
   ability's, changed by `ops`) and no `note` beside it.
 - `modifySchool` `{ schoolId, ops?, note? }`: standing mechanics ops and/or a verbatim note for
   every owned ability of the book. `books: "all"` (every book) or `books: "class"` (the class's own) stands in place of
-  `schoolId`. An op that has nothing to change in an ability (cheaper Energia where none is paid) skips it. Book and individual ability modifications share source order.
+  `schoolId`; `ofType` narrows it to one kind ("pocisk", "totem"). An op that has nothing to change in an ability (cheaper Energia where none is paid) skips it. Book and individual ability modifications share source order.
 - **Op order**: every `set*` op first, in source order (creation, then path level / talent tier
   by level, then pick order), so on a conflict (two sets of one field) the later source wins
   (TODO(rules): no precedence rule in the handbook; this is the literal "now it is X" reading).

@@ -16,12 +16,13 @@ import {
   raisedStat,
   statNumber,
 } from "@/domain/companions/companionStats";
+import type { CatalogCreature } from "@/domain/companions/creatureCatalog";
 import type { DerivedRiding } from "@/domain/engine/riding";
 import type { FormulaValues } from "@/lib/formula";
 import type { CompanionStatKey, ModifiedStat } from "@/types/companions";
 import { CHARACTERISTICS, CHARACTERISTIC_NAMES } from "@/types/enums";
 import { PlainButton, cx } from "@/ui";
-import { PawPrint, Pencil } from "lucide-react";
+import { Cog, Landmark, PawPrint, Pencil } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { Boosted, BoostedValue, resolvedText } from "./BoostedValue";
 import s from "./CompanionDetails.module.css";
@@ -29,14 +30,21 @@ import s from "./CompanionDetails.module.css";
 /** Portrait, or a paw for a creature of the player's own. */
 export function CompanionPortrait({
   image,
+  standing,
   className,
-}: { image?: string; className?: string }) {
+}: {
+  image?: string;
+  /** A thing, not a creature (creatureCatalog.ts). */
+  standing?: CatalogCreature["standing"];
+  className?: string;
+}) {
+  const Icon = !standing ? PawPrint : standing === "station" ? Cog : Landmark;
   return (
     <span className={cx(s.portrait, className)} data-portrait>
       {image ? (
         <img src={image} alt="" loading="lazy" />
       ) : (
-        <PawPrint size={22} aria-hidden />
+        <Icon size={22} aria-hidden />
       )}
     </span>
   );

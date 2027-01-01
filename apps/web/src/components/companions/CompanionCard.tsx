@@ -357,7 +357,10 @@ export function CompanionCard({
       aria-label={name}
     >
       <header className={s.header}>
-        <CompanionPortrait image={view.image} />
+        <CompanionPortrait
+          image={view.image}
+          standing={view.creature?.standing}
+        />
         <div className={s.heading}>
           {battle ? (
             <Title order={4}>{name}</Title>

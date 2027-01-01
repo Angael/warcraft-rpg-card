@@ -4,19 +4,18 @@ export const playtest: Playtest = {
   race: "origin:draenei:draenei_z_exodaru",
   path: "classPath:lotr:truciciel",
   status: "done",
-  verdict: "with-notes",
   date: "2027-01-01",
   known: [
     {
       id: "bron",
       affects: ["classPath:lotr:truciciel"],
-      works: "partly",
+      kind: "note",
       text: "Karta liczy jedną zatrutą broń naraz i nie zapamiętuje rodzaju trucizny. Drugi sztylet i bronie sojuszników licz osobno.",
     },
     {
       id: "meczenski",
       affects: ["race:draenei"],
-      works: "manual",
+      kind: "manual",
       text: "Gdy wróg zada ci obrażenia, dodaj sobie 1 Energii lub Gniewu. Męczeński Żywot działa najwyżej dwa razy na turę.",
     },
   ],

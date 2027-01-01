@@ -529,6 +529,14 @@ const conditionIssues = (
     (typeof when.has !== "string" || !byId.has(when.has))
   )
     issues.push(`when.has: unknown entry ${String(when.has)}`);
+  if (
+    when.lacks !== undefined &&
+    (!Array.isArray(when.lacks) ||
+      !when.lacks.length ||
+      when.lacks.some((id) => !byId.has(String(id))) ||
+      !/tylko|jedyn/i.test(plainText(entry)))
+  )
+    issues.push("when.lacks: unknown entry, or the text names no only one");
   for (const kind of ["pick", "notPick"] as const) {
     const pick = when[kind];
     if (pick === undefined) continue;
@@ -1184,6 +1192,7 @@ const DERIVED_STAT_WORDS: Record<DerivedStat, RegExp> = {
   criticalChance: /krytyczn/i,
   courage: /Odwa[gd]/i,
   chargeDamage: /Szarż/i,
+  chargeHit: /Szarż/i,
   maxLoad: /Obciążeni/i,
   resistance: /Odporności? na Magię|Odporność na Magię/i,
   blockChance: /blok|szans[ęy] na sukces (?:akcji )?reakcji/i,
@@ -1321,6 +1330,12 @@ export const statStated = (
       names = /Szybkoś/i;
       break;
     case "derivedStat":
+      // "zwiększa bonus do szansy na sukces „Szarży” do 15 [zamiast 10]": the grant is the difference.
+      if (grant.stat === "chargeHit") {
+        const [, to, from] =
+          /Szarży” do (\d+) \[zamiast (\d+)\]/.exec(plainText(entry)) ?? [];
+        return Number(to) - Number(from) === amount;
+      }
       allowOneWord = grant.stat === "reactions";
       names = DERIVED_STAT_WORDS[grant.stat as DerivedStat] ?? /$^/;
       break;

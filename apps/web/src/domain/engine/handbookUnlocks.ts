@@ -56,7 +56,7 @@ export interface SourcePart {
 export interface SchoolAccess {
   /** Sources that give access (after the latest loss). */
   sources: string[];
-  /** Highest circle reachable through access (1 or 2); circle III comes from `circles`. */
+  /** Highest circle reachable through access: 1, 2, or 3 where a level opens circle III (`circleThreeLevel`). */
   maxCircle: number;
 }
 
@@ -97,6 +97,17 @@ export interface HandbookUnlocks {
   /** Ability and book modifications in source order. */
   modifications: ReachedModification[];
 }
+
+/**
+ * The level that opens Krąg III of a book whose note says it needs no talent ("są one dostępne po osiągnięciu poziomu
+ * 15-tego"); undefined for the other books, where a `schoolCircle` grant opens it (handbook p. 248).
+ */
+export const circleThreeLevel = (schoolId: string): number | undefined => {
+  const note = ABILITY_TEXT_INDEX.schools[schoolId]?.circleNotes?.["3"];
+  const [, level] =
+    [...(note ?? "").matchAll(/poziom\p{L}* (\d+)/gu)].at(-1) ?? [];
+  return level ? Number(level) : undefined;
+};
 
 // Stable: grants of one order keep reach order (pick order within a level).
 const inOrder = (grants: readonly ReachedGrant[]): ReachedGrant[] =>
@@ -184,7 +195,10 @@ export const collectUnlocks = (
         };
         result.schoolAccess[grant.schoolId] = access;
         pushUnique(access.sources, sourceId);
-        access.maxCircle = Math.max(access.maxCircle, grant.maxCircle ?? 2);
+        access.maxCircle = Math.max(
+          access.maxCircle,
+          grant.maxCircle ?? (circleThreeLevel(grant.schoolId) ? 3 : 2),
+        );
         break;
       }
       case "schoolLoss": {
@@ -311,10 +325,18 @@ export const applyCostOps = <R extends string>(
   return mechanics.cost ?? [];
 };
 
-const isOfType = (handbookId: string, type: string) =>
-  new RegExp(`(^|[^\\p{L}])${type}([^\\p{L}]|$)`, "iu").test(
-    stripLinks(ABILITY_TEXT_INDEX.abilities[handbookId]?.fields?.Typ ?? ""),
-  );
+/** By the printed "Typ"; a totem has no such word there, only in its name ("Totem Życiodajny"). */
+export const isOfType = (
+  handbookId: string,
+  type: NonNullable<ModifySchoolGrant["ofType"]>,
+) => {
+  const { name = "", fields } = ABILITY_TEXT_INDEX.abilities[handbookId] ?? {};
+  return type === "totem"
+    ? name.startsWith("Totem ") && Boolean(fields?.Koszt)
+    : new RegExp(`(^|[^\\p{L}])${type}([^\\p{L}]|$)`, "iu").test(
+        stripLinks(fields?.Typ ?? ""),
+      );
+};
 
 /** Handbook book of an ability. Some ids use a shared slug across several books. */
 export const handbookSchoolOf = (

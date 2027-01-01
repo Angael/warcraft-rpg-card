@@ -4,25 +4,25 @@ import { Group, Stack } from "@/ui";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SupportMark, SupportNote } from "./SupportMark";
 
-const issue = (works: KnownIssue["works"], text: string): KnownIssue => ({
-  id: works,
+const issue = (kind: KnownIssue["kind"], text: string): KnownIssue => ({
+  id: kind,
   affects: ["classPath:wojownik:gladiator"],
-  works,
+  kind,
   text,
 });
 const MANUAL = issue("manual", "Ładunki „Determinacji” liczysz samodzielnie.");
-const PARTLY = issue(
-  "partly",
+const NOTE = issue("note", "Ładunki „Rozdzierających Uderzeń” licz w notatce.");
+const ERROR = issue(
+  "error",
   "„Wielocios” pokazuje koszt dla broni dwuręcznej.",
 );
-const NO = issue("no", "Aplikacja nie ma gdzie zapisać przywołanych istot.");
 
 const KNOWN: Record<SupportLevel, readonly KnownIssue[]> = {
   untested: [],
   started: [MANUAL],
   works: [],
-  notes: [PARTLY, MANUAL],
-  broken: [NO, PARTLY],
+  notes: [NOTE, MANUAL],
+  broken: [ERROR, NOTE],
 };
 const sample = (
   level: SupportLevel,
@@ -30,6 +30,7 @@ const sample = (
 ): Support => ({
   level,
   known,
+  complete: level !== "started",
   tested: level === "untested" ? [] : ["classPath:wojownik:gladiator"],
   parts: level === "started" ? 10 : 1,
   ...(level === "untested" ? {} : { date: "2026-12-22" }),
@@ -67,6 +68,6 @@ export const Levels: Story = {
 };
 /** Nobody played it, but a problem is known already. */
 export const UntestedWithProblem: Story = {
-  args: { support: sample("untested", [PARTLY]) },
+  args: { support: sample("untested", [NOTE]) },
 };
 export const RealData: Story = { args: { id: "class:wojownik" } };

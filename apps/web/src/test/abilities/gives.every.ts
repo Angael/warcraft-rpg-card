@@ -1,6 +1,6 @@
 import { usesOf } from "@/domain/abilities/use/uses";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
-import { handbookSchoolOf } from "@/domain/engine/handbookUnlocks";
+import { handbookSchoolOf, isOfType } from "@/domain/engine/handbookUnlocks";
 /**
  * Why: what an ability gives beside numbers: another ability, a book, a circle, a resource, points, a cheaper or longer
  * reaching ability. Each such grant is taken away for a moment, and the sheet has to notice: an ability is not there, a
@@ -10,7 +10,6 @@ import { handbookSchoolOf } from "@/domain/engine/handbookUnlocks";
 import { offeredTalentLevels } from "@/domain/engine/progression";
 import type { Character } from "@/types/character";
 import {
-  ABILITY_TEXT_INDEX,
   type Grant,
   HANDBOOK_GRANTS,
   type SituationId,
@@ -69,11 +68,10 @@ const changedBy = (grant: Inner): string[] => {
         : undefined;
   return BOUGHT.filter((id) => {
     const book = handbookSchoolOf(id);
-    const type = ABILITY_TEXT_INDEX.abilities[id]?.fields?.Typ ?? "";
     return (
       book &&
       (!books || (books as readonly string[]).includes(book)) &&
-      (!grant.ofType || type.includes(grant.ofType))
+      (!grant.ofType || isOfType(id, grant.ofType))
     );
   }).filter(
     (id, index, all) =>

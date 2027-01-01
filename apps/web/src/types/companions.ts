@@ -45,8 +45,10 @@ export interface CompanionBlock {
 export interface Companion {
   id: string;
   kind: CompanionKind;
-  /** Handbook creature (`creature:…`); absent for a player's own one. */
+  /** Handbook creature (`creature:…`), or the ability that puts up a thing without a stat block (handbook › standing.ts); absent for a player's own one. */
   creatureId?: string;
+  /** The ability that called it: its card shows it while it is there. */
+  calledBy?: string;
   /** The mount an undead mount was raised from (its numbers build on it). */
   baseCreatureId?: string;
   /** Own name; empty shows the handbook's. */
