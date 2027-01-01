@@ -25,12 +25,6 @@ export const playtest: Playtest = {
       text: "Premie z okrzyków doliczasz samodzielnie. Stan bitewny włącz na karcie, wtedy liczy się sam.",
     },
     {
-      id: "triumf",
-      affects: ["class:wojownik"],
-      kind: "error",
-      text: "Z talentem „Krzykacz” karta Triumfu podaje wartość bez premii. Właściwą pokazuje pasek Triumfu.",
-    },
-    {
       id: "determinacja",
       affects: ["race:ludzie"],
       kind: "manual",
@@ -242,16 +236,29 @@ export const notes: PlaytestNotes = {
       repro: "wojownik na 20 poziomie, otwórz wybór talentu.",
     },
     {
-      title: "Drobiazgi na kartach",
+      title: "Karta Triumfu nie dolicza Krzykacza",
+      state: "fixed",
+      kind: "błąd, niska",
+      where: "`ability:orez:triumf`",
+      actual:
+        "Karta Triumfu z Krzykaczem mówi „Jego wartość to 3”, a pasek obok pokazuje 4; premia jest dopisana pod spodem.",
+      source: "„Zwiększa bazową wartość Triumfu o 1” (s. 260)",
+      repro: "build Dalinara, karta Zdolności.",
+      fix: "Karta bierze premię z paska. Sprawdzone w aplikacji 2027-01-01 na 5 poziomie, przy 1400 i 400 px: karta i pasek mówią 3. Test liczy też 4 i 25 poziom (2 i 6).",
+    },
+    {
+      title: "Czas Zabójczego Ciosu stoi na dole karty",
       state: "open",
       kind: "wygląd, niska",
-      where: "`ability:orez:zabojczy_cios`, `ability:orez:triumf`",
+      where: "`ability:orez:zabojczy_cios`",
       actual:
-        "Zabójczy Cios ma czas 0,5 tury na dole karty zamiast w nagłówku, bo pole nazywa się „Czas”, a nie „Czas rzucania” (tak samo jest w źródle). Karta Triumfu z Krzykaczem mówi „Jego wartość to 3”, a pasek obok pokazuje 4; premia jest dopisana pod spodem.",
-      source:
-        "„Czas: 0,5 tury” (s. 256); „Zwiększa bazową wartość Triumfu o 1” (s. 260)",
+        "Zabójczy Cios ma czas 0,5 tury na dole karty zamiast w nagłówku, bo pole nazywa się „Czas”, a nie „Czas rzucania” (tak samo jest w źródle).",
+      source: "„Czas: 0,5 tury” (s. 256)",
       repro: "build Dalinara, karta Zdolności.",
-      known: "triumf",
+      proposal: {
+        size: "small",
+        text: "W nagłówku karty czytać też pole „Czas”, gdy zdolność nie ma „Czasu rzucania” (`components/abilities/abilitySpellStats.ts`), i wyrzucić je wtedy z dolnych wierszy.",
+      },
     },
   ],
   abilities: [

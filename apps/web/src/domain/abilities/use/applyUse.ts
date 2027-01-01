@@ -24,6 +24,7 @@ import {
   customField,
   customIdOf,
 } from "@wrpg/campaign";
+import { leavingForm, usesInForm } from "./forms";
 import {
   type Moment,
   type UseRecord,
@@ -170,7 +171,7 @@ export interface Undo {
   tally?: Character["tally"];
   /** Things of the backpack taken and made. */
   moved?: Moved[];
-  /** What a hit wore off, all the records as they were. */
+  /** What a hit wore off or another form ended, all the records as they were. */
   uses?: UseRecords;
 }
 
@@ -201,10 +202,17 @@ export const applyUse = (
     ...(character.activeStanceId ? { stanceId: character.activeStanceId } : {}),
     ...(character.tally ? { tally: character.tally } : {}),
   };
-  const next = withRecord(
+  const uses =
+    use.stays && result === "success"
+      ? usesInForm(character.uses, use.key)
+      : character.uses;
+  const next = leavingForm(
     character,
-    use.key,
-    tidyRecord(use, recordAfter(use, record ?? {}, result, now), now),
+    withRecord(
+      { ...character, uses },
+      use.key,
+      tidyRecord(use, recordAfter(use, record ?? {}, result, now), now),
+    ),
   );
   const turned =
     use.isStance && (result === "success" || result === "ended")
@@ -226,7 +234,8 @@ export const applyUse = (
     character.uses &&
     (result === "success" || (result === "failure" && use.attack === "shot"));
   const isProlonging = use.prolongs && result === "success";
-  if (isWorn || isProlonging) undo.uses = character.uses ?? {};
+  if (isWorn || isProlonging || uses !== character.uses)
+    undo.uses = character.uses ?? {};
   const spent = withPoints(pack?.character ?? store.character, paid, -1);
   // A form turned on or off may lower a maximum, and what no longer fits is lost.
   if (use.stays || use.isStance)

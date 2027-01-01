@@ -3,7 +3,11 @@
  * A failing "known: …" test means the app changed: check it in the app and correct the playtest file too.
  */
 import { MANUAL_ENTRIES } from "@/components/abilities/manualEntries";
+import { changedWords, reword } from "@/domain/abilities/changedText";
+import { handbookAbility } from "@/domain/abilities/handbookAbilities";
+import { applyUse, undoUse } from "@/domain/abilities/use/applyUse";
 import { usesOf } from "@/domain/abilities/use/uses";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { describe, expect, it } from "vitest";
 import {
   type PlayedBuild,
@@ -112,35 +116,88 @@ describe("books and cards", () => {
   });
 });
 
-describe("known issues", () => {
+describe("what talents and options change", () => {
+  const NOW = { fight: 1, turn: 1, clock: 0, day: 1 };
   const last = at(25);
-  const both = using(using(at(4), BEAR), CAT);
-  const snakes = usesOf(
-    played({
-      ...sira,
-      levels: {
-        ...sira.levels,
-        12: { options: [`${PATH}:12:weze_to_musza_byc_weze`] },
-      },
-    })(12),
-    SAPLINGS,
-  )[0]?.calls?.[0]?.creatures[0]?.block.stats;
+  const withSnakes = played({
+    ...sira,
+    levels: {
+      ...sira.levels,
+      12: { options: [`${PATH}:12:weze_to_musza_byc_weze`] },
+    },
+  })(12);
 
-  it.fails("known: regeneracja: Dzikie Odnowienie takes the cost away", () => {
-    expect(usesOf(last, REGENERATION)[0]?.prices).toEqual([]);
+  it("a new form ends the one before, whatever the order", () => {
+    const cobra = { health: 19, armor: 0, dodge: 33 };
+    const viper = { health: 21, armor: 2, dodge: 38 };
+    expect(sheetOf(using(using(at(4), BEAR), CAT))).toMatchObject({
+      ...cobra,
+      ...{ movement: 3, charge: 5, run: 10 },
+    });
+    expect(sheetOf(using(using(at(4), CAT), BEAR))).toMatchObject(viper);
+    const walrus = using(using(at(4), BEAR), "ability:dzikosc:forma_morsa");
+    expect(sheetOf(walrus)).toMatchObject({ health: 19, armor: 1 });
   });
-  it.fails("known: jad: the Kobra card gives 1d6 with Gruczoły Jadowe", () => {
-    expect(cardOf(last, CAT)?.prose).toContain("1d6 prawdziwych obrażeń");
+
+  it("Dzikie Odnowienie: Regeneracja is free and lasts as long as the form", () => {
+    expect(usesOf(at(20), REGENERATION)[0]).toMatchObject({
+      prices: [{ resource: "energy", amount: 6 }],
+      stays: { turns: 3 },
+    });
+    const [use] = usesOf(last, REGENERATION);
+    expect(use).toMatchObject({ prices: [], isStance: true });
+    expect(use?.stays?.turns).toBeFalsy();
+    const card = cardOf(last, REGENERATION);
+    expect(card?.cost).toBe("brak");
+    expect(card?.prose).toContain("na początku każdej tury, do utraty");
+
+    const healing = using(using(last, CAT), REGENERATION);
+    expect(healing.activeStanceId).toBe(REGENERATION);
+    // From one animal form to another it goes on; with the last one it ends.
+    const viper = using(healing, BEAR);
+    expect(viper.activeStanceId).toBe(REGENERATION);
+    const [form] = usesOf(viper, BEAR);
+    const left = applyUse(viper, form!, "ended", [], NOW);
+    expect(left.character.activeStanceId).toBeUndefined();
+    expect(undoUse(left.character, left.undo).activeStanceId).toBe(
+      REGENERATION,
+    );
   });
-  it("the called saplings have their Życie and Pancerz", () => {
-    expect(snakes).toMatchObject({ health: "8", armor: "2" });
+
+  it("Gruczoły Jadowe: 1d6 on both cards that print Jad Węża", () => {
+    const poison = (dice: string) => `${dice} prawdziwych obrażeń`;
+    const printed = (level: number) =>
+      reword(
+        handbookAbility(`${PATH}:1:wezowe_formy`)!.description,
+        changedWords(deriveCharacter(at(level)), `${PATH}:1:wezowe_formy`),
+      );
+    expect(cardOf(at(15), CAT)?.prose).toContain(poison("1d4"));
+    expect(printed(15)).toContain(poison("1d4"));
+    for (const text of [cardOf(last, CAT)?.prose, printed(25)]) {
+      expect(text).toContain(poison("1d6"));
+      expect(text).not.toContain("1d4");
+    }
   });
-  it.fails("known: weze: the called snakes move 4/7", () => {
-    expect(snakes).toMatchObject({ move: "4", charge: "7" });
+
+  it("Węże, to muszą być węże: three snakes come instead of saplings", () => {
+    const [call] = usesOf(withSnakes, SAPLINGS)[0]?.calls ?? [];
+    expect(call?.usual).toBe(3);
+    expect(call?.creatures).toMatchObject([
+      {
+        name: "Wąż",
+        block: {
+          stats: { health: "8", armor: "2", move: "4", charge: "7" },
+        },
+      },
+    ]);
+    const { stats, abilities } = call!.creatures[0]!.block;
+    expect(stats.run).toBeUndefined();
+    expect(abilities[0]).toMatchObject({ name: "Jad Węża" });
+    expect(cardOf(withSnakes, SAPLINGS)?.prose).toContain("3 śpiące Węże");
   });
-  it.fails("known: formy: a new form ends the one before", () => {
-    expect(sheetOf(both)).toMatchObject({ health: 19, armor: 0, dodge: 33 });
-  });
+});
+
+describe("known issues", () => {
   it("known: strzal: the card says that the player counts Strzał Kobry", () => {
     expect(MANUAL_ENTRIES[`${PATH}:1:wezowe_formy`]?.part).toBe("Strzał Kobry");
   });

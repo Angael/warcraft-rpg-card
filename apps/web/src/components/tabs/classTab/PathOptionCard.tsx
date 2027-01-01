@@ -14,6 +14,7 @@ import {
   repeatsName,
   splitAbilityText,
 } from "@/components/abilities/abilityText";
+import { changedWords, reword } from "@/domain/abilities/changedText";
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import { handbookGrantsFor } from "@/domain/engine/handbookGrants";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
@@ -67,11 +68,14 @@ export function PathOptionCard({
   const shownId = describedBy(entryId);
   const entry = handbookAbility(shownId);
   // Only an option the character has is among its quests.
-  const { quests, missingGear } = useDerivedCharacter();
+  const derived = useDerivedCharacter();
+  const { quests, missingGear } = derived;
   const quest = quests[shownId];
   const name = entry?.name ?? entryId;
   // A bare title with no text of its own ("+3 AGY") shows only its effect chips.
-  const { prose, stats } = splitAbilityText(entry?.description ?? "");
+  const { prose, stats } = splitAbilityText(
+    reword(entry?.description ?? "", changedWords(derived, shownId)),
+  );
   const text = repeatsName(prose, name) ? "" : prose;
   const title = (
     <Text

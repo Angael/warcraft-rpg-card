@@ -70,6 +70,9 @@ export interface AbilityModification {
   /** The new ability's whole prose (a transformation: "Forma Kota" → "Forma Kobry"). */
   text?: string;
   note?: string;
+  /** Printed words it changes, and whom the ability calls instead (domain/abilities/changedText.ts). */
+  words?: ModifyAbilityGrant["words"];
+  summons?: ModifyAbilityGrant["summons"];
   /** Ops that could not apply (no base value to change); reported, never guessed. */
   unapplied: AbilityMechanicsOp[];
 }
@@ -494,6 +497,12 @@ export const effectiveAbility = (
         : {}),
       ...(grant.kind === "modifyAbility" && grant.text
         ? { text: grant.text }
+        : {}),
+      ...(grant.kind === "modifyAbility" && grant.words
+        ? { words: grant.words }
+        : {}),
+      ...(grant.kind === "modifyAbility" && grant.summons
+        ? { summons: grant.summons }
         : {}),
       ...(grant.note ? { note: grant.note } : {}),
       unapplied: [],

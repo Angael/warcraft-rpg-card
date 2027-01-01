@@ -811,6 +811,13 @@ export const grantIssues = (
   const grantsById = data.grants as Record<string, unknown>;
   const notGrants = data.notGrants as Record<string, unknown>;
   const choices = choiceOptionsByKey(grantsById);
+  const replacements = new Map<string, string[]>();
+  for (const grant of Object.values(grantsById).flat())
+    if (isObject(grant) && typeof grant.text === "string")
+      replacements.set(String(grant.abilityId), [
+        ...(replacements.get(String(grant.abilityId)) ?? []),
+        grant.text,
+      ]);
 
   for (const [entryId, grants] of Object.entries(grantsById)) {
     const at = `grants ${entryId}`;
@@ -957,7 +964,13 @@ export const grantIssues = (
         continue;
       }
       // Unlocks, ability modifications and abilities of a class/path option/talent.
-      const unlockIssues = unlockGrantIssues(grant, entry, byId);
+      const unlockIssues = unlockGrantIssues(
+        grant,
+        entry,
+        byId,
+        false,
+        replacements,
+      );
       if (unlockIssues) {
         for (const msg of unlockIssues) issues.push(`${at}: ${msg}`);
         continue;

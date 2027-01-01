@@ -19,6 +19,7 @@ import {
   type ResourceKey,
   resourceVisual,
 } from "@/components/shared/resourceVisuals";
+import { leavingForm } from "@/domain/abilities/use/forms";
 import { classResourcePools, customPools } from "@/domain/character/extraPools";
 import { maxAlchemyPreparation } from "@/domain/character/mutations/alchemy";
 import { hasHealth, restedHealth } from "@/domain/character/vital";
@@ -250,7 +251,8 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
     const { character: rested, replaceCharacter } =
       useCharacterStore.getState();
     // Everything is as after a long rest: nothing is on, nothing waits.
-    if (rested.uses) replaceCharacter({ ...rested, uses: undefined });
+    if (rested.uses)
+      replaceCharacter(leavingForm(rested, { ...rested, uses: undefined }));
     updateResource("health", restedHealth({ health }));
     const { custom, ...known } = restingPools(character.resources);
     for (const key of ["energy", "rage", "triumph", "runicPower"] as const) {

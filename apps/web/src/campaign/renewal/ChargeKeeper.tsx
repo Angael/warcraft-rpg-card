@@ -6,6 +6,7 @@
  * Keep out: what a moment gives (domain/abilities/charges).
  */
 import { type TurnTally, chargesAt } from "@/domain/abilities/charges/charges";
+import { leavingForm } from "@/domain/abilities/use/forms";
 import { usesAt } from "@/domain/abilities/use/useStatus";
 import { useCharacterOwnerStore } from "@/store/characterOwnerStore";
 import { useCharacterStore } from "@/store/characterStore";
@@ -58,7 +59,10 @@ export function ChargeKeeper() {
     );
     // The charges first: a form that ends with this turn still counted for it.
     const uses = usesAt(charged.uses, moment);
-    const next = uses === charged.uses ? charged : { ...charged, uses };
+    const next =
+      uses === charged.uses
+        ? charged
+        : leavingForm(charged, { ...charged, uses });
     if (
       next.uses === current.uses &&
       next.resources === current.resources &&
