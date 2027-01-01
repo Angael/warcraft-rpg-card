@@ -28,6 +28,7 @@ import {
   GEAR_TYPE_INFO,
   type GearSection,
   OTHER_SECTIONS,
+  gearGroup,
 } from "./gearTypes";
 
 export function InventoryTile() {
@@ -62,7 +63,9 @@ export function InventoryTile() {
         fuzzySearch(gear, query, (item) => [
           item.name,
           item.notes,
-          item.alchemyId ? "Alchemia" : GEAR_TYPE_INFO[item.type].label,
+          gearGroup(item) === "ingredient"
+            ? "Składnik"
+            : GEAR_TYPE_INFO[item.type].label,
         ]),
       )
     : null;
@@ -71,9 +74,6 @@ export function InventoryTile() {
       (!found || found.has(item)) && (item.count > 0 || !usedUp.has(item.id)),
   );
   const carried = shown.filter(isOnCharacter);
-  const alchemy = carried
-    .filter((item) => item.alchemyId)
-    .sort((a, b) => a.name.localeCompare(b.name, "pl"));
 
   const renderItem = (item: GearItem) =>
     item.alchemyId ? (
@@ -102,7 +102,14 @@ export function InventoryTile() {
   const renderSections = (sections: readonly GearSection[]) =>
     sections.flatMap(({ label, types }) => {
       const items = types.flatMap((type) =>
-        carried.filter((item) => item.type === type && !item.alchemyId),
+        carried
+          .filter((item) => gearGroup(item) === type)
+          // The handbook's by name, then the player's own in their order.
+          .sort((a, b) =>
+            a.alchemyId && b.alchemyId
+              ? a.name.localeCompare(b.name, "pl")
+              : Number(!a.alchemyId) - Number(!b.alchemyId),
+          ),
       );
       if (items.length === 0) return [];
       const armor = items.reduce((sum, item) => sum + wornArmorValue(item), 0);
@@ -167,16 +174,7 @@ export function InventoryTile() {
         ) : null}
         <div className={s.columns}>
           {combat.length > 0 ? <Stack gap="md">{combat}</Stack> : null}
-          {other.length > 0 || alchemy.length > 0 ? (
-            <Stack gap="md">
-              {other}
-              {alchemy.length > 0 ? (
-                <InventorySection label="Alchemia">
-                  {alchemy.map(renderItem)}
-                </InventorySection>
-              ) : null}
-            </Stack>
-          ) : null}
+          {other.length > 0 ? <Stack gap="md">{other}</Stack> : null}
         </div>
         {shownBags.length > 0 ? (
           <div className={s.columns}>

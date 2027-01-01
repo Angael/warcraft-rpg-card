@@ -63,7 +63,10 @@ it("a plant written in the inventory is the handbook's, joins the stock and can 
   seedSave(zhaara);
   let user = await openApp("/equipment");
   const field = await screen.findByLabelText("Nazwa nowego przedmiotu");
-  const alchemy = within(screen.getByRole("region", { name: "Alchemia" }));
+  const alchemy = within(screen.getByRole("region", { name: "Składniki" }));
+  const potions = within(screen.getByRole("region", { name: "Mikstury" }));
+  expect(alchemy.queryByLabelText("Ilość: Mikstura Energii")).toBeNull();
+  expect(potions.getByLabelText("Ilość: Mikstura Energii")).toBeTruthy();
   // A click on the button, with the list closed: still the plant.
   await user.type(field, "2x czarny lotos{Escape}");
   await user.click(screen.getByRole("button", { name: "Dodaj" }));
