@@ -9,6 +9,7 @@
 import type { Character } from "@/types/character";
 import type { Characteristic } from "@/types/enums";
 import type { EngineModifier } from "@/types/modifiers";
+import { TRACKED_RESOURCE_KEYS } from "@wrpg/campaign";
 
 const withModifier = (
   character: Character,
@@ -54,14 +55,11 @@ export function setTemporaryCharacteristic(
   );
 }
 /** Maxima the GM can raise (or lower) from the sidebar. */
-export type GmBonusResource =
-  | "health"
-  | "energy"
-  | "rage"
-  | "stamina"
-  | "triumph"
-  | "runicPower"
-  | "destinyPoints";
+export const GM_BONUS_RESOURCES = [
+  ...TRACKED_RESOURCE_KEYS,
+  "destinyPoints",
+] as const;
+export type GmBonusResource = (typeof GM_BONUS_RESOURCES)[number];
 
 const isMaxModifierOf = (
   modifier: EngineModifier,

@@ -1,6 +1,7 @@
 import { POOL_NAMES } from "@/campaign/renewal/renewal";
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import {
+  GM_BONUS_RESOURCES,
   type GmBonusResource,
   resourceMaxBonus,
   setResourceMaxBonus,
@@ -31,16 +32,6 @@ import classes from "./GmBonusDialog.module.css";
  */
 import { ResourceAppearancePicker } from "./ResourceAppearancePicker";
 
-const RESOURCES: GmBonusResource[] = [
-  "health",
-  "energy",
-  "rage",
-  "stamina",
-  "triumph",
-  "runicPower",
-  "destinyPoints",
-];
-
 /** One of the player's own resources while it is being edited: the maximum as typed. */
 interface CustomDraft extends Omit<CustomResource, "max"> {
   max: string;
@@ -58,7 +49,7 @@ const withBonuses = (
   character: Character,
   bonusOf: (resource: GmBonusResource) => number,
 ): Character =>
-  RESOURCES.reduce(
+  GM_BONUS_RESOURCES.reduce(
     (next, resource) => setResourceMaxBonus(next, resource, bonusOf(resource)),
     character,
   );
@@ -70,7 +61,7 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
   const [bonuses, setBonuses] = useState(
     () =>
       Object.fromEntries(
-        RESOURCES.map((resource) => [
+        GM_BONUS_RESOURCES.map((resource) => [
           resource,
           String(resourceMaxBonus(character, resource) || ""),
         ]),
@@ -96,7 +87,7 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
   const result = deriveCharacter(edited).resources;
 
   // Class resources only for a character that has them.
-  const rows = RESOURCES.flatMap((resource) => {
+  const rows = GM_BONUS_RESOURCES.flatMap((resource) => {
     const rules = fromRules[resource];
     const total = result[resource];
     return rules &&

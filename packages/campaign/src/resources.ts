@@ -10,13 +10,19 @@
  * an edit names one of them by its id (`custom:<id>`). Życie of a mount or a summoned creature is edited the same way
  * (`companion:<id>`).
  */
-export const RESOURCE_FIELDS = [
+/** Built-in pools stored on the sheet as a current value and a maximum, in sidebar order. */
+export const TRACKED_RESOURCE_KEYS = [
   "health",
   "energy",
   "rage",
   "stamina",
   "triumph",
   "runicPower",
+] as const;
+export type TrackedResourceKey = (typeof TRACKED_RESOURCE_KEYS)[number];
+
+export const RESOURCE_FIELDS = [
+  ...TRACKED_RESOURCE_KEYS,
   "destinyPoints",
   "preparationPoints",
   "gmPu",

@@ -15,15 +15,10 @@ import { levelsForRank, maxRank } from "@/domain/engine/skills";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
 import type { Resource } from "@/types/schemas";
+import type { TrackedResourceKey } from "@wrpg/campaign";
 import { produce } from "immer";
 
-export type TrackedResourceKey =
-  | "health"
-  | "energy"
-  | "rage"
-  | "stamina"
-  | "triumph"
-  | "runicPower";
+export type { TrackedResourceKey };
 
 export const updateTrackedResource = (
   character: Character,

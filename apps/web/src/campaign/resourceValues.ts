@@ -17,21 +17,13 @@ import type { Character } from "@/types/character";
 import {
   type KnownField,
   type ResourceValues,
+  TRACKED_RESOURCE_KEYS,
   companionIdOf,
   customIdOf,
   editedFields,
   gmPuOf,
   withGmPu,
 } from "@wrpg/campaign";
-
-const tracked = [
-  "health",
-  "energy",
-  "rage",
-  "stamina",
-  "triumph",
-  "runicPower",
-] as const;
 
 const companionHealthOf = (character: Character, id: string) => {
   const companion = character.companions.find((entry) => entry.id === id);
@@ -50,7 +42,7 @@ export function withResourceValues(
   values: ResourceValues,
 ): Character {
   let next = character;
-  for (const resource of tracked) {
+  for (const resource of TRACKED_RESOURCE_KEYS) {
     const current = values[resource];
     if (current !== undefined)
       next = updateTrackedResource(next, resource, { current });
