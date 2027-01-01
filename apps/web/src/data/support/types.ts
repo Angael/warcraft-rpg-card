@@ -45,6 +45,13 @@ export interface Playtest {
   known: readonly KnownIssue[];
 }
 
+export interface Proposal {
+  /** `small`: fits beside the playtest. `large`: needs a new mechanism, a save change or the owner's decision. */
+  size: "small" | "large";
+  /** The best solution as the player would see it, and where in the code it goes. With a choice to make: the options and the one you would take. */
+  text: string;
+}
+
 export interface Finding {
   title: string;
   state: "open" | "fixed";
@@ -60,6 +67,8 @@ export interface Finding {
   repro?: string;
   /** What fixed it, and whether that was checked in the running app. */
   fix?: string;
+  /** Open findings: what to do about it. Required in runs after 2027-01-01. */
+  proposal?: Proposal;
 }
 
 /** Working notes of the run, for the agent and the developer; tree-shaken out of the app. */

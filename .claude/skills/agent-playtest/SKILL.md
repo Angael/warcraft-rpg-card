@@ -5,7 +5,7 @@ description: Use only when user deliberately invokes this skill, play one race �
 
 # Agent playtest
 
-Play one combination as a player would and write down everything that would trip them up. One run covers one combination and ends with two files: the report in `apps/web/src/data/support/playtests/` and a fast test of the same name in `apps/web/src/test/playtests/`, which keeps the report true when the app changes later. A playtest does not fix the app, the handbook data or other tests.
+Play one combination as a player would and write down everything that would trip them up. One run covers one combination and ends with two files: the report in `apps/web/src/data/support/playtests/` and a fast test of the same name in `apps/web/src/test/playtests/`, which keeps the report true when the app changes later. Play and write first, fix afterwards: the report describes the app as you found it, then "Propose and fix" below says what to do about it.
 
 The report is the only record. The creation wizard reads its `playtest` export and shows players how well the app supports each race, origin, class and path; its `notes` export is for you and the developer. Types and field descriptions: `apps/web/src/data/support/types.ts`. Don't write Markdown reports, and use no arrow characters (a test rejects them in app text).
 
@@ -22,6 +22,40 @@ The script reads the playtests and the order in `apps/web/src/data/support/queue
 Read the files it lists for the same race or class first. Books, class talents and racial abilities are shared, so don't redo what an earlier run checked: spend the time on what is new here, and name the earlier file instead of repeating its finding.
 
 When the user asks to retest a covered combination, update its two files instead of adding new ones. Run its test first: a failing one shows what changed since.
+
+## What counts
+
+Judge each thing by what it does to the player at the table. These are real cases; find the closest one.
+
+**Not a finding.** The app says what to do and the player does it, or the rules leave it to people.
+- At dawn Duchowy Wir gives 2d4. The card says so, the player rolls and presses plus. Dice are always the player's.
+- "To ten totem" works only with two totems standing. The card states the condition and the player can see the table.
+- Buying with no PU left shows −1 in red. The GM may allow it and it isn't hidden.
+- Which spirit answers Rytuał Komunikacji. The GM decides.
+- Totems have 5 Życia and the app has no bar for it. The number is on the card and changes rarely: an idea, not a finding.
+
+**A note (`manual`).** The player has to remember something that the card doesn't tell them at the moment they need it, and the app can't know it or it would cost far more than it gives. The character is still `playable`.
+- A bonus that depends on the place or the opponent, printed on another card than the one it changes.
+- A discount only when paying from one of two pools, which the button doesn't ask about.
+
+**An error (`partly`).** The app shows a wrong number, doesn't count what it has all the data for, or allows or forbids the wrong thing. Small is still an error: the player trusts the sheet and won't check.
+- The bar stops at 10 when Komunia raises it to 15.
+- Totems cost 4 Energii when Totemista makes them cheaper by 1.
+- A +3 to Odporność, chosen for good, is missing from the sheet.
+- "+1 WD po użyciu" has a button, and the button doesn't add it.
+- Krąg III can be bought at level 4, or stays locked forever for a path that should get it.
+- The kit puts on armour that the path may not wear.
+
+**Not playable (`no`).** The thing the class is picked for can't be used, or the player would keep the sheet on paper.
+- A form that replaces the statistics, and the sheet keeps showing the old ones.
+- The path's resource isn't there at all, or a level can't be finished because its choice isn't offered.
+- Five things change every turn and none has a place.
+
+**Only in `notes`.** True, but no reason to pick another character: a dot in "brak.", a long list, a floating bar over the text on a phone, wording of a tooltip.
+
+When in doubt between a note and an error, ask: does the app already have everything it needs to do it? If yes, it is an error. When in doubt whether to write it at all, ask: would a player at the table get a wrong result or stop to look something up? If no, leave it out or make it an idea.
+
+`playable` allows notes. `with-notes` has at least one error. Many small errors don't add up to `not-playable`.
 
 ## Know what is expected
 
@@ -96,13 +130,28 @@ The wizard works the marks out from this (`apps/web/src/domain/support/support.t
 `notes` is for the developer, who should be able to act on a finding without replaying the character:
 
 - `findings`: open ones have a `known` id when players see them. On a retest set `state: "fixed"`, say in `fix` what you checked in the running app, and delete the entry from `known`. Keep the finding's text.
+- `proposal`: on every open finding, see "Propose and fix".
 - `levels`: every level you stopped at. `commit`: the `main` commit the app was played at (`git merge-base HEAD origin/main`).
 - `books`: school ids whose abilities you checked in full, so later runs can skip them.
 - `ideas`: simplifications and impressions that are not findings. Don't leave it empty.
 
+## Propose and fix
+
+Every open finding gets a `proposal`: the best solution you can see, concrete enough to start from. Look into the code before you write it, because most gaps turn out to need one line of data where a similar ability already has one.
+
+- Good: "`raised` w regule `wir-duchow` w `charges.ts`, tak jak maksimum innych ładunków. Pasek sam pokaże 15."
+- Good: "Życie totemów: pasek przy liczniku tur na karcie albo towarzysz na czas walki. Wziąłbym pasek, bo towarzysz zajmuje zakładkę na trzy tury."
+- Useless: "Poprawić Komunię."
+
+**`small`: fix it in the same PR**, without asking, after the report is written: a missing grant, charge, use rule, discount or hint, a wrong number, a small display bug. The rule must be clear in the source text and the fix must use a mechanism the app has or extend it a little. Look for the same gap in other classes and fix the cause, not this one ability. Check it in the running app, set the finding to `fixed`, and commit it apart from the report.
+
+**`large`: leave it as a proposal**: a new mechanism or screen, a save format change, an unclear rule, a change in how other classes work that the rules don't plainly demand. It stays open in the report, which is the TODO list; don't put TODO comments in the code. Tell the user the two or three most worth doing and ask only about the ones that need their decision.
+
+The verdict and `known` describe the app after your fixes, because that is what players get with the merge.
+
 ## Pin it with tests
 
-Every run ends with `apps/web/src/test/playtests/<the report's name>.test.ts`; copy the shape of `ludzie-upadle_krolestwa--wojownik-gladiator.test.ts`. Later changes to the app then either keep the report true or fail the test. The test adds to playing in the browser and never replaces it: write into it only what you have seen on the screen.
+Every run ends with `apps/web/src/test/playtests/<the report's name>.test.ts`; copy the shape of `ludzie-upadle_krolestwa--wojownik-gladiator.test.ts`. Write it last, after the fixes, so it pins what is merged. Later changes to the app then either keep the report true or fail the test. The test adds to playing in the browser and never replaces it: write into it only what you have seen on the screen.
 
 `src/test/playtest.ts` builds the character without a browser. `played(build)` takes the picks and purchases level by level and returns `at(level)`, which throws when a pick is not offered, a level still asks for one or a purchase is not allowed. `sheetOf` gives the sheet's numbers, `cardOf` an ability's card, `offerOf` its place in the buy book, `holding` and `using` put an item in use and press "Użyj". Extend the helper when a class needs more; don't build characters by hand.
 
@@ -127,4 +176,4 @@ Before you finish:
 2. Open `/create` and read your texts in the marks next to the race, origin, class and path, as a player would.
 3. If the order should change, edit `queue.ts` in the same change. Rows stay in the queue after they are played. Add a second class for a race there when you want its mark to become complete.
 
-Commit only the report, its test (with changes to `src/test/playtest.ts`) and `queue.ts` on a branch and open a PR titled `Playtest: <race> × <path>`, unless the user asked for something else. Players see the marks once it is merged. Tell the user the verdict, the worst findings and what comes next.
+Commit the report, its test (with changes to `src/test/playtest.ts`) and `queue.ts`, and the small fixes in their own commits, on a branch and open a PR titled `Playtest: <race> × <path>`, unless the user asked for something else. Players see the marks once it is merged. Tell the user the verdict, what you fixed, the open findings with your proposals and what comes next. Visible fixes need screenshots in the PR.

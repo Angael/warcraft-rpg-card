@@ -147,6 +147,11 @@ describe("playtest files", () => {
     expect(
       notes.findings.filter((f) => f.state === "fixed" && f.known),
     ).toEqual([]);
+    // An open problem comes with a way out; runs up to this day were written before that.
+    if (playtest.date > "2027-01-01")
+      expect(
+        notes.findings.filter((f) => f.state === "open" && !f.proposal),
+      ).toEqual([]);
     // "Works with notes" says which, and "everything works" has nothing to add.
     const pathKnown = supportOf(playtest.path, [playtest]).known;
     if (playtest.verdict === "playable") expect(problems).toEqual([]);
@@ -160,7 +165,6 @@ describe("playtest tests", () => {
   // Played before tests were required (#178, #179, #180). Take a name off when its test is written; never add one.
   const waiting = [
     "sethrakowie--druid-druid_kla",
-    "taureni-taureni_wysokogorscy--szaman-mowca_duchow",
     "draenei-draenei_z_exodaru--lotr-truciciel",
   ];
   const tests = path.resolve(import.meta.dirname, "../../test/playtests");

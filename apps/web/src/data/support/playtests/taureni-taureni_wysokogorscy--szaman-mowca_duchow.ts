@@ -4,64 +4,9 @@ export const playtest: Playtest = {
   race: "origin:taureni:taureni_wysokogorscy",
   path: "classPath:szaman:mowca_duchow",
   status: "done",
-  verdict: "with-notes",
+  verdict: "playable",
   date: "2027-01-01",
-  known: [
-    {
-      id: "komunia",
-      affects: ["classPath:szaman:mowca_duchow"],
-      works: "partly",
-      text: "Po Komunii licz do 15 zamiast 10. O świcie dodaj 3d4 WD.",
-    },
-    {
-      id: "totemista",
-      affects: ["classPath:szaman:mowca_duchow"],
-      works: "partly",
-      text: "Totemista płaci o 1 Energii mniej. Totemom dopisz 5 Życia i 1 Pancerza.",
-    },
-    {
-      id: "odnowienie",
-      affects: ["classPath:szaman:mowca_duchow"],
-      works: "partly",
-      text: "Rozlicz osobno 2 darmowe PU na Odnowienie. Karta pobiera je z Mocy Duchów.",
-    },
-    {
-      id: "wir",
-      affects: ["classPath:szaman:mowca_duchow"],
-      works: "partly",
-      text: "Po użyciu „To ten totem” lub „Ducha Życia” dodaj 1 WD ręcznie.",
-    },
-    {
-      id: "kregi",
-      affects: ["class:szaman"],
-      works: "partly",
-      text: "Trzeci krąg Wody wymaga Mistrzostwa Wody. Księga pozwala kupić totem wcześniej.",
-    },
-    {
-      id: "czas",
-      affects: ["class:szaman"],
-      works: "partly",
-      text: "Po Wzmocnieniu dolicz totemom 2 tury.",
-    },
-    {
-      id: "neptulon",
-      affects: ["class:szaman"],
-      works: "partly",
-      text: "Z samym Mistrzostwem Wody dolicz za Neptulona 3 do Odporności na Magię.",
-    },
-    {
-      id: "napierśnik",
-      affects: ["classPath:szaman:mowca_duchow"],
-      works: "partly",
-      text: "Zdejmij lekki napierśnik. Mówca Duchów nie może go nosić.",
-    },
-    {
-      id: "szarza",
-      affects: ["origin:taureni:taureni_wysokogorscy"],
-      works: "manual",
-      text: "Do szansy Szarży dolicz 5 za Dar Cenariusa.",
-    },
-  ],
+  known: [],
 };
 
 export const notes: PlaytestNotes = {
@@ -69,7 +14,7 @@ export const notes: PlaytestNotes = {
   levels: [1, 4, 5, 8, 10, 12, 15, 18, 20, 25],
   books: [],
   summary:
-    "Zabrałbym Granita na sesję z notatką w karcie. Pasek dobrze obsługuje wydawanie Wiru, ale muszę osobno zapisać nadwyżkę i poprawiać koszt oraz czas działania totemów.",
+    "Zabrałbym Granita na sesję z samą kartą. Wir, totemy i pula rytualna liczą się same. W głowie zostaje Życie stojących totemów. Przebieg walki poniżej jest sprzed poprawek z 2027-01-01.",
   build: [
     "Granit, maczuga dwuręczna, zalecane cechy. Jeden żywioł (Woda), leczenie i trzy totemy. Wybory poniżej.",
     "Kamień, druga postać z kreatora, do powtórki zakupów na 4 poziomie.",
@@ -77,90 +22,117 @@ export const notes: PlaytestNotes = {
   findings: [
     {
       title: "Komunia z Żywiołami na pasku zasobów",
-      state: "open",
-      known: "komunia",
+      state: "fixed",
       kind: "błąd, wysoka",
       where: "Komunia z Żywiołami na pasku zasobów",
       actual:
         "Po wyborze na 18 i po ponownym otwarciu na 20 i 25 maksimum to 10. Przy 10 przycisk dodawania jest wyłączony. Po nocy stan 2 pozostał bez zmian.",
       source:
         "„zwiększa pulę Wiru Duchów do 15. O świcie każdego dnia regenerujesz dodatkowe 1d4 WD” (s. 145)",
+      fix: "Maksimum rośnie do 15 po wyborze Komunii. Sprawdzone w aplikacji 2027-01-01: pasek Granita pokazuje 9/15. Kości o świcie rzuca gracz, karta mówi, że teraz 3d4 zamiast 2d4.",
     },
     {
       title: "Totemista w walce i na kartach przywołań",
-      state: "open",
-      known: "totemista",
+      state: "fixed",
       kind: "błąd, wysoka",
       where: "Totemista w walce i na kartach przywołań",
       actual:
         "w dwóch walkach rozdzielonych przeładowaniem ten sam wynik. Ognisty Język zabiera 4 zamiast 3 Energii, Życiodajny 3 zamiast 2. Oba mają w opisie 5 Życia i 1 Pancerza zamiast 10 i 2. Ziemiochwytny kosztuje 3 zamiast 2, ma 7 i 2 zamiast 12 i 3.",
       source:
         "„zwiększa punkty Życia twoich Totemów o 5, a ich Pancerz o 1. Przywołanie Totemu kosztuje o 1 punkt Energii mniej” (s. 145), podstawy s. 339, 343, 347",
+      fix: "Zniżka 1 Energii na każdym totemie, a przy nim zdanie o 5 Życia i 1 Pancerza. Sprawdzone w aplikacji 2027-01-01: Ognisty Język 3, Ziemiochwytny 2, Życiodajny 2.",
     },
     {
       title: "Pierwotny Szaman w zakupach na poziomie 4",
-      state: "open",
-      known: "odnowienie",
+      state: "fixed",
       kind: "błąd, wysoka",
       where: "Pierwotny Szaman w zakupach na poziomie 4",
       actual:
         "Na dwóch postaciach po zakupie Uzdrawiającego Dotyku i Orzeźwienia po 1 PU zostaje 8 z 10 zamiast 10 z 10 przy wykorzystaniu prezentu. Nie widzę sposobu wskazania darmowej pary.",
       source:
         "„Możesz za darmo wybrać zdolności o wartości 2 PU z tych ksiąg” (s. 145)",
+      fix: "Osobna pula 2 PU na Odnowienie do Kręgu II, wydawana przed Mocą Duchów. Sprawdzone w aplikacji 2027-01-01: po zakupie Uzdrawiającego Dotyku i Orzeźwienia pula 0/2, Moc Duchów 10/10.",
     },
     {
       title: "To ten totem i Duch Życia w walce",
-      state: "open",
-      known: "wir",
+      state: "fixed",
       kind: "błąd, wysoka",
       where: "To ten totem i Duch Życia w walce",
       actual:
         "Dwa totemy, potem leczenie sojusznika. Oba limity spadły z 3 do 2, WD pozostały na 6 i 4. Po przeładowaniu próba od 9 WD, nadal 9 po każdym przycisku.",
       source:
         "„na koniec tury możesz zregenerować ładunek Wiru Duchów”, „możesz przywrócić sobie 1 Punkt Wiru Duchów” (s. 145)",
+      fix: "Użycie samo dodaje 1 WD. Sprawdzone w aplikacji 2027-01-01: To ten totem zmienił 9/15 na 10/15. Duch Życia ma tę samą regułę i test.",
     },
     {
       title: "Woda, krąg III w edycji zdolności",
-      state: "open",
-      known: "kregi",
+      state: "fixed",
       kind: "błąd, wysoka",
       where: "Woda, krąg III w edycji zdolności",
       actual:
         "Na 4 poziomie dwukrotnie kupiłem Totem Przepływu Many za 2 PU bez ostrzeżenia, także po odświeżeniu. Usunięcie oddaje 2 PU. Powiązane z #64.",
       source:
         "„Wybór odpowiedniego talentu na poziomie 10” (s. 248), „daje dostęp do zdolności Kręgu III z Księgi Wody” (s. 352)",
+      fix: "Krąg III otwiera dopiero talent albo ścieżka, w każdej klasie. Sprawdzone w aplikacji 2027-01-01: Totem Przepływu Many na 4 poziomie ma kłódkę „Krąg III niedostępny”.",
     },
     {
       title: "Wzmocnienie totemów w drugiej turze",
-      state: "open",
-      known: "czas",
+      state: "fixed",
       kind: "błąd, wysoka",
       where: "Wzmocnienie totemów w drugiej turze",
       actual:
         "W dwóch walkach przycisk pobrał 2 Energii. Oba liczniki nadal pokazują 2 zamiast 4, w kolejnej turze 1 zamiast 3.",
       source:
         "„wydłuża czas działania wszystkich aktywnych obecnie totemów o 2 tury” (s. 352)",
+      fix: "Wzmocnienie dodaje 2 tury stojącym totemom, a cofnięcie je odejmuje. Sprawdzone w aplikacji 2027-01-01: totemy pokazały „Trwa 5”.",
     },
     {
       title: "Wybraniec Władcy Żywiołów w Statystykach",
-      state: "open",
-      known: "neptulon",
+      state: "fixed",
       kind: "błąd, wysoka",
       where: "Wybraniec Władcy Żywiołów w Statystykach",
       actual:
         "Po wyborze i ponownym otwarciu Statystyk Odporność na magię 0 zamiast 0 + 3. Chodzenie po wodzie pozostaje zdaniem w talencie.",
       source:
         "„Neptulon, Łowca Głębin – zwiększa Odporność na Magię o 3” (s. 352–353)",
+      fix: "Dary władców żywiołów liczą się, gdy Mistrzostwo jest jedno. Sprawdzone w aplikacji 2027-01-01: Odporność na magię 3.",
     },
     {
       title: "Napierśnik w zestawie z maczugą",
-      state: "open",
-      known: "napierśnik",
+      state: "fixed",
       kind: "wyposażenie, średnia",
       where: "Napierśnik w zestawie z maczugą",
       actual:
         "Od utworzenia i po przeładowaniu napierśnik jest zaznaczony jako noszony, Ekwipunek liczy 1,25, Statystyki 1 zamiast 0 bez pancerza. Zestaw klasy jest zgodny z s. 54, problemem jest automatyczne założenie.",
       source: "„Tracisz dostęp do pancerzy lekkich” (s. 145)",
+      fix: "Pancerz, którego ścieżka nie może nosić, trafia z zestawu do plecaka. Sprawdzone w aplikacji 2027-01-01 na nowej postaci z kreatora: Pancerz 0.",
+    },
+    {
+      title: "Pula Rytualna bez miejsca na karcie",
+      state: "fixed",
+      kind: "brak funkcji, średnia",
+      where: "Zasoby Rytualne i Rytualista",
+      actual:
+        "Pulę do 15 punktów trzeba było zapisywać we własnym zasobie, razem z 1 punktem o świcie.",
+      source: "Zasoby Rytualne (s. 330), Rytualista (s. 145)",
+      fix: "Pasek Pula Rytualna, +1 po użyciu i +1 o świcie z Rytualistą. Sprawdzone w aplikacji 2027-01-01: pasek 0/15. Dodawanie pilnuje test.",
+    },
+    {
+      title: "Szarża nie dolicza Daru Cenariusa",
+      state: "fixed",
+      kind: "błąd, niska",
+      where: "Statystyki, Szarża",
+      actual: "Pokazuje 44% zamiast 34 + 15 = 49%.",
+      source: "Dar Cenariusa (s. 29)",
+      fix: "Sprawdzone w aplikacji 2027-01-01: Szarża 49%.",
+    },
+    {
+      title: "Kropki w tabelce talentu",
+      state: "fixed",
+      kind: "wygląd, niska",
+      where: "karty talentów, np. Wstrząs Burzy",
+      actual: "Koszt „brak.” i „2 Energii.” przepisane razem z kropką.",
+      fix: "Karta ucina kropkę, a „brak” znika jak przy innych zdolnościach. Pilnuje tego test.",
     },
     {
       title: "Karta nie liczy PU z „Mocy Duchów”",
@@ -194,8 +166,8 @@ export const notes: PlaytestNotes = {
       "Dar Cenariusa",
       "pochodzenie",
       "pasywna",
-      "częściowo",
-      "Szarża pokazuje 44% zamiast 34 + 15 = 49%. Jest przypomnienie i +1 obrażeń z 36 STA (s. 29).",
+      "obsłużona",
+      "Szarża 34 + 15 = 49%, +1 obrażeń z 36 STA (s. 29)",
     ],
     [
       "Duch Eche’ro",
@@ -229,22 +201,22 @@ export const notes: PlaytestNotes = {
       "Pierwotny Szaman",
       "ścieżka 4",
       "pasywna",
-      "częściowo",
-      "darmowe 2 PU do rozliczenia",
+      "obsłużona",
+      "osobna pula 2 PU",
     ],
     [
       "Rytualista i Zasoby Rytualne",
       "ścieżka 8",
       "30 min, raz dziennie, od 20 dwa razy",
-      "częściowo",
-      "jest 2/2, osobno zapisuję stan do 15 i +1 o świcie",
+      "obsłużona",
+      "pasek do 15, +1 o świcie; przy płatności gracz odejmuje punkty",
     ],
     [
       "Totemista",
       "ścieżka 8",
       "pasywna",
-      "ręcznie",
-      "poprawiam trzy liczby na każdym totemie",
+      "obsłużona",
+      "zniżka policzona, Życie i Pancerz dopisane przy totemie",
     ],
     [
       "Szybsze Rytuały",
@@ -257,36 +229,36 @@ export const notes: PlaytestNotes = {
       "To ten totem i Duch Życia",
       "ścieżka 12 i 18",
       "po 3 razy dziennie",
-      "częściowo",
-      "warunek i +1 WD po każdym użyciu",
+      "obsłużona",
+      "gracz pilnuje warunku, +1 WD dodaje się samo",
     ],
     [
       "Komunia z Żywiołami",
       "ścieżka 18",
       "pasywna",
-      "ręcznie",
-      "limit 15 i dodatkowe d4 o świcie",
+      "obsłużona",
+      "limit 15, o świcie gracz rzuca 3d4",
     ],
     [
       "Wstrząs Burzy",
       "talent 5",
       "bez kosztu, 10 tur",
       "częściowo",
-      "10 j., 1d6 + 1 i zwrot 1d4 − 1 E. Karta powtarza „brak.”",
+      "10 j., 1d6 + 1 i zwrot 1d4 − 1 E. Bez kosztu",
     ],
     [
       "Mistrzostwo Żywiołów: Woda",
       "talent 10",
       "pasywna",
-      "częściowo",
-      "III krąg dostępny już przed wyborem",
+      "obsłużona",
+      "otwiera III krąg",
     ],
     [
       "Wzmocnienie totemów",
       "talent 15",
       "2 E, pół tury",
-      "częściowo",
-      "doliczam dwie tury",
+      "obsłużona",
+      "dodaje 2 tury stojącym totemom",
     ],
     [
       "Ochrona Ziemi",
@@ -299,8 +271,8 @@ export const notes: PlaytestNotes = {
       "Wybraniec Władcy Żywiołów",
       "talent 25",
       "pasywna",
-      "ręcznie",
-      "Neptulon, odporności, oddychanie i chodzenie po wodzie",
+      "częściowo",
+      "Odporność +3 policzona; oddychanie i chodzenie po wodzie z tekstu",
     ],
     [
       "Rytuał Komunikacji",
@@ -326,21 +298,21 @@ export const notes: PlaytestNotes = {
     [
       "Totem Ognistego Języka",
       "Ogień, 1 PU",
-      "4 E przed zniżką, 3 tury",
+      "3 E ze zniżką, 3 tury",
       "częściowo",
       "38%, 3 j., na początku tury strzał 55%, 6 j., 1d6 + 2",
     ],
     [
       "Totem Ziemiochwytny",
       "Ziemia, 1 PU",
-      "3 E przed zniżką, 3 tury od kolejnej",
+      "2 E ze zniżką, 3 tury od kolejnej",
       "częściowo",
       "53%, 3 j., na końcu tury 3 obrażenia i spowolnienie (3,1)",
     ],
     [
       "Totem Życiodajny",
       "Woda, 1 PU",
-      "3 E przed zniżką, 3 tury",
+      "2 E ze zniżką, 3 tury",
       "częściowo",
       "53%, pokazane 7 j. dotyczy leczenia (67%, 4 Życia). Stawiam do 3 j. (s. 347).",
     ],
@@ -405,7 +377,7 @@ export const notes: PlaytestNotes = {
       "AGY 20, SPT 30, Odnowienie I i II",
     ],
     [5, "1 z 4", "Wstrząs Burzy", "STA 28, Życie 24"],
-    [8, "2 z 3", "Rytualista, Totemista", "Zasoby Rytualne, brak zniżki"],
+    [8, "2 z 3", "Rytualista, Totemista", "Pula Rytualna, totemy tańsze o 1"],
     [10, "1 z 4", "Mistrzostwo Żywiołów: Woda", "STA 30, Życie 33"],
     [
       12,
@@ -414,14 +386,9 @@ export const notes: PlaytestNotes = {
       "SPT 33, Energia 18",
     ],
     [15, "1 z 4", "Wzmocnienie totemów", "STA 32, Życie 42"],
-    [
-      18,
-      "2 z 4",
-      "Komunia z Żywiołami, Duch Życia",
-      "limit nadal 10, przycisk 3/3",
-    ],
+    [18, "2 z 4", "Komunia z Żywiołami, Duch Życia", "limit 15, przycisk 3/3"],
     [20, "1 z 3", "Ochrona Ziemi", "STA 34, Życie 52"],
-    [25, "1 z 3", "Wybraniec Władcy Żywiołów", "STA 36, odporność nadal 0"],
+    [25, "1 z 3", "Wybraniec Władcy Żywiołów", "STA 36, odporność 3"],
   ],
   fight: [
     "1. Przeciw napastnikowi na otwartym terenie. Reset, 10 WD z paska. Duch Eche’ro, Ognisty Język i Życiodajny. Z 27 E zostało 18 zamiast 20.",
@@ -432,11 +399,11 @@ export const notes: PlaytestNotes = {
   ],
   missing: [
     "Brakuje wspólnego miejsca na Życie, Pancerz i moment działania każdego totemu. Po przywołaniu mam liczniki na kartach.",
-    "Pulę Rytualną i nadwyżkę WD można prowadzić jako własne zasoby.",
+    "Szybsze Rytuały: kartę stać na cenę rytuału, ale zniżkę o 1 PP przy płatności z Puli Rytualnej liczy gracz.",
   ],
   ideas: [
     "Na początku tury pokaż strzał, na końcu leczenie i pytanie o zwrot WD z dwóch totemów. Przy każdym efekcie daj pole na pozostałe Życie totemu.",
-    "Po modlitwie pozwól wymienić zestaw aktywnych zdolności naraz. Zachowaj osobno dwie darmowe pozycje z Odnowienia.",
+    "Po modlitwie pozwól wymienić zestaw aktywnych zdolności naraz.",
     "Na karcie Wybrańca rozwiń tylko Neptulona, gdy jedynym Mistrzostwem jest Woda.",
   ],
   unchecked: [
