@@ -207,8 +207,19 @@
   }
 }
 
+.abilityTools {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+}
 .abilitySearch {
-  width: min(280px, 50vw);
+  width: min(280px, 45vw);
+}
+/* Two columns: title, UM and search share one line. */
+@media (min-width: 1200px) {
+  .abilitySearch {
+    width: clamp(140px, 11vw, 280px);
+  }
 }
 
 .attackPanelValue[data-modified] {
