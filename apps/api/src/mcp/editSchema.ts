@@ -1,9 +1,7 @@
 /** Strict player inputs for MCP edits. Keep derived fields and save bookkeeping out of this boundary. */
 import { handbookAbilityIds } from "@/domain/abilities/handbookAbilities";
-import {
-  ALCHEMY_INGREDIENTS_BY_ID,
-  ALCHEMY_RECIPES_BY_ID,
-} from "@/domain/alchemy/handbookAlchemy";
+import { alchemyItem } from "@/domain/alchemy/alchemyItems";
+import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import { MODIFIED_STATS } from "@/domain/companions/companionModifications";
 import { BARDINGS } from "@/domain/companions/companionStats";
 import { getCatalogCreature } from "@/domain/companions/creatureCatalog";
@@ -59,6 +57,12 @@ const ability = z.union([
 ]);
 const gear = obj({
   id,
+  alchemyId: id
+    .refine((k) => !!alchemyItem(k), "Unknown plant or potion ID")
+    .optional()
+    .describe(
+      "Handbook plant (ingredient:…) or potion (recipe:…): name, type and weight come from it; set only count, notes and carriedBy",
+    ),
   name: text,
   type: z.enum(GEAR_TYPES).optional(),
   typePicked: flag.optional(),
@@ -264,14 +268,6 @@ export const editSchema = obj({
   ),
   alchemy: obj({
     knownRecipeIds: z.array(recipe).refine(unique),
-    ingredientStockById: z.record(
-      id.refine(
-        (k) => Object.hasOwn(ALCHEMY_INGREDIENTS_BY_ID, k),
-        "Unknown ingredient ID",
-      ),
-      count,
-    ),
-    brewedPotionStockByRecipeId: z.record(recipe, count),
     herbalismPrepSpentTotal: count,
     alchemyPreparationPoints: count,
   }).partial(),

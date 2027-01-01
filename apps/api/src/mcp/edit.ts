@@ -12,14 +12,12 @@ import { walkCharacter } from "@/domain/character/grantPicks";
 import {
   removeCompanion,
   rideCompanion,
-  setAlchemyBrewedPotionStock,
-  setAlchemyIngredientStock,
   setSkillRank,
 } from "@/domain/character/mutations";
 import { editStat } from "@/domain/companions/companionEdits";
 import { offeredTalentLevels, pathLevelsOf } from "@/domain/engine/progression";
 import { maxRank } from "@/domain/engine/skills";
-import { type SaveV20, characterFromSave, toSave } from "@/domain/save/saveV2";
+import { type SaveV21, characterFromSave, toSave } from "@/domain/save/saveV2";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
 import type { ModifiedStat } from "@/types/companions";
@@ -46,7 +44,7 @@ export function editable(c: Character) {
   };
 }
 
-function identity(s: SaveV20) {
+function identity(s: SaveV21) {
   check(
     raceOptions().some((r) => r.id === s.raceId),
     "Unknown raceId",
@@ -70,7 +68,7 @@ function identity(s: SaveV20) {
 }
 
 type Patch = ReturnType<typeof editSchema.parse>;
-function decisions(s: SaveV20, p: Patch, old: Character) {
+function decisions(s: SaveV21, p: Patch, old: Character) {
   const changedPath = s.pathId !== old.pathId || s.classId !== old.classId;
   const changedRace = s.raceId !== old.raceId || s.originId !== old.originId;
   if (changedRace || changedPath) identity(s);
@@ -156,8 +154,9 @@ export function edit(old: Character, fields: unknown) {
             "Set characteristics.<stat>.base or development, or use modifiers.",
           resources:
             "Set resources.<key> to a number. For maxima use modifiers with target.kind resourceMax.",
+          alchemy: "Plants and potions are gear items with alchemyId.",
           skills: "Use skillRanks or skills.<id>.boughtLevels.",
-          equipment: "Use equipment.currency, gear or alchemy.",
+          equipment: "Use equipment.currency or gear.",
           abilities:
             "Use a known abilityId with bought and optional takenAtLevel, helperNote and favorite, or a custom ability without an ID.",
         } as Record<string, string>
@@ -185,7 +184,7 @@ export function edit(old: Character, fields: unknown) {
     alchemy,
     ...replace
   } = p;
-  const s: SaveV20 = { ...save, ...replace };
+  const s: SaveV21 = { ...save, ...replace };
   if (p.abilities) {
     const legacy = new Map(
       save.abilities
@@ -257,18 +256,6 @@ export function edit(old: Character, fields: unknown) {
     );
     c = setSkillRank(c, key, rank);
   }
-  for (const [field, set] of [
-    ["ingredientStockById", setAlchemyIngredientStock],
-    ["brewedPotionStockByRecipeId", setAlchemyBrewedPotionStock],
-  ] as const) {
-    const stock = alchemy?.[field];
-    if (stock)
-      for (const id of new Set([
-        ...Object.keys(old.alchemy[field]),
-        ...Object.keys(stock),
-      ]))
-        c = set(c, id, stock[id] ?? 0);
-  }
   const actual = toSave(c);
   if (p.abilities) {
     const known = new Set<string>();
@@ -287,7 +274,7 @@ export function edit(old: Character, fields: unknown) {
   for (const [key, value] of Object.entries(resources ?? {}))
     if (key !== "custom")
       check(
-        actual.resources[key as keyof SaveV20["resources"]] === value,
+        actual.resources[key as keyof SaveV21["resources"]] === value,
         `resources.${key}: unavailable or outside sheet limits`,
       );
   return c;

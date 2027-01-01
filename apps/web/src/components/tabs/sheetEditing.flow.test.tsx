@@ -84,27 +84,25 @@ it("inventory: a handbook item brings its description and weight, a written name
     "Nazwa nowego przedmiotu",
   );
 
-  await user.type(field, "3x mikstura lecz");
-  await user.click(
-    await screen.findByRole("option", { name: /^Mikstura Lecząca/ }),
-  );
+  await user.type(field, "3x namio");
+  await user.click(await screen.findByRole("option", { name: /^Namiot/ }));
   expect(field.value).toBe("");
   expect(document.activeElement).toBe(field);
   expect(screen.queryByRole("listbox")).toBeNull();
   const value = (label: string) =>
     screen.getByLabelText<HTMLInputElement>(label).value;
-  expect(value("Ilość: Mikstura Lecząca")).toBe("3");
-  expect(value("Waga sztuki: Mikstura Lecząca")).toBe("0.25");
-  expect(value("Opis: Mikstura Lecząca")).toContain("przywraca 1d8+2");
+  expect(value("Ilość: Namiot")).toBe("3");
+  expect(Number(value("Waga sztuki: Namiot"))).toBeGreaterThan(0);
+  expect(value("Opis: Namiot")).not.toBe("");
+  await user.click(screen.getByLabelText("Usuń: Namiot"));
 
   // The alchemist's INT counts, not the carrier's: writing the result down ends the reminder.
+  await user.type(field, "Mikstura babci: 1d8+1/15 INT{Enter}");
   await user.click(
-    screen.getByLabelText("Wpisz wynik alchemika: Mikstura Lecząca"),
+    screen.getByLabelText("Wpisz wynik alchemika: Mikstura babci"),
   );
   await user.keyboard("1d8+5");
-  expect(value("Opis: Mikstura Lecząca")).toBe(
-    "Po wypiciu przywraca 1d8+5 Życia.",
-  );
+  expect(value("Opis: Mikstura babci")).toBe("1d8+5");
   expect(screen.queryByText(/INT alchemika/)).toBeNull();
 
   // Nothing is marked for a part of a name, so Enter adds what is written.

@@ -11,7 +11,7 @@ import type { ResourceLimits } from "@wrpg/campaign";
 import { renewalIdsOf } from "./ownedEntries";
 import {
   SAVE_VERSION,
-  type SaveV20,
+  type SaveV21,
   characterFromSave,
   isSave,
   toSave,
@@ -67,7 +67,7 @@ export interface PersistedCharacterEnvelope {
     renewalIds?: string[];
     schemaVersion: typeof SAVE_VERSION;
   };
-  character: SaveV20;
+  character: SaveV21;
 }
 
 const stableStringify = (value: unknown): string => {
@@ -97,12 +97,15 @@ const hashPersistedSave = (serialized: string): string => {
   return `fnv1a-${(hash >>> 0).toString(16).padStart(8, "0")}`;
 };
 
-/** The v20 envelope written everywhere. */
+/** The current envelope written everywhere. */
 export const toPersistedCharacter = (
   character: Character,
   savedAt: string = new Date().toISOString(),
 ): PersistedCharacterEnvelope => {
-  const save = toSave(character);
+  const all = toSave(character);
+  // A plant or potion taken down to 0 stays on screen only so that a slip can be undone.
+  const gear = all.gear.filter((item) => !item.alchemyId || item.count > 0);
+  const save = { ...all, gear };
   const {
     health,
     energy,

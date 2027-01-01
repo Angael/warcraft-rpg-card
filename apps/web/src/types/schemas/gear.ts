@@ -16,6 +16,11 @@ export type ArmorSlot = (typeof ARMOR_SLOTS)[number];
 
 export interface GearItem {
   id: string;
+  /**
+   * A plant (`ingredient:…`) or potion (`recipe:…`) of the handbook. Its name, type and weight come from there
+   * (domain/alchemy/alchemyItems.ts); the player has only the count, the note and where it lies.
+   */
+  alchemyId?: string;
   name: string;
   type: GearType;
   /** The player chose the type, so a new name must not change it. */

@@ -1,15 +1,15 @@
-/**
- * Translates alchemy references before hydrating a v6 save.
- * Known recipes include the player's free recipe picks.
- */
 import {
   ALCHEMY_INGREDIENTS_BY_ID,
   ALCHEMY_QUESTS_BY_ID,
   ALCHEMY_RECIPES_BY_ID,
 } from "@/domain/alchemy/handbookAlchemy";
 import { mapV1Id } from "@/domain/engine/idMap/idMap";
-import { createDefaultCharacterAlchemyState } from "@/types/alchemy";
 import type { MigrationReportItem } from "@/types/saveMigration";
+/**
+ * Translates alchemy references before hydrating a v6 save.
+ * Known recipes include the player's free recipe picks.
+ */
+import { createAlchemyWithStock } from "../legacyInventory";
 import { SAVE_V7_VERSION, type SaveV6, type SaveV7 } from "../saveV2";
 import { handbookAlchemyQuestIdFromV1 } from "../v1/alchemyQuestIds";
 
@@ -61,7 +61,7 @@ export const migrateV6ToV7 = (
   };
 
   const alchemy = {
-    ...createDefaultCharacterAlchemyState(),
+    ...createAlchemyWithStock(),
     ...save.alchemy,
   };
   const next: SaveV7 = {

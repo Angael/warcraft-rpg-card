@@ -4,6 +4,7 @@
  * Use in: the inventory list, creation's starter kit and the save migration.
  * Keep out: the effects of bonuses (gearEffects.ts) and changes to a character (mutations/equipment.ts).
  */
+import { alchemyItem } from "@/domain/alchemy/alchemyItems";
 import { parseBackpackNotes } from "@/lib/backpackNotes";
 import { createId } from "@/lib/createId";
 import type { ArmorSlot, GearItem, GearType } from "@/types/schemas";
@@ -70,7 +71,7 @@ export const isWeapon = (type: GearType) =>
 /** Gear worth a look in a fight: weapons and shields, described armour, and anything else with a written bonus. */
 export const isBattleGear = (item: GearItem) => {
   const { type, notes } = item;
-  if (!isOnCharacter(item)) return false;
+  if (!isOnCharacter(item) || item.alchemyId) return false;
   return (
     isWeapon(type) ||
     (type === "armor" && notes.trim() !== "") ||
@@ -94,10 +95,23 @@ export const gearLoad = (items: readonly GearItem[]) =>
     items.reduce((sum, { weight, count }) => sum + weight * count, 0) * 10,
   ) / 10;
 
-/** An item with the fields its type needs. */
-export function createGear(
-  item: Pick<GearItem, "name"> & Partial<GearItem>,
-): GearItem {
+/** An item with the fields its type needs; a plant or potion of the handbook has only its own few. */
+export function createGear({
+  alchemyId,
+  ...item
+}: Pick<GearItem, "name"> & Partial<GearItem>): GearItem {
+  const alchemy = alchemyId ? alchemyItem(alchemyId) : undefined;
+  if (alchemy)
+    return {
+      id: item.id ?? createId(),
+      alchemyId,
+      name: alchemy.name,
+      type: alchemy.type,
+      count: item.count ?? 1,
+      weight: alchemy.weight,
+      notes: item.notes ?? "",
+      ...(item.carriedBy ? { carriedBy: item.carriedBy } : {}),
+    };
   const type = item.type ?? inferGearType(item.name);
   return {
     count: 1,

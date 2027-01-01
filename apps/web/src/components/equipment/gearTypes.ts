@@ -6,6 +6,7 @@ import {
   BowArrow,
   FlaskRound,
   Hand,
+  Leaf,
   type LucideIcon,
   Package2,
   Shield,
@@ -33,9 +34,17 @@ export const ARMOR_SLOT_ICON: Record<ArmorSlot, LucideIcon> = {
   Nogi: TrousersIcon,
 };
 
-/** Armour shows its body part, everything else its type. */
-export const gearIcon = ({ type, slot }: Pick<GearItem, "type" | "slot">) =>
-  type === "armor" && slot ? ARMOR_SLOT_ICON[slot] : GEAR_TYPE_INFO[type].icon;
+/** Armour shows its body part, a plant a leaf, everything else its type. */
+export const gearIcon = ({
+  type,
+  slot,
+  alchemyId,
+}: Pick<GearItem, "type" | "slot" | "alchemyId">) =>
+  alchemyId?.startsWith("ingredient:")
+    ? Leaf
+    : type === "armor" && slot
+      ? ARMOR_SLOT_ICON[slot]
+      : GEAR_TYPE_INFO[type].icon;
 
 export type GearSection = { label: string; types: readonly GearType[] };
 

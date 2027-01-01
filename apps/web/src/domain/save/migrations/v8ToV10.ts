@@ -1,3 +1,8 @@
+import { HERBALISM_QUESTS } from "@/domain/alchemy/handbookAlchemy";
+import {
+  CLASS_RESOURCES,
+  type ClassResourceKey,
+} from "@/domain/engine/classResources";
 /**
  * v8 had one slot for an extra resource, told apart by its name: Triumf, Moc Runiczna or anything the player typed. v10
  * gives the first two a field of their own and keeps the player's as a list, so none pushes another out.
@@ -5,12 +10,7 @@
  * v10 has the counter alone, so a marked quest lifts it to its target: no reward is lost.
  * (9 is the item list of #116, made from v7 at the same time: ./v9ToV12.ts.)
  */
-import { HERBALISM_QUESTS } from "@/domain/alchemy/handbookAlchemy";
-import {
-  CLASS_RESOURCES,
-  type ClassResourceKey,
-} from "@/domain/engine/classResources";
-import { createDefaultCharacterAlchemyState } from "@/types/alchemy";
+import { createAlchemyWithStock } from "../legacyInventory";
 import {
   SAVE_VERSION,
   type SaveV8,
@@ -41,7 +41,7 @@ export const herbalismWithMarks = (
 export const migrateV8ToV10 = (save: SaveV8): SaveV10 => {
   const { other, ...resources } = save.resources;
   const { completedQuestIds, ...alchemy } = {
-    ...createDefaultCharacterAlchemyState(),
+    ...createAlchemyWithStock(),
     ...save.alchemy,
   };
   const next: SaveV10 = {

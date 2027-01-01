@@ -8,9 +8,7 @@ export {
 } from "@/domain/character/mutations/abilities";
 export {
   brewAlchemyRecipe,
-  setAlchemyBrewedPotionStock,
   setAlchemyHerbalismPrepSpentTotal,
-  setAlchemyIngredientStock,
   setAlchemyRecipeKnown,
   updateAlchemyPreparationPoints,
 } from "@/domain/character/mutations/alchemy";

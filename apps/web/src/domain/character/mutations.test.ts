@@ -1,7 +1,8 @@
+import { createGear } from "@/domain/character/gear";
 import { createDefaultLoadedCharacter } from "@/domain/save/persist";
 import { createDefaultCharacter } from "@/types/character";
+import type { GearItem } from "@/types/schemas";
 import { describe, expect, it } from "vitest";
-import { createGear } from "./gear";
 import {
   addAbility,
   addGear,
@@ -9,9 +10,7 @@ import {
   removeAbility,
   removeGear,
   resourceMaxBonus,
-  setAlchemyBrewedPotionStock,
   setAlchemyHerbalismPrepSpentTotal,
-  setAlchemyIngredientStock,
   setAlchemyRecipeKnown,
   setResourceMaxBonus,
   setSkillRank,
@@ -138,38 +137,45 @@ describe("character mutations", () => {
     ]);
   });
 
-  it("syncs alchemy stock and brewing into inventory items", () => {
-    const character = createDefaultCharacter();
-    const withIngredient = setAlchemyIngredientStock(
-      character,
-      "ingredient:krolewski_mago_kwiat",
-      3,
+  it("brews from the backpack: first what has no note, never what a mount carries", () => {
+    const flower = "ingredient:krolewski_mago_kwiat";
+    const base = "recipe:mniejsza_mikstura_energii";
+    const item = (
+      id: string,
+      alchemyId: string,
+      count: number,
+      more: Partial<GearItem> = {},
+    ) => createGear({ id, alchemyId, name: "", count, ...more });
+    const character = {
+      ...createDefaultCharacter(),
+      gear: [
+        item("bought", flower, 2, { notes: "od Zhaary" }),
+        item("own", flower, 1),
+        item("bag", flower, 5, { carriedBy: "horse" }),
+        item("base", base, 2),
+      ],
+    };
+    const brewed = brewAlchemyRecipe(character, "recipe:mikstura_energii", 2);
+    expect(brewed.gear.map(({ id, name, count }) => [id, name, count])).toEqual(
+      [
+        ["bought", "Królewski Mago-kwiat", 1],
+        ["bag", "Królewski Mago-kwiat", 5],
+        [expect.any(String), "Mikstura Energii", 2],
+      ],
     );
-    const withPotion = setAlchemyBrewedPotionStock(
-      withIngredient,
-      "recipe:mniejsza_mikstura_energii",
-      2,
-    );
-    const brewed = brewAlchemyRecipe(withPotion, "recipe:mikstura_energii", 1);
+  });
 
+  it("a plant keeps its name, type and weight, whatever is changed", () => {
+    const plant = createGear({
+      id: "a",
+      alchemyId: "ingredient:czarny_lotos",
+      name: "",
+    });
+    const character = { ...createDefaultCharacter(), gear: [plant] };
+    const change = { name: "X", type: "melee", weight: 9, notes: "5 zł" };
     expect(
-      withIngredient.alchemy.ingredientStockById[
-        "ingredient:krolewski_mago_kwiat"
-      ],
-    ).toBe(3);
-    expect(
-      withPotion.alchemy.brewedPotionStockByRecipeId[
-        "recipe:mniejsza_mikstura_energii"
-      ],
-    ).toBe(2);
-    expect(
-      brewed.alchemy.brewedPotionStockByRecipeId["recipe:mikstura_energii"],
-    ).toBe(1);
-    expect(
-      brewed.equipment.items.some((item) =>
-        item.name.includes("Mikstura: Mikstura Energii"),
-      ),
-    ).toBe(true);
+      updateGear(character, "a", change as Partial<GearItem>).gear,
+    ).toEqual([{ ...plant, notes: "5 zł" }]);
   });
 
   it("updates alchemy prep tracking totals and respects derived limits", () => {

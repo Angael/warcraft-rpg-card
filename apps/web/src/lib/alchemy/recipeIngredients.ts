@@ -1,30 +1,25 @@
 /**
- * Why: a recipe's ingredients with their names and how many the character has (a potion can be an ingredient too, so both stocks count).
+ * Why: a recipe's ingredients with their names and how many the character has (a potion can be an ingredient too).
  * Use in: RecipeCard, AlchemyBrewDialog.
  * Keep out: brewing (the store does it).
  */
-import {
-  ALCHEMY_INGREDIENTS_BY_ID,
-  ALCHEMY_RECIPES_BY_ID,
-} from "@/domain/alchemy/handbookAlchemy";
-import type {
-  AlchemyRecipeDefinition,
-  CharacterAlchemyState,
-} from "@/types/alchemy";
+import { alchemyItem } from "@/domain/alchemy/alchemyItems";
+import { alchemyStock } from "@/domain/character/alchemyStock";
+import type { AlchemyRecipeDefinition } from "@/types/alchemy";
+import type { GearItem } from "@/types/schemas";
 
 export const recipeIngredients = (
   recipe: AlchemyRecipeDefinition,
-  alchemy: CharacterAlchemyState,
+  gear: readonly GearItem[],
 ) =>
-  recipe.ingredients.map(({ ingredientId: id, amount }) => ({
-    id,
-    amount,
-    name:
-      ALCHEMY_INGREDIENTS_BY_ID[id]?.name ??
-      ALCHEMY_RECIPES_BY_ID[id]?.name ??
+  recipe.ingredients.map(({ ingredientId: id, amount }) => {
+    const { carried: available, packed } = alchemyStock(gear, id);
+    return {
       id,
-    available:
-      alchemy.ingredientStockById[id] ??
-      alchemy.brewedPotionStockByRecipeId[id] ??
-      0,
-  }));
+      amount,
+      name: alchemyItem(id)?.name ?? id,
+      available,
+      /** "2", or "2, w jukach 3" when a mount carries some: those cannot be used. */
+      owned: packed ? `${available}, w jukach ${packed}` : `${available}`,
+    };
+  });
