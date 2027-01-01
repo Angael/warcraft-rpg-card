@@ -63,6 +63,27 @@ export const swapCharacteristics = (
   b: Characteristic,
 ): BaseCharacteristics => ({ ...values, [a]: values[b], [b]: values[a] });
 
+/**
+ * One step up (or down) for a characteristic, keeping the pool: it trades values with the nearest higher
+ * (lower) one. Of several with that value the one the class needs least gives its value up, and the one it
+ * needs most takes the better value. Null at the end of the scale.
+ */
+export const stepCharacteristic = (
+  values: BaseCharacteristics,
+  characteristic: Characteristic,
+  direction: 1 | -1,
+  recommended: BaseCharacteristics,
+): BaseCharacteristics | null => {
+  const distance = (c: Characteristic) =>
+    (values[c] - values[characteristic]) * direction;
+  const [partner] = CHARACTERISTICS.filter((c) => distance(c) > 0).sort(
+    (a, b) =>
+      distance(a) - distance(b) ||
+      (recommended[a] - recommended[b]) * direction,
+  );
+  return partner ? swapCharacteristics(values, characteristic, partner) : null;
+};
+
 /** Display labels the class tab still shows for the class picks (the picks themselves are in `grantChoices`). */
 export const classCreationLabels = (
   classId: string,

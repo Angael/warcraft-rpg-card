@@ -153,3 +153,37 @@ describe("a point added by hand in the player's own turn", () => {
     expect(screen.queryByText(/Tura dodała/)).toBeNull();
   });
 });
+
+it("reopens the daily question and sends the corrected answer from the resource bar", async () => {
+  const user = userEvent.setup();
+  const onSend = vi.fn(async () => true);
+  const { RenewalControls } = await import("./RenewalControls");
+  const participant = { ...ME, renewal: { answers: { [APPETITE]: true } } };
+  const hold = {
+    abilityId: "ability:powietrze:furia_burzy",
+    turns: 3,
+  };
+  render(
+    <RenewalControls
+      own={{ participant, sheet: mockRenewal(APPETITE), state, onSend }}
+      options={[hold]}
+    />,
+  );
+  await user.click(screen.getByRole("button", { name: "Odnowa" }));
+  await user.click(await screen.findByText("Wstrzymaj odnowę Energii"));
+  expect(onSend).toHaveBeenCalledWith({
+    type: "setEnergyHold",
+    participantId: ME.id,
+    hold,
+  });
+  await user.click(screen.getByText("Zmień odpowiedź"));
+  await user.click(
+    await screen.findByRole("button", { name: /Nie Bez zmian/ }),
+  );
+  expect(onSend).toHaveBeenLastCalledWith({
+    type: "answerRenewal",
+    participantId: ME.id,
+    ruleId: APPETITE,
+    yes: false,
+  });
+});

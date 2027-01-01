@@ -62,6 +62,17 @@ const data: PathFile = {
           id: "pathOption:druid:mieszkaniec_moczarow:1:zywiolak_moczarow",
           kind: "pathOption",
           name: "Żywiołak Moczarów",
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "energy",
+              amount: -5,
+              when: {
+                active:
+                  "pathOption:druid:mieszkaniec_moczarow:1:zywiolak_moczarow",
+              },
+            },
+          ],
           page: 130,
           text: "zyskujesz możliwość przywołania „Żywiołaka Moczarów”, by Ci służył. Możesz kontrolować na raz jedynie jednego Żywiołaka. Kiedy kontrolujesz Żywiołaka, twoja maksymalna Energia zmniejsza się o 5. Przywołanie to akcja typu „Inne” o czasie rzucania 1 tury i szansie na sukces UM+5.",
           summons: [

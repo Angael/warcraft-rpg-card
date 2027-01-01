@@ -207,6 +207,14 @@ const data: SchoolFile = {
       id: "ability:protekcja:blok_tarcza",
       kind: "ability",
       name: "Blok tarczą",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "blockChance",
+          amount: 10,
+          when: { active: "ability:protekcja:blok_tarcza" },
+        },
+      ],
       page: 259,
       text: "Zwiększa szansę na „blok” o 10 do początku następnej tury. Wymaga korzystania z tarczy. Można użyć maksymalnie raz na turę.",
       circle: 2,
@@ -390,6 +398,14 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "reactions",
+          amount: 1,
+          when: { activeStance: "ability:protekcja:stan_obronny" },
+        },
+      ],
     },
     {
       id: "ability:protekcja:ulepszony_stan_obronny",
@@ -401,6 +417,17 @@ const data: SchoolFile = {
       activation: "pasywna",
       puCost: 3,
       grants: [
+        {
+          kind: "armor",
+          amount: 1,
+          when: { activeStance: "ability:protekcja:stan_obronny" },
+        },
+        {
+          kind: "derivedStat",
+          stat: "meleeDamage",
+          amount: 1,
+          when: { activeStance: "ability:protekcja:stan_obronny" },
+        },
         {
           kind: "resourceMax",
           resource: "health",

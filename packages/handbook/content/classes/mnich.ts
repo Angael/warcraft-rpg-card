@@ -290,6 +290,38 @@ const data: ClassFile = {
           id: "talent:mnich:20:pospiech_do_sukcesu",
           kind: "talent",
           name: "Pośpiech do sukcesu",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "meleeHit",
+              amount: 5,
+              when: { situation: "fightStart3" },
+            },
+            {
+              kind: "derivedStat",
+              stat: "shotHit",
+              amount: 5,
+              when: { situation: "fightStart3" },
+            },
+            {
+              kind: "derivedStat",
+              stat: "throwHit",
+              amount: 5,
+              when: { situation: "fightStart3" },
+            },
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 2,
+              when: { situation: "fightStart3" },
+            },
+            {
+              kind: "derivedStat",
+              stat: "resistance",
+              amount: 1,
+              when: { situation: "fightStart3" },
+            },
+          ],
           page: 316,
           text: "„Pośpiech do sukcesu” (pasywna) – przez pierwsze 3 tury walki, zyskujesz +5% szansy na sukces akcji ofensywnych, +2% szansy na trafienie krytyczne i +1 Odporności na Magię.",
           classId: "class:mnich",

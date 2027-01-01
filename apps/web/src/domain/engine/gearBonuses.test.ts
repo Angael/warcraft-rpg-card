@@ -1,10 +1,11 @@
-/** Equipment conditions must survive a save and change both the live total and its explanation. */
 import { createGear } from "@/domain/character/gear";
 import { moveGear } from "@/domain/character/mutations/equipment";
 import { parseStoredCharacterAsync } from "@/domain/save/persist";
 import { characterFromSave, toSave } from "@/domain/save/saveV2";
 import { statBreakdowns } from "@/lib/statBreakdowns";
 import { createDefaultCharacter } from "@/types/character";
+/** Equipment conditions must survive a save and change both the live total and its explanation. */
+import { choiceKey } from "@wrpg/handbook";
 import { expect, it } from "vitest";
 import { deriveCharacter } from "./characterDerived";
 
@@ -172,6 +173,42 @@ it("Goła Doskonałość scales every characteristic and switches off when the t
     expect(uncovered.characteristics[key].total).toBe(
       covered.characteristics[key].total + 4,
     );
+});
+
+it("averages only an exact pair held with the Shieldbearer's passive", () => {
+  const character = createDefaultCharacter();
+  character.classId = "class:paladyn";
+  character.pathId = "classPath:paladyn:tarczownik";
+  const key = choiceKey(
+    "pathOption:paladyn:tarczownik:1:droga_wyrozumialosci",
+    "narzedzie",
+  );
+  character.grantChoices[key] = "dwie_tarcze";
+  character.gear = [
+    createGear({ type: "shield", name: "Pawęż", blockChance: 15, inUse: true }),
+    createGear({
+      type: "shield",
+      name: "Puklerz",
+      blockChance: 20,
+      inUse: true,
+    }),
+  ];
+  const blocks = (owner: typeof character) =>
+    statBreakdowns(owner, deriveCharacter(owner)).blocks.map(
+      (b) => b.breakdown.result,
+    );
+  expect(blocks(character)).toEqual(["22,5"]);
+  expect(blocks({ ...character, gear: character.gear.slice(0, 1) })).toEqual([
+    "15",
+  ]);
+  expect(blocks({ ...character, gear: [...character.gear, shield] })).toEqual([
+    "15",
+    "20",
+    "15",
+  ]);
+  expect(
+    blocks({ ...character, grantChoices: { [key]: "wielka_tarcza_opieki" } }),
+  ).toEqual(["15", "20"]);
 });
 
 it("Barbarzyńca raises both ordinary and improvised basic attacks", () => {

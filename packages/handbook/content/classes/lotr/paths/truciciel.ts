@@ -265,6 +265,14 @@ const data: PathFile = {
           id: "pathOption:lotr:truciciel:16:zatruta_precyzja",
           kind: "pathOption",
           name: "Zatruta Precyzja",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 2,
+              when: { situation: "poisoned" },
+            },
+          ],
           page: 92,
           text: "ataki i [[strzały podstawowe|keyword:strzal_podstawowy]], które objęte są efektem jednej z trucizn, zyskują +2% szansy na [[trafienie krytyczne|keyword:trafienie_krytyczne]].",
           classPathId: "classPath:lotr:truciciel",

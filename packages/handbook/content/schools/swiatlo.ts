@@ -469,6 +469,46 @@ const data: SchoolFile = {
       id: "ability:swiatlo:uswiecone_modlitwy",
       kind: "ability",
       name: "Uświęcone Modlitwy",
+      grants: [
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:swiatlo:swiete_swiatlo",
+          ops: [{ op: "setCastTime", castTime: { turns: 0.5 } }],
+        },
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:swiatlo:obdarowanie_wiara",
+          ops: [{ op: "setCastTime", castTime: { turns: 1 } }],
+        },
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:swiatlo:obdarowanie_wiara",
+          ops: [
+            { op: "setValue", value: "healing", formula: "1d12+2+1/10 CHA" },
+          ],
+          when: { advances: 5 },
+        },
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:swiatlo:swiete_swiatlo",
+          ops: [{ op: "addRange", amount: 2 }],
+          when: { advances: 5 },
+        },
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:swiatlo:obdarowanie_wiara",
+          ops: [
+            { op: "setValue", value: "healing", formula: "1d20+2+1/10 CHA" },
+          ],
+          when: { advances: 10 },
+        },
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:swiatlo:swiete_swiatlo",
+          ops: [{ op: "addRange", amount: 2 }],
+          when: { advances: 10 },
+        },
+      ],
       page: 263,
       text: "Skraca czas rzucania „Świętego Światła” do 0,5 tury i „Obdarowania Wiarą” do 1 tury.\n\n### Awanse (5)\n\nZwiększa wartość uzdrowienia z „Obdarowania Wiarą” do 1d12+2+1/10 CHA. Zwiększa zasięg „Świętego Światła” do 10+1/20 PER.\n\n### Awanse (10)\n\nZwiększa wartość uzdrowienia z „Obdarowania Wiarą” do 1d20+2+1/10 CHA. Zwiększa zasięg „Świętego Światła” do 12+1/20 PER.",
       circle: 3,

@@ -17,13 +17,9 @@ import {
   setSkillRank,
 } from "@/domain/character/mutations";
 import { editStat } from "@/domain/companions/companionEdits";
-import {
-  grantedPathOptionIds,
-  pathLevelsOf,
-  talentLevelsOf,
-} from "@/domain/engine/progression";
+import { offeredTalentLevels, pathLevelsOf } from "@/domain/engine/progression";
 import { maxRank } from "@/domain/engine/skills";
-import { type SaveV16, characterFromSave, toSave } from "@/domain/save/saveV2";
+import { type SaveV20, characterFromSave, toSave } from "@/domain/save/saveV2";
 import { getSkillReferenceByKey } from "@/lib/skillReferenceData";
 import type { Character } from "@/types/character";
 import type { ModifiedStat } from "@/types/companions";
@@ -50,7 +46,7 @@ export function editable(c: Character) {
   };
 }
 
-function identity(s: SaveV16) {
+function identity(s: SaveV20) {
   check(
     raceOptions().some((r) => r.id === s.raceId),
     "Unknown raceId",
@@ -74,7 +70,7 @@ function identity(s: SaveV16) {
 }
 
 type Patch = ReturnType<typeof editSchema.parse>;
-function decisions(s: SaveV16, p: Patch, old: Character) {
+function decisions(s: SaveV20, p: Patch, old: Character) {
   const changedPath = s.pathId !== old.pathId || s.classId !== old.classId;
   const changedRace = s.raceId !== old.raceId || s.originId !== old.originId;
   if (changedRace || changedPath) identity(s);
@@ -93,12 +89,12 @@ function decisions(s: SaveV16, p: Patch, old: Character) {
     }
   }
   if (changedPath || p.talentIds || p.pathOptionIds) {
-    const atMax = { ...s, experience: { ...s.experience, level: 25 } };
-    const levels = talentLevelsOf(
-      s.classId,
-      s.pathId,
-      grantedPathOptionIds(atMax),
-    );
+    const atMax = {
+      ...s,
+      experience: { ...s.experience, level: 25 },
+      abilities: { abilities: s.abilities },
+    };
+    const levels = offeredTalentLevels(atMax);
     s.talentIds = s.talentIds.filter((id) => {
       const level = levels.find((l) => l.talentIds.includes(id));
       if (!level && !p.talentIds) return false;
@@ -163,7 +159,7 @@ export function edit(old: Character, fields: unknown) {
           skills: "Use skillRanks or skills.<id>.boughtLevels.",
           equipment: "Use equipment.currency, gear or alchemy.",
           abilities:
-            "Use a known abilityId with bought and optional helperNote and favorite, or a custom ability without an ID.",
+            "Use a known abilityId with bought and optional takenAtLevel, helperNote and favorite, or a custom ability without an ID.",
         } as Record<string, string>
       )[String(issue.path[0])] ??
       "Use get_character section inputs. Change totals via characteristics, gear or modifiers.";
@@ -189,7 +185,7 @@ export function edit(old: Character, fields: unknown) {
     alchemy,
     ...replace
   } = p;
-  const s: SaveV16 = { ...save, ...replace };
+  const s: SaveV20 = { ...save, ...replace };
   if (p.abilities) {
     const legacy = new Map(
       save.abilities
@@ -291,7 +287,7 @@ export function edit(old: Character, fields: unknown) {
   for (const [key, value] of Object.entries(resources ?? {}))
     if (key !== "custom")
       check(
-        actual.resources[key as keyof SaveV16["resources"]] === value,
+        actual.resources[key as keyof SaveV20["resources"]] === value,
         `resources.${key}: unavailable or outside sheet limits`,
       );
   return c;

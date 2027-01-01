@@ -4,6 +4,7 @@
  * Keep out: brewing execution and UI-only formatting.
  */
 import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
+import { freeRecipeIds } from "@/domain/alchemy/recipeSlots";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import type { DerivedCharacter } from "@/domain/engine/derive";
 import type { AlchemyRecipeDefinition } from "@/types/alchemy";
@@ -44,23 +45,10 @@ export const getAppliedFreeRecipeIds = (
   derived: DerivedCharacter = deriveCharacter(character),
 ): string[] => {
   const freeSlotsByCircle = getAlchemyFreeRecipeSlots(character, derived);
-  const knownRecipes = character.alchemy.knownRecipeIds
-    .map((recipeId) => ALCHEMY_RECIPES_BY_ID[recipeId])
-    .filter((recipe): recipe is AlchemyRecipeDefinition => Boolean(recipe))
-    .sort((a, b) => a.name.localeCompare(b.name, "pl-PL"));
-
-  const applied: string[] = [];
-  const appliedCounts: FreeRecipeSlots = { ...EMPTY_SLOTS };
-
-  for (const recipe of knownRecipes) {
-    if (appliedCounts[recipe.circle] >= freeSlotsByCircle[recipe.circle]) {
-      continue;
-    }
-    applied.push(recipe.id);
-    appliedCounts[recipe.circle] += 1;
-  }
-
-  return applied;
+  return freeRecipeIds(
+    character.alchemy.knownRecipeIds,
+    (circle) => freeSlotsByCircle[circle],
+  );
 };
 
 export const getAlchemyRestrictedPu = (

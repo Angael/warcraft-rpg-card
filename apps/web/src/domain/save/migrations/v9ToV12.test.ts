@@ -41,7 +41,9 @@ it("a v9 save keeps its items and gets separate resources", async () => {
   expect(loaded?.characteristics.STA.equipment).toBe(3);
   expect(loaded?.resources.rage?.current).toBe(2);
   expect(loaded?.resources.triumph?.current).toBe(1);
-  expect(loaded?.resources.custom).toEqual([]);
+  expect(loaded?.resources.custom.map(({ id }) => id)).toEqual([
+    "determinacja",
+  ]);
 });
 
 it("reads both shapes that were written as version 8", async () => {

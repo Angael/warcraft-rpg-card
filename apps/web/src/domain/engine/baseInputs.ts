@@ -3,6 +3,7 @@
  * Use in sheet derivation and save hydration. Computed totals belong in derive.ts.
  */
 
+import { abilitiesOn } from "@/domain/abilities/use/useStatus";
 import { isWorn } from "@/domain/character/gear";
 import { gearFacts } from "@/domain/character/gearFacts";
 import {
@@ -26,6 +27,8 @@ import {
   isRaceId,
 } from "@/types/enums";
 import type { SkillKey } from "@/types/grants/unified";
+import type { SituationId } from "@wrpg/handbook";
+import type { GrantContext } from "./handbookGrants";
 
 export interface EngineCharacteristicInput {
   base: number;
@@ -65,14 +68,25 @@ export interface EngineInputs {
   talentIds: string[];
   /** Armour slots with something worn in them ("Głowa"). */
   wornArmorSlots?: string[];
+  rage?: number;
+  activeStanceId?: string;
+  /** Forms and strengthenings that are on. */
+  activeIds?: readonly string[];
+  /** Życie and Energia as they are now. The maxima are those of the last derivation: none of the bonuses changes them. */
+  pools?: GrantContext["pools"];
   gearFacts?: ReturnType<typeof gearFacts>;
   /** The player's counters and marks of the other quests (domain/quests). */
   quests?: QuestRecords;
   /** What quests count besides the derived sheet. */
   madness?: number;
+  knownRecipeIds?: readonly string[];
   herbalismSpent?: number;
   /** Abilities the player bought with PU (handbook ids). */
   boughtAbilityIds: string[];
+  /** The levels abilities were bought at, for their "Awanse"; absent when the player never said. */
+  takenAt?: Record<string, number>;
+  /** The situation the sheet is asked about; none for the sheet as shown (./situational.ts). */
+  situation?: SituationId;
   /**
    * Skill rank levels bought with PU (#35 decision 2), e.g. `{ "skill:atletyka": [2, 3] }`.
    * A level a grant also covers is refunded, not lost.
@@ -135,6 +149,14 @@ export const characterChoiceInputs = (character: Character): EngineInputs => {
     pathOptionIds: [...(character.pathOptionIds ?? [])],
     talentIds: [...(character.talentIds ?? [])],
     // A v1 record has no item list; the migrator converts its armour last.
+    rage: character.resources?.rage?.current,
+    activeStanceId: character.activeStanceId,
+    activeIds: abilitiesOn(character.uses),
+    pools: {
+      health: character.resources?.health,
+      energy: character.resources?.energy,
+    },
+    knownRecipeIds: character.alchemy.knownRecipeIds,
     gearFacts: gearFacts(character.gear ?? []),
     wornArmorSlots: (character.gear ?? []).flatMap((item) =>
       isWorn(item) && item.slot ? [item.slot] : [],
@@ -145,6 +167,11 @@ export const characterChoiceInputs = (character: Character): EngineInputs => {
     boughtAbilityIds: character.abilities.abilities
       .filter((ability) => ability.bought && ability.abilityId)
       .map((ability) => ability.abilityId as string),
+    takenAt: Object.fromEntries(
+      character.abilities.abilities.flatMap(({ abilityId, takenAtLevel }) =>
+        abilityId && takenAtLevel ? [[abilityId, takenAtLevel]] : [],
+      ),
+    ),
     boughtSkillLevels: {},
     modifiers: [],
   };

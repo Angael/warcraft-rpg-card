@@ -7,6 +7,7 @@
  * Use in: BattleTab (`FightPanel`, wired to the open character's campaign); `FightPanelView` is the store-free view.
  * Keep out: what the TurnDock shows, GM controls (CampaignPage) and the player's own resources (sidebar).
  */
+import { useCharacterStore } from "@/store/characterStore";
 import { Text } from "@/ui";
 import {
   type CampaignAction,
@@ -18,9 +19,10 @@ import {
 import { useState } from "react";
 import { sendCampaignAction } from "../campaignStore";
 import { useOwnCampaign } from "../ownCampaign";
+import { SoloPanel } from "../renewal/SoloPanel";
 import s from "./FightPanel.module.css";
 import { NumberField } from "./InlineField";
-import { EndedStatuses, StatusMark } from "./StatusMark";
+import { EndedStatuses, StanceMark, StatusMark } from "./StatusMark";
 
 export function FightPanelView({
   view,
@@ -33,7 +35,8 @@ export function FightPanelView({
   onSend: (action: CampaignAction) => Promise<boolean>;
 }) {
   const [failed, setFailed] = useState(false);
-  const hasStatuses = me.statuses.length > 0 || me.ended.length > 0;
+  const stance = useCharacterStore((state) => state.character.activeStanceId);
+  const hasStatuses = !!stance || me.statuses.length > 0 || me.ended.length > 0;
 
   const { rolling } = view.state;
   if (!rolling && !hasStatuses) return null;
@@ -77,6 +80,7 @@ export function FightPanelView({
 
       {hasStatuses ? (
         <div className={s.mine}>
+          <StanceMark id={stance} />
           {me.statuses.map((status) => (
             <StatusMark key={status.id} status={status} />
           ))}
@@ -89,7 +93,7 @@ export function FightPanelView({
 
 export function FightPanel() {
   const own = useOwnCampaign();
-  if (!own) return null;
+  if (!own) return <SoloPanel />;
   const { view, me } = own;
   return (
     <FightPanelView

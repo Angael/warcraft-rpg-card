@@ -56,6 +56,12 @@ const data: PathFile = {
               rename: "Forma Żmiji",
               text: "Przemienia Druida w Formę Żmiji. Powrót do postaci bazowej zabiera 0,5 tury.\n\nW tej formie szansa na Unik zwiększa się o 5, a Druid zyskuje Ochronę (10).\n\nForma zapewnia również podstawowe efekty Formy Niedźwiedzia (statystyki poniżej) i liczy się jako ona przy zdolnościach, które jej wymagają, oraz umożliwia użycie talentu „Strzał Kobry” łowcy jako strzał bronią miotaną (szansa BS+MBB+5). Obrażenia w czasie „Strzału Kobry” równe są wartości Jadu Węża, oraz liczą się jako objęcie istoty tym jadem (na potrzeby synergii).\n\nMożna wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.",
             },
+            {
+              kind: "skillChance",
+              skillId: "skill:unik",
+              amount: 5,
+              when: { active: "ability:dzikosc:forma_niedzwiedzia" },
+            },
           ],
         },
         {
@@ -237,6 +243,22 @@ const data: PathFile = {
           id: "pathOption:druid:druid_kla:12:zwinne_wicie",
           kind: "pathOption",
           name: "Zwinne wicie",
+          grants: [
+            {
+              kind: "movement",
+              movement: 1,
+              charge: 1,
+              run: 1,
+              when: { active: "ability:dzikosc:forma_kota" },
+            },
+            {
+              kind: "movement",
+              movement: 1,
+              charge: 1,
+              run: 1,
+              when: { active: "ability:dzikosc:forma_niedzwiedzia" },
+            },
+          ],
           page: 135,
           text: "gdy znajdujesz się w Formie Kobry lub Żmiji, twój zasięg ruchów zwiększa się o +1/+1/+1, jak również nie wywołujesz Ataków Okazji.",
           classPathId: "classPath:druid:druid_kla",

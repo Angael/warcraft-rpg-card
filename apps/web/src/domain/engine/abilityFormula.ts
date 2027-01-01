@@ -25,6 +25,15 @@ const withDice = (formula: string, added: string): string | undefined => {
     : undefined;
 };
 
+/** "1" added to "1d6+2": "1d6+3"; a number at the end takes it in, anywhere else it follows. */
+const withNumber = (formula: string, added: string): string | undefined => {
+  if (!/^-?\d+$/.test(added)) return undefined;
+  const last = /\s*([+-])\s*(\d+)$/.exec(formula);
+  const sum = Number(added) + (last ? Number(`${last[1]}${last[2]}`) : 0);
+  const rest = last ? formula.slice(0, last.index) : formula;
+  return sum ? `${rest}${sum < 0 ? "" : "+"}${sum}` : rest;
+};
+
 /** The printed value with its formula changed; undefined when it holds no single formula. */
 export const changedFormula = (
   printed: string,
@@ -38,5 +47,5 @@ export const changedFormula = (
   if (/\d+d\d+|\d+\/\d+|\blub\b/.test(rest)) return undefined;
   return op === "setValue"
     ? `${formula}${rest}`
-    : `${withDice(base, formula) ?? `${base}+${formula}`}${rest}`;
+    : `${withDice(base, formula) ?? withNumber(base, formula) ?? `${base}+${formula}`}${rest}`;
 };

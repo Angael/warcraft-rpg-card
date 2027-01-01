@@ -170,7 +170,9 @@ export const statBreakdowns = (
   ): StatBreakdown => ({
     type: "formula",
     text,
-    result: String(base + bonus.total),
+    result: (base + bonus.total).toLocaleString("pl-PL", {
+      useGrouping: false,
+    }),
     terms: [{ label, amount: base }, ...sources(bonus)].map(
       ({ label, amount }) => ({
         kind: "bonus",
@@ -183,17 +185,54 @@ export const statBreakdowns = (
   const shields = character.gear.filter(
     (item) => item.type === "shield" && inUse(item),
   );
+  const block = derived.derivedStats.blockChance;
+  // One who can block without a shield adds the smaller number to a better chance ("15/+5").
+  const [ownBlock, ...lesser] = [...(block.own ?? [])].sort(
+    (a, b) => b.amount - a.amount,
+  );
+  const added = shields.length ? (block.own ?? []) : lesser;
+  const blockBonus = {
+    total: added.reduce((sum, { more }) => sum + more, block.bonus.total),
+    parts: [
+      ...block.bonus.parts,
+      ...added.map(({ sourceId, more }) => ({ sourceId, amount: more })),
+    ],
+  };
+  const blockBases =
+    block.averageShields && shields.length === 2
+      ? [
+          {
+            id: "paired-shields",
+            name: `Średnia (${shields.map((item) => item.name || "Tarcza").join(" + ")})`,
+            value:
+              shields.reduce((sum, item) => sum + shieldBlock(item), 0) / 2,
+          },
+        ]
+      : !shields.length && ownBlock
+        ? [
+            {
+              id: ownBlock.sourceId,
+              name: sourceLabel(ownBlock.sourceId, derived.modifierLabels),
+              value: ownBlock.amount,
+            },
+          ]
+        : shields.map((item) => ({
+            id: item.id,
+            name: item.name,
+            value: shieldBlock(item),
+          }));
   return {
     armor,
-    blocks: shields.map((item) => ({
-      id: item.id,
-      name: item.name,
-      breakdown: defense(
-        "Szansa na blok",
-        item.name || "Tarcza",
-        shieldBlock(item),
-        derived.derivedStats.blockChance.bonus,
-      ),
+    reactions: defense(
+      "Reakcje na turę",
+      "Baza",
+      character.combatStats.reactions,
+      derived.derivedStats.reactions.bonus,
+    ),
+    blocks: blockBases.map(({ id, name, value }) => ({
+      id,
+      name,
+      breakdown: defense("Szansa na blok", name || "Tarcza", value, blockBonus),
     })),
     resistance: defense(
       "Odporność na magię",

@@ -15,10 +15,14 @@ import {
   readGroupByCircle,
   saveGroupByCircle,
 } from "@/components/abilities/groupByCirclePreference";
+import { pickedItems } from "@/components/abilities/pickedItems";
 import type { SourceCategory } from "@/domain/abilities/handbookAbilities";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
-import { useDerivedCharacter } from "@/store/useDerivedCharacter";
+import {
+  useDerivedCharacter,
+  useLastingCharacter,
+} from "@/store/useDerivedCharacter";
 import { Stack, Text } from "@/ui";
 import { memo, useMemo, useState } from "react";
 
@@ -41,9 +45,8 @@ const SOURCE_CATEGORY_LABELS: Record<SourceCategory, string> = {
 };
 
 export const AbilitiesTable = memo(function AbilitiesTable() {
-  const abilities = useCharacterStore(
-    (state) => state.character.abilities.abilities,
-  );
+  const character = useCharacterStore((state) => state.character);
+  const { abilities } = character.abilities;
 
   const [query, setQuery] = useState("");
   const [groupByCircle, setGroupByCircle] = useState(readGroupByCircle);
@@ -53,10 +56,11 @@ export const AbilitiesTable = memo(function AbilitiesTable() {
   // Rows join the save with the engine (#35): names, mechanics and notes come
   // from the handbook; abilities it grants but the save lacks show read-only.
   const derived = useDerivedCharacter();
-  const items = useMemo(
-    () => buildAbilityItems(abilities, derived),
-    [abilities, derived],
-  );
+  const lasting = useLastingCharacter();
+  const items = useMemo(() => {
+    const own = buildAbilityItems(abilities, derived, lasting);
+    return [...own, ...pickedItems(character, own)];
+  }, [character, abilities, derived, lasting]);
 
   const filtered = useMemo(() => {
     return fuzzySearch(

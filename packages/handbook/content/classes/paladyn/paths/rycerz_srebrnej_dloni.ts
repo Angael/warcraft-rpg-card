@@ -300,6 +300,14 @@ const data: PathFile = {
           id: "pathOption:paladyn:rycerz_srebrnej_dloni:11:sprawiedliwosc_i_pomsta",
           kind: "pathOption",
           name: "Sprawiedliwość i Pomsta",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 5,
+              when: { situation: "againstEvil" },
+            },
+          ],
           page: 71,
           text: "kiedy w promieniu 10j. umiera lub wygnany zostaje Nieumarły, Demon lub Istota Pustki, Paladyn regeneruje 1 punkt [[Energii|keyword:energia]]. Szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] wobec powyższych typów istot rośnie o 5%.",
           classPathId: "classPath:paladyn:rycerz_srebrnej_dloni",
@@ -369,6 +377,32 @@ const data: PathFile = {
           id: "pathOption:paladyn:rycerz_srebrnej_dloni:22:boska_zemsta",
           kind: "pathOption",
           name: "Boska Zemsta",
+          grants: [
+            { kind: "derivedStat", stat: "meleeDamage", amount: 1 },
+            {
+              kind: "derivedStat",
+              stat: "meleeHit",
+              amount: 7,
+              when: { situation: "againstEvil" },
+            },
+            {
+              kind: "derivedStat",
+              stat: "shotHit",
+              amount: 7,
+              when: { situation: "againstEvil" },
+            },
+            {
+              kind: "derivedStat",
+              stat: "throwHit",
+              amount: 7,
+              when: { situation: "againstEvil" },
+            },
+            {
+              kind: "abilityChance",
+              amount: 7,
+              when: { situation: "againstEvil" },
+            },
+          ],
           page: 72,
           text: "zwiększa obrażenia zadawane przez twoje [[ataki podstawowe|keyword:atak_podstawowy]] o 1. Szansa na sukces akcji przeciwko wszystkim Nieumarłym, Demonom i Istotom Pustki rośnie o 7.\n\nKiedy zadajesz atak podstawowy Nieumarłemu, Istocie Pustki lub Demonowi, twoje rzuty na szansę o wartościach: 11, 22, 33, 44, 55, 66, 77 i 88 powodują możliwość zadania kolejnego ataku podstawowego jako akcji darmowej.",
           classPathId: "classPath:paladyn:rycerz_srebrnej_dloni",

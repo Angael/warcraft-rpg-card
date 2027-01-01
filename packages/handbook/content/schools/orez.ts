@@ -233,6 +233,14 @@ const data: SchoolFile = {
       id: "ability:orez:mistrz_pojedynkow",
       kind: "ability",
       name: "Mistrz pojedynków",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "criticalChance",
+          amount: 4,
+          when: { gear: "twoHandedMelee" },
+        },
+      ],
       page: 256,
       text: "Jeśli korzystasz z broni dwuręcznej, szansa na obrażenia krytyczne twoich ataków rośnie o 4. Kiedy walczysz z jednym przeciwnikiem [brak dodatkowych wrogów w promieniu do 5 j.], twoja szansa na sukces zdolności z ksiąg wojownika oraz ataku podstawowego wzrasta o 10.",
       circle: 3,
@@ -295,6 +303,50 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      grants: [
+        {
+          kind: "skillChance",
+          skillId: "skill:unik",
+          amount: 5,
+          when: { activeStance: "ability:orez:stan_bitewny" },
+        },
+        {
+          kind: "skillChance",
+          skillId: "skill:parada",
+          amount: 5,
+          when: { activeStance: "ability:orez:stan_bitewny" },
+        },
+        {
+          kind: "skillChance",
+          skillId: "skill:wytrzymalosc",
+          amount: 5,
+          when: { activeStance: "ability:orez:stan_bitewny" },
+        },
+        {
+          kind: "skillChance",
+          skillId: "skill:koncentracja",
+          amount: 5,
+          when: { activeStance: "ability:orez:stan_bitewny" },
+        },
+        {
+          kind: "derivedStat",
+          stat: "blockChance",
+          amount: 5,
+          when: { activeStance: "ability:orez:stan_bitewny" },
+        },
+        {
+          kind: "derivedStat",
+          stat: "meleeHit",
+          amount: 5,
+          when: { activeStance: "ability:orez:stan_bitewny" },
+        },
+        {
+          kind: "abilityChance",
+          strikeOnly: true,
+          amount: 5,
+          when: { activeStance: "ability:orez:stan_bitewny" },
+        },
+      ],
     },
     {
       id: "ability:orez:ulepszony_stan_bitewny",

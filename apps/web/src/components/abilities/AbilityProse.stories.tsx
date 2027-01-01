@@ -28,3 +28,10 @@ export const HeadingsAndLists: Story = {
 export const WithTable: Story = {
   args: { text: "Trucizny z tabeli poniżej.", tables: poisons?.tables },
 };
+/** Bought at level 5, three levels ago. */
+export const Advances: Story = {
+  args: {
+    text: handbookAbility("ability:dzikosc:forma_wrony")?.description ?? "",
+    advances: { from: 5, count: 3 },
+  },
+};

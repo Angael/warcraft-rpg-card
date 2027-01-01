@@ -24,3 +24,17 @@ export const CriticalBonus: StoryObj<typeof meta> = {
     },
   ],
 };
+
+export const Stance: StoryObj<typeof meta> = {
+  loaders: [
+    async () => {
+      const { character } = await loadDalinar();
+      return {
+        character: {
+          ...character,
+          activeStanceId: "ability:orez:stan_bitewny",
+        },
+      };
+    },
+  ],
+};

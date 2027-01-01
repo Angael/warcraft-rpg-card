@@ -4,11 +4,13 @@
  * with it: buy it, remove it, edit a custom one, write a note.
  * Use in: AbilityEditorModal. Keep out: store access, access rules.
  */
+import { OtherwiseHint } from "@/components/abilities/AbilityCard";
 import { AbilityModifications } from "@/components/abilities/AbilityModifications";
 import { AbilityNote } from "@/components/abilities/AbilityNote";
 import { AbilityProse } from "@/components/abilities/AbilityProse";
 import { AbilityQuest } from "@/components/abilities/AbilityQuest";
 import { AbilityRequirements } from "@/components/abilities/AbilityRequirements";
+import { AdvancesLine } from "@/components/abilities/AdvancesLine";
 import {
   AbilityTypeTags,
   renderRuleText,
@@ -22,8 +24,10 @@ import {
   abilityTextView,
   repeatsName,
 } from "@/components/abilities/abilityText";
+import { advancesOfView } from "@/components/abilities/derivedAbilityView";
 import { FormulaText, useFormulaValues } from "@/components/shared/FormulaText";
 import type { BookOffer } from "@/domain/abilities/abilityBook";
+import { hasAdvances } from "@/domain/abilities/advances";
 import { formatPu } from "@/lib/formatPu";
 import type { FormulaValues } from "@/lib/formula";
 import { Badge, Button, Card, Group, Text, Title, Tooltip } from "@/ui";
@@ -79,6 +83,7 @@ export function AbilityDetail({
   );
   const tables = derived?.text ? undefined : ability.tables;
   const prose = repeatsName(text.prose, ability.name) ? "" : text.prose;
+  const grows = hasAdvances(prose);
   const hint = actionHint(entry);
   const canBuy = !ownership && offer?.state.kind === "open";
   // Unmet requirements only warn: the GM may allow the purchase.
@@ -178,6 +183,14 @@ export function AbilityDetail({
                     renderText={renderRuleText}
                   />
                 )}
+                <OtherwiseHint
+                  lines={
+                    stat.label.toLowerCase() === "szansa"
+                      ? undefined
+                      : derived?.otherwise?.[stat.label.toLowerCase()]
+                  }
+                  values={values}
+                />
                 {stat.changed?.was ? (
                   <Text as="span" size="xs" color="muted" weight="regular">
                     {" "}
@@ -190,8 +203,12 @@ export function AbilityDetail({
         </dl>
       ) : null}
 
+      {derived && grows && item ? (
+        <AdvancesLine derived={derived} index={item.index} canEdit />
+      ) : null}
       {prose || tables ? (
         <AbilityProse
+          advances={grows ? advancesOfView(derived) : undefined}
           text={prose}
           tables={tables}
           chanceBonuses={chanceBonuses}

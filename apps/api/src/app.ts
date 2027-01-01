@@ -12,9 +12,11 @@ import { addCampaignRoutes } from "./campaignRoutes.ts";
 import {
   type Db,
   SESSION_TTL_MS,
+  type UpsertUser,
   type UserRow,
   envelopeSavedAt,
 } from "./db.ts";
+import { DEV_LOGIN_PATH, addDevLogin } from "./devLogin.ts";
 import {
   STATE_TTL_SECONDS,
   type VerifyGoogleToken,
@@ -46,6 +48,8 @@ export interface AppOptions {
   googleClientId: string;
   verifyGoogleToken: VerifyGoogleToken;
   secureCookies: boolean;
+  /** Sign in by picking a name instead of Google (devLogin.ts). Never in production. */
+  devLogin?: boolean;
   /** Public origin (https://host); derived from forwarded headers when unset. */
   publicUrl?: string;
   /** Lowercased emails allowed to read, save and delete every user's characters (`/api/admin/*`). */
@@ -142,7 +146,26 @@ export function createApp(opts: AppOptions) {
 
   app.get("/api/health", (c) => c.text("ok"));
 
+  const signIn = (c: Context, identity: UpsertUser) => {
+    const user = db.upsertUser(identity);
+    setCookie(c, COOKIE, db.createSession(user.id), {
+      httpOnly: true,
+      secure: opts.secureCookies,
+      sameSite: "Lax",
+      path: "/",
+      maxAge: SESSION_TTL_MS / 1000,
+    });
+  };
+
+  if (opts.devLogin) addDevLogin(app, safeReturnPath, signIn);
+
   app.get("/api/auth/google/start", (c) => {
+    if (opts.devLogin) {
+      const back = safeReturnPath(c.req.query("return"));
+      return c.redirect(
+        `${DEV_LOGIN_PATH}?${new URLSearchParams({ return: back })}`,
+      );
+    }
     const { state, browserBinding } = createState(
       safeReturnPath(c.req.query("return")),
     );
@@ -177,18 +200,11 @@ export function createApp(opts: AppOptions) {
     }
     if (identity.nonce !== state) return c.redirect("/?login=failed", 303);
     deleteCookie(c, GOOGLE_ATTEMPT_COOKIE, googleAttemptCookieOptions);
-    const user = db.upsertUser({
+    signIn(c, {
       email: identity.email,
       googleSub: identity.sub,
       name: identity.name,
       picture: identity.picture,
-    });
-    setCookie(c, COOKIE, db.createSession(user.id), {
-      httpOnly: true,
-      secure: opts.secureCookies,
-      sameSite: "Lax",
-      path: "/",
-      maxAge: SESSION_TTL_MS / 1000,
     });
     return c.redirect(returnTo, 303);
   });

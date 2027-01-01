@@ -27,6 +27,7 @@ These files are rules, not background. Put new detail there and keep this file s
 - Existing localStorage chars migrated with `isCreated: true`.
 
 ## UI
+- Players roll real dice at their table. The app never rolls for them and never tells them to roll: it only takes the result.
 - Build on `@/ui` with semantic tokens only; no component library, raw colours, all-caps text or native `title=` hints.
 - Visual changes are done only after you have looked at them. Typecheck/lint/tests can't catch layout bugs. Run the app (`pnpm dev`) or the story (`pnpm storybook`), screenshot at desktop width (~1400px) and phone width (~400px), and check width use, alignment, overflow. Say in your report what you looked at; if you couldn't render it, say so plainly instead of implying it's done.
 
@@ -38,6 +39,7 @@ These files are rules, not background. Put new detail there and keep this file s
 - Creation options (races/origins/classes/paths): `src/domain/character/creationOptions.ts`; starter kits (app data, the handbook only has prose): `src/data/starterKits.ts`.
 - Save versions and pure migration steps: `src/domain/save/saveV2.ts`, `src/domain/save/migrations/*`.
 - v1 saves: `src/domain/save/migrateV1.ts` + frozen tables in `src/domain/save/v1/`. Migrator-only; never import them from sheet code, never regenerate them.
+- How well the app supports each race, origin, class and path: `src/data/support` (one file per playtest, written only by `/agent-playtest`), turned into a level by `src/domain/support/support.ts` and shown by `components/support/SupportMark.tsx`. Never mark anything as working without a playtest.
 
 ## ID-first rules (strict)
 - Use ID types from `src/types/enums.ts` (`RaceId`, `OriginId`, `ClassId`) and `HandbookSchoolId` from `src/domain/engine/derive.ts`; they are handbook entry ids (`race:…`, `class:…`, `abilitySchool:…`).
@@ -49,10 +51,14 @@ These files are rules, not background. Put new detail there and keep this file s
 - Player picks inside a grant (class characteristic, starter ability, skill package, Loa, path-level choices) persist in `grantChoices[choiceKey(entryId, choiceId)]` as the option id.
 - Saves store handbook ids only: abilities (`ability:<school>:<slug>`, `talent:…`, `pathOption:…`), `pathOptionIds`, `talentIds`, identities. v1 ids exist only in the save migrators.
 
+## Running the app
+- `pnpm install && pnpm dev` runs everything (web, API, sign-in, campaigns, MCP) with no env files; keep it that way. A new env variable needs a working development default.
+- Open the URL Vite prints: ports move when another worktree holds them. "Zaloguj" asks only for a name (`Admin` is the admin). A script signs in with `POST /api/auth/dev`, form field `name`.
+
 ## Validation commands
 - Package manager: `pnpm`.
 - Default post-change validation: `pnpm lint:fix`. It reformats JSON: list byte-compared fixture dirs in `biome.json` › `files.ignore`.
-- If handbook data or grants changed: also run `pnpm validate:handbook` and `pnpm test`.
+- If handbook data or grants changed: also run `pnpm validate:handbook`, `pnpm test` and `pnpm test:abilities` (every ability; its own workflow in CI).
 - Flows (saves, creation, level-up, buy book, alchemy, cloud): `*.flow.test.tsx` in vitest, run by `pnpm test`. They mount the whole app in happy-dom with `src/test/renderApp.tsx` (`openApp` again = reload). New flow tests go here.
 - `pnpm e2e` (Playwright, `apps/web/e2e`; locally set `PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium`) is only for what needs a real browser: layout, scrolling, drag, hover, chunk loading. `campaign.spec.ts` runs several players against the real API (`apps/api/e2e/server.ts`); set `E2E_PORT` when another worktree uses port 5197.
   Browser tests are most of the CI time: a rule covered in `packages/campaign`, the API or a flow test gets no browser test of its own. A test runs on the desktop only; add `@phone` to its title when the phone lays out or handles that thing differently, `@phone-only` for touch.

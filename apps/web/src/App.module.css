@@ -65,6 +65,26 @@
   }
 }
 
+/* A place that fits the window and scrolls inside its own columns (the wizard). Small windows scroll as usual. */
+@media (min-width: 993px) and (min-height: 620px) {
+  .pageBg[data-fill] {
+    display: flex;
+    height: 100dvh;
+    box-sizing: border-box;
+  }
+
+  .pageBg[data-fill] .rootShell,
+  .pageBg[data-fill] .rootShell > main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .pageBg[data-fill] .rootShell > main {
+    flex: 1;
+  }
+}
+
 /* The wizard was opened from a campaign's invite. */
 .invite {
   display: block;

@@ -1,20 +1,31 @@
 /**
  * Why: giving a status during play has to take a few keys. The popover opens on the add button with the
  * cursor in the name: typing filters the handbook statuses, Enter gives the top one (or a status of the
- * typed name when nothing fits), arrows move through the list. The only other field is the turns; empty =
+ * typed name when nothing fits), arrows move through the list. For players the GM can add a numeric effect. Empty turns =
  * until removed. The same popover on a status mark changes its turns or removes it. What a status does is in a tooltip:
  * of each one on the list, and of the "i" beside the name.
  * Use in: ParticipantRow (GM only). Keep out: sending (callers pass `onSend`).
  */
-import { Button, PlainButton, Popover, TextInput, Tooltip, cx } from "@/ui";
+import {
+  Button,
+  PlainButton,
+  Popover,
+  Select,
+  TextInput,
+  Tooltip,
+  cx,
+} from "@/ui";
 import {
   type CampaignAction,
   type CampaignStatus,
   MAX_NAME,
   MAX_TURNS,
+  STATUS_STATS,
+  type StatusStat,
 } from "@wrpg/campaign";
 import { Info, Plus, Trash2 } from "lucide-react";
 import { type KeyboardEvent, type ReactElement, useId, useState } from "react";
+import { STATUS_LABELS } from "../statusEffects";
 import {
   type StatusPreset,
   isPresetName,
@@ -66,11 +77,67 @@ function TurnsInput({
 /** What the GM may pick: the matching handbook statuses, then a status of the typed name. */
 type Pick = { preset: StatusPreset } | { custom: string };
 
+function useAdjustment(initial?: CampaignStatus["effect"]) {
+  const [stat, setStat] = useState<StatusStat | "">(initial?.stat ?? "");
+  const [amount, setAmount] = useState(initial ? String(initial.amount) : "");
+  return {
+    stat,
+    setStat,
+    amount,
+    setAmount,
+    invalid: !!stat && !Number(amount),
+    effect: stat ? { stat, amount: Number(amount) } : null,
+  };
+}
+function EffectFields({
+  draft,
+  onEnter,
+}: { draft: ReturnType<typeof useAdjustment>; onEnter: () => void }) {
+  const { stat, setStat, amount, setAmount } = draft;
+  return (
+    <div className={stat ? s.adjust : undefined}>
+      <Select
+        size="sm"
+        aria-label="Wpływ na kartę"
+        value={stat}
+        onChange={(value) => setStat(value as StatusStat | "")}
+        options={[
+          { value: "", label: "Bez zmiany statystyk" },
+          ...STATUS_STATS.map((value) => ({
+            value,
+            label: STATUS_LABELS[value],
+          })),
+        ]}
+      />
+      {stat ? (
+        <TextInput
+          size="sm"
+          placeholder="+2, −1"
+          aria-label="Zmiana wartości"
+          value={amount}
+          aria-invalid={!Number(amount) || undefined}
+          onChange={(event) => {
+            const value = event.currentTarget.value.replace("−", "-");
+            if (/^[+-]?\d{0,2}$/.test(value)) setAmount(value);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              onEnter();
+            }
+          }}
+        />
+      ) : null}
+    </div>
+  );
+}
 function AddStatus({
+  canAdjust,
   participantId,
   onSend,
   close,
 }: {
+  canAdjust: boolean;
   participantId: string;
   onSend: (action: CampaignAction) => void;
   close: () => void;
@@ -81,6 +148,7 @@ function AddStatus({
   /** Typed by the GM; until then the turns follow the highlighted status's usual length. */
   const [typedTurns, setTypedTurns] = useState<string | null>(null);
 
+  const draft = useAdjustment();
   const name = query.trim();
   const picks: Pick[] = [
     ...matchPresets(query).map((preset) => ({ preset })),
@@ -94,11 +162,12 @@ function AddStatus({
       : "");
 
   const give = (pick: Pick | undefined) => {
-    if (!pick) return;
+    if (!pick || draft.invalid) return;
     const base = {
       type: "addStatus" as const,
       participantId,
       note: "",
+      ...(draft.effect ? { effect: draft.effect } : {}),
       turns: parseTurns(turns),
     };
     onSend(
@@ -155,6 +224,9 @@ function AddStatus({
           onEnter={() => give(current)}
         />
       </div>
+      {canAdjust ? (
+        <EffectFields draft={draft} onEnter={() => give(current)} />
+      ) : null}
       {/* Focus stays in the name field, which points at the current option (aria-activedescendant). */}
       {/* biome-ignore lint/a11y/useFocusableInteractive: the list of a combobox */}
       {/* biome-ignore lint/a11y/useSemanticElements: the list of a combobox */}
@@ -174,6 +246,7 @@ function AddStatus({
                 // biome-ignore lint/a11y/useSemanticElements: an option of the combobox above
                 id={optionId(i)}
                 role="option"
+                disabled={draft.invalid}
                 tabIndex={-1}
                 aria-selected={pick === current}
                 className={cx(s.option, pick === current && s.current)}
@@ -203,6 +276,7 @@ function AddStatus({
 }
 
 function EditStatus({
+  canAdjust,
   participantId,
   status,
   onSend,
@@ -210,26 +284,35 @@ function EditStatus({
 }: {
   participantId: string;
   status: CampaignStatus;
+  canAdjust: boolean;
   onSend: (action: CampaignAction) => void;
   close: () => void;
 }) {
   const [turns, setTurns] = useState(
     status.turns === null ? "" : String(status.turns),
   );
+  const draft = useAdjustment(status.effect);
   const save = () => {
+    if (draft.invalid) return;
+    const changed =
+      canAdjust &&
+      (status.effect?.stat !== draft.effect?.stat ||
+        status.effect?.amount !== draft.effect?.amount);
     const next = parseTurns(turns);
-    if (next !== status.turns)
+    if (next !== status.turns || changed)
       onSend({
         type: "setStatusTurns",
         participantId,
         statusId: status.id,
         turns: next,
+        ...(changed ? { effect: draft.effect } : {}),
       });
     close();
   };
   return (
     <div className={s.edit}>
       <TurnsInput value={turns} onChange={setTurns} onEnter={save} />
+      {canAdjust ? <EffectFields draft={draft} onEnter={save} /> : null}
       <div className={s.buttons}>
         <Button
           variant="subtle"
@@ -247,7 +330,7 @@ function EditStatus({
         >
           Usuń
         </Button>
-        <Button size="compact-sm" onClick={save}>
+        <Button disabled={draft.invalid} size="compact-sm" onClick={save}>
           Zapisz
         </Button>
       </div>
@@ -263,7 +346,7 @@ export function StatusPopover({
   onSend,
 }: {
   onOpenChange?: (open: boolean) => void;
-  participant: { id: string; name: string };
+  participant: { id: string; name: string; isCharacter?: boolean };
   /** The status to change; none = give a new one. */
   status?: CampaignStatus;
   trigger: ReactElement;
@@ -301,6 +384,7 @@ export function StatusPopover({
       {(close) =>
         status ? (
           <EditStatus
+            canAdjust={!!participant.isCharacter}
             participantId={participant.id}
             status={status}
             onSend={onSend}
@@ -308,6 +392,7 @@ export function StatusPopover({
           />
         ) : (
           <AddStatus
+            canAdjust={!!participant.isCharacter}
             participantId={participant.id}
             onSend={onSend}
             close={close}

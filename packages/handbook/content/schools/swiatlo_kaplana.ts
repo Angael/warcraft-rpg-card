@@ -383,6 +383,10 @@ const data: SchoolFile = {
       id: "ability:swiatlo_kaplana:cenzura",
       kind: "ability",
       name: "Cenzura",
+      grants: [
+        { kind: "derivedStat", stat: "meleeDamage", amount: 1 },
+        { kind: "derivedStat", stat: "meleeHit", amount: 5 },
+      ],
       page: 294,
       text: "Zwiększa obrażenia ataków podstawowych Kapłana o 1, a ich szansę na sukces o 5. Ataki podstawowe w zakresie trafienia krytyczne powodują w u celu „Wyciszenie (1)”.",
       activation: "pasywna",
@@ -478,6 +482,15 @@ const data: SchoolFile = {
       id: "ability:swiatlo_kaplana:pontyfikat",
       kind: "ability",
       name: "Pontyfikat",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "criticalChance",
+          amount: 0,
+          per: { of: "CHA", every: 20 },
+          when: { advances: 4 },
+        },
+      ],
       page: 294,
       text: "Użycie zdolności leczącej w zakresie trafienia krytycznego zwiększa wartość uzdrowienia tej zdolności o +2, jak również skraca czas użycia następnej zdolności „Porażenie” (użytej w tej lub następnej turze) o 0,5 tury.\n\n### Awanse (4)\n\nzwiększa szansę na trafienie krytyczne postaci o +1/20 CHA %.",
       activation: "pasywna",

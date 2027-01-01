@@ -359,6 +359,17 @@ const data: PathFile = {
           id: "pathOption:majster:inzynieria_plonacego_legionu:22:technologiczny_szczyt_legionu",
           kind: "pathOption",
           name: "Technologiczny Szczyt Legionu",
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "energy",
+              amount: -10,
+              when: {
+                active:
+                  "pathOption:majster:inzynieria_plonacego_legionu:22:technologiczny_szczyt_legionu",
+              },
+            },
+          ],
           page: 178,
           text: "możesz skonstruować jedną z najstraszniejszych maszyn destrukcji Płonącego Legionu – Grabieżcę Spaczenia. Koszt to 20 żelaza, części o wartości 15 złota oraz Serce Magii. Konstrukcja zajmuje sumarycznie 48h. Dopóki Grabieżca jest aktywny, zmniejsza maksymalną Energię Majstra o 10.",
           summons: [

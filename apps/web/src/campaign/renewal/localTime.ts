@@ -6,14 +6,17 @@
  * Keep out: the rules themselves (packages/campaign › renewal.ts).
  */
 import { withResourceValues } from "@/campaign/resourceValues";
+import { chargesAfterTime } from "@/domain/abilities/charges/charges";
+import { usesAfterTime } from "@/domain/abilities/use/useStatus";
 import { extraPools } from "@/domain/character/extraPools";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Character } from "@/types/character";
-import { type Elapsed, timePassedValues } from "@wrpg/campaign";
+import { type Elapsed, applyAction, timePassedValues } from "@wrpg/campaign";
 import { sheetRenewalOf } from "./ownRenewal";
 import { type ResourceSnapshot, renewalOf } from "./renewal";
 import { announceRenewal } from "./renewalStore";
+import { useSoloTurns } from "./soloStore";
 
 /** Current and maximum of every pool, as the sidebar shows them. */
 export const resourceSnapshotOf = (character: Character): ResourceSnapshot => {
@@ -56,13 +59,20 @@ export const withTimePassed = (
     elapsed,
     clock,
   );
-  return Object.keys(values).length
-    ? withResourceValues(character, values)
-    : character;
+  const rested = chargesAfterTime(
+    Object.keys(values).length
+      ? withResourceValues(character, values)
+      : character,
+    elapsed,
+  );
+  return rested.uses
+    ? { ...rested, uses: usesAfterTime(rested.uses, elapsed) }
+    : rested;
 };
 
 /** Passes time on the open sheet and shows it. False when nothing needed renewing. */
 export const passTimeOnSheet = (elapsed: Elapsed, clock?: number): boolean => {
+  const soloTurns = useSoloTurns.getState();
   const { character, replaceCharacter } = useCharacterStore.getState();
   const next = withTimePassed(character, elapsed, clock);
   const renewal = renewalOf(
@@ -70,8 +80,16 @@ export const passTimeOnSheet = (elapsed: Elapsed, clock?: number): boolean => {
     resourceSnapshotOf(next),
     [{ kind: "time", ...elapsed }],
   );
-  if (!renewal) return false;
-  replaceCharacter(next);
-  announceRenewal(renewal);
-  return true;
+  if (soloTurns)
+    useSoloTurns.setState(
+      applyAction(
+        soloTurns,
+        { type: "timePassed", ...elapsed, at: Date.now() },
+        () => "solo",
+      ),
+      true,
+    );
+  if (next !== character) replaceCharacter(next);
+  if (renewal) announceRenewal(renewal);
+  return next !== character;
 };

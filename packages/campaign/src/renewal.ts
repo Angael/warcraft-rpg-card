@@ -36,6 +36,8 @@ export type PoolField =
   | "preparationPoints";
 
 export interface RenewalFacts {
+  /** Missing for legacy sheets, null when the player has no active stance. */
+  activeStanceId?: string | null;
   /** A pool the character lacks is absent. */
   current: Partial<Record<PoolField, number>>;
   limits: ResourceLimits | null;
@@ -48,10 +50,14 @@ export const renewalFacts = (
   limits: ResourceLimits | null,
   ids: Iterable<string>,
 ): RenewalFacts | null => {
-  const resources = (character as SavedCharacter | null)?.resources;
+  const save = character as SavedCharacter | null;
+  const resources = save?.resources;
   if (!resources) return null;
   const { energy, rage, triumph, runicPower } = resources;
   return {
+    ...((save.schemaVersion ?? 0) >= 15
+      ? { activeStanceId: save.activeStanceId ?? null }
+      : {}),
     current: {
       health: resources.health,
       ...(energy === undefined ? {} : { energy }),
@@ -141,6 +147,8 @@ export const openQuestions = (
   ...ownedRules(facts, "turn").filter(({ id }) => subject.renewal?.owed?.[id]),
 ];
 
+const holdingEnergy = (subject: Subject) => !!subject.renewal?.holds?.length;
+
 /** Everything certain that the character regains at the start or the end of its turn. */
 export const turnLines = (
   at: "start" | "end",
@@ -148,9 +156,9 @@ export const turnLines = (
   facts: RenewalFacts,
 ): RenewalLine[] => {
   const { current } = facts;
-  const isHeld = ownedRules(facts, "turn").some(
-    ({ holdsNatural }) => holdsNatural,
-  );
+  const isHeld =
+    holdingEnergy(subject) ||
+    ownedRules(facts, "turn").some(({ holdsNatural }) => holdsNatural);
   const base: RenewalLine[] =
     at === "start"
       ? naturalLines(facts).filter(
@@ -162,6 +170,15 @@ export const turnLines = (
 
   return [
     ...base,
+    ...ownedRules(facts, "turn")
+      .filter(
+        (rule) =>
+          rule.at === at &&
+          rule.stance &&
+          rule.stance === facts.activeStanceId &&
+          (current.rage ?? 0) >= (rule.minRage ?? 0),
+      )
+      .flatMap((rule) => linesOf(rule, facts)),
     ...activeRules(subject, facts)
       .filter(
         (rule) =>
@@ -292,6 +309,7 @@ const turnQuestions = (
   return ownedRules(facts, "turn").filter(
     (rule) =>
       rule.at === at &&
+      (!rule.stance || facts.activeStanceId === undefined) &&
       (after.current.rage ?? 0) >= (rule.minRage ?? 0) &&
       hasRoom(rule, after),
   );
@@ -318,7 +336,17 @@ export const turnStartStep = (
   ])
     if (rule.missing) used[rule.id] = (used[rule.id] ?? 0) + 1;
 
-  const { gained: _gained, owed, ...rest } = renewal;
+  const { gained: _gained, owed, holds = [], ...rest } = renewal;
+  const next = holds.flatMap((hold) =>
+    hold.turns === null
+      ? [hold]
+      : hold.turns > 1
+        ? [{ ...hold, turns: hold.turns - 1 }]
+        : [],
+  );
+  const questions = turnQuestions("start", facts, values).filter(
+    (rule) => !rule.holdsNatural || !holdingEnergy(subject),
+  );
   const gained = gainsOf(values, facts);
   return {
     values,
@@ -326,7 +354,8 @@ export const turnStartStep = (
       ...rest,
       round,
       ...(Object.keys(used).length ? { used } : {}),
-      ...owing([...waiting, ...turnQuestions("start", facts, values)], owed),
+      ...(next.length ? { holds: next } : {}),
+      ...owing([...waiting, ...questions], owed),
       ...(gained ? { gained } : {}),
     },
   };

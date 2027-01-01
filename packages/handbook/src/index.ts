@@ -21,3 +21,7 @@ export {
 } from "./catalog.ts";
 export { sameName, wordsOf } from "./words.ts";
 export * from "./costChoices.ts";
+export * from "./abilityUses.ts";
+export * from "./charges.ts";
+export * from "./things.ts";
+export * from "./situations.ts";

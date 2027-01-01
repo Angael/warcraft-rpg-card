@@ -58,6 +58,15 @@ const data: RaceFile = {
       id: "ability:gnolle:taktyka_stadna",
       kind: "ability",
       name: "Taktyka stadna",
+      grants: [
+        { kind: "armor", amount: 1, when: { situation: "alliesNear" } },
+        {
+          kind: "skillChance",
+          skillId: "skill:unik",
+          amount: 4,
+          when: { situation: "alliesNear" },
+        },
+      ],
       page: 48,
       text: "jeśli w promieniu 4 j., jest co najmniej 2 innych sojuszników [nie istoty przywołane], Gnoll zyskuje 1 Pancerza, a szansa na sukces akcji „Unik” zwiększa się o 4.",
     },

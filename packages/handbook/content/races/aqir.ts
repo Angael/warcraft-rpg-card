@@ -54,7 +54,14 @@ const data: RaceFile = {
       name: "Wysłannik Przedwiecznych Bogów",
       page: 38,
       text: "zwiększa Odporność na Magię o 1. Jeśli masz przynajmniej 33 Szaleństwa, uzyskujesz dodatkowo 4 Szybkości.",
-      grants: [{ kind: "derivedStat", stat: "resistance", amount: 1 }],
+      grants: [
+        { kind: "derivedStat", stat: "resistance", amount: 1 },
+        {
+          kind: "speed",
+          amount: 0,
+          per: { of: "madness", every: 33, times: 4, max: 4 },
+        },
+      ],
     },
     {
       id: "ability:aqir:dzieci_pustki",
@@ -195,7 +202,14 @@ const data: RaceFile = {
                 {
                   id: "oczy_mozaikowe",
                   label: "Oczy Mozaikowe",
-                  grants: [],
+                  grants: [
+                    {
+                      kind: "skillChance",
+                      skillId: "skill:spostrzegawczosc",
+                      amount: 5,
+                    },
+                    { kind: "derivedStat", stat: "criticalChance", amount: 1 },
+                  ],
                 },
                 {
                   id: "naturalny_kamuflaz",
@@ -244,7 +258,14 @@ const data: RaceFile = {
                 {
                   id: "oczy_mozaikowe",
                   label: "Oczy Mozaikowe",
-                  grants: [],
+                  grants: [
+                    {
+                      kind: "skillChance",
+                      skillId: "skill:spostrzegawczosc",
+                      amount: 5,
+                    },
+                    { kind: "derivedStat", stat: "criticalChance", amount: 1 },
+                  ],
                 },
                 {
                   id: "naturalny_kamuflaz",
@@ -293,7 +314,14 @@ const data: RaceFile = {
                 {
                   id: "oczy_mozaikowe",
                   label: "Oczy Mozaikowe",
-                  grants: [],
+                  grants: [
+                    {
+                      kind: "skillChance",
+                      skillId: "skill:spostrzegawczosc",
+                      amount: 5,
+                    },
+                    { kind: "derivedStat", stat: "criticalChance", amount: 1 },
+                  ],
                 },
                 {
                   id: "naturalny_kamuflaz",

@@ -9,7 +9,11 @@
  * ability's note, never a replaced text.
  */
 import type { AbilityListItem } from "@/components/abilities/AbilityList";
-import { derivedAbilityView } from "@/components/abilities/derivedAbilityView";
+import {
+  type DerivedAbilityView,
+  derivedAbilityView,
+  situationalStats,
+} from "@/components/abilities/derivedAbilityView";
 import { circleLabel, isCircleClosed } from "@/domain/abilities/abilityBook";
 import { abilityMentions } from "@/domain/abilities/abilityMentions";
 import {
@@ -37,9 +41,29 @@ const isFreeFromOpenBook = (
       derived.unlockedSchools[catalog.schoolId],
   );
 
+/** The engine's view of one ability for its card. */
+export const derivedViewOf = (
+  ability: DerivedAbility,
+  derived: CharacterDerived,
+  lasting: CharacterDerived,
+): DerivedAbilityView => ({
+  ...derivedAbilityView(
+    ability,
+    derived.modifierLabels,
+    abilityMentions(derived, ability.handbookId),
+  ),
+  otherwise: situationalStats(derived, ability.handbookId),
+  missingGear: derived.missingGear[ability.handbookId],
+  chanceChanged:
+    ability.chanceBonus.total !==
+    lasting.abilities[ability.handbookId]?.chanceBonus.total,
+});
+
 export const buildAbilityItems = (
   abilities: readonly Ability[],
   derived: CharacterDerived,
+  /** The sheet without temporary bonuses (deriveLasting), to mark the chances they change. */
+  lasting: CharacterDerived = derived,
 ): AbilityListItem[] => {
   const shown = new Set<DerivedAbility>();
   const usedKeys = new Set<string>();
@@ -54,14 +78,8 @@ export const buildAbilityItems = (
     return key;
   };
 
-  const viewOf = (ability: DerivedAbility) => ({
-    ...derivedAbilityView(
-      ability,
-      derived.modifierLabels,
-      abilityMentions(derived, ability.handbookId),
-    ),
-    missingGear: derived.missingGear[ability.handbookId],
-  });
+  const viewOf = (ability: DerivedAbility) =>
+    derivedViewOf(ability, derived, lasting);
 
   const questOf = (id: string | undefined) => {
     const quest = id ? derived.quests[id] : undefined;
@@ -116,7 +134,7 @@ export const buildAbilityItems = (
         !ability.legacy &&
         ability.grantedBy.length > 0 &&
         handbookAbility(ability.handbookId) !== undefined &&
-        // Path options and talents show in the class tab, not as abilities.
+        // Path options and talents show in the class tab; those with something to use: ./pickedItems.ts.
         !ability.handbookId.startsWith("pathOption:") &&
         !ability.handbookId.startsWith("talent:"),
     )

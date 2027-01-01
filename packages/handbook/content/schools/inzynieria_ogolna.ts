@@ -37,6 +37,18 @@ const data: SchoolFile = {
           amount: 3,
           schoolIds: ["abilitySchool:ksiega_technologii"],
         },
+        {
+          kind: "resourceMax",
+          resource: "preparationPoints",
+          amount: 1,
+          when: { advances: 3 },
+        },
+        {
+          kind: "resourceMax",
+          resource: "preparationPoints",
+          amount: 1,
+          when: { advances: 9 },
+        },
       ],
     },
     {

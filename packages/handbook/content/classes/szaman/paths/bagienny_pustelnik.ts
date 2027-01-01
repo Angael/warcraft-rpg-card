@@ -62,6 +62,17 @@ const data: PathFile = {
           id: "pathOption:szaman:bagienny_pustelnik:1:zywiolak_moczarow",
           kind: "pathOption",
           name: "Żywiołak Moczarów",
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "energy",
+              amount: -5,
+              when: {
+                active:
+                  "pathOption:szaman:bagienny_pustelnik:1:zywiolak_moczarow",
+              },
+            },
+          ],
           page: 147,
           text: "zyskujesz możliwość przywołania „Żywiołaka Moczarów”, by Ci służył. Możesz kontrolować na raz jedynie jednego takiego Żywiołaka. Kiedy kontrolujesz tego Żywiołaka, twoja maksymalna Energia zmniejsza się o 5. Przywołanie to akcja typu „Inne” o czasie rzucania 1 tury i szansie na sukces UM+5.",
           summons: [

@@ -82,8 +82,8 @@ async function checkSave(path: string, isMobile: boolean) {
   await waitFor(() => expect(menu.textContent).toContain(name));
   await waitFor(() =>
     expect(readSave()).toMatchObject({
-      meta: { schemaVersion: 16 },
-      character: { schemaVersion: 16, name },
+      meta: { schemaVersion: 20 },
+      character: { schemaVersion: 20, name },
     }),
   );
   expect(migrator.calls).toBeGreaterThan(0);

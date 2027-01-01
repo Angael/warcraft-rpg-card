@@ -94,6 +94,36 @@ describe("talent progression", () => {
     },
   );
 
+  it("offers and gives the talents of a tree an ability opens, and keeps the pick when it is sold", () => {
+    const { classId, pathId } = pathInput("paladyn", "rycerz_smierci");
+    const secrets = "ability:czarna_ksiega_smierci:sekrety_zza_grobu";
+    const armor = "talent:rycerz_smierci:20:hebanowy_pancerz";
+    const at20 = (abilityIds: string[]) =>
+      talentLevelsOf(classId, pathId, [], abilityIds).find(
+        ({ level }) => level === 20,
+      )?.talentIds;
+    expect(at20([])).not.toContain(armor);
+    expect(at20([secrets])).toEqual(
+      expect.arrayContaining([armor, ...(at20([]) ?? [])]),
+    );
+    const state = (abilityIds: string[]) => {
+      const { granted, unknownPicks } = progressionState({
+        classId,
+        pathId,
+        level: 20,
+        pathOptionIds: [],
+        talentIds: [armor],
+        abilityIds,
+      });
+      return {
+        has: granted.some(({ entryId }) => entryId === armor),
+        unknownPicks,
+      };
+    };
+    expect(state([secrets])).toEqual({ has: true, unknownPicks: [] });
+    expect(state([])).toEqual({ has: false, unknownPicks: [] });
+  });
+
   it("replaces Protekcja with Zawodowy alkoholik", () => {
     const { classId, pathId } = pathInput("wojownik", "karczemny_awanturnik");
     const option = "pathOption:wojownik:karczemny_awanturnik:1:pijak";

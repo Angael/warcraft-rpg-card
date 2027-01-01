@@ -162,6 +162,11 @@ const data: PathFile = {
               kind: "destinyPoints",
               amount: 1,
             },
+            {
+              kind: "skillChance",
+              skillId: "skill:zastraszanie_przesluchiwanie",
+              amount: 10,
+            },
           ],
         },
       ],

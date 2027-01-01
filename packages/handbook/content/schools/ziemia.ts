@@ -406,6 +406,13 @@ const data: SchoolFile = {
           turns: 0.5,
         },
       },
+      grants: [
+        {
+          kind: "armor",
+          amount: 1,
+          when: { activeStance: "ability:ziemia:dar_deepholm" },
+        },
+      ],
     },
     {
       id: "ability:ziemia:trzesienie_ziemi",

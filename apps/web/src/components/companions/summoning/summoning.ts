@@ -2,7 +2,7 @@ import type { CatalogCreature } from "@/domain/companions/creatureCatalog";
 /**
  * Why: calling creatures starts on an ability card and ends on the companions tab, so the ritual between them is
  * kept outside both. The companions are saved at once; the ritual only shows it.
- * Use in: SummonPhrase starts it, SummoningRitual (mounted once in App) plays it.
+ * Use in: the "use" button of an ability starts it, SummoningRitual (mounted once in App) plays it.
  */
 import { callCreatures } from "@/domain/companions/summons";
 import { useCharacterStore } from "@/store/characterStore";
@@ -10,11 +10,12 @@ import type { Tone } from "@/ui";
 import { create } from "zustand";
 
 export interface Summoning {
-  creature: CatalogCreature;
   /** The new companions, in the order they come. */
-  ids: string[];
+  arrivals: { id: string; creature: CatalogCreature }[];
   /** Where on the screen it was called from. */
   from: { x: number; y: number };
+  /** Takes back the whole use, its price too. */
+  undo: () => void;
 }
 
 export const useSummoning = create<{ now: Summoning | null }>(() => ({
@@ -23,17 +24,32 @@ export const useSummoning = create<{ now: Summoning | null }>(() => ({
 
 export const endSummoning = () => useSummoning.setState({ now: null });
 
+/** Saves the creatures and starts the ritual. Returns the ids of the new companions. */
 export const summon = (
-  creature: CatalogCreature,
-  count: number,
+  called: readonly {
+    creature: CatalogCreature;
+    count: number;
+    bones?: string;
+  }[],
   from: Summoning["from"],
-  bones?: string,
-) => {
-  const companions = callCreatures(creature, count, bones);
-  useCharacterStore.getState().addCompanion(...companions);
-  useSummoning.setState({
-    now: { creature, ids: companions.map(({ id }) => id), from },
-  });
+  undo: () => void,
+): string[] => {
+  const arrivals = called.flatMap(({ creature, count, bones }) =>
+    callCreatures(creature, count, bones).map((companion) => ({
+      companion,
+      creature,
+    })),
+  );
+  if (!arrivals.length) return [];
+  useCharacterStore
+    .getState()
+    .addCompanion(...arrivals.map(({ companion }) => companion));
+  const now = arrivals.map(({ companion, creature }) => ({
+    id: companion.id,
+    creature,
+  }));
+  useSummoning.setState({ now: { arrivals: now, from, undo } });
+  return now.map(({ id }) => id);
 };
 
 /** The light a creature comes in: by what it is made of, then by where it belongs. */

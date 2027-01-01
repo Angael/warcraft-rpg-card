@@ -12,6 +12,8 @@ export interface Ability {
   isPassive?: boolean;
   puCost?: number;
   bought?: boolean;
+  /** The character's level when it was bought, for its "Awanse". Absent in purchases from before it was kept. */
+  takenAtLevel?: number;
   grantedBySourceIds?: string[];
   /** The player's note on this ability (GM changes, reminders). Persisted key. */
   helperNote?: string;

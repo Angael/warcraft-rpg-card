@@ -5,6 +5,7 @@ import { expect, it } from "vitest";
 import { parseStoredCharacterAsync } from "./persist";
 import {
   SAVE_V15_VERSION,
+  SAVE_V16_VERSION,
   characterFromSave,
   refreshDerivedFields,
   toSave,
@@ -46,4 +47,21 @@ it("loads a v15 save", async () => {
     character: { ...save, schemaVersion: SAVE_V15_VERSION },
   });
   expect(character && toSave(character)).toEqual(save);
+});
+
+it("a v16 save keeps its stars", async () => {
+  const character = human();
+  const save = toSave(
+    setAbilityFavorite(
+      character,
+      0,
+      character.abilities.abilities[0]?.abilityId,
+      true,
+    ),
+  );
+  const loaded = await parseStoredCharacterAsync({
+    character: { ...save, schemaVersion: SAVE_V16_VERSION },
+  });
+  expect(save.abilities[0]?.favorite).toBe(true);
+  expect(loaded && toSave(loaded)).toEqual(save);
 });

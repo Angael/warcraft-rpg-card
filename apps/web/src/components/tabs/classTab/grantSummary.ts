@@ -30,6 +30,7 @@ import {
   type GrantScale,
   type GrantScaleSource,
   type PoolGrant,
+  SITUATIONS,
   choiceKey,
 } from "@wrpg/handbook";
 
@@ -75,6 +76,9 @@ const DERIVED_STAT_LABEL: Record<DerivedStat, string> = {
   magicSkills: " UM",
   resistance: " Odporności na Magię",
   blockChance: " do bloku",
+  throwHit: " do trafienia bronią miotaną",
+  shotHit: " do trafienia strzałem podstawowym",
+  reactions: " do liczby reakcji",
   meleeHit: " do trafienia atakiem podstawowym",
   meleeDamage: " obrażeń ataku podstawowego",
   shotDamage: " obrażeń strzału podstawowego",
@@ -85,6 +89,9 @@ const SCALE_LABEL: Partial<Record<GrantScaleSource, string>> = {
   level: "poziomu",
   madness: "Szaleństwa",
   magicalItems: "używanych przedmiotów magicznych",
+  leatherPieces: "elementów pancerza ze skóry",
+  baseCHA: "bazowej CHA",
+  boughtRecipes: "wykupionych mikstur",
   clothPieces: "elementów pancerza z tkaniny",
   criticalChance: "szansy na trafienie krytyczne",
   movement: "zasięgu Ruchu",
@@ -107,6 +114,8 @@ const bonus = ({
       value: `${amount ? signed(amount) : ""}+1/${every} ${name}`,
       tail: "",
     };
+  if (abilities?.formsOnly)
+    return { value: signed(times), tail: " za każdą unikatową formę" };
   const each = of.startsWith("skill:")
     ? `za każdy poziom: ${name}`
     : every > 1
@@ -134,16 +143,33 @@ const abilityName = (abilityId: string) =>
 const schoolName = (schoolId: string) =>
   handbookSchool(schoolId)?.name ?? schoolId;
 
-const GEAR_LABEL: Record<NonNullable<GrantCondition["gear"]>, string> = {
-  shield: "z tarczą",
-  staff: "z kosturem",
-  hammer: "z młotem",
-  twoHandedMelee: "z bronią dwuręczną do walki wręcz",
-  bareChest: "bez pancerza na tułowiu",
-  noLightArmor: "bez lekkiego pancerza",
-  allMagical: "cały ekwipunek magiczny",
-  allCloth: "tylko tkanina",
-  allLeather: "tylko skóra",
+const GEAR_LABEL: Partial<Record<NonNullable<GrantCondition["gear"]>, string>> =
+  {
+    twoShields: "z dwiema tarczami",
+    shield: "z tarczą",
+    noShield: "bez tarczy",
+    staff: "z kosturem",
+    hammer: "z młotem",
+    twoHandedMelee: "z bronią dwuręczną do walki wręcz",
+    bareChest: "bez pancerza na tułowiu",
+    lightOrPlate: "z lekkim lub płytowym pancerzem",
+    noLightArmor: "bez lekkiego pancerza",
+    allMagical: "cały ekwipunek magiczny",
+    allCloth: "tylko tkanina",
+    allLeather: "tylko skóra",
+  };
+const shareLabel = ({
+  of,
+  below,
+  upTo,
+  from,
+}: NonNullable<GrantCondition["share"]>): string => {
+  const pool = of === "health" ? "Życia" : "Energii";
+  const part = ([a, b]: readonly [number, number]) =>
+    a === b ? "100%" : b === 100 ? `${a}%` : `${a}/${b}`;
+  if (below) return `poniżej ${part(below)} ${pool}`;
+  if (upTo) return `do ${part(upTo)} ${pool}`;
+  return from ? `od ${part(from)} ${pool}` : pool;
 };
 const conditionSuffix = (when: GrantCondition | undefined): string => {
   const level = when?.level === undefined ? "" : ` (od ${when.level} poz.)`;
@@ -152,7 +178,27 @@ const conditionSuffix = (when: GrantCondition | undefined): string => {
       ? ""
       : ` (jeśli masz: ${handbookNameOf(when.has) ?? when.has})`;
   const gear = when?.gear;
-  return level + has + (gear ? ` (${GEAR_LABEL[gear]})` : "");
+  const on = when?.activeStance ?? when?.active;
+  const stance = on ? ` (${abilityName(on)})` : "";
+  const mount = when?.mounted ? " (na wierzchowcu)" : "";
+  const advances =
+    when?.advances === undefined ? "" : ` (Awanse: ${when.advances})`;
+  // "land" is how a number reads by itself.
+  const situation =
+    when?.situation && when.situation !== "land"
+      ? ` (${SITUATIONS[when.situation].charAt(0).toLowerCase()}${SITUATIONS[when.situation].slice(1)})`
+      : "";
+  const share = when?.share ? ` (${shareLabel(when.share)})` : "";
+  return (
+    level +
+    has +
+    stance +
+    mount +
+    share +
+    advances +
+    situation +
+    (gear ? ` (${GEAR_LABEL[gear] ?? `w użyciu: ${abilityName(gear)}`})` : "")
+  );
 };
 
 const summarizeEffect = (
@@ -202,7 +248,7 @@ const summarizeEffect = (
     case "abilityChance":
       return [
         {
-          label: `${grant.abilityId ? `${abilityName(grant.abilityId)}: szansa` : "Szansa na sukces zdolności"} ${bonusLabel(grant, "")}`,
+          label: `${grant.abilityId ? `${abilityName(grant.abilityId)}: szansa` : grant.strikeOnly ? "Szansa na sukces uderzeń" : "Szansa na sukces zdolności"} ${bonusLabel(grant, "")}`,
         },
       ];
     case "modifySchool":
@@ -222,6 +268,8 @@ const summarizeEffect = (
           abilityId: grant.abilityId,
         },
       ];
+    case "talentTree":
+      return [{ label: "Drugie drzewko talentów do wyboru" }];
     case "talentOption":
       return [
         {
@@ -292,7 +340,9 @@ const summarizeEffect = (
     case "movement":
       return [
         {
-          label: `Ruch ${signed(grant.movement)} / szarża ${signed(grant.charge)} / bieg ${signed(grant.run)}`,
+          label: grant.fixed
+            ? `Ruch ${grant.movement} / szarża ${grant.charge} / bieg ${grant.run}`
+            : `Ruch ${signed(grant.movement)} / szarża ${signed(grant.charge)} / bieg ${signed(grant.run)}`,
         },
       ];
     case "speed":

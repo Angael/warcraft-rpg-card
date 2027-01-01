@@ -1,3 +1,4 @@
+import type { SituationId } from "./situations.ts";
 /**
  * Why: engine rule data (#35 "Grants rebuilt from choices"): what a race, origin, class, path
  * option, talent or ability gives a character, as data instead of prose. Hand-curated in
@@ -72,11 +73,16 @@ export interface SkillChanceGrant {
   per?: GrantScale;
 }
 
+/** The level an ability given with every "Awans" counts as gained at. */
+export const ALL_ADVANCES = -100;
+
 /** An ability or talent given by the entry. On a race or origin it must be a child ability. */
 export interface AbilityGrant {
   kind: "ability";
   /** Handbook ability or talent id. */
   abilityId: string;
+  /** "Awanse liczą się dopiero od poziomu 8mego postaci", "wraz z efektami wszystkich „Awansów”". */
+  advancesFrom?: number | "all";
 }
 
 /** "X lub Y": one option, picked by the player and stored under `choiceKey(entryId, id)`. */
@@ -96,24 +102,72 @@ export interface GrantChoiceOption {
   grants: ChoiceOptionGrant[];
 }
 
+/** Handheld rewards, identified by the entry that grants them. */
+export const GEAR_REWARDS = [
+  "pathOption:wojownik:pogromca:1:harpun",
+  "pathOption:wojownik:karczemny_awanturnik:1:ulubiony_kufel",
+  "pathOption:lotr:szef_kuchni:1:noz_szefa_kuchni",
+  "pathOption:mag:mag_dalaranu:1:ksiega_zaklec",
+  "talent:czarnoksieznik:5:grymuar",
+] as const;
+export type GearRewardId = (typeof GEAR_REWARDS)[number];
+export const MAGICAL_REWARDS: ReadonlySet<GearRewardId> = new Set<GearRewardId>(
+  [
+    "pathOption:wojownik:pogromca:1:harpun",
+    "pathOption:wojownik:karczemny_awanturnik:1:ulubiony_kufel",
+    "pathOption:lotr:szef_kuchni:1:noz_szefa_kuchni",
+  ],
+);
 export const GEAR_CONDITIONS = [
+  ...GEAR_REWARDS,
   "shield",
+  "noShield",
+  "twoShields",
   "staff",
   "hammer",
   "twoHandedMelee",
   "bareChest",
+  "lightOrPlate",
   "noLightArmor",
   "allMagical",
   "allCloth",
   "allLeather",
 ] as const;
+/** `one` is held for good once the character has `by`: „Złamanie Klątwy Ciała” leaves the mage in the titans' form. */
+export const PERMANENT_FORMS: readonly { one: string; by: string }[] = [
+  {
+    one: "pathOption:mag:dziedzic_tytanow:1:forma_wykuta_przez_tytanow",
+    by: "pathOption:mag:dziedzic_tytanow:22:zlamanie_klatwy_ciala",
+  },
+];
 export type GearCondition = (typeof GEAR_CONDITIONS)[number];
 
 /** All supplied fields must hold for the grant to apply. */
 export interface GrantCondition {
+  minRage?: number;
+  /** Handbook ability selected as the character’s current stance. */
+  activeStance?: string;
+  /**
+   * Handbook ability switched on with its "use" button and not yet run out: a form, or a strengthening that works on
+   * the character itself. One cast on "wybraną istotę" is never here: the sheet does not know on whom it is.
+   */
+  active?: string;
+  /** "poniżej 1/2 maksymalnego Życia", "Poziom Energii 67% i wyższy": how full the pool is, as fractions. */
+  share?: {
+    of: "health" | "energy";
+    below?: readonly [number, number];
+    upTo?: readonly [number, number];
+    from?: readonly [number, number];
+  };
+  /** The character sits on a mount. */
+  mounted?: true;
   /** Checked against worn armour and equipment marked in use. */
   gear?: GearCondition;
   level?: number;
+  /** "Awanse (5)": how many levels ago the character gained this entry, at least. */
+  advances?: number;
+  /** Holds only "w locie", "w ukryciu"…: the sheet lists it beside the number (./situations.ts). */
+  situation?: SituationId;
   /** An entry passed to the grant walk, or a bought ability id. */
   has?: string;
   pick?: { key: string; option: string };
@@ -138,7 +192,19 @@ export type Grant =
   | ChoiceOptionGrant
   | Conditional<AbilityOrPointsGrant | ChoiceGrant | ModifyAbilityGrant>
   | PoolGrant
-  | TalentProgressionGrant;
+  | TalentProgressionGrant
+  | TalentTreeGrant;
+
+/**
+ * "Daje dostęp do Drzewka talentów Łowcy Demonów": the talents of one more tree can be picked at each talent level.
+ * The tree is named by the owner of its tiers. Only on abilities bought from a book, top-level.
+ */
+export interface TalentTreeGrant {
+  kind: "talentTree";
+  /** The `parentId` of its tiers in the index: a path, or the class id of a tree of its own. */
+  tree: string;
+  when?: never;
+}
 
 /** A path option can change the choices at a talent level. These grants are top-level only. */
 export type TalentProgressionGrant = (
@@ -264,6 +330,7 @@ export interface AbilityLossGrant {
 /** "+10 do szansy na sukces wszystkich zdolności"; with `abilityId`, of that one ability only. */
 export interface AbilityChanceGrant {
   kind: "abilityChance";
+  strikeOnly?: true;
   abilityId?: string;
   amount: number;
   per?: GrantScale;
@@ -275,6 +342,8 @@ export interface AbilityChanceGrant {
  */
 export type ModifySchoolGrant = {
   kind: "modifySchool";
+  /** Only abilities of this type ("zdolności typu Pocisk"). */
+  ofType?: "pocisk" | "strzał" | "uderzenie";
   ops?: AbilityMechanicsOp[];
   note?: string;
 } & (
@@ -443,6 +512,12 @@ export type GrantScaleSource =
   | "madness"
   /** Used magical items, counting a stack once. */
   | "magicalItems"
+  /** Worn pieces of leather armour. */
+  | "leatherPieces"
+  /** CHA from creation and development, without bonuses. */
+  | "baseCHA"
+  /** Alchemy recipes paid for with PU. */
+  | "boughtRecipes"
   /** Worn pieces of cloth armour. */
   | "clothPieces"
   /** Szansa na trafienie krytyczne, bonuses included. */
@@ -461,6 +536,8 @@ export type GrantScaleSource =
 
 /** Which abilities a scale counts; every field given must hold. */
 export interface AbilityFilter {
+  /** Abilities called "Forma …" that transform the character, from any source; no other field narrows them. */
+  formsOnly?: true;
   schoolIds?: string[];
   exceptSchoolIds?: string[];
   activeOnly?: true;
@@ -565,6 +642,8 @@ export interface MovementGrant {
   movement: number;
   charge: number;
   run: number;
+  /** "zasięg ruchów to 5/7/12": these are the ranges themselves, whatever else would change them. */
+  fixed?: true;
 }
 
 /** "zwiększa Szybkość o 3". */
@@ -611,6 +690,7 @@ export const ARMOR_SLOT_LOCATIVE: Record<ArmorSlot, string> = {
 export interface ArmorGrant {
   kind: "armor";
   amount: number;
+  per?: GrantScale;
   /** "jeśli postać nie nosi elementu pancerza na Głowie": the sheet knows its armour slots. */
   unlessArmorInSlot?: ArmorSlot;
 }
@@ -628,6 +708,9 @@ export const DERIVED_STATS = [
   "resistance",
   "blockChance",
   "meleeHit",
+  "shotHit",
+  "throwHit",
+  "reactions",
   "meleeDamage",
   "shotDamage",
   "enchantedDamage",
@@ -640,7 +723,15 @@ export type DerivedStatGrant = {
   amount: number;
 } & (
   | {
-      stat: Exclude<DerivedStat, "chargeDamage" | "courage">;
+      stat: "blockChance";
+      averageShields?: true;
+      /** "15/+5 szansy na blok": `amount` for one who could not block at all, `more` for one who already can. */
+      more?: number;
+      per?: GrantScale;
+      useHigherOf?: never;
+    }
+  | {
+      stat: Exclude<DerivedStat, "chargeDamage" | "courage" | "blockChance">;
       per?: GrantScale;
       useHigherOf?: never;
     }

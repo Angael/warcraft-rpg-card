@@ -1,3 +1,5 @@
+import type { AbilityTextEntry } from "../src/abilityText.ts";
+import { readAbilityUses } from "../src/abilityUses.ts";
 /**
  * Why: checks inline grants against the handbook entries: shape and ids, that every curated
  * skill grant is stated in its entry's text (source check; for `skillChance`, a clause with the
@@ -30,6 +32,7 @@ import {
   GRANT_POINT_POOLS,
   GRANT_RESOURCES,
   type Grant,
+  type GrantCondition,
   type PoolGrant,
   STAT_GRANT_KINDS,
   type SkillGrant,
@@ -37,7 +40,8 @@ import {
   mentionKey,
 } from "../src/grants.ts";
 import { stripLinks } from "../src/links.ts";
-import type { HandbookEntry, SkillEntry } from "../src/types.ts";
+import type { SituationId } from "../src/situations.ts";
+import type { HandbookEntry, LabeledFields, SkillEntry } from "../src/types.ts";
 import { sameWord, wordsOf } from "../src/words.ts";
 import {
   givenAbilityIssues,
@@ -225,7 +229,7 @@ export const chanceStated = (
     stripLinks(raw)
       .split(/[.;\n]|\s[-–]\s/)
       .some((clause) => {
-        if (!new RegExp(`(^|[^0-9])${amount}([^0-9%]|$)`).test(clause))
+        if (!new RegExp(`(^|[^0-9])${amount}%?([^0-9%]|$)`).test(clause))
           return false;
         const words = clause.split(/\s+/);
         return words.some(
@@ -270,9 +274,27 @@ const skillGrantIssues = (
       : [`skillChance ${skillId}: no clause in the text states its formula`];
   }
   if (kind === "skillChance") {
-    if (!positiveInt(grant.amount) || grant.amount > MAX_CHANCE_BONUS)
+    const size = Math.abs(Number(grant.amount));
+    if (!positiveInt(size) || size > MAX_CHANCE_BONUS)
       return [`skillChance ${skillId}: amount must be 1..${MAX_CHANCE_BONUS}`];
-    if (!chanceStated(entry, skillId, grant.amount, skills))
+    if (
+      REACTION_SKILLS.includes(skillId) &&
+      clausesOf(entry).some(
+        (c) =>
+          /(?:szans[ęy] na sukces|sukcesu) (?:(?:wszystkich )?akcji |umiejętności )?reakcji/i.test(
+            c,
+          ) && amountIn(c, grant.amount as number),
+      )
+    )
+      return [];
+    if (REACTION_SKILLS.includes(skillId) && everyAction(entry, grant))
+      return [];
+    const labels = Object.entries(
+      (entry as { fields?: LabeledFields }).fields ?? {},
+    ).filter(([label]) => namesSkill(label, skillId));
+    if (labels.some(([, value]) => amountIn(value, Number(grant.amount))))
+      return [];
+    if (!chanceStated(entry, skillId, size, skills))
       return [
         `skillChance ${skillId} ${grant.amount}: no clause in the text names the skill with ${grant.amount}`,
       ];
@@ -311,6 +333,26 @@ const skillGrantIssues = (
   return [];
 };
 
+const REACTION_SKILLS = [
+  "skill:unik",
+  "skill:parada",
+  "skill:wytrzymalosc",
+  "skill:koncentracja",
+];
+
+/** "Szansa na sukces wszystkich akcji rośnie o 6": attacks, abilities and reactions, unless the rule leaves these out. */
+const EVERY_ACTION = /wszystkich(?: innych)? akcji|wszystkie akcje/i;
+const everyAction = (
+  entry: HandbookEntry,
+  { amount }: Record<string, unknown>,
+): boolean =>
+  clausesOf(entry).some(
+    (clause) =>
+      EVERY_ACTION.test(clause) &&
+      !/nie licząc reakcji/i.test(clause) &&
+      amountIn(clause, Number(amount)),
+  );
+
 /** Index the saved keys and allowed picks before checking cross-entry conditions. */
 const choiceOptionsByKey = (grantsById: Record<string, unknown>) => {
   const choices = new Map<string, readonly string[]>();
@@ -342,6 +384,58 @@ const choiceOptionsByKey = (grantsById: Record<string, unknown>) => {
   return choices;
 };
 
+const usesOf = (entry: HandbookEntry) =>
+  readAbilityUses(entry.id, entry as unknown as AbilityTextEntry, undefined);
+
+/** Whether the "use" button leaves the ability switched on, so that a grant can wait for it. */
+const canStayOn = (entry: HandbookEntry): boolean =>
+  usesOf(entry).some(
+    ({ stays, options }) => stays || options?.some((it) => it.stays),
+  );
+
+/** The words that make each situation of a rule. */
+const SITUATION_WORDS: Record<SituationId, RegExp> = {
+  land: /na lądzie/i,
+  water: /w wodzie/i,
+  air: /w powietrzu|w locie/i,
+  hidden: /w Ukryciu/i,
+  hiddenMagic: /„Ukrycie” magiczne|magicznym ukryciu/i,
+  fromHiding: /zaczyna walkę przebywając w „Ukryciu”/i,
+  daylight: /w świetle dnia|Słońce spogląda|przed zachodem słońca/i,
+  daySky: /w dzień pod otwartym niebem|bonusy za porę dnia/i,
+  night: /po zachodzie Słońca/i,
+  nightSky: /w nocy pod otwartym niebem|bonusy za porę dnia/i,
+  roofed: /zamkniętych przestrzeniach|zadaszonym miejscu/i,
+  candleLit: /Świecunia pali się/i,
+  fightStart3: /pierwsze 3 tury walki/i,
+  fightStart5: /pierwszych 5 turach walki/i,
+  alliesNear: /co najmniej 2 innych sojuszników/i,
+  juggling: /Póki żonglujesz/i,
+  onHolyGround: /znajduje się w tej strefie/i,
+  farTarget: /oddalony o co najmniej 10 j/i,
+  melee: /walki wręcz/i,
+  charge: /„Szarża”/,
+  chargeAlone: /„Szarża” wobec celu który nie sąsiaduje/,
+  onlySwords: /samych mieczy/i,
+  twoHandedShot: /dwuręcznej broni dystansowej/i,
+  closeShot: /strzały oddane w zwarciu/i,
+  daggerThrow: /strzał podstawowy sztyletem/i,
+  poisoned: /efektem jednej z trucizn/i,
+  barricade: /przyległym do „?Rozkładanej Barykady/i,
+  beforeDamage: /nie wykonała jeszcze żadnej akcji wywołującej obrażenia/i,
+  freeHand: /nie używasz w drugiej dłoni/i,
+  againstEvil: /typów istot|Nieumarłym, Demonom i Istotom Pustki/i,
+  againstLarge: /cel\S+ duż\S+ lub większy/i,
+  againstElements: /Żywiołakom, Smokom i Demonom/i,
+  fiveImps: /przynajmniej 5 Impów/i,
+};
+
+/** "Awanse (5)", "(3 Awanse)". */
+const statesAdvances = (entry: HandbookEntry, count: number): boolean =>
+  new RegExp(`Awans\\p{L}* \\(${count}\\)|\\(${count} Awans`, "u").test(
+    plainText(entry),
+  );
+
 const conditionIssues = (
   grant: unknown,
   entry: HandbookEntry,
@@ -352,6 +446,51 @@ const conditionIssues = (
   const { when } = grant;
   if (!isObject(when)) return ["when: must be an object"];
   const issues: string[] = [];
+  if (
+    when.minRage !== undefined &&
+    (!positiveInt(when.minRage) ||
+      !clausesOf(entry).some(
+        (c) => /Gniewu/i.test(c) && amountIn(c, Number(when.minRage)),
+      ))
+  )
+    issues.push("when.minRage: expected a stated rage threshold");
+  const stance =
+    typeof when.activeStance === "string"
+      ? byId.get(when.activeStance)
+      : undefined;
+  if (
+    when.activeStance !== undefined &&
+    !(stance && usesOf(stance).some(({ isStance }) => isStance))
+  )
+    issues.push("when.activeStance: expected a stance");
+  if (
+    when.active !== undefined &&
+    (typeof when.active !== "string" ||
+      byId.get(when.active) === undefined ||
+      !canStayOn(byId.get(when.active) as HandbookEntry))
+  )
+    issues.push("when.active: expected an ability that can be switched on");
+  if (
+    when.mounted !== undefined &&
+    !/wierzchow|jeździec/i.test(plainText(entry))
+  )
+    issues.push("when.mounted: text never speaks of a mount");
+  if (when.share !== undefined) {
+    const share = when.share as NonNullable<GrantCondition["share"]>;
+    const bounds = [share.below, share.upTo, share.from].filter(
+      (it) => it !== undefined,
+    );
+    const word = share.of === "health" ? /Życi/ : /Energi/;
+    const states = ([a, b]: readonly [number, number]) =>
+      new RegExp(b === 100 || a === b ? `${(100 * a) / b}%` : `${a}/${b}`);
+    if (
+      !bounds.length ||
+      !bounds.every((it) =>
+        clausesOf(entry).some((c) => word.test(c) && states(it).test(c)),
+      )
+    )
+      issues.push("when.share: text never states it");
+  }
   if (
     when.gear !== undefined &&
     !(GEAR_CONDITIONS as readonly unknown[]).includes(when.gear)
@@ -365,6 +504,25 @@ const conditionIssues = (
       !grantText(entry).some((text) => amountIn(stripLinks(text), level))
     )
       issues.push(`when.level: text never states ${level}`);
+  }
+  if (
+    when.advances !== undefined &&
+    !(
+      positiveInt(when.advances) && statesAdvances(entry, Number(when.advances))
+    )
+  )
+    issues.push(
+      `when.advances: text never states Awanse (${String(when.advances)})`,
+    );
+  if (when.situation !== undefined) {
+    const words = Object.hasOwn(SITUATION_WORDS, String(when.situation))
+      ? SITUATION_WORDS[when.situation as SituationId]
+      : undefined;
+    if (!words) issues.push("when.situation: unknown situation");
+    else if (!grantText(entry).some((text) => words.test(stripLinks(text))))
+      issues.push(
+        `when.situation: text never speaks of ${String(when.situation)}`,
+      );
   }
   if (
     when.has !== undefined &&
@@ -420,7 +578,12 @@ const innerGrantIssues = (
     ...(unlockGrantIssues(grant, entry, byId, allowTierReference) ??
       (isObject(grant) && isStatKind(grant.kind)
         ? statGrantIssues(grant, statSource ?? entry)
-        : skillGrantIssues(grant, entry, skills, mentions))),
+        : skillGrantIssues(
+            grant,
+            statSource ?? entry,
+            skills,
+            statSource ? skillMentions(statSource, skills).mentions : mentions,
+          ))),
   ];
 };
 
@@ -504,7 +667,55 @@ const talentProgressionIssues = (
   return issues;
 };
 
+const talentTreeIssues = (
+  grant: Record<string, unknown>,
+  entry: HandbookEntry,
+  byId: ReadonlyMap<string, HandbookEntry>,
+): string[] => {
+  const issues: string[] = [];
+  if (entry.kind !== "ability")
+    issues.push("talentTree: requires an ability of a book");
+  if (!plainText(entry).includes("dostęp do Drzewka talentów"))
+    issues.push("talentTree: text gives no access to a tree");
+  const isTree = [...byId.values()].some(
+    (it) =>
+      it.kind === "talentTier" &&
+      (it.classId === grant.tree || it.parentId === grant.tree),
+  );
+  if (!isTree) issues.push(`talentTree: unknown tree ${String(grant.tree)}`);
+  return issues;
+};
+
 // Only the two entries that explicitly grant character blessings read this table column.
+/** A form whose numbers are in its creature box ("Życie: forma bazowa +2"). */
+const formStatSource = (
+  { id }: HandbookEntry,
+  byId: Map<string, HandbookEntry>,
+): HandbookEntry | undefined => {
+  if (id !== "pathOption:druid:mowca_lasu:1:forma_drzewca") return undefined;
+  const box = byId.get("creature:forma_drzewca:forma_drzewca");
+  if (box?.kind !== "creature") return undefined;
+  const lines = Object.entries(box.stats ?? {}).map(
+    ([name, value]) => `${name}: ${value}`,
+  );
+  return { ...box, text: lines.join("\n") };
+};
+
+/** An option of "wybierz z tabeli": its row says what it gives. */
+const metamorphosisSource = (
+  entry: HandbookEntry,
+  optionId: string,
+  byId: Map<string, HandbookEntry>,
+): HandbookEntry | undefined => {
+  if (entry.id !== "ability:aqir_mantydzi:metamorfoza") return undefined;
+  const table = byId.get("table:metamorfoz");
+  if (table?.kind !== "table") return undefined;
+  const row = table.rows.find(
+    ([name]) => wordsOf(name ?? "").join("_") === optionId,
+  );
+  return row?.[1] ? { ...entry, text: row[1] } : undefined;
+};
+
 const dragonBlessingStatSource = (
   entry: HandbookEntry,
   choiceId: unknown,
@@ -559,12 +770,9 @@ const choiceIssues = (
       );
       continue;
     }
-    const statSource = dragonBlessingStatSource(
-      entry,
-      grant.id,
-      option.id,
-      byId,
-    );
+    const statSource =
+      metamorphosisSource(entry, option.id, byId) ??
+      dragonBlessingStatSource(entry, grant.id, option.id, byId);
     for (const inner of option.grants) {
       for (const msg of innerGrantIssues(
         inner,
@@ -615,9 +823,72 @@ export const grantIssues = (
     const choiceIds = new Set<string>();
     const keys = new Set<string>();
     let hasTalentAlternative = false;
-    for (const grant of grants) {
+    for (const raw of grants) {
+      // "wzrasta do +6" states the resulting bonus. Check the increment together
+      // with the matching stance grant. A new effect (throws) has no base.
+      let grant = raw;
+      if (
+        isObject(raw) &&
+        isObject(raw.when) &&
+        typeof (raw.when.activeStance ?? raw.when.active) === "string" &&
+        typeof raw.amount === "number" &&
+        raw.amount > 0 &&
+        /(?:wzrasta|zwiększa się|rosną) do \+\d|bonus .+ do \+?\d/i.test(
+          entry.text,
+        )
+      ) {
+        const stance = String(raw.when.activeStance ?? raw.when.active);
+        // „Forma Cienia” raises its own bonus with "Awanse".
+        const base =
+          stance === entryId && raw.when.advances === undefined
+            ? undefined
+            : grantsById[stance];
+        const match =
+          Array.isArray(base) &&
+          base.find(
+            (g) =>
+              isObject(g) &&
+              isObject(g.when) &&
+              g.when.advances === undefined &&
+              g.kind === raw.kind &&
+              (g.when?.activeStance ?? g.when?.active) === stance &&
+              g.stat === raw.stat &&
+              g.skillId === raw.skillId &&
+              g.strikeOnly === raw.strikeOnly,
+          );
+        if (match) grant = { ...raw, amount: raw.amount + match.amount };
+      }
+      // The same for a damage bonus: "Zwiększa bonus do obrażeń … do +3".
+      if (
+        isObject(raw) &&
+        isObject(raw.when) &&
+        raw.when.advances !== undefined &&
+        raw.kind === "modifySchool" &&
+        /bonus .+ do \+\d/i.test(entry.text)
+      ) {
+        const plus = (it: unknown) =>
+          isObject(it) && it.kind === "modifySchool" && Array.isArray(it.ops)
+            ? Number(it.ops[0]?.formula)
+            : Number.NaN;
+        const base = grants.find((it) => it !== raw && !Number.isNaN(plus(it)));
+        grant = {
+          ...raw,
+          ops: [
+            {
+              op: "addValue",
+              value: "damage",
+              formula: String(plus(raw) + plus(base)),
+            },
+          ],
+        };
+      }
       for (const msg of conditionIssues(grant, entry, byId, choices))
         issues.push(`${at}: ${msg}`);
+      if (isObject(grant) && grant.kind === "talentTree") {
+        for (const msg of talentTreeIssues(grant, entry, byId))
+          issues.push(`${at}: ${msg}`);
+        continue;
+      }
       if (isObject(grant) && isTalentProgressionKind(grant.kind)) {
         if (grant.kind === "talentAlternative") {
           if (hasTalentAlternative)
@@ -655,7 +926,10 @@ export const grantIssues = (
             issues.push(`${at}: duplicate choice ${String(grant.id)}`);
           choiceIds.add(String(grant.id));
         }
-        for (const msg of statGrantIssues(grant, entry))
+        for (const msg of statGrantIssues(
+          grant,
+          formStatSource(entry, byId) ?? entry,
+        ))
           issues.push(`${at}: ${msg}`);
         continue;
       }
@@ -683,7 +957,12 @@ export const grantIssues = (
       for (const msg of skillGrantIssues(grant, entry, skills, mentions))
         issues.push(`${at}: ${msg}`);
       if (isObject(grant)) {
-        const key = `${String(grant.kind)} ${String(grant.skillId)}`;
+        const { when } = grant;
+        const key = [
+          String(grant.kind),
+          String(grant.skillId),
+          ...(isObject(when) && when.situation ? [String(when.situation)] : []),
+        ].join(" ");
         if (keys.has(key)) issues.push(`${at}: duplicate ${key}`);
         keys.add(key);
       }
@@ -882,14 +1161,24 @@ export const amountIn = (text: string, amount: number): boolean => {
  * counts: a path option such as "+3 AGY, +4 INT" often has no other text.
  */
 const clausesOf = (entry: HandbookEntry): string[] =>
-  [entry.name, ...grantText(entry)].flatMap((raw) =>
+  [
+    entry.name,
+    ...grantText(entry),
+    // "Dodatkowy pancerz: +2": the label names what the number raises.
+    ...Object.entries((entry as { fields?: LabeledFields }).fields ?? {}).map(
+      ([label, value]) => `${label}: ${value}`,
+    ),
+  ].flatMap((raw) =>
     stripLinks(raw)
       .replace(/(\d)\.(?=\d)/g, "$1,")
       .replace(/\bpodst\./gi, "podstawowych")
-      .split(/[.;\n]|\s[-–]\s|\|/),
+      // "Zasięg Ruchów – 5/8/13" is one clause: the dash leads to its number.
+      .split(/[.;\n]|\s[-–]\s(?!\d+\/\d+\/\d)|\|/),
   );
 const atomsOf = (clause: string): string[] =>
-  clause.split(/,(?!\d|\s+wybran)|\s+lub\s+|\s+i\s+|\s+oraz\s+|\s+a\s+/);
+  clause.split(
+    /,(?!\d|\s+wybran)|\s+lub\s+|\s+i\s+(?!strzałów)|\s+oraz\s+(?!otrzymywane)|\s+a\s+/,
+  );
 
 const DERIVED_STAT_WORDS: Record<DerivedStat, RegExp> = {
   criticalChance: /krytyczn/i,
@@ -897,10 +1186,15 @@ const DERIVED_STAT_WORDS: Record<DerivedStat, RegExp> = {
   chargeDamage: /Szarż/i,
   maxLoad: /Obciążeni/i,
   resistance: /Odporności? na Magię|Odporność na Magię/i,
-  blockChance: /blok/i,
+  blockChance: /blok|szans[ęy] na sukces (?:akcji )?reakcji/i,
+  shotHit: /trafienie Strzałem podstawowym|ataków i strzałów podstawowych/i,
+  throwHit: /strzałów podstawowych bronią miotaną/i,
+  reactions: /dodatkow.+akcj.+reakcji|dodatkow\S+ reakcj/i,
   meleeHit: /atak/i,
-  meleeDamage: /(?=.*atak)(?=.*obraże[ńn])/i,
-  shotDamage: /(?=.*strzał)(?=.*obraże[ńn])/i,
+  meleeDamage:
+    /(?=.*atak)(?=.*obraże[ńn])|zadawane .*obrażenia|bonus do obrażeń/i,
+  shotDamage:
+    /(?=.*strzał)(?=.*obraże[ńn])|zadawane .*obrażenia|bonus do obrażeń/i,
   enchantedDamage: /obrażeni/i,
   magicSkills: /\bUM\b|Umiejętnoś\w* Magiczn/,
 };
@@ -918,12 +1212,15 @@ const SCALE_WORDS: Record<string, RegExp> = {
   level: /poziom/i,
   madness: /Szaleństw/i,
   magicalItems: /przedmiot magiczny/i,
+  leatherPieces: /skóra/i,
+  baseCHA: /bazowej Charyzmy/i,
+  boughtRecipes: /wykupion\S* (?:>\d+ )?mikstur/i,
   clothPieces: /tkanina/i,
   criticalChance: /krytyczn/i,
   movement: /Ruchu/i,
   basicSkillsAt3: /podstawow\S* podniesion\S* na poziom 3/i,
   boughtAbilities: /wykupion\S* zdolno/i,
-  knownAbilities: /poznan\S* zdolno/i,
+  knownAbilities: /poznan\S* zdolno|unikatową „Formę”/i,
   basicSkillsAt5: /podstawow\S* rozwinięt\S* na poziom 5/i,
 };
 
@@ -966,6 +1263,16 @@ export const scaleStated = (
   };
   const amount = Number(grant.amount);
   const names = SCALE_WORDS[of];
+  // A single reward above a strict threshold (">20 mikstur") starts at the next integer.
+  if (of === "boughtRecipes" && clause.includes(">"))
+    return (
+      names.test(clause) &&
+      amount === 0 &&
+      max === 1 &&
+      times === undefined &&
+      new RegExp(`>\\s*${every - 1}\\s+mikstur`, "i").test(clause) &&
+      amountIn(clause, 1)
+    );
   if (names && times === undefined && max === undefined && every > 1) {
     const start = amount ? `(^|[^0-9])${amount}\\s*\\+\\s*` : "(^|[^0-9]\\+?)";
     const formula = new RegExp(
@@ -1014,6 +1321,7 @@ export const statStated = (
       names = /Szybkoś/i;
       break;
     case "derivedStat":
+      allowOneWord = grant.stat === "reactions";
       names = DERIVED_STAT_WORDS[grant.stat as DerivedStat] ?? /$^/;
       break;
     case "abilityPoints":
@@ -1024,12 +1332,53 @@ export const statStated = (
       allowOneWord = true;
       break;
     case "armor":
+      if (entry.kind === "ability" && entry.fields?.Pancerz === `+${amount}`)
+        return true;
       names = /Pancerz/i;
       break;
     case "movement": {
-      const m = `\\+?${grant.movement}\\s*/\\s*\\+?${grant.charge}\\s*/\\s*\\+?${grant.run}(?![0-9])`;
-      return clausesOf(entry).some(
-        (clause) => /ruch/i.test(clause) && new RegExp(m).test(clause),
+      if (
+        grant.movement === grant.charge &&
+        grant.charge === grant.run &&
+        clausesOf(entry).some(
+          (c) =>
+            /zasięg wszystkich ruchów/i.test(c) &&
+            amountIn(c, grant.movement as number),
+        )
+      )
+        return true;
+      // A misprinted "+/1" and "-", no change, are read as they are meant.
+      const part = (value: unknown) =>
+        Number(value) < 0
+          ? `-${Math.abs(Number(value))}`
+          : value === 0
+            ? "(?:\\+?0|-)"
+            : `\\+?/?${value}`;
+      const m = [grant.movement, grant.charge, grant.run]
+        .map(part)
+        .join("\\s*/\\s*");
+      if (
+        clausesOf(entry).some(
+          (clause) =>
+            /ruch/i.test(clause) && new RegExp(`${m}(?![0-9])`).test(clause),
+        )
+      )
+        return true;
+      // "zasięg jego Szarży i Biegu jest zwiększony o 1", "zwiększa zasięg akcji „Szarża” o 1".
+      return clausesOf(entry).some((clause) =>
+        (
+          [
+            [grant.movement, /Ruch/],
+            [grant.charge, /Szarż/],
+            [grant.run, /Bieg/],
+          ] as const
+        ).every(([value, word]) =>
+          value === 0
+            ? !word.test(clause)
+            : /zasięg/i.test(clause) &&
+              word.test(clause) &&
+              amountIn(clause, Number(value)),
+        ),
       );
     }
     default:
@@ -1054,6 +1403,30 @@ export const statStated = (
   };
   return clausesOf(entry).some((clause) => {
     if (atomsOf(clause).some(states)) return true;
+    // "ataków i strzałów podstawowych rośnie o +5, a ich obrażenia o +1": the second half names them as "ich".
+    if (
+      grant.kind === "derivedStat" &&
+      names.test(clause) &&
+      atomsOf(clause).some(
+        (atom) => /\bich\b/.test(atom) && states(`${atom} ataków strzałów`),
+      )
+    )
+      return true;
+    if (
+      grant.kind === "derivedStat" &&
+      /Hit$/.test(String(grant.stat)) &&
+      /akcji ofensywnych|akcje ofensywne|sukces akcji przeciwko|ataków .*strzałów/i.test(
+        clause.replace(/(\d)\s?%/g, "$1"),
+      )
+    )
+      return amountIn(clause.replace(/(\d)\s?%/g, "$1"), amount);
+    if (
+      grant.kind === "derivedStat" &&
+      (/Hit$/.test(String(grant.stat)) || grant.stat === "blockChance") &&
+      EVERY_ACTION.test(clause) &&
+      !(grant.stat === "blockChance" && /nie licząc reakcji/i.test(clause))
+    )
+      return amountIn(clause, amount);
     if (
       grant.kind === "characteristic" &&
       (ALL_STATS.test(clause) ||
@@ -1061,6 +1434,12 @@ export const statStated = (
     )
       return amountIn(clause, amount);
     if (grant.kind === "characteristic") {
+      // "oraz 1 Siły (STR) i Żywotności (STA)" shares a single amount.
+      const shared = clause.match(
+        /(?:^|\soraz\s)([+−-]?\d+)\s+\p{L}+\s*\([A-Z]{2,3}\)\s+i\s+\p{L}+\s*\([A-Z]{2,3}\)\s*$/u,
+      );
+      if (shared && names.test(shared[0]) && amountIn(shared[1]!, amount))
+        return true;
       const pair = clause.match(
         /(\p{L}+\s*\([A-Z]{2,3}\))\s+i\s+(\p{L}+\s*\([A-Z]{2,3}\))\s+rosną o\s+([+−-]?\d+)\s*$/u,
       );
@@ -1185,15 +1564,11 @@ export const statGrantIssues = (
           : "amount must be positive";
       case "movement": {
         const parts = [grant.movement, grant.charge, grant.run];
-        if (
-          !parts.every(
-            (part) => Number.isInteger(part) && (part as number) >= 0,
-          )
-        )
-          return "movement, charge and run must be integers >= 0";
-        return parts.some((part) => (part as number) > 0)
+        if (!parts.every((part) => Number.isInteger(part)))
+          return "movement, charge and run must be integers";
+        return parts.some((part) => part !== 0)
           ? undefined
-          : "one of movement, charge, run must be positive";
+          : "one of movement, charge, run must not be 0";
       }
       default:
         return nonZeroInt(grant.amount)

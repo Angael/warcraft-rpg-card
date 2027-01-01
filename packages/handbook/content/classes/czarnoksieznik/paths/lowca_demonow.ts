@@ -192,6 +192,7 @@ const data: PathFile = {
           id: "pathOption:czarnoksieznik:lowca_demonow:8:lowca_czarnoksieznikow",
           kind: "pathOption",
           name: "Łowca Czarnoksiężników",
+          grants: [{ kind: "derivedStat", stat: "resistance", amount: 2 }],
           page: 151,
           text: "zwiększa [[Odporność na Magię|keyword:odpornosc_na_magie]] o 2. Twoje ataki podstawowe niszczą 1 punkt Energii trafionego celu.",
           classPathId: "classPath:czarnoksieznik:lowca_demonow",
@@ -201,6 +202,7 @@ const data: PathFile = {
           id: "pathOption:czarnoksieznik:lowca_demonow:8:kopyta",
           kind: "pathOption",
           name: "Kopyta",
+          grants: [{ kind: "movement", movement: 0, charge: 1, run: 1 }],
           page: 151,
           text: "twoje stopy zmieniają się w demoniczne kopyta. Zwiększa zasięg ruchów o +0/+1/+/1. Możesz wzmocnić akcję „Szarża” kosztem 1 dodatkowego punktu Kondycji, by zadała ona obrażenia zwiększone o +1d4 [fizyczne].",
           classPathId: "classPath:czarnoksieznik:lowca_demonow",
@@ -368,6 +370,25 @@ const data: PathFile = {
           id: "pathOption:czarnoksieznik:lowca_demonow:22:forma_demona",
           kind: "pathOption",
           name: "Forma Demona",
+          grants: [
+            {
+              kind: "armor",
+              amount: 1,
+              when: {
+                active:
+                  "pathOption:czarnoksieznik:lowca_demonow:22:forma_demona",
+              },
+            },
+            {
+              kind: "modifySchool",
+              books: "all",
+              ops: [{ op: "addCost", resource: "energy", amount: -1 }],
+              when: {
+                active:
+                  "pathOption:czarnoksieznik:lowca_demonow:22:forma_demona",
+              },
+            },
+          ],
           page: 151,
           text: "na 10 tur uwalniasz pełnię mocy swojego Demona. Twój Pancerz rośnie o 1, a koszt Energii twoich zdolności zmniejsza się o 1. Wejście w stan przywraca Ci 1+1/10 STA Życia. Zdolności można użyć raz na dzień. Możesz przebywać w tym stanie maksymalnie 1 minutę.",
           classPathId: "classPath:czarnoksieznik:lowca_demonow",
@@ -432,6 +453,8 @@ const data: PathFile = {
               resource: "health",
               amount: 4,
             },
+            { kind: "skillChance", skillId: "skill:atletyka", amount: 5 },
+            { kind: "skillChance", skillId: "skill:wytrzymalosc", amount: 5 },
           ],
         },
         {

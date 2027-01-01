@@ -172,6 +172,22 @@ const data: ClassFile = {
             reward:
               "Otrzymujesz Grymuar Mrocznych Mocy – przedmiot do trzymania w jednej ręce. Kiedy trzymasz Grymuar, daje Ci on 2+1/10 poziomu INT i 2+1/10 poziomu SPT.\n\nZyskujesz pulę Punktów Umiejętności o wartości 2+1/4 poziomu – możesz przeznaczyć je na zdolności aktywne, które możesz normalnie wykupić. Dopóki trzymasz Księgę w jednej z rąk, możesz rzucać te zaklęcia tak, jakbyś poznał je za swoje Punkty Umiejętności.\n\nKiedy awansujesz na kolejny poziom, możesz wymienić zdolności zapisane w tej Księdze na inne o wartości maksymalnie 3 PU.",
           },
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "INT",
+              amount: 2,
+              when: { gear: "talent:czarnoksieznik:5:grymuar" },
+              per: { of: "level", every: 10 },
+            },
+            {
+              kind: "characteristic",
+              stat: "SPT",
+              amount: 2,
+              when: { gear: "talent:czarnoksieznik:5:grymuar" },
+              per: { of: "level", every: 10 },
+            },
+          ],
         },
         {
           id: "talent:czarnoksieznik:5:potega_samotnosci",

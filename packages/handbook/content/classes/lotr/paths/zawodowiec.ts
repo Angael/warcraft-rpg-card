@@ -61,6 +61,7 @@ const data: PathFile = {
               stat: "BS",
               amount: 5,
             },
+            { kind: "derivedStat", stat: "magicSkills", amount: 5 },
           ],
         },
         {
@@ -76,6 +77,14 @@ const data: PathFile = {
           id: "pathOption:lotr:zawodowiec:1:sila_strzalu",
           kind: "pathOption",
           name: "Siła strzału",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 2,
+              when: { situation: "twoHandedShot" },
+            },
+          ],
           page: 90,
           text: "jeśli korzystasz z dwuręcznej broni dystansowej, szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] twoich strzałów rośnie o 2. Trafienia krytyczne twoich strzałów powodują przesunięcie celu [średniego lub mniejszego] o 1d4 jednostek w tył. Twoje zdolności typu „Wzmocnienie ataku” mogą wzmocnić zamiast tego twój najbliższy [[strzał|keyword:strzal]].",
           classPathId: "classPath:lotr:zawodowiec",
@@ -147,6 +156,7 @@ const data: PathFile = {
           id: "pathOption:lotr:zawodowiec:12:5_do_umiejetnosci_magicznych",
           kind: "pathOption",
           name: "+5 do Umiejętności Magicznych",
+          grants: [{ kind: "derivedStat", stat: "magicSkills", amount: 5 }],
           page: 90,
           text: "",
           classPathId: "classPath:lotr:zawodowiec",

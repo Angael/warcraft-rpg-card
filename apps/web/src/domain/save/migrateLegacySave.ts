@@ -1,5 +1,5 @@
 /**
- * Upgrades v1–v15 character saves to the current format. Loaded on demand by
+ * Upgrades v1–v19 character saves to the current format. Loaded on demand by
  * persist.ts after it identifies an older record.
  */
 import type { Character } from "@/types/character";
@@ -19,6 +19,10 @@ import { migrateV12ToV13 } from "./migrations/v12ToV13";
 import { migrateV13ToV14 } from "./migrations/v13ToV14";
 import { migrateV14ToV15 } from "./migrations/v14ToV15";
 import { migrateV15ToV16 } from "./migrations/v15ToV16";
+import { migrateV16ToV17 } from "./migrations/v16ToV17";
+import { migrateV17ToV18 } from "./migrations/v17ToV18";
+import { migrateV18ToV19 } from "./migrations/v18ToV19";
+import { migrateV19ToV20 } from "./migrations/v19ToV20";
 import type { ParseOptions } from "./persist";
 import {
   characterFromSave,
@@ -37,6 +41,10 @@ import {
   isSaveV13,
   isSaveV14,
   isSaveV15,
+  isSaveV16,
+  isSaveV17,
+  isSaveV18,
+  isSaveV19,
 } from "./saveV2";
 import { recordOf } from "./storedCharacterRecord";
 import { parseV1Character } from "./v1/persistence";
@@ -70,9 +78,13 @@ export const migrateLegacySave = (
   const v13 = isSaveV12(v12) ? migrateV12ToV13(v12) : v12;
   const v14 = isSaveV13(v13) ? migrateV13ToV14(v13) : v13;
   const v15 = isSaveV14(v14) ? migrateV14ToV15(v14) : v14;
-  if (isSaveV15(v15)) {
+  const v16 = isSaveV15(v15) ? migrateV15ToV16(v15) : v15;
+  const v17 = isSaveV16(v16) ? migrateV16ToV17(v16) : v16;
+  const v18 = isSaveV17(v17) ? migrateV17ToV18(v17) : v17;
+  const v19 = isSaveV18(v18) ? migrateV18ToV19(v18) : v18;
+  if (isSaveV19(v19)) {
     return {
-      character: characterFromSave(migrateV15ToV16(v15)),
+      character: characterFromSave(migrateV19ToV20(v19)),
       migratedV1: false,
     };
   }
@@ -85,6 +97,10 @@ export const migrateLegacySave = (
   if (
     mirrorSave &&
     (isSave(mirrorSave) ||
+      isSaveV19(mirrorSave) ||
+      isSaveV18(mirrorSave) ||
+      isSaveV17(mirrorSave) ||
+      isSaveV16(mirrorSave) ||
       isSaveV15(mirrorSave) ||
       isSaveV14(mirrorSave) ||
       isSaveV13(mirrorSave) ||

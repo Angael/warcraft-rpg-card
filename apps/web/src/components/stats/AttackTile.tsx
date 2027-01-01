@@ -1,11 +1,24 @@
+import { UseButton } from "@/components/abilities/use/UseButton";
+import {
+  type UseTable,
+  useUseTable,
+} from "@/components/abilities/use/useTable";
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
+import { OtherwiseLines, OtherwiseMark } from "@/components/shared/Otherwise";
 import battleClasses from "@/components/tabs/BattleTab.module.css";
+import {
+  type AttackKind,
+  isAttackCounted,
+} from "@/domain/abilities/charges/charges";
+import { isWearing } from "@/domain/abilities/use/useStatus";
+import { basicAttack } from "@/domain/abilities/use/uses";
 import { characterChargeDamage } from "@/domain/character/combatSummary";
 import {
   type CharacterDerived,
   sourceLabel,
 } from "@/domain/engine/characterDerived";
 import { RIDING_ACTIONS_LABEL } from "@/domain/engine/riding";
+import { type Otherwise, otherwise } from "@/domain/engine/situational";
 import {
   type WeaponHitCalculation,
   calculateCriticalHitChance,
@@ -20,7 +33,10 @@ import { signedOrZero, withMinus } from "@/lib/signed";
 import { getSkillRankByKey } from "@/lib/skillReferenceData";
 import { statBreakdowns } from "@/lib/statBreakdowns";
 import { useCharacterStore } from "@/store/characterStore";
-import { useDerivedCharacter } from "@/store/useDerivedCharacter";
+import {
+  useDerivedCharacter,
+  useLastingCharacter,
+} from "@/store/useDerivedCharacter";
 /**
  * Why: centralize battle attack math and universal attack reminders outside the weapon loadout tile.
  * Use in: battle tab quick-reference where attack mode rules should stay visible even without a weapon selected.
@@ -35,12 +51,17 @@ type AttackMode = "melee" | "shot" | "throw" | "improvised";
 interface AttackPanelRow {
   label: string;
   value: string;
+  modified?: boolean;
   tooltip?: ReactNode;
+  /** What it is in some situations, listed under the tooltip. */
+  otherwise?: Otherwise[];
 }
 
 interface AttackPanelCardProps {
   title: string;
   rows: AttackPanelRow[];
+  /** A basic attack that counts for the character's charges. */
+  attack?: AttackKind;
 }
 
 const ATTACK_MODE_OPTIONS: Array<{ label: string; value: AttackMode }> = [
@@ -110,10 +131,22 @@ const hitTooltip = (
   );
 };
 
-function AttackPanelCard({ title, rows }: AttackPanelCardProps) {
+function AttackPanelCard({
+  title,
+  rows,
+  attack,
+  table,
+}: AttackPanelCardProps & { table: UseTable }) {
   return (
     <div className={battleClasses.attackPanelCard}>
-      <Text className={battleClasses.attackPanelTitle}>{title}</Text>
+      <div className={battleClasses.attackPanelHead}>
+        <Text className={battleClasses.attackPanelTitle}>{title}</Text>
+        {attack &&
+        (isAttackCounted(table.character) ||
+          isWearing(table.character.uses)) ? (
+          <UseButton use={basicAttack(attack, title)} table={table} />
+        ) : null}
+      </div>
 
       <div className={battleClasses.attackPanelRows}>
         {rows.map((row) => {
@@ -128,8 +161,12 @@ function AttackPanelCard({ title, rows }: AttackPanelCardProps) {
               >
                 {row.label}
               </Text>
-              <Text className={battleClasses.attackPanelValue}>
+              <Text
+                className={battleClasses.attackPanelValue}
+                data-modified={row.modified || undefined}
+              >
                 {row.value}
+                <OtherwiseMark lines={row.otherwise} />
               </Text>
             </div>
           );
@@ -142,7 +179,15 @@ function AttackPanelCard({ title, rows }: AttackPanelCardProps) {
               key={`${title}-${row.label}`}
               {...(typeof row.tooltip === "string"
                 ? { label: row.tooltip, width: 420 }
-                : { content: row.tooltip, size: "sm" as const })}
+                : {
+                    content: (
+                      <>
+                        {row.tooltip}
+                        <OtherwiseLines lines={row.otherwise} />
+                      </>
+                    ),
+                    size: "sm" as const,
+                  })}
             >
               {content}
             </Tooltip>
@@ -154,6 +199,7 @@ function AttackPanelCard({ title, rows }: AttackPanelCardProps) {
 }
 
 export function AttackTile() {
+  const table = useUseTable();
   const [mode, setMode] = useState<AttackMode>("melee");
   const getCharacteristicTotal = useCharacterStore(
     (state) => state.getCharacteristicTotal,
@@ -165,6 +211,16 @@ export function AttackTile() {
   const per = getCharacteristicTotal("PER");
   const character = useCharacterStore((state) => state.character);
   const derived = useDerivedCharacter();
+  const lasting = useLastingCharacter();
+  /** A temporary bonus counts in it now. */
+  const isModified = (stat: "meleeHit" | "shotHit" | "throwHit") =>
+    derived.derivedStats[stat].bonus.total !==
+    lasting.derivedStats[stat].bonus.total;
+  const inSituations = (
+    stat: "meleeHit" | "shotHit" | "throwHit" | "criticalChance",
+    shown: number,
+  ) =>
+    otherwise(derived, (sheet) => sheet.derivedStats[stat].bonus, shown, "%");
   const { skillRanks } = derived;
   const explained = statBreakdowns(character, derived);
   const mbbRank = getSkillRankByKey(
@@ -197,10 +253,12 @@ export function AttackTile() {
   const shotHit = withHitBonuses(
     calculateWeaponHitCalculation("ranged", ws, bs, mbbRank, mbsRank, 0),
     derived,
+    derived.derivedStats.shotHit.bonus,
   );
   const throwHit = withHitBonuses(
     calculateWeaponHitCalculation("thrown", ws, bs, mbbRank, mbsRank, 0),
     derived,
+    derived.derivedStats.throwHit.bonus,
   );
 
   const improvisedHitChance = improvisedHit.totalChance - 10;
@@ -212,16 +270,19 @@ export function AttackTile() {
     derived.derivedStats.criticalChance.bonus.total;
   const criticalDamageMultiplier = getCriticalDamageMultiplier();
 
-  const modePanels =
+  const modePanels: AttackPanelCardProps[] =
     mode === "melee"
       ? [
           {
             title: "Atak podstawowy",
+            attack: "melee",
             rows: [
               {
                 label: "Trafienie",
                 value: meleeHit.totalChanceLabel,
+                modified: isModified("meleeHit"),
                 tooltip: hitTooltip(meleeHit),
+                otherwise: inSituations("meleeHit", meleeHit.totalChance),
               },
             ],
           },
@@ -247,11 +308,14 @@ export function AttackTile() {
         ? [
             {
               title: "Strzał podstawowy",
+              attack: "shot",
               rows: [
                 {
                   label: "Trafienie",
                   value: shotHit.totalChanceLabel,
+                  modified: isModified("shotHit"),
                   tooltip: hitTooltip(shotHit),
+                  otherwise: inSituations("shotHit", shotHit.totalChance),
                 },
                 {
                   label: "Zasięg",
@@ -295,11 +359,14 @@ export function AttackTile() {
           ? [
               {
                 title: "Rzut",
+                attack: "shot",
                 rows: [
                   {
                     label: "Trafienie",
                     value: throwHit.totalChanceLabel,
+                    modified: isModified("throwHit"),
                     tooltip: hitTooltip(throwHit),
+                    otherwise: inSituations("throwHit", throwHit.totalChance),
                   },
                   {
                     label: "Zasięg",
@@ -322,6 +389,7 @@ export function AttackTile() {
           : [
               {
                 title: "Atak improwizowany",
+                attack: "melee",
                 rows: [
                   {
                     label: "Trafienie",
@@ -380,21 +448,19 @@ export function AttackTile() {
 
         <div className={battleClasses.attackModeGrid}>
           {modePanels.map((panel) => (
-            <AttackPanelCard
-              key={panel.title}
-              title={panel.title}
-              rows={panel.rows}
-            />
+            <AttackPanelCard key={panel.title} {...panel} table={table} />
           ))}
         </div>
 
         <div className={battleClasses.attackModeGrid}>
           <AttackPanelCard
             title="Trafienie krytyczne"
+            table={table}
             rows={[
               {
                 label: "Szansa",
                 value: `${formatMetric(criticalHitChance)}%`,
+                otherwise: inSituations("criticalChance", criticalHitChance),
                 tooltip: (
                   <FormulaBreakdown
                     segment={explained.criticalChance}

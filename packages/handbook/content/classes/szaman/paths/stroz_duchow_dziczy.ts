@@ -48,6 +48,11 @@ const data: PathFile = {
               kind: "schoolAccess",
               schoolId: "abilitySchool:dzikosc",
             },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              schoolIds: ["abilitySchool:dzikosc"],
+            },
           ],
         },
         {

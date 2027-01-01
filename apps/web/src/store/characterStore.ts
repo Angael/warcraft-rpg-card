@@ -1,5 +1,6 @@
 import { sheetRenewalOf } from "@/campaign/renewal/ownRenewal";
 import { withResourceValues } from "@/campaign/resourceValues";
+import { afterEvent, afterSpending } from "@/domain/abilities/charges/charges";
 import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
 import {
   characterArmor,
@@ -29,6 +30,7 @@ import {
   rideCompanion as rideCompanionMutation,
   setAbilityFavorite as setAbilityFavoriteMutation,
   setAbilityNote as setAbilityNoteMutation,
+  setAbilityTakenAt as setAbilityTakenAtMutation,
   setAlchemyBrewedPotionStock as setAlchemyBrewedPotionStockMutation,
   setAlchemyHerbalismPrepSpentTotal as setAlchemyHerbalismPrepSpentTotalMutation,
   setAlchemyIngredientStock as setAlchemyIngredientStockMutation,
@@ -96,6 +98,8 @@ import { produce } from "immer";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
+import { clearSoloTurns } from "../campaign/renewal/soloStore";
+import { clearLastUse } from "../components/abilities/use/lastUse";
 
 // The rank the sheet shows (engine, handbook grants, #35).
 export interface ImportOptions {
@@ -211,12 +215,16 @@ interface CharacterState {
   removeAbility: (index: number) => void;
   setQuestCount: (questId: string, index: number, value: number) => void;
   setQuestDone: (questId: string, done: boolean) => void;
+  /** Activate a stance, replacing the current one, or end it. */
+  setStance: (id?: string) => void;
   /** Note on an ability; index < 0 = granted but not listed yet (see setAbilityNote). */
   setAbilityNote: (
     index: number,
     abilityId: string | undefined,
     note: string,
   ) => void;
+  /** The level the ability was bought at; its "Awanse" count from it. */
+  setAbilityTakenAt: (index: number, level: number) => void;
   setAbilityFavorite: (
     index: number,
     abilityId: string | undefined,
@@ -258,6 +266,8 @@ export const useCharacterStore = create<CharacterState>()(
         nextCharacter: Character,
         options?: Parameters<typeof syncCharacterImmediately>[1],
       ) => {
+        clearSoloTurns();
+        clearLastUse();
         set((state) => {
           state.character = nextCharacter;
         });
@@ -347,9 +357,16 @@ export const useCharacterStore = create<CharacterState>()(
           resource: TrackedResourceKey,
           updates: Partial<Resource>,
         ) =>
-          updateCharacter((character) =>
-            updateTrackedResource(character, resource, updates),
-          ),
+          updateCharacter((character) => {
+            const next = updateTrackedResource(character, resource, updates);
+            return resource === "energy" || resource === "rage"
+              ? afterSpending(
+                  next,
+                  (character.resources[resource]?.current ?? 0) -
+                    (next.resources[resource]?.current ?? 0),
+                )
+              : next;
+          }),
 
         updatePreparationPoints: (points: number) =>
           updateCharacter((character) =>
@@ -357,9 +374,13 @@ export const useCharacterStore = create<CharacterState>()(
           ),
 
         updateDestinyPoints: (points: number) =>
-          updateCharacter((character) =>
-            updateDestinyPointsMutation(character, points),
-          ),
+          updateCharacter((character) => {
+            const next = updateDestinyPointsMutation(character, points);
+            return next.resources.destinyPoints <
+              character.resources.destinyPoints
+              ? afterEvent(next, { kind: "destiny" })
+              : next;
+          }),
 
         updateCustomResource: (id: string, current: number) =>
           updateCharacter((character) =>
@@ -539,6 +560,8 @@ export const useCharacterStore = create<CharacterState>()(
             removeAbilityMutation(character, index),
           ),
 
+        setStance: (activeStanceId?: string) =>
+          updateCharacter((character) => ({ ...character, activeStanceId })),
         setAbilityNote: (
           index: number,
           abilityId: string | undefined,
@@ -546,6 +569,11 @@ export const useCharacterStore = create<CharacterState>()(
         ) =>
           updateCharacter((character) =>
             setAbilityNoteMutation(character, index, abilityId, note),
+          ),
+
+        setAbilityTakenAt: (index: number, level: number) =>
+          updateCharacter((character) =>
+            setAbilityTakenAtMutation(character, index, level),
           ),
 
         setAbilityFavorite: (

@@ -21,7 +21,7 @@ export const POOLS = [
   "destinyPoints",
 ] as const;
 type KnownPool = (typeof POOLS)[number];
-/** A resource of the player's own changes here only by a GM's edit. */
+/** A charge, or a resource of the player's own. */
 export type Pool = KnownPool | CustomField;
 
 export interface PoolValue {
@@ -46,7 +46,9 @@ export type RenewalReason =
   | { kind: "answer" }
   | ({ kind: "time" } & Elapsed)
   | { kind: "fightEnd" }
-  | { kind: "gm" };
+  | { kind: "gm" }
+  /** An ability or an attack gave a charge. */
+  | { kind: "use"; name: string };
 
 export interface Renewal {
   /** In the order of POOLS, the player's own last. */
@@ -243,6 +245,8 @@ export const reasonLabel = (reason: RenewalReason): string => {
       return "Koniec walki";
     case "gm":
       return "Mistrz gry";
+    case "use":
+      return reason.name;
   }
 };
 

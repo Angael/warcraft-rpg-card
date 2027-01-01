@@ -90,6 +90,17 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      grants: [
+        {
+          kind: "movement",
+          movement: 1,
+          charge: 1,
+          run: 1,
+          when: {
+            activeStance: "ability:wladza_nad_zwierzetami:aspekt_geparda",
+          },
+        },
+      ],
     },
     {
       id: "ability:wladza_nad_zwierzetami:wylizanie_ran",

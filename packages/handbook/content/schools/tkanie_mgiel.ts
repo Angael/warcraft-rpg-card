@@ -213,6 +213,15 @@ const data: SchoolFile = {
       id: "ability:tkanie_mgiel:ki_otoczenia",
       kind: "ability",
       name: "Ki otoczenia",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "criticalChance",
+          amount: 0,
+          per: { of: "SPT", every: 10 },
+          when: { active: "ability:tkanie_mgiel:ki_otoczenia" },
+        },
+      ],
       page: 310,
       text: "Skupiasz się na otaczającym Cię świecie, wykrywając Energii Ki wszystkich pobliskich istot. Twoja szansa na trafienie krytyczne wzrasta do końca kolejnej tury o 1/10 SPT. Dodatkowo może mieć dodatkowe właściwości:\n- Jeśli posiadasz „Wyczucie Aury (3)”: automatycznie wykrywa wszystkie istoty [włącznie z Ukrytymi] w promieniu 10+1/20 SPT jednostek [nie działa na Konstrukty, ale działa na Nieumarłych].\n- Jeśli posiadasz zdolność „Precyzja Cięcia”: automatycznie wykonujesz akcję „Celowanie” jako darmową.",
       activation: "aktywna",

@@ -72,6 +72,12 @@ const data: RaceFile = {
           formula: "6+1/5 poziomu",
           onlyWithout: true,
         },
+        {
+          kind: "derivedStat",
+          stat: "courage",
+          amount: 10,
+          when: { situation: "candleLit" },
+        },
       ],
     },
     {

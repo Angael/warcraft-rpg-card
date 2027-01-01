@@ -164,6 +164,7 @@ const data: ClassFile = {
               stat: "STR",
               amount: 4,
             },
+            { kind: "derivedStat", stat: "maxLoad", amount: 2 },
           ],
         },
         {

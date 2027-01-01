@@ -464,7 +464,7 @@ test("global ability chance requires a stated amount in a chance clause", () => 
   );
   assert.match(
     check(entry, [{ ...grant, amount: 0 }]).join(),
-    /amount must be positive/,
+    /amount must be a non-zero integer/,
   );
 });
 

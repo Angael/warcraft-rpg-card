@@ -101,6 +101,20 @@ const data: RaceFile = {
       id: "ability:tolvir:dary_wielkiego_ra",
       kind: "ability",
       name: "Dary Wielkiego Ra",
+      grants: [
+        {
+          kind: "skillChance",
+          skillId: "skill:koncentracja",
+          amount: 5,
+          when: { situation: "daylight" },
+        },
+        {
+          kind: "derivedStat",
+          stat: "courage",
+          amount: 5,
+          when: { situation: "daylight" },
+        },
+      ],
       page: 39,
       text: "przed zachodem słońca, szansa na sukces „Koncentracji” i „Odwagi” wzrasta o 5.",
     },

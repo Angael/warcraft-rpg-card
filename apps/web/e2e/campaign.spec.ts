@@ -805,8 +805,9 @@ test("a player without a character creates one and comes back to the invitation"
 
   const next = button(page, "Dalej");
   await page
-    .getByRole("combobox", { name: "Rasa", exact: true })
-    .selectOption({ label: "Ludzie" });
+    .getByRole("radiogroup", { name: "Rasa", exact: true })
+    .getByRole("radio", { name: "Ludzie", exact: true })
+    .click();
   await next.click();
   await next.click();
   await page
@@ -828,4 +829,45 @@ test("a player without a character creates one and comes back to the invitation"
   await button(page, "Dołącz jako Ewka").click();
   await expectOrder(table(gm), [sali, "Ewka"]);
   await expectOrder(table(page), [sali, "Ewka"]);
+});
+
+test("a GM sets a signed defence adjustment without losing the filtered status on a small screen @phone", async ({
+  campaign: { gm, player },
+}) => {
+  await startFight(gm);
+  const armor = async () =>
+    Number(
+      (await row(table(gm), sali).textContent())?.match(
+        /Pancerz: (-?\d+)/,
+      )?.[1],
+    );
+  const before = await armor();
+  expect(Number.isFinite(before)).toBe(true);
+  await button(gm, `Dodaj status: ${sali}`).click();
+  await gm.getByLabel("Nazwa statusu").fill("Kamienna skóra");
+  await gm.getByLabel("Liczba tur").fill("1");
+  await gm.getByLabel("Wpływ na kartę").selectOption("armor");
+  const amount = gm.getByLabel("Zmiana wartości");
+  await amount.fill("+3");
+  await amount.press("Enter");
+  await expect.poll(armor).toBe(before + 3);
+  await expect(row(table(player), sali)).toContainText("Kamienna skóra");
+  const mark = button(gm, "Kamienna skóra: zmień");
+  expect(await mark.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+    true,
+  );
+  await player.goto("/battle");
+  const stat = player
+    .locator("dt")
+    .filter({ hasText: /^Pancerz$/ })
+    .locator("..")
+    .locator("dd");
+  await expect(stat).toHaveText(String(before + 3));
+  await stat.scrollIntoViewIfNeeded();
+  await button(gm, "Kamienna skóra: zmień").click();
+  await gm.getByLabel("Zmiana wartości").fill("-1");
+  await button(gm, "Zapisz").click();
+  await expect(stat).toHaveText(String(before - 1));
+  await button(gm, "Zakończ turę").click();
+  await expect(stat).toHaveText(String(before));
 });

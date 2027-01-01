@@ -16,17 +16,15 @@ export function AbilityQuest({
   quest,
   compact = false,
   summons,
-  canSummon,
   children,
 }: {
   quest: AbilityQuestText;
   compact?: boolean;
   /** Phrases of the reward that call creatures (see AbilityProse). */
   summons?: readonly AbilitySummon[];
-  canSummon?: boolean;
   children?: ReactNode;
 }) {
-  const reward = withSummons(summons, canSummon, (text) => (
+  const reward = withSummons(summons, (text) => (
     <FormulaText text={text} renderText={renderRuleText} />
   ));
   return (

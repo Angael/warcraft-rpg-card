@@ -1,0 +1,32 @@
+# Every ability of the handbook (apps/web/src/test/abilities), apart from the normal check so that it slows nothing down.
+name: abilities
+
+on:
+  pull_request:
+    paths:
+      - "packages/handbook/**"
+      - "apps/web/src/domain/**"
+      - "apps/web/src/components/abilities/manualEntries.ts"
+      - "apps/web/src/test/abilities/**"
+
+concurrency:
+  group: abilities-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  abilities:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm test:abilities

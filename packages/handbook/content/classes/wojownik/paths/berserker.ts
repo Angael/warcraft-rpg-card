@@ -202,6 +202,15 @@ const data: PathFile = {
           id: "pathOption:wojownik:berserker:6:emocje",
           kind: "pathOption",
           name: "Emocje",
+          grants: [
+            {
+              kind: "movement",
+              movement: 1,
+              charge: 1,
+              run: 2,
+              when: { share: { of: "health", below: [1, 2] } },
+            },
+          ],
           page: 60,
           text: "kiedy twoje [[Życie|keyword:zycie]] jest poniżej 1/2 swojej wartości maksymalnej, otrzymujesz bonus do prędkości ruchu o wartości +1/+1/+2.",
           classPathId: "classPath:wojownik:berserker",
@@ -211,6 +220,13 @@ const data: PathFile = {
           id: "pathOption:wojownik:berserker:6:wola_przetrwania",
           kind: "pathOption",
           name: "Wola Przetrwania",
+          grants: [
+            {
+              kind: "armor",
+              amount: 1,
+              when: { share: { of: "health", below: [1, 2] } },
+            },
+          ],
           page: 60,
           text: "kiedy twoje [[Życie|keyword:zycie]] jest poniżej 1/2 swojej wartości maksymalnej, otrzymujesz dodatkowo 1 punkt [[Pancerza|keyword:pancerz]].",
           classPathId: "classPath:wojownik:berserker",
@@ -229,6 +245,14 @@ const data: PathFile = {
           id: "pathOption:wojownik:berserker:6:zaprzeczenie",
           kind: "pathOption",
           name: "Zaprzeczenie",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "resistance",
+              amount: 2,
+              when: { share: { of: "health", below: [1, 2] } },
+            },
+          ],
           page: 60,
           text: "kiedy twoje [[Życie|keyword:zycie]] jest poniżej 1/2 swojej wartości maksymalnej, twoja [[Odporność na Magię|keyword:odpornosc_na_magie]] rośnie o 2.",
           classPathId: "classPath:wojownik:berserker",
@@ -238,6 +262,14 @@ const data: PathFile = {
           id: "pathOption:wojownik:berserker:6:desperacja",
           kind: "pathOption",
           name: "Desperacja",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 4,
+              when: { share: { of: "health", below: [1, 2] } },
+            },
+          ],
           page: 60,
           text: "kiedy twoje [[Życie|keyword:zycie]] jest poniżej 1/2 swojej wartości maksymalnej, twoja szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] rośnie o 4%.",
           classPathId: "classPath:wojownik:berserker",
@@ -260,6 +292,16 @@ const data: PathFile = {
           id: "pathOption:wojownik:berserker:23:niepohamowany_szal",
           kind: "pathOption",
           name: "Niepohamowany szał",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 10,
+              when: {
+                active: "pathOption:wojownik:berserker:23:niepohamowany_szal",
+              },
+            },
+          ],
           page: 60,
           text: "kiedy twoje [[Życie|keyword:zycie]] jest poniżej 1/2 swojej wartości maksymalnej, możesz wejść w szał, trwający 2 tury. W trakcie szału generacja Gniewu jest podwojona, a twoja szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] rośnie o 10%. Podczas szału nie możesz wykonywać [[akcji reakcji|keyword:reakcja]].\n\nWejście w szał jest darmową akcją o pewnym sukcesie. Efekt może aktywować się raz na godzinę.",
           classPathId: "classPath:wojownik:berserker",

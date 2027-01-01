@@ -1,3 +1,4 @@
+import type { SupportedId } from "@/data/support/types";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { IdentityDetails, type IdentityProse } from "./IdentityDetails";
@@ -10,20 +11,22 @@ const ZANDALARI: IdentityProse = {
     Przynależność: "Neutralne lub Horda",
     "Cechy rasowe": "+2 AGY, +3 SPT",
   },
-  images: [{ src: "/wiki/images/race/trolle_zandalari.avif" }],
 };
 
 function Demo({
   entryId,
+  name,
   prose,
 }: {
-  entryId: string;
+  entryId: SupportedId;
+  name: string;
   prose: IdentityProse | undefined;
 }) {
   const [picks, setPicks] = useState<Record<string, string>>({});
   return (
     <IdentityDetails
       entryId={entryId}
+      name={name}
       prose={prose}
       picks={picks}
       onPick={(key, optionId) =>
@@ -36,7 +39,11 @@ function Demo({
 const meta = {
   title: "Creation/Steps/IdentityDetails",
   component: Demo,
-  args: { entryId: "race:trolle_zandalari", prose: ZANDALARI },
+  args: {
+    entryId: "race:trolle_zandalari",
+    name: "Trolle Zandalari",
+    prose: ZANDALARI,
+  },
 } satisfies Meta<typeof Demo>;
 
 export default meta;
@@ -48,6 +55,7 @@ export const ZandalariRace: Story = {};
 export const PaladinClass: Story = {
   args: {
     entryId: "class:paladyn",
+    name: "Paladyn",
     prose: {
       fields: { "Dostępny typ pancerza": "tkanina, skóra, lekki i płytowy" },
     },

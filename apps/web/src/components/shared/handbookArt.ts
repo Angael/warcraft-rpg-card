@@ -249,6 +249,12 @@ export const characterPicture = (
   );
 };
 
+/** The origin's own picture; undefined when the handbook has none. */
+export const originArt = (originId: string): string | undefined => {
+  const slug = originId.slice("origin:".length).replace(":", "_");
+  return ORIGIN_SLUGS.has(slug) ? `${IMG}/origin/${slug}.avif` : undefined;
+};
+
 /** Pictures of a race other than its portrait: its origins first, then its plain race picture. */
 const raceAlternates = (raceId: string): string[] => {
   const race = raceId.slice("race:".length);
@@ -267,11 +273,10 @@ export const identityArt = (
   classId: string,
 ) => {
   const race = isRaceId(raceId) ? RACE_ART[raceId].src : undefined;
-  const originSlug = originId?.slice("origin:".length).replace(":", "_");
   const origin =
-    originSlug && ORIGIN_SLUGS.has(originSlug)
-      ? `${IMG}/origin/${originSlug}.avif`
-      : (raceAlternates(raceId).find((src) => src !== race) ?? race);
+    (originId ? originArt(originId) : undefined) ??
+    raceAlternates(raceId).find((src) => src !== race) ??
+    race;
   return {
     race,
     origin: originId ? origin : undefined,

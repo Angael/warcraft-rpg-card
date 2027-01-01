@@ -44,6 +44,7 @@ import {
   takeReasons,
 } from "./renewal/renewal";
 import { announceRenewal } from "./renewal/renewalStore";
+import { clearSoloTurns } from "./renewal/soloStore";
 
 export interface OwnCampaign {
   view: CampaignView;
@@ -114,6 +115,7 @@ export function OwnCampaignSync() {
 
   const { campaignId, participantId } = useOwnPlace();
   useEffect(() => {
+    if (campaignId) clearSoloTurns();
     setLiveCharacterSync(campaignId !== null);
     return () => setLiveCharacterSync(false);
   }, [campaignId]);

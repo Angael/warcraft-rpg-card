@@ -1,7 +1,3 @@
-import {
-  characterArmor,
-  characterSpeed,
-} from "@/domain/character/combatSummary";
 /**
  * Why: one character or creature of a campaign as a Warcraft unit frame: the portrait, then its name over its
  * resources; next to it the statuses and, for the GM, a free private note. Initiative shows only while everybody rolls
@@ -13,6 +9,10 @@ import {
  * Keep out: dragging, sending actions and dialogs (callers pass handlers), rare changes such as removing a
  * player (CampaignSettingsPage).
  */
+import {
+  characterArmor,
+  characterSpeed,
+} from "@/domain/character/combatSummary";
 import { vitalPool } from "@/domain/character/vital";
 import type { Character } from "@/types/character";
 import { Button, IconButton, PlainButton, Text, Tooltip, cx } from "@/ui";
@@ -29,6 +29,7 @@ import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { isUnnamed } from "../addCreature";
 import { HEALTH, combatResources } from "../characterResources";
+import { statusView } from "../statusEffects";
 import { CompanionRows } from "./CompanionRows";
 import { ConditionMark } from "./ConditionMark";
 import type { BoardRowProps } from "./GmBoard";
@@ -39,7 +40,12 @@ import s from "./ParticipantRow.module.css";
 import { CharacterPortrait, CreaturePortrait, nextKind } from "./Portrait";
 import { RemoveButton } from "./RemoveButton";
 import { ResourceValue } from "./ResourceValue";
-import { EndedStatuses, StatusMark, UnconsciousMark } from "./StatusMark";
+import {
+  EndedStatuses,
+  StanceMark,
+  StatusMark,
+  UnconsciousMark,
+} from "./StatusMark";
 import { StatusPopover } from "./StatusPopover";
 
 export interface ParticipantRowProps extends Partial<BoardRowProps> {
@@ -103,6 +109,7 @@ export function ParticipantRow({
       health?.current ??
       participant.condition ??
       1) <= 0;
+  const stats = character && statusView(character, statuses);
   const canSetInitiative = isGm || isMine;
   const isEditable = isGm && kind !== "character";
 
@@ -115,7 +122,14 @@ export function ParticipantRow({
       data-gm={isGm || undefined}
       data-gm-layout={gmLayout || undefined}
       data-creature={kind !== "character" || undefined}
-      data-bare={!(unconscious || statuses.length || ended.length) || undefined}
+      data-bare={
+        !(
+          character?.activeStanceId ||
+          unconscious ||
+          statuses.length ||
+          ended.length
+        ) || undefined
+      }
       data-unnamed={(isEditable && isUnnamed(name)) || undefined}
       data-active={isActive || undefined}
       data-out={!inCombat || undefined}
@@ -217,13 +231,29 @@ export function ParticipantRow({
           )}
         </div>
 
-        {character ? (
+        {stats ? (
           <div className={s.defence}>
-            <IconFact icon={Shield} label="Pancerz">
-              {characterArmor(character)}
+            <IconFact
+              icon={Shield}
+              label="Pancerz"
+              className={
+                statuses.some((s) => s.effect?.stat === "armor")
+                  ? s.modified
+                  : undefined
+              }
+            >
+              {characterArmor(stats)}
             </IconFact>
-            <IconFact icon={Gauge} label="Szybkość">
-              {characterSpeed(character)}
+            <IconFact
+              icon={Gauge}
+              label="Szybkość"
+              className={
+                statuses.some((s) => s.effect?.stat === "speed")
+                  ? s.modified
+                  : undefined
+              }
+            >
+              {characterSpeed(stats)}
             </IconFact>
           </div>
         ) : null}
@@ -270,6 +300,7 @@ export function ParticipantRow({
 
       <div className={s.statuses}>
         {unconscious ? <UnconsciousMark /> : null}
+        <StanceMark id={character?.activeStanceId} />
         {statuses.map((status) => (
           <StatusMark
             key={status.id}
@@ -278,7 +309,11 @@ export function ParticipantRow({
               isGm
                 ? (button, onOpenChange) => (
                     <StatusPopover
-                      participant={{ id, name }}
+                      participant={{
+                        id,
+                        name,
+                        isCharacter: kind === "character",
+                      }}
                       status={status}
                       trigger={button}
                       onOpenChange={onOpenChange}
@@ -293,7 +328,7 @@ export function ParticipantRow({
         {isGm ? (
           <>
             <StatusPopover
-              participant={{ id, name }}
+              participant={{ id, name, isCharacter: kind === "character" }}
               onSend={onSend}
               trigger={
                 <Button

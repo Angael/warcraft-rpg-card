@@ -3,6 +3,8 @@
 The Bun API serves Streamable HTTP at `/mcp`. Set only `MCP_API_KEY` on
 the server and restart the API. Generate a random secret of at least 32
 characters with `openssl rand -hex 32`. Leave it blank to disable MCP.
+Only `pnpm dev` without `GOOGLE_CLIENT_ID` uses a fixed local key instead
+(`DEV_MCP_KEY` in `apps/api/src/devLogin.ts`).
 
 **Anyone with this key can read every account's cloud characters**, including
 notes, background, companion and ability notes, create saves on any account and
@@ -88,6 +90,9 @@ A change of order is listed as `<list>.order`.
   resulting gear list with distinct IDs. Use `riddenCompanionId: null` to dismount.
 - For catalog abilities supply `abilityId`, `bought` and optionally `helperNote` and
   `favorite` (starred: first in the battle view; custom abilities take it too).
+  `takenAtLevel` (1-25) is the character level a bought ability was bought at: its
+  "Awanse (x)" work from level `takenAtLevel + x`. Without it none of them do.
+  `learn_ability` sets it to the current level.
   For a note on a granted ability set `bought: false`. Removing its note leaves
   the grant intact. Custom abilities have a name, optional description, cost
   (`puCost`), `isPassive`, `bought` and `helperNote`, with no catalog ID.

@@ -141,6 +141,14 @@ const data: SchoolFile = {
       id: "ability:ksiega_zmierzchu:krzyki_zywiolow",
       kind: "ability",
       name: "Krzyki Żywiołów",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "criticalChance",
+          amount: 10,
+          when: { active: "ability:ksiega_zmierzchu:krzyki_zywiolow" },
+        },
+      ],
       page: 455,
       text: "Do końca tury zwiększa szansę na trafienie krytyczne o +10%.",
       activation: "aktywna",

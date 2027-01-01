@@ -250,6 +250,16 @@ the entry's `grants` array (types and semantics in `src/grants.ts`). Write grant
     Rozwój and Poszerzenie Kompetencji use this to unlock the remaining second circles.
     Specjalizacja uses `pick` on Żywiołowy Technik's `krag_ii` because that option opens all
     first circles and asks the player to choose one second circle.
+  - `advances`: "Awanse (5)", "(3 Awanse)": the character gained this entry at least that many
+    levels ago. A bought ability counts from the level it was bought at (saved with it), a path
+    option or a talent from its own level. The entry text must state the number. An `ability` grant
+    says otherwise with `advancesFrom`: a level ("Awanse liczą się dopiero od poziomu 8mego
+    postaci") or `"all"`.
+  - `situation`: the bonus holds only "w locie", "w ukryciu", "przeciw Demonom"… (`src/situations.ts`,
+    where each has its label). The sheet never counts it into the number. It shows the usual one and
+    lists the others beside it, so never use it for what the character knows (a form, gear, a
+    resource). `land` is the usual terrain and is counted. `SITUATION_WORDS` in
+    `scripts/grant-checks.ts` holds the words the entry text must have for each.
   A choice whose condition fails is inactive. Its saved pick is retained without becoming
   pending or unresolved.
 - Combining: grants are derived from the choices the character has now, never applied or undone.

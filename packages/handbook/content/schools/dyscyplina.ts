@@ -341,6 +341,12 @@ const data: SchoolFile = {
           abilityId: "ability:dyscyplina:pokuta",
           ops: [{ op: "setValue", value: "damage", formula: "1d8+1/20 SPT" }],
         },
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:dyscyplina:pokuta",
+          ops: [{ op: "setValue", value: "damage", formula: "1d10+1/20 SPT" }],
+          when: { advances: 6 },
+        },
       ],
     },
     {

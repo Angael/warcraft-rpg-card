@@ -16,7 +16,7 @@ import {
 } from "@/domain/engine/handbookGrants";
 import { inputsFromCharacter } from "@/domain/engine/inputs";
 import {
-  grantedPathOptionIds,
+  offeredTalentLevels,
   pathLevelEntry,
   pathLevelsOf,
   progressionOf,
@@ -199,11 +199,9 @@ export const setTalentPick = (
   talentId: string | null,
   grantChoices: Readonly<Record<string, string>> = {},
 ): Character => {
-  const offering = talentLevelsOf(
-    character.classId,
-    character.pathId,
-    grantedPathOptionIds(character),
-  ).find((entry) => entry.level === level);
+  const offering = offeredTalentLevels(character).find(
+    (entry) => entry.level === level,
+  );
   if (!offering || (talentId && !offering.talentIds.includes(talentId)))
     return character;
   const removedIds = offering.talentIds.filter((id) => id !== talentId);

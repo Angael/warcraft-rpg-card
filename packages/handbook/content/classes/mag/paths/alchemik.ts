@@ -545,6 +545,19 @@ const data: PathFile = {
           id: "pathOption:mag:alchemik:21:panaceum",
           kind: "pathOption",
           name: "Panaceum",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "courage",
+              amount: 0,
+              per: {
+                of: "skill:pierwsza_pomoc_i_medycyna",
+                every: 5,
+                times: 10,
+                max: 10,
+              },
+            },
+          ],
           page: 167,
           text: "mikstury przywracające istocie życie lub energię liczą się dla niej jedynie jako 0,5 mikstury dla progu wystąpienia efektów niepożądanych. Zwiększa skuteczność efektu mikstur leczących o +4, a mikstur przywracających energię o +2. Jeśli Alchemik posiada zdolność „Pierwsza Pomoc & Medycyna (5)”, jego Odwaga rośnie o +10.",
           classPathId: "classPath:mag:alchemik",

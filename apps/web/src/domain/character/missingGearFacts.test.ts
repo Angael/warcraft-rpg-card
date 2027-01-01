@@ -12,6 +12,8 @@ const weapon = createGear({ name: "Młot", type: "melee" });
 const shield = createGear({ name: "Tarcza", type: "shield" });
 
 it.each([
+  "pathOption:szaman:wiedzma:1:szaty_obrzadkow",
+  "pathOption:lotr:msciciel:8:pancerz_sprawiedliwosci",
   "pathOption:wojownik:piesniarz_bitewny:17:godna_prezencja",
   "pathOption:lowca:wybraniec_dzikich_ostepow:6:blogoslawienstwo_bogini",
   "pathOption:wojownik:wojownik_zywiolow:7:barbarzynca",
@@ -33,8 +35,10 @@ it.each([
     prompt(id, { ...weapon, inUse: true, weaponKind: "other" }),
   ).toBeUndefined();
 });
-it("only asks for a carried shield before a weapon is chosen", () => {
-  const id = "pathOption:wojownik:gladiator:7:specjalizacja_tarcze";
+it.each([
+  "pathOption:wojownik:gladiator:7:specjalizacja_tarcze",
+  "ability:ksiega_tarczownika:niegodziwe_narzedzia_dwie_tarcze_sprawiedliwosci",
+])("only asks for a carried shield before a weapon is chosen for %s", (id) => {
   expect(prompt(id, shield)).toBe("inUse");
   expect(prompt(id, { ...shield, carriedBy: "horse" })).toBeUndefined();
   expect(prompt(id, shield, { ...weapon, inUse: true })).toBeUndefined();
@@ -48,3 +52,13 @@ it.each(["ability:mogu:dziedzictwo_tytanow", "ability:tolvir:kraina_stworcow"])(
     expect(prompt(id, { ...armor, magical: true })).toBeUndefined();
   },
 );
+
+it("asks about an eligible reward until a held item is chosen", () => {
+  const id = "talent:czarnoksieznik:5:grymuar";
+  const book = createGear({ type: "other", name: "Księga", rewardId: id });
+  expect(prompt(id, shield)).toBeUndefined();
+  expect(prompt(id, weapon)).toBe("inUse");
+  expect(prompt(id, book)).toBe("inUse");
+  expect(prompt(id, { ...book, inUse: true })).toBeUndefined();
+  expect(prompt(id, book, { ...shield, inUse: true })).toBeUndefined();
+});

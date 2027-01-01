@@ -101,3 +101,23 @@ export const Empty: Story = {
     },
   ],
 };
+
+export const Reward: Story = {
+  loaders: [
+    async () => {
+      const { character } = await loadDalinar();
+      character.classId = "class:wojownik";
+      character.pathId = "classPath:wojownik:pogromca";
+      character.gear = [
+        createGear({
+          type: "melee",
+          name: "Szczęśliwy Harpun",
+          rewardId: "pathOption:wojownik:pogromca:1:harpun",
+          inUse: true,
+          damage: "1d6+1/20 STR",
+        }),
+      ];
+      return { character };
+    },
+  ],
+};

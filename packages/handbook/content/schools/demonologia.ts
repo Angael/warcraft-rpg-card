@@ -476,6 +476,14 @@ const data: SchoolFile = {
       id: "ability:demonologia:powoz_otchlani",
       kind: "ability",
       name: "Powóz Otchłani",
+      grants: [
+        {
+          kind: "resourceMax",
+          resource: "energy",
+          amount: -8,
+          when: { active: "ability:demonologia:powoz_otchlani" },
+        },
+      ],
       page: 364,
       text: "Kiedy używasz zdolności „Ponury Rumak”, możesz wybrać, by przywołać Mroczny Powóz z Otchłani, który zaprzęgnięty jest w Dwa Ponure Rumaki. Użycie zdolności w ten sposób zmniejsza maksymalną Energię na czas przywołania o 8. Powóz jest odsyłany razem z Demonami.\n\nPowóz Otchłani ma wymiary wewnętrzne 3 j. na 4 j. Ściana Powozu ma 3 punkty [[Pancerza|keyword:pancerz]] i 15 punktów Życia. Czarnoksiężnik może powozić powozem w sposób standardowy, jednak może rozkazać Ponurym Rumakom, by zmierzały w określonym kierunku drogą mentalną [rozkaz zajmuje 1 turę i jest akcją pewną].",
       summons: [

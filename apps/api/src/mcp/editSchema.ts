@@ -14,6 +14,7 @@ import { COMPANION_STAT_KEYS } from "@/types/companions";
 import { CHARACTERISTICS, SIZES } from "@/types/enums";
 import { ARMOR_SLOTS, GEAR_TYPES } from "@/types/schemas";
 import { MAX_EXTRA_PU } from "@wrpg/campaign";
+import { GEAR_REWARDS } from "@wrpg/handbook";
 import { z } from "zod";
 
 const obj = z.strictObject;
@@ -42,6 +43,7 @@ const ability = z.union([
   obj({
     abilityId: id.refine((k) => abilityIds.has(k), "Unknown ability ID"),
     bought: flag,
+    takenAtLevel: int.min(1).max(25).optional(),
     helperNote: text.optional(),
     favorite: flag.optional(),
   }),
@@ -72,6 +74,7 @@ const gear = obj({
   magical: flag.optional(),
   enchanted: flag.optional(),
   twoHanded: flag.optional(),
+  rewardId: z.enum(GEAR_REWARDS).optional(),
   weaponKind: z.enum(["staff", "hammer", "other"]).optional(),
   armorKind: z.enum(["cloth", "leather", "light", "plate"]).optional(),
   blockChance: z.number().int().min(0).max(100).optional(),

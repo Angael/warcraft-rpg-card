@@ -174,6 +174,8 @@ export interface CustomResource {
 }
 
 export interface SavedCharacter {
+  schemaVersion?: number;
+  activeStanceId?: string;
   resources: { health: number } & Partial<
     Record<Exclude<KnownField, "pendingXp" | "gmPu">, number>
   > & { custom?: CustomResource[] };

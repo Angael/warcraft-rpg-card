@@ -114,6 +114,21 @@ const data: RaceFile = {
           id: "ability:krasnoludy_klan_dzikiego_mlota:tatuaze_burzy",
           kind: "ability",
           name: "Tatuaże Burzy",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 4,
+              when: { share: { of: "health", below: [1, 3] } },
+            },
+            {
+              kind: "movement",
+              movement: 1,
+              charge: 1,
+              run: 2,
+              when: { share: { of: "health", below: [1, 3] } },
+            },
+          ],
           page: 22,
           text: "kiedy posiadasz mniej niż 1/3 swojego maksymalnego [[Życia|keyword:zycie]], twoja szansa na trafienie krytyczne rośnie o 4%, a zasięg ruchu o +1/+1/+2.",
         },
@@ -222,6 +237,16 @@ const data: RaceFile = {
           id: "ability:krasnoludy_klan_miedziobrodych:forma_z_kamienia",
           kind: "ability",
           name: "Forma z kamienia",
+          grants: [
+            {
+              kind: "armor",
+              amount: 5,
+              when: {
+                active:
+                  "ability:krasnoludy_klan_miedziobrodych:forma_z_kamienia",
+              },
+            },
+          ],
           page: 22,
           text: "zwiększa [[Pancerz|keyword:pancerz]] krasnoluda o 5. Działa do początku następnej tury krasnoluda. Aktywacja „Formy z kamienia” usuwa z krasnoluda 1 negatywny (wybrany) efekt. Można użyć raz na godzinę, jako darmowej akcji „Inne”.",
           activation: "aktywna",

@@ -223,6 +223,14 @@ const data: PathFile = {
           id: "pathOption:lowca:lowca_grubego_zwierza:12:pewna_reka",
           kind: "pathOption",
           name: "Pewna Ręka",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 3,
+              when: { situation: "againstLarge" },
+            },
+          ],
           page: 81,
           text: "maksymalnie 3 razy na dzień masz możliwość przerzucenia rzutu na atak lub [[strzał podstawowy|keyword:strzal_podstawowy]], który jest wymierzony w cel duży lub większy [rzut na trafienie lub obrażenia]. Zwiększa szansę na [[trafienie krytyczne|keyword:trafienie_krytyczne]] wobec celów dużych lub większych o 3%.",
           fields: {
@@ -258,6 +266,14 @@ const data: PathFile = {
           id: "pathOption:lowca:lowca_grubego_zwierza:16:zabojcza_precyzja",
           kind: "pathOption",
           name: "Zabójcza Precyzja",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "meleeDamage",
+              amount: 0,
+              per: { of: "PER", every: 20 },
+            },
+          ],
           page: 81,
           text: "[[ataki podstawowe|keyword:atak_podstawowy]] zadają obrażenia zwiększone o 1/20 PER. Zwiększa bonus do [[trafienia krytycznego|keyword:trafienie_krytyczne]] wobec dużych lub większych celów o dodatkowe 2%.",
           classPathId: "classPath:lowca:lowca_grubego_zwierza",

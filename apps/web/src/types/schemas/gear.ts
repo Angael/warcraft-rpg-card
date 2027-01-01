@@ -1,3 +1,4 @@
+import type { GearRewardId } from "@wrpg/handbook";
 /** One thing the character owns. The inventory is a single list of these. */
 export const GEAR_TYPES = [
   "melee",
@@ -30,6 +31,7 @@ export interface GearItem {
   damage?: string;
   /** A non-armour item the player is using, as opposed to carrying it. */
   inUse?: boolean;
+  rewardId?: GearRewardId;
   magical?: boolean;
   /** Enchanted specifically via Księga Zaklinania. */
   enchanted?: boolean;

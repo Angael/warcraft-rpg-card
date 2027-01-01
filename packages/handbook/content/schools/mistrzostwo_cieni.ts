@@ -249,7 +249,16 @@ const data: SchoolFile = {
       text: "Zwiększa Szybkość Łotra o 3. Zwiększa zasięg ruchów podczas przebywania w Ukryciu o +1/+1/+2.",
       circle: 2,
       activation: "pasywna",
-      grants: [{ kind: "speed", amount: 3 }],
+      grants: [
+        { kind: "speed", amount: 3 },
+        {
+          kind: "movement",
+          movement: 1,
+          charge: 1,
+          run: 2,
+          when: { situation: "hidden" },
+        },
+      ],
     },
     {
       id: "ability:mistrzostwo_cieni:wachlarz_ostrzy",
@@ -473,6 +482,15 @@ const data: SchoolFile = {
       id: "ability:mistrzostwo_cieni:taniec_cieni",
       kind: "ability",
       name: "Taniec Cieni",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "blockChance",
+          amount: 15,
+          more: 15,
+          when: { active: "ability:mistrzostwo_cieni:taniec_cieni" },
+        },
+      ],
       page: 287,
       text: "Otaczasz się cieniami, które rozmywają twój obraz. Zyskujesz 15% szansy na blok nadchodzących obrażeń, a wszystkie twoje akcje ofensywne są o 15 trudniejsze do uniknięcia. Ciosy wzmocnione „Ostrzem Nocy” zadają w tym okresie +1/10 SPT obrażeń. Można użyć raz na godzinę.",
       circle: 3,

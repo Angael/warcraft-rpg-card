@@ -126,6 +126,22 @@ const data: PathFile = {
           id: "pathOption:wojownik:gladiator:4:specjalizacja_miecze",
           kind: "pathOption",
           name: "Specjalizacja: Miecze",
+          grants: [
+            {
+              kind: "skillChance",
+              skillId: "skill:parada",
+              amount: 4,
+              per: { of: "WS", every: 20 },
+              when: { situation: "onlySwords" },
+            },
+            {
+              kind: "skillChance",
+              skillId: "skill:unik",
+              amount: 4,
+              per: { of: "WS", every: 20 },
+              when: { situation: "onlySwords" },
+            },
+          ],
           page: 59,
           text: "kiedy korzystasz z samych mieczy, twoje szanse na Paradę i Unik rosną o 4+1/20 WS.",
           classPathId: "classPath:wojownik:gladiator",

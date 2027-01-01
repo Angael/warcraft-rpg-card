@@ -148,7 +148,7 @@ describe("abilities changed by what the character owns", () => {
 describe("a printed formula", () => {
   it.each([
     ["1d6+1/20 SPT [Natura]", "addValue", "1d6", "2d6+1/20 SPT [Natura]"],
-    ["1d8+1 [Mrok]", "addValue", "1", "1d8+1+1 [Mrok]"],
+    ["1d8+1 [Mrok]", "addValue", "1", "1d8+2 [Mrok]"],
     ["1d6 [Światło]", "setValue", "1d8+1/20 SPT", "1d8+1/20 SPT [Światło]"],
     ["1d6 lub 1d8", "addValue", "1", undefined],
     ["zależne od broni", "addValue", "1", undefined],
