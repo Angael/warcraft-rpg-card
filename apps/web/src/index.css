@@ -38,16 +38,6 @@ body {
   line-height: var(--lh-md);
   color: var(--text);
   font-feature-settings: "ss01", "cv10";
-  background: radial-gradient(
-      circle at 12% 4%,
-      rgba(255, 255, 255, 0.68),
-      transparent 45%
-    ),
-    radial-gradient(
-      circle at 95% 96%,
-      rgba(160, 184, 157, 0.34),
-      transparent 35%
-    ), linear-gradient(140deg, #f0ede6, #ebe4d6 48%, #d8e1d8);
   min-height: 100vh;
 }
 
@@ -60,6 +50,41 @@ body {
 
 #root {
   min-height: 100vh;
+}
+
+/* The page background: parchment, and a map of Azeroth engraved on it (drawn by scripts/draw-world-map.ts). Both are
+ * pinned to the window, never to the document, so a page that changes its length cannot move or recolour them.
+ * Layers of their own instead of `background-attachment: fixed`, which iOS ignores; `lvh` keeps them still while a
+ * phone's address bar hides. */
+html {
+  background-color: var(--bg-page-solid);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+}
+
+body::before {
+  background: var(--bg-page);
+}
+
+body::after {
+  background: var(--page-ink);
+  mask: url("./assets/world-map.svg") center / cover no-repeat;
+}
+
+/* A narrow window shows one continent, not the open sea between them. */
+@media (max-aspect-ratio: 1 / 1) {
+  body::after {
+    mask-position: 88% center;
+  }
 }
 
 /* Wiki / handbook tokens: aliases of the semantic tokens in ui/tokens.css (prefer those in new code). */
