@@ -53,7 +53,8 @@ body {
 }
 
 /* The page background: parchment, and a map of Azeroth engraved on it (drawn by scripts/draw-world-map.ts). Both are
- * pinned to the window, never to the document, so a page that changes its length cannot move or recolour them.
+ * pinned to the window, never to the document, so a page that changes its length cannot move or recolour them;
+ * only scrolling shifts the map a little.
  * Layers of their own instead of `background-attachment: fixed`, which iOS ignores; `lvh` keeps them still while a
  * phone's address bar hides. */
 html {
@@ -80,6 +81,27 @@ body::after {
   mask: url("./assets/world-map.svg") center / cover no-repeat;
 }
 
+/* A light parallax: the map lies a little deeper than the page and drifts up behind it. Driven by the scroll position in
+ * pixels (not in % of the document, whose length changes) and moved by the compositor, with no script. A browser without
+ * scroll timelines keeps the map still. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    body::after {
+      --map-drift: 200px;
+      height: calc(100lvh + var(--map-drift));
+      animation: map-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 2500px;
+    }
+  }
+}
+
+@keyframes map-drift {
+  to {
+    transform: translateY(calc(-1 * var(--map-drift)));
+  }
+}
+
 /* A narrow window shows one continent, not the open sea between them. */
 @media (max-aspect-ratio: 1 / 1) {
   body::after {
@@ -94,7 +116,7 @@ body::after {
   --wk-muted: var(--text-faint);
   --wk-line: var(--border);
   --wk-line-strong: var(--border-strong);
-  --wk-surface: rgba(255, 252, 245, 0.96);
+  --wk-surface: #fefbf4;
   --wk-surface-2: #f7f0e3;
   --wk-gold: var(--accent-5);
   --wk-gold-soft: color-mix(in srgb, var(--accent-5) 14%, transparent);

@@ -81,23 +81,14 @@
   }
 }
 
-/* Phone mode: one low row that scrolls sideways; the next picture peeks in at the edge as the swipe cue. */
+/* Phone mode: one low row to swipe; the next picture peeks in at the edge as the cue. */
 .strip {
-  display: flex;
   gap: 8px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  padding-bottom: 2px;
-}
-.strip::-webkit-scrollbar {
-  display: none;
 }
 .strip > .tile {
-  scroll-snap-align: start;
   max-width: 82%;
   border: 1px solid var(--border);
+  background: var(--bg-solid);
 }
 .strip .image {
   object-fit: cover;

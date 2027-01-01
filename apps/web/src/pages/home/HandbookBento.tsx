@@ -7,7 +7,7 @@ import { INGREDIENT_ICONS, SECTION_ART } from "@/components/shared/handbookArt";
  * Use in: HomePage.
  * Keep out: handbook data imports.
  */
-import { cx } from "@/ui";
+import { Button, cx } from "@/ui";
 import { KindIcon, kindGroup } from "@/wiki/components/KindMarker";
 import { QuickFindTrigger } from "@/wiki/components/QuickFind";
 import { KIND_LABELS, entryHref, kindHref } from "@/wiki/lib/kinds";
@@ -17,7 +17,7 @@ import { ArrowRight, ArrowUpRight, Download, History } from "lucide-react";
 import { type CSSProperties, useMemo } from "react";
 import { Link } from "react-router";
 import s from "./HandbookBento.module.css";
-import { SectionHead } from "./SectionHead";
+import { Chapter } from "./SectionHead";
 
 /** Picture tiles in reading order; `area` places them in the grid (see the CSS grid-template-areas). */
 const TILES: Array<{ kind: EntryKind; area: string; blurb: string }> = [
@@ -95,23 +95,29 @@ function QuickAccess() {
 
 export function HandbookBento() {
   return (
-    <section aria-labelledby="home-handbook">
-      <SectionHead
+    <div>
+      <Chapter
         id="home-handbook"
+        className={s.chapter}
         title="Odkryj podręcznik"
         subtitle="Cały podręcznik Warcraft RPG w przeglądarce, z podglądem każdego odnośnika."
         action={
-          <a
+          <Button
+            component="a"
+            variant="default"
+            size="sm"
             className={s.pdf}
             href="/Warcraft-RPG-10.1.0.pdf"
             download="Warcraft-RPG-10.1.0.pdf"
+            leftSection={<Download size={16} className={s.pdfIcon} />}
+            rightSection={<span className={s.pdfSize}>41 MB</span>}
           >
-            <Download size={14} /> Podręcznik w PDF
-            <span className={s.pdfSize}>41 MB</span>
-          </a>
+            Podręcznik w PDF
+          </Button>
         }
-      />
-      <QuickAccess />
+      >
+        <QuickAccess />
+      </Chapter>
       <div className={s.grid}>
         {TILES.map(({ kind, area, blurb }, i) => (
           <Link
@@ -182,6 +188,6 @@ export function HandbookBento() {
           </Link>
         ))}
       </nav>
-    </section>
+    </div>
   );
 }

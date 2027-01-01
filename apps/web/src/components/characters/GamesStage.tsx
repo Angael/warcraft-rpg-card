@@ -17,16 +17,18 @@ import { CHARACTER_IDENTITIES, isClassId, isRaceId } from "@/types/enums";
 import {
   Badge,
   Button,
+  Carousel,
+  CarouselArrows,
   FactStrip,
   IconButton,
   PlainButton,
   Readout,
   cx,
+  revealSlide,
+  useCarousel,
 } from "@/ui";
 import {
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
   Crown,
   Loader2,
   Plus,
@@ -36,14 +38,7 @@ import {
   Upload,
   Users,
 } from "lucide-react";
-import {
-  type CSSProperties,
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
 import { Link } from "react-router";
 import { characterSubtitle } from "./CharacterRow";
 import s from "./GamesStage.module.css";
@@ -372,7 +367,7 @@ function Tile({ item, active }: { item: StageItem; active: boolean }) {
       : `${name}: wybierz`;
 
   return (
-    <li className={s.tileSlot}>
+    <li>
       <div className={s.tile} data-active={active || undefined}>
         <PlainButton
           className={s.tileMain}
@@ -440,39 +435,6 @@ function Tile({ item, active }: { item: StageItem; active: boolean }) {
   );
 }
 
-/** Whether the rail can scroll further left / right, for its arrow buttons. */
-function useScrollEdges() {
-  const ref = useRef<HTMLUListElement>(null);
-  const [edges, setEdges] = useState({ start: true, end: true });
-  const update = useCallback(() => {
-    const el = ref.current;
-    if (!el) return;
-    setEdges({
-      start: el.scrollLeft <= 2,
-      end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 2,
-    });
-  }, []);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    update();
-    el.addEventListener("scroll", update, { passive: true });
-    const observer =
-      typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
-    observer?.observe(el);
-    return () => {
-      el.removeEventListener("scroll", update);
-      observer?.disconnect();
-    };
-  }, [update]);
-  const page = (dir: 1 | -1) =>
-    ref.current?.scrollBy({
-      left: dir * ref.current.clientWidth * 0.8,
-      behavior: "smooth",
-    });
-  return { ref, edges, page, update };
-}
-
 function Rail({
   items,
   focusKey,
@@ -481,21 +443,19 @@ function Rail({
   newCampaign,
   busy,
 }: GamesStageViewProps) {
-  const { ref, edges, page, update } = useScrollEdges();
-  // Items arrive after the first paint (cloud list): re-measure, and bring the shown tile into view.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: re-run when the list or the shown tile changes
+  const carousel = useCarousel();
+  const { api } = carousel;
+  const shown = items?.findIndex((item) => item.key === focusKey) ?? -1;
+  // Bring the shown tile into view. Items arrive after the first paint (cloud list), so also when Embla re-measures.
   useEffect(() => {
-    update();
-    const el = ref.current?.querySelector<HTMLElement>("[data-active]");
-    const rail = ref.current;
-    if (!el || !rail) return;
-    const left = el.offsetLeft - rail.offsetLeft;
-    if (
-      left < rail.scrollLeft ||
-      left + el.offsetWidth > rail.scrollLeft + rail.clientWidth
-    )
-      rail.scrollTo({ left: left - 8, behavior: "smooth" });
-  }, [items?.length, focusKey]);
+    if (!api || shown < 0) return;
+    const reveal = () => revealSlide(api, shown);
+    reveal();
+    api.on("slidesChanged", reveal);
+    return () => {
+      api.off("slidesChanged", reveal);
+    };
+  }, [api, shown]);
 
   const count = items?.length ?? 0;
   return (
@@ -506,39 +466,25 @@ function Rail({
           {count ? <span className={s.railCount}>{count}</span> : null}
         </h2>
         <div className={s.railTools}>
-          {edges.start && edges.end ? null : (
-            <>
-              <IconButton
-                size="md"
-                variant="subtle"
-                className={s.arrow}
-                onClick={() => page(-1)}
-                disabled={edges.start}
-                tooltip="Poprzednie"
-              >
-                <ChevronLeft size={18} />
-              </IconButton>
-              <IconButton
-                size="md"
-                variant="subtle"
-                className={s.arrow}
-                onClick={() => page(1)}
-                disabled={edges.end}
-                tooltip="Następne"
-              >
-                <ChevronRight size={18} />
-              </IconButton>
-            </>
-          )}
+          <CarouselArrows
+            carousel={carousel}
+            variant="subtle"
+            className={s.arrow}
+          />
         </div>
       </div>
-      <ul ref={ref} className={s.track} aria-busy={items ? undefined : true}>
+      <Carousel
+        carousel={carousel}
+        className={s.track}
+        rowClassName={s.trackRow}
+        aria-busy={items ? undefined : true}
+      >
         {items ? (
           <>
             {items.map((item) => (
               <Tile key={item.key} item={item} active={item.key === focusKey} />
             ))}
-            <li className={s.tileSlot}>
+            <li>
               <div className={cx(s.tile, s.addTile)}>
                 <PlainButton
                   className={s.tileMain}
@@ -569,7 +515,7 @@ function Rail({
               </div>
             </li>
             {newCampaign ? (
-              <li className={s.tileSlot}>
+              <li>
                 <div className={cx(s.tile, s.addTile)}>
                   <PlainButton
                     className={s.tileMain}
@@ -593,12 +539,12 @@ function Rail({
           </>
         ) : (
           [0, 1, 2].map((i) => (
-            <li key={i} className={s.tileSlot}>
+            <li key={i}>
               <div className={cx(s.tile, s.skeleton)} />
             </li>
           ))
         )}
-      </ul>
+      </Carousel>
     </section>
   );
 }

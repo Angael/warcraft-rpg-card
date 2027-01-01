@@ -15,31 +15,17 @@
   text-decoration: underline;
 }
 
-.arrows {
-  display: flex;
-  gap: 6px;
-}
-
 .rail {
-  display: flex;
+  margin: 0 calc(var(--chapter-pad) * -1) calc(var(--chapter-pad) * -1);
+  padding: 6px var(--chapter-pad) var(--chapter-pad);
+}
+
+.railRow {
   gap: 12px;
-  margin: 0 calc(var(--page-pad, 12px) * -1);
-  padding: 6px var(--page-pad, 12px) 14px;
-  list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--page-pad, 12px);
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
 }
 
-.rail::-webkit-scrollbar {
-  display: none;
-}
-
-.rail > li {
-  flex: 0 0 158px;
-  scroll-snap-align: start;
+.railRow > li {
+  width: 158px;
 }
 
 .card {
@@ -103,15 +89,15 @@
 }
 
 @media (hover: none), (max-width: 640px) {
-  .arrows {
+  .arrow {
     display: none;
   }
 
-  .rail > li {
-    flex-basis: 124px;
+  .railRow {
+    gap: 10px;
   }
 
-  .rail {
-    gap: 10px;
+  .railRow > li {
+    width: 124px;
   }
 }
