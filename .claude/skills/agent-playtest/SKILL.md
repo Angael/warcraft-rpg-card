@@ -25,37 +25,35 @@ When the user asks to retest a covered combination, update its two files instead
 
 ## What counts
 
-Judge each thing by what it does to the player at the table. These are real cases; find the closest one.
+Judge each thing by what it does to the player at the table. A character is never "unplayable": it has known errors, notes, or neither, and the colour in the wizard follows from that. These are real cases, settled with the owner; find the closest one.
 
-**Not a finding.** The app says what to do and the player does it, or the rules leave it to people.
-- At dawn Duchowy Wir gives 2d4. The card says so, the player rolls and presses plus. Dice are always the player's.
-- "To ten totem" works only with two totems standing. The card states the condition and the player can see the table.
-- Buying with no PU left shows −1 in red. The GM may allow it and it isn't hidden.
-- Which spirit answers Rytuał Komunikacji. The GM decides.
-- Totems have 5 Życia and the app has no bar for it. The number is on the card and changes rarely: an idea, not a finding.
+**Error, red (`error`).** The app is wrong or something is missing. It gets fixed before anyone plays the character, however small it is.
+- A talent always lowers the cost by 1 and the card still shows the old cost.
+- A bar stops at 10 when a path option raises it to 15.
+- A button does its job with an old number, because another talent or passive changes it. Writing "do it yourself" beside it is no fix: fix the button.
+- The character gets a resource, a choice, a form or an ability, and the app doesn't have it or it doesn't work.
+- The cost depends on where you stand ("pod dachem" +1) and "Użyj" doesn't let you pick it.
+- Something stands on the field with Życie of its own and there is nowhere to keep it.
+- A purchase against the rules (closed circle, other class's book, unmet requirement) goes through without a warning, or is blocked. The app always allows and always warns: the GM may agree.
+- The starting kit puts on armour the path may not wear.
 
-**A note (`manual`).** The player has to remember something that the card doesn't tell them at the moment they need it, and the app can't know it or it would cost far more than it gives. The character is still `playable`.
-- A bonus that depends on the place or the opponent, printed on another card than the one it changes.
-- A discount only when paying from one of two pools, which the button doesn't ask about.
+**Note, yellow (`note`).** The player has to count something and the app doesn't tell them.
+- Charges build up over a few hits, the card only quotes the rule, and nothing says the sheet doesn't count them.
+- An effect of one card changes a roll on another, which doesn't mention it.
 
-**An error (`partly`).** The app shows a wrong number, doesn't count what it has all the data for, or allows or forbids the wrong thing. Small is still an error: the player trusts the sheet and won't check.
-- The bar stops at 10 when Komunia raises it to 15.
-- Totems cost 4 Energii when Totemista makes them cheaper by 1.
-- A +3 to Odporność, chosen for good, is missing from the sheet.
-- "+1 WD po użyciu" has a button, and the button doesn't add it.
-- Krąg III can be bought at level 4, or stays locked forever for a path that should get it.
-- The kit puts on armour that the path may not wear.
+Most notes disappear with one entry in `manualEntries.ts`. Do that and it becomes `manual`.
 
-**Not playable (`no`).** The thing the class is picked for can't be used, or the player would keep the sheet on paper.
-- A form that replaces the statistics, and the sheet keeps showing the old ones.
-- The path's resource isn't there at all, or a level can't be finished because its choice isn't offered.
-- Five things change every turn and none has a place.
+**Works, green (`manual`, or nothing at all).** The player does it and the app says so. That is how the app is meant to be.
+- At dawn the player rolls 2d4 and adds it on the bar. The yellow hand on the card says it.
+- The condition stands on the card ("gdy stoją dwa totemy", "tylko w Formie Kota") and the player can see whether it holds.
+- PU go below zero and the sheet shows it.
+- The GM decides which spirit answers.
 
-**Only in `notes`.** True, but no reason to pick another character: a dot in "brak.", a long list, a floating bar over the text on a phone, wording of a tooltip.
+Write a `manual` entry only for what a player would want to know before choosing the class. Green has no limit, but when several marked things change every turn, propose in `notes` what to automate first.
 
-When in doubt between a note and an error, ask: does the app already have everything it needs to do it? If yes, it is an error. When in doubt whether to write it at all, ask: would a player at the table get a wrong result or stop to look something up? If no, leave it out or make it an idea.
+**Looks and comfort.** Good numbers, but ugly or in the way: text cut off, a card covering data, a dot too many. Never in `known`. Fix the small ones, describe the big ones for the owner. First check whether it is meant to stand out: the floating PU card is.
 
-`playable` allows notes. `with-notes` has at least one error. Many small errors don't add up to `not-playable`.
+In doubt between an error and a note, ask whether the app shows, does or lacks something wrongly (error) or is merely silent (note).
 
 ## Know what is expected
 
@@ -121,8 +119,7 @@ The report is `<race>[-<origin>]--<class>-<path>.ts`; copy the shape of `ludzie-
 `playtest` is what players see:
 
 - `status`: `partial` until all eight steps are done, then `done`. `sketch` is a guess from reading code and never counts as tested. Set `done` only for a character you played; green tests or clean code prove nothing here.
-- `verdict` (only when `done`): `playable` (everything works; no open problem in `known`), `with-notes` (errors or manual work a player can live with) or `not-playable` (something breaks the character or its signature mechanic).
-- `known`: what is true in the app now. `works` is `partly`, `no` or `manual` (works, but the player keeps count). `text` is for a player choosing a character: one or two plain sentences, what happens and what to do about it; no code words, ids or issue numbers.
+- `known`: what is true in the app now. `kind` is `error`, `note` or `manual` (see "What counts"); the colour comes from it. `text` is for a player choosing a character: one or two plain sentences, what happens and what to do about it; no code words, ids or issue numbers.
 - `affects`: the narrowest true option. A path's own feature → the path; a class book, class ability or talent → the class; a racial ability → the race or origin. A problem of the whole app (a long list, a confusing dialog) goes only in `notes`.
 
 The wizard works the marks out from this (`apps/web/src/domain/support/support.ts`), so there is no mark to set: one run vouches for its path, a class counts as tested once all its paths are, a race or origin after two different classes.
@@ -137,17 +134,19 @@ The wizard works the marks out from this (`apps/web/src/domain/support/support.t
 
 ## Propose and fix
 
+Fix the cause for everyone it touches, not for this character: when totems need a place for their Życie, so do stations and statues. Prefer a mechanism the app has (a charge, a grant, a use rule, a companion, a manual entry) over a new one.
+
 Every open finding gets a `proposal`: the best solution you can see, concrete enough to start from. Look into the code before you write it, because most gaps turn out to need one line of data where a similar ability already has one.
 
 - Good: "`raised` w regule `wir-duchow` w `charges.ts`, tak jak maksimum innych ładunków. Pasek sam pokaże 15."
-- Good: "Życie totemów: pasek przy liczniku tur na karcie albo towarzysz na czas walki. Wziąłbym pasek, bo towarzysz zajmuje zakładkę na trzy tury."
+- Good: "Życie totemów: towarzysz jak Sadzonka, plus mały pasek na karcie zdolności. Ten sam mechanizm dla stacji i statuetek."
 - Useless: "Poprawić Komunię."
 
-**`small`: fix it in the same PR**, without asking, after the report is written: a missing grant, charge, use rule, discount or hint, a wrong number, a small display bug. The rule must be clear in the source text and the fix must use a mechanism the app has or extend it a little. Look for the same gap in other classes and fix the cause, not this one ability. Check it in the running app, set the finding to `fixed`, and commit it apart from the report.
+**`small`: fix it in the same PR**, without asking, after the report is written: a missing grant, charge, use rule, discount or hint, a wrong number, a small display bug. The rule must be clear in the source text and the fix must use a mechanism the app has or extend it a little. Check it in the running app, set the finding to `fixed`, and commit it apart from the report.
 
 **`large`: leave it as a proposal**: a new mechanism or screen, a save format change, an unclear rule, a change in how other classes work that the rules don't plainly demand. It stays open in the report, which is the TODO list; don't put TODO comments in the code. Tell the user the two or three most worth doing and ask only about the ones that need their decision.
 
-The verdict and `known` describe the app after your fixes, because that is what players get with the merge.
+`known` describes the app after your fixes, because that is what players get with the merge. An error you could not fix stays there and the character is red until somebody does.
 
 ## Pin it with tests
 
@@ -176,4 +175,4 @@ Before you finish:
 2. Open `/create` and read your texts in the marks next to the race, origin, class and path, as a player would.
 3. If the order should change, edit `queue.ts` in the same change. Rows stay in the queue after they are played. Add a second class for a race there when you want its mark to become complete.
 
-Commit the report, its test (with changes to `src/test/playtest.ts`) and `queue.ts`, and the small fixes in their own commits, on a branch and open a PR titled `Playtest: <race> × <path>`, unless the user asked for something else. Players see the marks once it is merged. Tell the user the verdict, what you fixed, the open findings with your proposals and what comes next. Visible fixes need screenshots in the PR.
+Commit the report, its test (with changes to `src/test/playtest.ts`) and `queue.ts`, and the small fixes in their own commits, on a branch and open a PR titled `Playtest: <race> × <path>`, unless the user asked for something else. Players see the marks once it is merged. Tell the user the colour, what you fixed, the open findings with your proposals and what comes next. Visible fixes need screenshots in the PR.

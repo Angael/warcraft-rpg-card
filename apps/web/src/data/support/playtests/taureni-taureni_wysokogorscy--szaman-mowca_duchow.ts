@@ -4,7 +4,6 @@ export const playtest: Playtest = {
   race: "origin:taureni:taureni_wysokogorscy",
   path: "classPath:szaman:mowca_duchow",
   status: "done",
-  verdict: "playable",
   date: "2027-01-01",
   known: [],
 };
@@ -14,7 +13,7 @@ export const notes: PlaytestNotes = {
   levels: [1, 4, 5, 8, 10, 12, 15, 18, 20, 25],
   books: [],
   summary:
-    "Zabrałbym Granita na sesję z samą kartą. Wir, totemy i pula rytualna liczą się same. W głowie zostaje Życie stojących totemów. Przebieg walki poniżej jest sprzed poprawek z 2027-01-01.",
+    "Zabrałbym Granita na sesję z samą kartą. Wir, totemy i pula rytualna liczą się same. Przebieg walki poniżej jest sprzed poprawek z 2027-01-01.",
   build: [
     "Granit, maczuga dwuręczna, zalecane cechy. Jeden żywioł (Woda), leczenie i trzy totemy. Wybory poniżej.",
     "Kamień, druga postać z kreatora, do powtórki zakupów na 4 poziomie.",
@@ -116,6 +115,17 @@ export const notes: PlaytestNotes = {
         "Pulę do 15 punktów trzeba było zapisywać we własnym zasobie, razem z 1 punktem o świcie.",
       source: "Zasoby Rytualne (s. 330), Rytualista (s. 145)",
       fix: "Pasek Pula Rytualna, +1 po użyciu i +1 o świcie z Rytualistą. Sprawdzone w aplikacji 2027-01-01: pasek 0/15. Dodawanie pilnuje test.",
+    },
+    {
+      title: "Totem stoi na polu, a jego Życie nie ma miejsca",
+      state: "fixed",
+      kind: "brak funkcji, średnia",
+      where:
+        "sześć totemów Szamana, tak samo stacje Majstra i statuetki Mnicha",
+      actual:
+        "Karta podaje Życie i Pancerz w zdaniu. Po trafieniu totemu gracz pamięta, ile zostało, dla każdego osobno.",
+      source: "„Totem ma 5 punktów Życia i 1 punkt pancerza” (s. 339)",
+      fix: "Sprawdzone w apce 2027-01-01: dwa totemy przywołane z zakładki Zdolności stoją na swoich kartach z 10/10 Życia i Pancerzem 2, bez zmiany zakładki. Te same są w Towarzyszach.",
     },
     {
       title: "Szarża nie dolicza Daru Cenariusa",
@@ -398,11 +408,11 @@ export const notes: PlaytestNotes = {
     "5. Pocisk pod gołym niebem, dodatkowe d4 za 2 WD. Zostały 2 WD, 59/64 Życia, 15/27 Energii. Noc (8 godzin) daje 60, 27 i nadal 2 WD. Po odświeżeniu powtórka pierwszych trzech tur bez Ducha Eche’ro.",
   ],
   missing: [
-    "Brakuje wspólnego miejsca na Życie, Pancerz i moment działania każdego totemu. Po przywołaniu mam liczniki na kartach.",
+    "Brakuje przypomnienia o chwili działania każdego totemu: strzał na początku tury, leczenie na końcu.",
     "Szybsze Rytuały: kartę stać na cenę rytuału, ale zniżkę o 1 PP przy płatności z Puli Rytualnej liczy gracz.",
   ],
   ideas: [
-    "Na początku tury pokaż strzał, na końcu leczenie i pytanie o zwrot WD z dwóch totemów. Przy każdym efekcie daj pole na pozostałe Życie totemu.",
+    "Na początku tury pokaż strzał, na końcu leczenie i pytanie o zwrot WD z dwóch totemów.",
     "Po modlitwie pozwól wymienić zestaw aktywnych zdolności naraz.",
     "Na karcie Wybrańca rozwiń tylko Neptulona, gdy jedynym Mistrzostwem jest Woda.",
   ],

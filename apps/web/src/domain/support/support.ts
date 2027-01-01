@@ -5,7 +5,7 @@
  * - a path is tested by one full run (it always comes with its own class);
  * - a class only when all its paths are;
  * - a race or origin only after runs with two classes, a race with origins when all of them are.
- * Until then the option is "started", whatever the run found.
+ * Until then the option is "started". A known error or note shows at once, tested to the end or not.
  * Use in: the creation wizard's support marks.
  * Keep out: wording and icons (components/support) and the data (data/support).
  */
@@ -36,6 +36,8 @@ export interface Support {
   level: SupportLevel;
   /** What to know, the most serious first; also of the class (for a path) or the race (for an origin). */
   known: readonly KnownIssue[];
+  /** All its parts were played. */
+  complete: boolean;
   /** The parts of the option full runs covered: paths of a class, origins of a race, else classes. */
   tested: readonly SupportedId[];
   /** How many parts there are to cover. */
@@ -48,7 +50,7 @@ const parentOf = (id: string, kind: "class" | "race") =>
   `${kind}:${id.split(":")[1]}` as SupportedId;
 export const classOfPath = (path: ClassPathId) => parentOf(path, "class");
 
-const SEVERITY = { no: 0, partly: 1, manual: 2 };
+const SEVERITY = { error: 0, note: 1, manual: 2 };
 
 export const supportOf = (
   id: SupportedId,
@@ -62,7 +64,7 @@ export const supportOf = (
   const known = playtests
     .flatMap((playtest) => playtest.known)
     .filter(({ affects }) => affects.includes(id) || affects.includes(parent))
-    .sort((a, b) => SEVERITY[a.works] - SEVERITY[b.works]);
+    .sort((a, b) => SEVERITY[a.kind] - SEVERITY[b.kind]);
   const runs = playtests.filter(
     ({ status, race, path }) =>
       status === "done" &&
@@ -98,22 +100,20 @@ export const supportOf = (
     complete = tested.length >= parts;
   }
 
-  // A race is not to blame for a class that does not work: only the runs of a class or path count here.
-  const judged = isClassId(id) || isClassPathId(id) ? runs : [];
+  const has = (kind: KnownIssue["kind"]) =>
+    known.some((issue) => issue.kind === kind);
   const level: SupportLevel = !runs.length
     ? "untested"
-    : !complete
-      ? "started"
-      : judged.length &&
-          judged.every(({ verdict }) => verdict === "not-playable")
-        ? "broken"
-        : judged.some(({ verdict }) => verdict !== "playable") ||
-            known.some(({ works }) => works !== "manual")
-          ? "notes"
-          : "works";
+    : has("error")
+      ? "broken"
+      : has("note")
+        ? "notes"
+        : complete
+          ? "works"
+          : "started";
   const date = runs
     .map((run) => run.date)
     .sort()
     .at(-1);
-  return { level, known, tested, parts, ...(date ? { date } : {}) };
+  return { level, known, complete, tested, parts, ...(date ? { date } : {}) };
 };

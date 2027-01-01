@@ -7,6 +7,7 @@ import { chargesAfterTime } from "@/domain/abilities/charges/charges";
 import { applyUse, undoUse } from "@/domain/abilities/use/applyUse";
 import { type Moment, statusOf } from "@/domain/abilities/use/useStatus";
 import { usesOf } from "@/domain/abilities/use/uses";
+import { standingBonus } from "@/domain/companions/standing";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import type { Character } from "@/types/character";
 import { describe, expect, it } from "vitest";
@@ -176,6 +177,19 @@ describe("fight", () => {
     // A totem that is gone does not come back.
     const late = pressed(standing, TOTEMS, turn(9)).character;
     expect(leftOf(late, FIRE, turn(9))).toBeUndefined();
+  });
+});
+
+describe("totems", () => {
+  it("stand with 5 more Życie and 1 more Pancerz of Totemista (s. 145)", () => {
+    const changesOf = (level: number, id: string) =>
+      standingBonus(at(level), id)?.changes;
+    expect(usesOf(at(25), FIRE)[0]?.calls).toMatchObject([
+      { creatures: [{ id: FIRE }], usual: 1, fixed: true },
+    ]);
+    expect(changesOf(25, FIRE)).toEqual({ health: "+5", armor: "+1" });
+    expect(changesOf(25, EARTH)).toEqual({ health: "+5", armor: "+1" });
+    expect(changesOf(4, FIRE)).toBeUndefined();
   });
 });
 

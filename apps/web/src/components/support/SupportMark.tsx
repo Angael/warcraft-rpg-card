@@ -44,10 +44,10 @@ export function SupportNote({
   return (
     <Stack gap="sm">
       <Text size="sm">{supportSummary(id, support, nameOf)}</Text>
-      {KNOWN_GROUPS.map(({ works, title, icon: Icon, tone }) => {
-        const issues = support.known.filter((issue) => issue.works === works);
+      {KNOWN_GROUPS.map(({ kind, title, icon: Icon, tone }) => {
+        const issues = support.known.filter((issue) => issue.kind === kind);
         return issues.length ? (
-          <div key={works}>
+          <div key={kind}>
             <p className={s.groupTitle} style={tint(tone)}>
               <Icon size={14} strokeWidth={2.5} aria-hidden /> {title}
             </p>

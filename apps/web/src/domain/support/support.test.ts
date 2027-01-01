@@ -2,12 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { PLAYTESTS } from "@/data/support";
 import { PLAYTEST_QUEUE } from "@/data/support/queue";
-import type {
-  KnownIssue,
-  Playtest,
-  PlaytestNotes,
-  PlaytestVerdict,
-} from "@/data/support/types";
+import type { KnownIssue, Playtest, PlaytestNotes } from "@/data/support/types";
 import {
   originOptionsOf,
   pathOptionsOf,
@@ -20,15 +15,19 @@ import { supportOf } from "./support";
 const run = (
   race: Playtest["race"],
   classPath: ClassPathId,
-  verdict: PlaytestVerdict = "playable",
   known: KnownIssue[] = [],
 ): Playtest => ({
   race,
   path: classPath,
   status: "done",
-  verdict,
   date: "2026-12-22",
   known,
+});
+const issue = (kind: KnownIssue["kind"]): KnownIssue => ({
+  id: "x",
+  affects: ["class:wojownik"],
+  kind,
+  text: "…",
 });
 const GLADIATOR = "classPath:wojownik:gladiator";
 const FALLEN = "origin:ludzie:upadle_krolestwa";
@@ -38,9 +37,8 @@ describe("supportOf", () => {
     const sketch: Playtest = {
       ...run(FALLEN, GLADIATOR),
       status: "sketch",
-      verdict: undefined,
       known: [
-        { id: "x", affects: ["class:wojownik"], works: "no", text: "Nie." },
+        { id: "x", affects: ["class:wojownik"], kind: "error", text: "Nie." },
       ],
     };
     const support = supportOf("class:wojownik", [sketch]);
@@ -67,7 +65,7 @@ describe("supportOf", () => {
     expect(
       supportOf("class:wojownik", [
         ...runs.slice(1),
-        run(FALLEN, runs[0]!.path, "not-playable"),
+        run(FALLEN, runs[0]!.path, [issue("note")]),
       ]).level,
     ).toBe("notes");
   });
@@ -75,7 +73,7 @@ describe("supportOf", () => {
   it("a race works after two classes with each of its origins", () => {
     const both = (race: Playtest["race"]) => [
       run(race, GLADIATOR),
-      run(race, "classPath:druid:druid_kla", "not-playable"),
+      run(race, "classPath:druid:druid_kla", [issue("error")]),
     ];
     expect(supportOf("race:sethrakowie", both("race:sethrakowie")).level).toBe(
       "works",
@@ -90,18 +88,21 @@ describe("supportOf", () => {
     ).toBe("works");
   });
 
-  it("does not say everything works next to an open problem, manual work aside", () => {
-    const withIssue = (works: KnownIssue["works"]) =>
-      supportOf(GLADIATOR, [
-        run(FALLEN, GLADIATOR, "playable", [
-          { id: "x", affects: ["class:wojownik"], works, text: "…" },
-        ]),
-      ]).level;
-    expect(withIssue("partly")).toBe("notes");
+  it("is red with an error, yellow with a note and green with work the card tells about", () => {
+    const withIssue = (kind: KnownIssue["kind"]) =>
+      supportOf(GLADIATOR, [run(FALLEN, GLADIATOR, [issue(kind)])]).level;
+    expect(withIssue("error")).toBe("broken");
+    expect(withIssue("note")).toBe("notes");
     expect(withIssue("manual")).toBe("works");
-    expect(
-      supportOf(GLADIATOR, [run(FALLEN, GLADIATOR, "not-playable")]).level,
-    ).toBe("broken");
+  });
+
+  it("warns about a class before all its paths are played", () => {
+    const runs = [run(FALLEN, GLADIATOR, [issue("error")])];
+    expect(supportOf("class:wojownik", runs)).toMatchObject({
+      level: "broken",
+      complete: false,
+    });
+    expect(supportOf(FALLEN, runs).level).toBe("started");
   });
 });
 
@@ -132,14 +133,13 @@ describe("playtest files", () => {
     expect(isPlayableRace(playtest.race)).toBe(true);
     expect(isId(playtest.path)).toBe(true);
     expect(playtest.date).toMatch(/^\d{4}-\d\d-\d\d$/);
-    expect(Boolean(playtest.verdict)).toBe(playtest.status === "done");
     for (const id of playtest.known.flatMap(({ affects }) => affects))
       expect(isId(id), id).toBe(true);
     for (const id of notes.books)
       expect(Object.hasOwn(ABILITY_TEXT_INDEX.schools, id), id).toBe(true);
 
     // What the player reads and what the developer can act on are the same open problems.
-    const problems = playtest.known.filter(({ works }) => works !== "manual");
+    const problems = playtest.known.filter(({ kind }) => kind !== "manual");
     const openKnown = notes.findings.flatMap(({ state, known }) =>
       state === "open" && known ? [known] : [],
     );
@@ -152,10 +152,6 @@ describe("playtest files", () => {
       expect(
         notes.findings.filter((f) => f.state === "open" && !f.proposal),
       ).toEqual([]);
-    // "Works with notes" says which, and "everything works" has nothing to add.
-    const pathKnown = supportOf(playtest.path, [playtest]).known;
-    if (playtest.verdict === "playable") expect(problems).toEqual([]);
-    else if (playtest.status === "done") expect(pathKnown).not.toEqual([]);
   });
 });
 

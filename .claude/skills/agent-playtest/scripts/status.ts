@@ -25,7 +25,7 @@ const runs: { file: string; playtest: Playtest; notes: PlaytestNotes }[] =
 
 const keyOf = (race: string, classPath: string) => `${race} × ${classPath}`;
 const describe = ({ file, playtest, notes }: (typeof runs)[number]) =>
-  `  ${keyOf(playtest.race, playtest.path)}: ${playtest.verdict ?? playtest.status}, ${notes.findings.filter(({ state }) => state === "open").length} open, ${playtest.date}, ${file}`;
+  `  ${keyOf(playtest.race, playtest.path)}: ${playtest.status}, ${playtest.known.filter(({ kind }) => kind === "error").length} errors, ${playtest.known.filter(({ kind }) => kind === "note").length} notes, ${notes.findings.filter(({ state }) => state === "open").length} open, ${playtest.date}, ${file}`;
 
 const done = runs.filter(({ playtest }) => playtest.status === "done");
 const unfinished = runs.filter(({ playtest }) => playtest.status !== "done");
