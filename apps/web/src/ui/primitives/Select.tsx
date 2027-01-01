@@ -1,6 +1,7 @@
 /**
  * Why: the app's dropdown picker, also for filters that outgrew a Segmented. A styled native <select>: free keyboard and screen-reader support and the OS picker on phones.
  * Options may carry a `group` (rendered as <optgroup>) and a `count` (shown after the label).
+ * `variant="chip"` is a small value inside a line of text that opens the same list (the level an ability was bought at).
  * Use in: list filters ("Kategoria", "Grupuj"), form fields with a closed set of values.
  * Keep out: searchable/async pickers (that needs a combobox, not a native select).
  */
@@ -35,6 +36,9 @@ export type SelectProps = Omit<
   /** Inline label inside the field, before the value (e.g. "Kategoria:"). Compact filters use this. */
   leftSection?: ReactNode;
   size?: "sm" | "md";
+  variant?: "field" | "chip";
+  /** A chip whose value is missing. */
+  tone?: "warning";
   /** Tint the field as "filter applied" (e.g. value differs from the "all" option). */
   active?: boolean;
   className?: string;
@@ -48,6 +52,8 @@ export function Select({
   label,
   leftSection,
   size = "md",
+  variant = "field",
+  tone,
   active,
   id,
   className,
@@ -76,9 +82,21 @@ export function Select({
     </option>
   );
   return (
-    <Field id={id} label={label} className={className} style={style}>
+    <Field
+      id={id}
+      label={label}
+      className={cx(variant === "chip" && s.chipRoot, className)}
+      style={style}
+    >
       {(fieldId) => (
-        <div className={cx(s.wrap, s[`size-${size}`], active && s.active)}>
+        <div
+          className={cx(
+            s.wrap,
+            variant === "chip" ? s.chip : s[`size-${size}`],
+            active && s.active,
+          )}
+          data-tone={tone}
+        >
           {leftSection ? (
             <span className={s.prefix} aria-hidden>
               {leftSection}
@@ -101,7 +119,11 @@ export function Select({
               ),
             )}
           </select>
-          <ChevronDown size={14} className={s.chevron} aria-hidden />
+          <ChevronDown
+            size={variant === "chip" ? 11 : 14}
+            className={s.chevron}
+            aria-hidden
+          />
         </div>
       )}
     </Field>

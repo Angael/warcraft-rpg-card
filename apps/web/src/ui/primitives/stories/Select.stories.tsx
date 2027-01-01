@@ -45,6 +45,13 @@ export const Variants: Story = {
         options={CATEGORIES}
       />
       <Demo label="Disabled" disabled options={CATEGORIES} />
+      <Demo aria-label="Kategoria" variant="chip" options={CATEGORIES} />
+      <Demo
+        aria-label="Kategoria"
+        variant="chip"
+        tone="warning"
+        options={CATEGORIES}
+      />
     </SimpleGrid>
   ),
 };

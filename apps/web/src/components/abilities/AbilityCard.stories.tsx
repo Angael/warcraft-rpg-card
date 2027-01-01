@@ -237,3 +237,36 @@ export const Stance: Story = {
     derived: undefined,
   },
 };
+
+/** Grows with levels: the chip beside the type sets from which one; the note button sits in the card's margin. */
+export const WithAdvances: Story = {
+  loaders: [loadDalinar],
+  decorators: [withCharacter],
+  args: {
+    ability: resolveAbility({ abilityId: "ability:dzikosc:forma_wrony" }),
+    noteEditable: true,
+    derived: {
+      legacy: false,
+      chanceBonuses: [],
+      stats: [],
+      modifications: [],
+      gainedAt: 5,
+      advances: 5,
+      isBought: true,
+    },
+  },
+};
+/** Bought before the app kept the level. */
+export const AdvancesLevelUnknown: Story = {
+  ...WithAdvances,
+  args: {
+    ...WithAdvances.args,
+    derived: {
+      legacy: false,
+      chanceBonuses: [],
+      stats: [],
+      modifications: [],
+      isBought: true,
+    },
+  },
+};

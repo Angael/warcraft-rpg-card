@@ -1,11 +1,11 @@
 import { loadDalinar, withCharacter } from "@/storybook/CharacterFixture";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ALL_ADVANCES } from "@wrpg/handbook";
-import { AdvancesLine } from "./AdvancesLine";
+import { LevelChip } from "./LevelChip";
 
 const meta = {
-  title: "Sheet/Abilities/Parts/AdvancesLine",
-  component: AdvancesLine,
+  title: "Sheet/Abilities/Parts/LevelChip",
+  component: LevelChip,
   loaders: [loadDalinar],
   decorators: [withCharacter],
   args: {
@@ -13,7 +13,7 @@ const meta = {
     index: 0,
     canEdit: true,
   },
-} satisfies Meta<typeof AdvancesLine>;
+} satisfies Meta<typeof LevelChip>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

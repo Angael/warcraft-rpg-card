@@ -10,11 +10,11 @@ import { AbilityNote } from "@/components/abilities/AbilityNote";
 import { AbilityProse } from "@/components/abilities/AbilityProse";
 import { AbilityQuest } from "@/components/abilities/AbilityQuest";
 import { AbilityRequirements } from "@/components/abilities/AbilityRequirements";
-import { AdvancesLine } from "@/components/abilities/AdvancesLine";
 import {
   AbilityTypeTags,
   renderRuleText,
 } from "@/components/abilities/KeywordText";
+import { LevelChip } from "@/components/abilities/LevelChip";
 import { LostNotice } from "@/components/abilities/LostNotice";
 import { ManualMark } from "@/components/abilities/ManualMark";
 import { OwnershipBadge } from "@/components/abilities/OwnershipBadge";
@@ -154,6 +154,9 @@ export function AbilityDetail({
           missingGear={derived?.missingGear}
           entryId={ability.abilityId}
         />
+        {derived && grows && item ? (
+          <LevelChip derived={derived} index={item.index} canEdit />
+        ) : null}
       </div>
 
       <LostNotice sources={entry.lostBy} />
@@ -203,9 +206,6 @@ export function AbilityDetail({
         </dl>
       ) : null}
 
-      {derived && grows && item ? (
-        <AdvancesLine derived={derived} index={item.index} canEdit />
-      ) : null}
       {prose || tables ? (
         <AbilityProse
           advances={grows ? advancesOfView(derived) : undefined}
