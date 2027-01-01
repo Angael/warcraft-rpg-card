@@ -1,4 +1,4 @@
-/** A campaign's spring for the stories: events of both kinds, a storm and two pinned notes. */
+/** A campaign's spring for the stories: events of everybody, a storm and two pinned notes. */
 import {
   type CampaignNote,
   type CampaignWorld,
@@ -17,7 +17,8 @@ const event = (
 ): WorldEvent => ({
   id,
   day: MOCK_TODAY + ahead,
-  kind: "other",
+  icon: "ship",
+  color: "teal",
   title,
   ...extra,
 });
@@ -30,15 +31,20 @@ export const MOCK_WORLD: CampaignWorld = {
   events: [
     event("event-ship", -2, "Statek wypływa z Theramore"),
     event("event-council", 3, "Narada z Jainą Proudmoore", {
-      kind: "meeting",
-      minute: 18 * 60,
+      icon: "handshake",
+      color: "blue",
       text: "W wieży, bez broni. Zabrać list od Thralla.",
     }),
     event("event-ransom", 9, "Ostatni dzień okupu za kapitana", {
-      kind: "deadline",
+      icon: "coins",
+      color: "orange",
       byId: MOCK_CHARACTER_ID,
     }),
-    event("event-attack", 9, "Atak na port", { secret: true }),
+    event("event-attack", 9, "Atak na port", {
+      icon: "swords",
+      color: "red",
+      secret: true,
+    }),
   ],
 };
 

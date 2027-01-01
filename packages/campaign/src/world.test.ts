@@ -15,6 +15,7 @@ import {
   dayIn,
   dayOf,
   nightMinutes,
+  timeUntil,
   weekdayOf,
   worldAfter,
   worldForPlayers,
@@ -29,7 +30,8 @@ const day = (year: number, month: number, date: number) =>
 const event: WorldEvent = {
   id: "event-001",
   day: day(33, 3, 14),
-  kind: "meeting",
+  icon: "handshake",
+  color: "blue",
   title: "Narada",
 };
 const put = (
@@ -74,6 +76,21 @@ test("with the clock on time moves the hour, and the date with it", () => {
   assert.equal(nightMinutes(at(20 * 60)), 600);
   assert.equal(nightMinutes(at(2 * 60)), 480);
   assert.equal(nightMinutes(undefined), 480);
+});
+
+test("time passes until an hour, and past dawn it is a new day", () => {
+  const to = (from: number, hour: number) => {
+    const world = { ...on("time", "calendar"), minute: from * 60 };
+    const elapsed = timeUntil(world, hour * 60);
+    const { day, minute } = worldAfter(world, elapsed);
+    return [elapsed.newDay, day - NEW_WORLD.day, minute / 60];
+  };
+  assert.deepEqual(to(9, 19), [false, 0, 19]);
+  assert.deepEqual(to(23, 2), [false, 1, 2]);
+  assert.deepEqual(to(23, 6), [true, 1, 6]);
+  assert.deepEqual(to(2, 6), [true, 0, 6]);
+  assert.deepEqual(to(2, 19), [true, 0, 19]);
+  assert.deepEqual(to(9, 9), [true, 1, 9]);
 });
 
 test("without the clock only whole days move the date, and with both off it stands", () => {
@@ -165,21 +182,44 @@ test("players add events and change only their own; the GM changes all", () => {
     assert.equal(isAllowed(action, player), false);
 });
 
-test("events are kept in the order of time, whole days first", () => {
-  const ids = [
-    put(null, { id: "event-late", minute: 1200 }),
-    put(null, { id: "event-early", minute: 60 }),
-    put(null, { id: "event-whole" }),
-    put(null, { id: "event-before", day: event.day - 1, minute: 1300 }),
-  ]
-    .reduce(applyWorldAction, on("calendar"))
-    .events.map(({ id }) => id);
-  assert.deepEqual(ids, [
-    "event-before",
-    "event-whole",
-    "event-early",
-    "event-late",
-  ]);
+test("events are kept by day, and a changed one keeps its place in the day", () => {
+  const world = [
+    put(null, { id: "event-first" }),
+    put(null, { id: "event-second" }),
+    put(null, { id: "event-before", day: event.day - 1 }),
+    put(null, { id: "event-first", icon: "skull", color: "red" }),
+  ].reduce(applyWorldAction, on("calendar"));
+  assert.deepEqual(
+    world.events.map(({ id, icon }) => [id, icon]),
+    [
+      ["event-before", "handshake"],
+      ["event-first", "skull"],
+      ["event-second", "handshake"],
+    ],
+  );
+});
+
+test("the GM's own weather has a name and a look", () => {
+  const weather = {
+    kind: "custom",
+    name: "Deszcz popiołu",
+    icon: "flame",
+    color: "red",
+  } as const;
+  const action = parseAction({
+    type: "setWeather",
+    weather: { ...weather, name: " Deszcz popiołu ", note: " ", extra: 1 },
+  });
+  assert.deepEqual(action, { type: "setWeather", weather });
+  assert.deepEqual(
+    applyWorldAction(on("weather"), action as WorldAction).weather,
+    weather,
+  );
+  // A ready kind has no name or look of its own.
+  assert.deepEqual(
+    parseAction({ type: "setWeather", weather: { ...weather, kind: "rain" } }),
+    { type: "setWeather", weather: { kind: "rain" } },
+  );
 });
 
 test("only valid world actions are read, without anything else in them", () => {
@@ -198,6 +238,21 @@ test("only valid world actions are read, without anything else in them", () => {
     { type: "setWorldTime", day: 1.5 },
     { type: "setWeather", weather: { kind: "frogs" } },
     { type: "putEvent", participantId: null, event: { ...event, title: " " } },
+    {
+      type: "setWeather",
+      weather: { kind: "custom", name: " ", icon: "flame", color: "red" },
+    },
+    { type: "setWeather", weather: { kind: "custom", name: "Popiół" } },
+    {
+      type: "putEvent",
+      participantId: null,
+      event: { ...event, icon: "frog" },
+    },
+    {
+      type: "putEvent",
+      participantId: null,
+      event: { ...event, color: "#f00" },
+    },
     { type: "putEvent", event },
     { type: "removeEvent", participantId: null, eventId: "x" },
   ])

@@ -1,0 +1,93 @@
+.scene {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--sky);
+  container: sky / size;
+}
+.scene[data-night] {
+  background: var(--sky-night), var(--sky);
+}
+.scene svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cloud {
+  fill: var(--sky-cloud);
+}
+.cloudDark {
+  fill: var(--sky-cloud-dark);
+}
+.scene[data-night] .cloud {
+  opacity: 0.55;
+}
+.sun {
+  fill: var(--sky-sun);
+}
+.scene[data-night] .sun {
+  fill: var(--sky-moon);
+}
+.moon {
+  fill: var(--sky-moon);
+}
+.bolt {
+  fill: var(--sky-bolt);
+}
+.land {
+  fill: var(--sky-land);
+}
+.mist,
+.rain,
+.gust,
+.snow,
+.frost,
+.shimmer,
+.dust,
+.grit,
+.stars {
+  fill: none;
+  stroke: var(--sky-cloud);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mist {
+  stroke-width: 7;
+  opacity: 0.6;
+}
+.rain {
+  stroke: var(--sky-water);
+  stroke-width: 2.4;
+}
+.snow {
+  stroke-width: 6;
+}
+.stars {
+  stroke: var(--sky-moon);
+  stroke-width: 2.4;
+}
+.shimmer {
+  stroke-width: 2.4;
+  opacity: 0.75;
+}
+.dust {
+  stroke: var(--sky-sand);
+  stroke-width: 7;
+  opacity: 0.45;
+}
+.grit {
+  stroke: var(--sky-sand);
+  stroke-width: 2.4;
+}
+.own {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--sky-cloud);
+}
+.own svg {
+  width: auto;
+  height: 56cqh;
+}

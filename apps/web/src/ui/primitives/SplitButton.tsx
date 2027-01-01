@@ -29,6 +29,8 @@ export type SplitButtonProps = {
   menuLabel?: string;
   menuWidth?: number;
   tone?: Tone;
+  /** All parts alike and unfilled, where another button is the main one. */
+  quiet?: boolean;
   className?: string;
 };
 
@@ -38,13 +40,16 @@ export function SplitButton({
   menuLabel = "Więcej",
   menuWidth = 220,
   tone = "accent",
+  quiet = false,
   className,
 }: SplitButtonProps) {
   const [opened, setOpened] = useState(false);
+  const side = quiet ? "default" : "light";
   return (
     // biome-ignore lint/a11y/useSemanticElements: a group of buttons, not a fieldset of inputs
-    <div className={cx(s.split, className)} role="group">
+    <div className={cx(s.split, quiet && s.quiet, className)} role="group">
       <Button
+        variant={quiet ? "default" : "filled"}
         tone={tone}
         className={s.part}
         leftSection={main.icon}
@@ -57,7 +62,7 @@ export function SplitButton({
           <IconButton
             key={action.label}
             tone={tone}
-            variant="light"
+            variant={side}
             size="md"
             className={cx(s.part, s.square)}
             tooltip={action.label}
@@ -69,7 +74,7 @@ export function SplitButton({
           <Button
             key={action.label}
             tone={tone}
-            variant="light"
+            variant={side}
             className={s.part}
             leftSection={action.icon}
             onClick={action.onClick}
@@ -87,7 +92,7 @@ export function SplitButton({
           trigger={
             <IconButton
               tone={tone}
-              variant="light"
+              variant={side}
               size="md"
               className={cx(s.part, s.caret)}
               tooltip={menuLabel}

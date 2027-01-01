@@ -81,9 +81,18 @@ it("is turned on, used and turned off by the GM without losing anything", async 
   await user.click(await screen.findByRole("button", { name: /^17 stycznia/ }));
   await user.click(screen.getByRole("button", { name: "Dodaj wydarzenie" }));
   await user.type(await screen.findByLabelText("Co się wydarzy"), "Atak");
-  await user.click(screen.getByRole("switch", { name: "Widzę tylko ja" }));
+  await user.click(screen.getByRole("button", { name: /^Ikona i kolor/ }));
+  await user.click(await screen.findByRole("radio", { name: "Walka" }));
+  await user.click(screen.getByRole("radio", { name: "Czerwony" }));
+  await user.click(screen.getByRole("switch", { name: "Widoczne dla graczy" }));
   await user.click(screen.getByRole("button", { name: "Dodaj" }));
   await waitFor(() => expect(server.state.world?.events).toHaveLength(1));
+  expect(server.state.world?.events[0]).toMatchObject({
+    title: "Atak",
+    icon: "swords",
+    color: "red",
+    secret: true,
+  });
   expect(stateForPlayers(server.state).world?.events).toEqual([]);
 
   await user.click(screen.getAllByRole("link", { name: "Ustawienia" })[0]);

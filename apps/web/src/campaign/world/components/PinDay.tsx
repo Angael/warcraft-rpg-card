@@ -1,7 +1,7 @@
 /**
  * Why: the day a note belongs to, on the note itself: a small button that says it, and opens the date to change it, let it go or
  * see it in the calendar. Only in campaigns with the calendar on.
- * Use in: NotePane. The other way round, from a day: PinNoteDialog.
+ * Use in: NotePane. The other way round, from a day: FindNoteDialog.
  */
 import { Button, Group, IconButton, Popover, Stack } from "@/ui";
 import { CalendarDays } from "lucide-react";

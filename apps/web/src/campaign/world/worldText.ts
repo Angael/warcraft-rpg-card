@@ -1,13 +1,15 @@
 /**
  * Why: every word about the campaign's time in one place: dates, years around the Dark Portal, hours, parts of the day, how far
- * a day is, and the names of the weather and the events.
+ * a day is, and the names of the weather, icons and colours.
  * Use in: the campaign's calendar, strip and pinned notes. Keep out: counting days (packages/campaign › world.ts), icons
  * (WorldIcons) and the feasts (feasts.ts).
  */
 import { plural } from "@/lib/plural";
 import {
+  type MarkColor,
+  type MarkIcon,
+  type Weather,
   type WeatherKind,
-  type WorldEventKind,
   dateOf,
   weekdayOf,
 } from "@wrpg/campaign";
@@ -127,8 +129,57 @@ export const WEATHER_NAMES: Record<WeatherKind, string> = {
   sandstorm: "Burza piaskowa",
 };
 
-export const EVENT_NAMES: Record<WorldEventKind, string> = {
-  meeting: "Spotkanie",
-  deadline: "Termin",
-  other: "Inne",
+export const weatherName = (weather: Weather): string =>
+  weather.kind === "custom" ? weather.name : WEATHER_NAMES[weather.kind];
+
+/** Read out in the picker, and its hints. */
+export const MARK_ICON_NAMES: Record<MarkIcon, string> = {
+  star: "Gwiazda",
+  flag: "Flaga",
+  handshake: "Spotkanie",
+  crown: "Korona",
+  swords: "Walka",
+  shield: "Tarcza",
+  skull: "Czaszka",
+  target: "Cel",
+  compass: "Kompas",
+  map: "Mapa",
+  ship: "Statek",
+  anchor: "Kotwica",
+  tent: "Obóz",
+  castle: "Zamek",
+  landmark: "Świątynia",
+  scroll: "Zwój",
+  key: "Klucz",
+  coins: "Monety",
+  gem: "Klejnot",
+  hammer: "Młot",
+  beer: "Kufel",
+  music: "Muzyka",
+  gift: "Prezent",
+  heart: "Serce",
+  bell: "Dzwon",
+  hourglass: "Klepsydra",
+  eye: "Oko",
+  moon: "Księżyc",
+  sparkles: "Magia",
+  orbit: "Gwiazdy i planety",
+  flame: "Ogień",
+  zap: "Piorun",
+  snowflake: "Płatek śniegu",
+  droplets: "Krople",
+  leaf: "Liść",
+  paw: "Łapa",
+};
+export const MARK_COLOR_NAMES: Record<MarkColor, string> = {
+  blue: "Niebieski",
+  indigo: "Indygo",
+  purple: "Fioletowy",
+  rose: "Różowy",
+  red: "Czerwony",
+  orange: "Pomarańczowy",
+  brown: "Brązowy",
+  green: "Zielony",
+  teal: "Morski",
+  gray: "Szary",
 };

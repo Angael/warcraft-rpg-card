@@ -7,7 +7,6 @@ const meta = {
   component: EventDialog,
   args: {
     day: MOCK_TODAY,
-    hasTime: true,
     canHide: true,
     onSave: () => {},
     onRemove: () => {},
@@ -18,5 +17,5 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const New: Story = {};
-export const Player: Story = { args: { canHide: false, hasTime: false } };
+export const Player: Story = { args: { canHide: false } };
 export const Edit: Story = { args: { event: MOCK_WORLD.events[1] } };

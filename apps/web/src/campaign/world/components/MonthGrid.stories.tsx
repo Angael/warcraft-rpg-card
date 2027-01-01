@@ -12,7 +12,6 @@ const meta = {
     selected: MOCK_TODAY + 3,
     events: MOCK_WORLD.events,
     notes: MOCK_DATED_NOTES,
-    showTime: true,
     onSelect: () => {},
   },
 } satisfies Meta<typeof MonthGrid>;

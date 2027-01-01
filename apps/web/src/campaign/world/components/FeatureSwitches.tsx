@@ -18,15 +18,15 @@ import s from "./FeatureSwitches.module.css";
 const ABOUT: Record<WorldFeature, { name: string; text: string }> = {
   calendar: {
     name: "Kalendarz",
-    text: "Dzisiejsza data w Azeroth, wspólne wydarzenia i terminy, notatki przypięte do dni.",
+    text: "Dzisiejsza data w Azeroth, wspólne wydarzenia i notatki przypięte do dni.",
   },
   time: {
     name: "Pora dnia",
-    text: "Godzina nad stołem. „Upływ czasu” przesuwa zegar.",
+    text: "Godzina nad stołem. Przesuwa ją upływ czasu.",
   },
   weather: {
     name: "Pogoda",
-    text: "Ustawiasz ją nad stołem, także z opisem skutków dla graczy.",
+    text: "Ustawiasz ją nad stołem: gotową albo własną, także z opisem skutków dla graczy.",
   },
 };
 

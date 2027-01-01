@@ -14,14 +14,13 @@ const meta = {
     ...on(MOCK_TODAY + 3),
     today: MOCK_TODAY,
     upcoming: MOCK_WORLD.events.slice(1),
-    hasTime: true,
     authorOf: ({ byId }) => (byId ? "Grommash" : undefined),
     canEdit: ({ byId }) => byId !== "nobody",
     onAdd: () => {},
     onEdit: () => {},
     onOpenNote: () => {},
     onSelect: () => {},
-    gm: { onMakeToday: () => {}, onAddNote: () => {}, onPinNote: () => {} },
+    gm: { onMakeToday: () => {}, onAddNote: () => {}, onFindNote: () => {} },
   },
   decorators: [
     (Story) => (

@@ -4,18 +4,21 @@
  * and an exact amount; one button applies it.
  * Use in: the GM's campaign header (`TimePassedPopover` + campaignStore › passCampaignTime) and the sheet's
  * resources (with localTime › passTimeOnSheet). `TimePassedForm` is the body alone, for stories.
- * With the campaign's calendar or clock on (`world`) a night lasts at least to dawn, and it says what day and hour it will be.
+ * With the campaign's calendar or clock on (`world`) a night lasts at least to dawn, and it shows now and what will be. With the
+ * clock it is the one panel of time: it also passes time until a part of the day, and corrects the hour (`onSetClock`).
  * Keep out: the rules of what renews (packages/campaign › timePassedValues) and the moment it shows (renewal*).
  */
 import { useSubmit } from "@/lib/useSubmit";
 import {
   Button,
   NumberInput,
+  PlainButton,
   Popover,
   Segmented,
   Stack,
   Switch,
   Text,
+  TextInput,
 } from "@/ui";
 import type { Placement } from "@floating-ui/react";
 import {
@@ -24,12 +27,24 @@ import {
   MAX_TIME_MINUTES,
   hasFeature,
   nightMinutes,
+  timeUntil,
+  weekdayOf,
   worldAfter,
 } from "@wrpg/campaign";
-import { Hourglass, Sunrise } from "lucide-react";
+import { ArrowRight, Hourglass, Sunrise } from "lucide-react";
 import { type FormEvent, type ReactElement, useState } from "react";
 import { Link } from "react-router";
-import { clockOf, fullDate, weekday } from "../world/worldText";
+import { PartOfDayIcon } from "../world/components/WorldIcons";
+import {
+  PARTS_OF_DAY,
+  type PartOfDay,
+  WEEKDAYS_SHORT,
+  clockOf,
+  dayAndMonth,
+  minuteOf,
+  partOfDay,
+  weekday,
+} from "../world/worldText";
 import s from "./TimePassed.module.css";
 import { elapsedTitle, formatDuration } from "./renewal";
 
@@ -37,18 +52,40 @@ type Unit = "min" | "h" | "day";
 const UNIT_MINUTES: Record<Unit, number> = { min: 1, h: 60, day: 24 * 60 };
 type Preset = "rest" | "hour" | "march" | "night" | "session";
 
-/** What the campaign's calendar and clock will say: "Będzie sobota, 15 marca 33, 06:00". */
-const willBe = (world: CampaignWorld | undefined, elapsed: Elapsed) => {
-  if (!world) return null;
-  const { day, minute } = worldAfter(world, elapsed);
-  const words = [
-    hasFeature(world, "calendar")
-      ? `${weekday(day).toLocaleLowerCase("pl")}, ${fullDate(day)}`
-      : "",
-    hasFeature(world, "time") ? clockOf(minute) : "",
-  ].filter(Boolean);
-  return words.length ? `Będzie ${words.join(", ")}` : null;
-};
+/** The campaign's moment now and after the time that passes: "20:30 → 21:30". */
+function Moves({ world, elapsed }: { world: CampaignWorld; elapsed: Elapsed }) {
+  const hasTime = hasFeature(world, "time");
+  const hasCalendar = hasFeature(world, "calendar");
+  if (!hasTime && !hasCalendar) return null;
+  const moment = (
+    label: string,
+    { day, minute }: Pick<CampaignWorld, "day" | "minute">,
+  ) => (
+    // biome-ignore lint/a11y/useSemanticElements: two readings side by side, not a set of fields
+    <div
+      role="group"
+      aria-label={label}
+      className={s.moment}
+      data-days={!hasTime || undefined}
+    >
+      <strong>{hasTime ? clockOf(minute) : dayAndMonth(day)}</strong>
+      <span>
+        {!hasTime
+          ? weekday(day).toLocaleLowerCase("pl")
+          : hasCalendar
+            ? `${WEEKDAYS_SHORT[weekdayOf(day)]}, ${dayAndMonth(day)}`
+            : PARTS_OF_DAY[partOfDay(minute)].name.toLocaleLowerCase("pl")}
+      </span>
+    </div>
+  );
+  return (
+    <div className={s.moves}>
+      {moment("Teraz", world)}
+      <ArrowRight size={20} aria-hidden />
+      {moment("Będzie", worldAfter(world, elapsed))}
+    </div>
+  );
+}
 
 const PRESETS: Record<Preset, { label: string } & Elapsed> = {
   rest: { label: "10 min", minutes: 10, newDay: false },
@@ -97,9 +134,7 @@ export function TimePassedForm({
         !!presets[key].newSession === newSession,
     ) ?? "custom";
 
-  const pick = (key: Preset | "custom") => {
-    if (key === "custom") return;
-    const chosen = presets[key];
+  const pick = (chosen: Elapsed) => {
     const inHours = chosen.minutes % 60 === 0;
     setUnit(inHours ? "h" : "min");
     setAmount(inHours ? chosen.minutes / 60 : chosen.minutes);
@@ -112,7 +147,6 @@ export function TimePassedForm({
     ...(newSession ? { newSession } : {}),
   };
   const isNothing = minutes < 1 && !newDay && !newSession;
-  const after = willBe(world, elapsed);
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (!isNothing && !sending) onPass(elapsed);
@@ -120,17 +154,41 @@ export function TimePassedForm({
 
   return (
     <form className={s.form} onSubmit={submit}>
+      {world ? <Moves world={world} elapsed={elapsed} /> : null}
       <Segmented<Preset | "custom">
         aria-label="Szybki wybór"
         fullWidth
         size="sm"
         value={preset}
-        onChange={pick}
+        onChange={(key) => {
+          if (key !== "custom") pick(presets[key]);
+        }}
         options={(Object.keys(PRESETS) as Preset[]).map((key) => ({
           value: key,
           label: PRESETS[key].label,
         }))}
       />
+      {world && hasFeature(world, "time") ? (
+        // biome-ignore lint/a11y/useSemanticElements: a row of buttons, not a set of fields
+        <div className={s.parts} role="group" aria-label="Mija czas do">
+          {(Object.keys(PARTS_OF_DAY) as PartOfDay[]).map((part) => {
+            const until = timeUntil(world, PARTS_OF_DAY[part].at * 60);
+            return (
+              <PlainButton
+                key={part}
+                className={s.part}
+                aria-pressed={
+                  until.minutes === minutes && until.newDay === newDay
+                }
+                onClick={() => pick(until)}
+              >
+                <PartOfDayIcon part={part} />
+                {PARTS_OF_DAY[part].name}
+              </PlainButton>
+            );
+          })}
+        </div>
+      ) : null}
       <div className={s.exact}>
         <NumberInput
           aria-label="Ile czasu"
@@ -171,7 +229,6 @@ export function TimePassedForm({
         {forParty ? "Dla wszystkich postaci kampanii. " : ""}
         {TIME_RULES_NOTE}
       </Text>
-      {after && !isNothing ? <Text weight="semibold">{after}</Text> : null}
       {error ? (
         <Text size="sm" color="danger">
           {error}
@@ -192,10 +249,45 @@ export function TimePassedForm({
   );
 }
 
+/** A mistake on the clock: nothing passes and nothing renews. */
+function ClockFix({
+  minute,
+  onSet,
+}: { minute: number; onSet: (minute: number) => void }) {
+  const [draft, setDraft] = useState(clockOf(minute));
+  const typed = minuteOf(draft);
+  return (
+    <form
+      className={s.fix}
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (typed !== null) onSet(typed);
+      }}
+    >
+      <TextInput
+        type="time"
+        label="Tylko popraw zegar"
+        description="Czas nie mija, nic się nie odnawia."
+        value={draft}
+        onChange={({ currentTarget }) => setDraft(currentTarget.value)}
+      />
+      <Button
+        type="submit"
+        size="md"
+        variant="default"
+        disabled={typed === null || typed === minute}
+      >
+        Ustaw
+      </Button>
+    </form>
+  );
+}
+
 /** The form in a popover on `trigger`; it closes once `onPass` settles true. */
 export function TimePassedPopover({
   trigger,
   onPass,
+  onSetClock,
   forParty,
   world,
   settingsUrl,
@@ -203,6 +295,8 @@ export function TimePassedPopover({
 }: {
   trigger: ReactElement;
   onPass: (elapsed: Elapsed) => boolean | Promise<boolean>;
+  /** Corrects the hour, while the campaign's clock is on. */
+  onSetClock?: (minute: number) => void;
   forParty?: boolean;
   world?: CampaignWorld;
   /** Where the GM turns on the calendar and the clock; absent: nothing is said of them. */
@@ -213,13 +307,14 @@ export function TimePassedPopover({
   return (
     <Popover
       trigger={trigger}
-      title="Upływ czasu"
-      width={360}
+      title={hasFeature(world, "time") ? "Czas" : "Upływ czasu"}
+      width={380}
       placement={placement}
     >
       {(close) => (
         <TimePassedBody
           onPass={onPass}
+          onSetClock={onSetClock}
           close={close}
           forParty={forParty}
           world={world}
@@ -232,6 +327,7 @@ export function TimePassedPopover({
 
 function TimePassedBody({
   onPass,
+  onSetClock,
   close,
   forParty,
   world,
@@ -239,6 +335,8 @@ function TimePassedBody({
 }: {
   onPass: (elapsed: Elapsed) => boolean | Promise<boolean>;
   close: () => void;
+  /** Corrects the hour, while the campaign's clock is on. */
+  onSetClock?: (minute: number) => void;
   forParty?: boolean;
   world?: CampaignWorld;
   settingsUrl?: string;
@@ -257,6 +355,15 @@ function TimePassedBody({
         forParty={forParty}
         world={world}
       />
+      {world && onSetClock && hasFeature(world, "time") ? (
+        <ClockFix
+          minute={world.minute}
+          onSet={(minute) => {
+            onSetClock(minute);
+            close();
+          }}
+        />
+      ) : null}
       {settingsUrl ? (
         <Button
           size="compact-md"

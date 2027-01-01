@@ -452,7 +452,13 @@ test("the GM turns on the calendar; players plan in it, never see secrets, and t
   const sali = (await ala.campaign(id)).characters.find((c) => c.isMine)
     ?.participantId as string;
   const on = { type: "setFeature", feature: "calendar", on: true };
-  const event = { id: "event-001", day: 12_060, kind: "meeting", title: "Bal" };
+  const event = {
+    id: "event-001",
+    day: 12_060,
+    icon: "music",
+    color: "rose",
+    title: "Bal",
+  } as const;
   const put = (participantId: string | null, change = {}) => ({
     type: "putEvent",
     participantId,
@@ -470,7 +476,7 @@ test("the GM turns on the calendar; players plan in it, never see secrets, and t
   expect((await act(olek, put(null))).status).toBe(403);
   expect((await act(olek, put(sali))).status).toBe(403);
   expect((await olek.campaign(id)).state.world?.events).toEqual([
-    { ...event, kind: "meeting", byId: sali },
+    { ...event, byId: sali },
   ]);
   expect((await gm.campaign(id)).state.world?.events).toHaveLength(2);
 

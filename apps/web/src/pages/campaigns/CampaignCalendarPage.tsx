@@ -15,8 +15,8 @@ import { useOpenMemberCharacter } from "@/campaign/ownCampaign";
 import { DateField } from "@/campaign/world/components/DateField";
 import { DayPanel } from "@/campaign/world/components/DayPanel";
 import { EventDialog } from "@/campaign/world/components/EventDialog";
+import { FindNoteDialog } from "@/campaign/world/components/FindNoteDialog";
 import { MonthGrid } from "@/campaign/world/components/MonthGrid";
-import { PinNoteDialog } from "@/campaign/world/components/PinNoteDialog";
 import {
   MONTHS,
   fullDate,
@@ -87,7 +87,6 @@ function Calendar({
 }: { view: CampaignView; world: CampaignWorld; offline: boolean }) {
   const isGm = view.role === "gm";
   const { day: today, events } = world;
-  const hasTime = hasFeature(world, "time");
   const navigate = useNavigate();
   const [search, setSearch] = useSearchParams();
   const { notes } = useCampaignNotes(view);
@@ -97,7 +96,7 @@ function Calendar({
   const [shown, setShown] = useState({ of: selected, ...dateOf(selected) });
   if (shown.of !== selected) setShown({ of: selected, ...dateOf(selected) });
   const [editing, setEditing] = useState<WorldEvent | "new" | null>(null);
-  const [isPinning, setIsPinning] = useState(false);
+  const [isFinding, setIsFinding] = useState(false);
   const [failed, setFailed] = useState(false);
 
   const mine = view.characters.filter((c) => c.isMine);
@@ -208,7 +207,6 @@ function Calendar({
           selected={selected}
           events={events}
           notes={notes ?? []}
-          showTime={hasTime}
           onSelect={select}
         />
         <DayPanel
@@ -219,7 +217,6 @@ function Calendar({
           upcoming={events
             .filter((event) => event.day >= today)
             .slice(0, UPCOMING)}
-          hasTime={hasTime}
           authorOf={({ byId }) =>
             view.characters.find((c) => c.participantId === byId)?.name
           }
@@ -234,7 +231,7 @@ function Calendar({
                   onMakeToday: () =>
                     send({ type: "setWorldTime", day: selected }),
                   onAddNote: addNote,
-                  onPinNote: () => setIsPinning(true),
+                  onFindNote: () => setIsFinding(true),
                 }
               : undefined
           }
@@ -245,7 +242,6 @@ function Calendar({
         <EventDialog
           day={selected}
           event={edited}
-          hasTime={hasTime}
           canHide={isGm && !edited?.byId}
           onSave={(event) => {
             // A player's other character may have written it.
@@ -266,12 +262,12 @@ function Calendar({
           onClose={() => setEditing(null)}
         />
       ) : null}
-      {isPinning ? (
-        <PinNoteDialog
+      {isFinding ? (
+        <FindNoteDialog
           day={selected}
           notes={notes ?? []}
           onPin={({ id }) => pin(id)}
-          onClose={() => setIsPinning(false)}
+          onClose={() => setIsFinding(false)}
         />
       ) : null}
     </main>

@@ -1,5 +1,6 @@
 /**
- * Why: pins a note the GM already has to the day picked in the calendar: a short list, narrowed by typing.
+ * Why: finds a note the GM already has and adds it to the day picked in the calendar: a short list, narrowed by typing a part of
+ * the title or of the text.
  * Use in: CampaignCalendarPage. The other way round, from the note itself: PinDay. Keep out: sending (callers pass `onPin`).
  */
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
@@ -9,11 +10,11 @@ import { Search } from "lucide-react";
 import { useState } from "react";
 import { NoteKindIcon } from "../../notes/components/NoteKindIcon";
 import { dayAndMonth, fullDate } from "../worldText";
-import s from "./PinNoteDialog.module.css";
+import s from "./FindNoteDialog.module.css";
 
 const SHOWN = 30;
 
-export function PinNoteDialog({
+export function FindNoteDialog({
   day,
   notes,
   onPin,
@@ -30,19 +31,19 @@ export function PinNoteDialog({
     (note) =>
       note.kind !== "folder" &&
       note.day !== day &&
-      note.title.toLocaleLowerCase("pl").includes(wanted),
+      `${note.title}\n${note.text}`.toLocaleLowerCase("pl").includes(wanted),
   );
   return (
     <ResponsiveDialog
       opened
       onClose={onClose}
       size="sm"
-      title={`Przypnij do: ${dayAndMonth(day)}`}
+      title={`Dodaj notatkę do: ${dayAndMonth(day)}`}
     >
       <Stack gap="sm">
         <TextInput
           aria-label="Szukaj notatki"
-          placeholder="Szukaj…"
+          placeholder="Szukaj w tytułach i treści…"
           leftSection={<Search size={16} />}
           value={query}
           onChange={({ currentTarget }) => setQuery(currentTarget.value)}
@@ -74,7 +75,7 @@ export function PinNoteDialog({
         )}
         {found.length > SHOWN ? (
           <Text size="xs" color="muted">
-            Widać pierwsze {SHOWN} z {found.length}. Wpisz część tytułu.
+            Widać pierwsze {SHOWN} z {found.length}. Wpisz coś, żeby zawęzić.
           </Text>
         ) : null}
       </Stack>

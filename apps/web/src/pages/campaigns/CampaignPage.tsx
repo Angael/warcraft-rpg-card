@@ -72,7 +72,7 @@ import {
   viewForPlayer,
 } from "@wrpg/campaign";
 import { Hourglass, Settings, Sparkles, Users } from "lucide-react";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactElement, type ReactNode, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { CampaignProblems, LiveCampaignGate } from "./CampaignGate";
 import { GmNotes } from "./GmNotes";
@@ -167,17 +167,14 @@ function CampaignContent({
   const { world } = view.state;
   const timeMoves = hasFeature(world, "calendar") || hasFeature(world, "time");
   /** Beside what it moves: the date and the hour when they are on, otherwise among the GM's rare buttons. */
-  const passing = (size: number) => (
+  const timePanel = (trigger: ReactElement) => (
     <TimePassedPopover
       forParty
       world={world}
       settingsUrl={world ? undefined : settingsUrl}
       onPass={(elapsed) => passTime(view.id, elapsed)}
-      trigger={
-        <IconButton size={size} tooltip="Upływ czasu">
-          <Hourglass size={18} />
-        </IconButton>
-      }
+      onSetClock={(minute) => void send({ type: "setWorldTime", minute })}
+      trigger={trigger}
     />
   );
 
@@ -229,7 +226,13 @@ function CampaignContent({
           tools={
             isGm && view.characters.length ? (
               <>
-                {timeMoves ? null : passing(40)}
+                {timeMoves
+                  ? null
+                  : timePanel(
+                      <IconButton size={40} tooltip="Upływ czasu">
+                        <Hourglass size={18} />
+                      </IconButton>,
+                    )}
                 <IconButton
                   size={40}
                   tooltip="Przyznaj PD lub PU"
@@ -257,9 +260,7 @@ function CampaignContent({
       <WorldStrip
         view={view}
         onSend={(action) => void send(action)}
-        passing={
-          isGm && timeMoves && view.characters.length ? passing(36) : null
-        }
+        timePanel={isGm && timeMoves ? timePanel : undefined}
       />
       <CampaignProblems offline={campaign.offline} failed={failed} />
       {isGm ? (

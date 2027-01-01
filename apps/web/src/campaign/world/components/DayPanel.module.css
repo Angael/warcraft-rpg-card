@@ -112,19 +112,7 @@
 }
 .pair {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
 }
 .pair > * {
   flex: 1 1 auto;
-}
-
-[data-kind="meeting"] {
-  --kind: var(--tone-info);
-}
-[data-kind="deadline"] {
-  --kind: var(--tone-danger);
-}
-[data-kind="other"] {
-  --kind: var(--tone-success);
 }

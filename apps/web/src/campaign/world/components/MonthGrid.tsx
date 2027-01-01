@@ -15,9 +15,9 @@ import {
 } from "@wrpg/campaign";
 import { NotebookText, PartyPopper } from "lucide-react";
 import { feastsOn } from "../feasts";
-import { WEEKDAYS, WEEKDAYS_SHORT, clockOf, dayAndMonth } from "../worldText";
+import { WEEKDAYS, WEEKDAYS_SHORT, dayAndMonth } from "../worldText";
 import s from "./MonthGrid.module.css";
-import { EventIcon } from "./WorldIcons";
+import { MARK_TONES, MarkSign } from "./WorldIcons";
 
 const CELLS = 42;
 const SHOWN = 3;
@@ -29,7 +29,6 @@ export function MonthGrid({
   selected,
   events,
   notes,
-  showTime,
   onSelect,
 }: {
   year: number;
@@ -39,7 +38,6 @@ export function MonthGrid({
   events: readonly WorldEvent[];
   /** Only those pinned to a day matter. */
   notes: readonly CampaignNote[];
-  showTime: boolean;
   onSelect: (day: number) => void;
 }) {
   const first = dayOf({ year, month, date: 1 });
@@ -64,17 +62,14 @@ export function MonthGrid({
           const lines = [
             ...planned.map((event) => ({
               key: event.id,
-              kind: event.kind as string,
+              color: MARK_TONES[event.color],
               isSecret: event.secret,
-              icon: <EventIcon kind={event.kind} size={13} />,
-              text:
-                showTime && event.minute !== undefined
-                  ? `${clockOf(event.minute)} ${event.title}`
-                  : event.title,
+              icon: <MarkSign mark={event} size={13} />,
+              text: event.title,
             })),
             ...pinned.map((note) => ({
               key: note.id,
-              kind: "note",
+              color: undefined,
               isSecret: undefined,
               icon: <NotebookText size={13} aria-hidden />,
               text: note.title || "Bez tytułu",
@@ -103,13 +98,8 @@ export function MonthGrid({
               <span className={s.lines}>
                 {lines
                   .slice(0, lines.length > SHOWN ? SHOWN - 1 : SHOWN)
-                  .map(({ key, kind, isSecret, icon, text }) => (
-                    <span
-                      key={key}
-                      className={s.line}
-                      data-kind={kind}
-                      data-secret={isSecret}
-                    >
+                  .map(({ key, isSecret, icon, text }) => (
+                    <span key={key} className={s.line} data-secret={isSecret}>
                       {icon}
                       <span>{text}</span>
                     </span>
@@ -121,8 +111,8 @@ export function MonthGrid({
                 ) : null}
               </span>
               <span className={cx(s.marks)}>
-                {lines.slice(0, 4).map(({ key, kind }) => (
-                  <i key={key} data-kind={kind} />
+                {lines.slice(0, 4).map(({ key, color }) => (
+                  <i key={key} style={{ background: color }} />
                 ))}
               </span>
             </PlainButton>

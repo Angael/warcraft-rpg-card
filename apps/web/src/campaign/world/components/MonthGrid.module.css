@@ -24,7 +24,6 @@
 }
 
 .day {
-  --kind: var(--tone-info);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -102,7 +101,7 @@
 }
 .line > svg {
   flex: none;
-  color: var(--kind);
+  color: var(--text-muted);
 }
 .line > span {
   overflow: hidden;
@@ -119,19 +118,6 @@
 .marks {
   display: none;
 }
-[data-kind="meeting"] {
-  --kind: var(--tone-info);
-}
-[data-kind="deadline"] {
-  --kind: var(--tone-danger);
-}
-[data-kind="other"] {
-  --kind: var(--tone-success);
-}
-[data-kind="note"] {
-  --kind: var(--text-muted);
-}
-
 @container month (max-width: 640px) {
   .long {
     display: none;
@@ -163,6 +149,6 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--kind);
+    background: var(--text-muted);
   }
 }

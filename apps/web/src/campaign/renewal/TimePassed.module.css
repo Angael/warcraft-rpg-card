@@ -14,3 +14,69 @@
   width: 96px;
   flex-shrink: 0;
 }
+
+/* Now and then: "20:30 → 21:30". */
+.moves {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--bg-inset);
+  text-align: center;
+}
+.moves > svg {
+  color: var(--text-muted);
+}
+.moment strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.1;
+}
+.moment span {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.moment[data-days] strong {
+  font-size: 1.25rem;
+}
+
+.parts {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  gap: 4px;
+}
+.part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: var(--r-md);
+  font-size: var(--fs-xs);
+}
+.part:hover {
+  background: var(--bg-hover);
+}
+.part[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--tone-accent) 14%, transparent);
+  font-weight: 600;
+}
+.part:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.fix {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.fix > :first-child {
+  flex: 1;
+}

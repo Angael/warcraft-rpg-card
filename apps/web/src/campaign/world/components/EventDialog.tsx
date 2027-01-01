@@ -1,13 +1,14 @@
 /**
- * Why: writing down something planned (a meeting, a deadline, anything else) and changing it later, for the GM and players alike.
- * Everybody sees it; only the GM can keep an event of their own to themselves.
+ * Why: writing down something planned, with a picture and a colour of its own, and changing it later, for the GM and players alike.
+ * Everybody sees it; only the GM can hide an event of their own from the players.
  * Use in: CampaignCalendarPage. Keep out: sending (callers pass `onSave`) and who may edit (the page asks packages/campaign's rule).
  */
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import {
   Button,
   Group,
-  Segmented,
+  PlainButton,
+  Popover,
   Stack,
   Switch,
   Text,
@@ -15,24 +16,25 @@ import {
   Textarea,
 } from "@/ui";
 import {
-  EVENT_KINDS,
   MAX_EVENT_TEXT,
   MAX_EVENT_TITLE,
+  type Mark,
   type WorldEvent,
-  type WorldEventKind,
   newEventId,
 } from "@wrpg/campaign";
-import { Trash2 } from "lucide-react";
-import { type FormEvent, useState } from "react";
-import { EVENT_NAMES, clockOf, minuteOf } from "../worldText";
+import { ChevronDown, Trash2 } from "lucide-react";
+import { type CSSProperties, type FormEvent, useState } from "react";
+import { MARK_COLOR_NAMES, MARK_ICON_NAMES } from "../worldText";
 import { DateField } from "./DateField";
+import s from "./EventDialog.module.css";
+import { MarkPicker } from "./MarkPicker";
+import { MARK_TONES, MarkPicture } from "./WorldIcons";
 
 export type EventDraft = Omit<WorldEvent, "byId">;
 
 export function EventDialog({
   day: startDay,
   event,
-  hasTime,
   canHide,
   onSave,
   onRemove,
@@ -42,8 +44,6 @@ export function EventDialog({
   day: number;
   /** The one being changed; absent: a new one. */
   event?: WorldEvent;
-  /** The campaign counts hours. */
-  hasTime: boolean;
   /** The GM's own event: it may be secret. */
   canHide: boolean;
   onSave: (event: EventDraft) => void;
@@ -52,25 +52,23 @@ export function EventDialog({
 }) {
   const [title, setTitle] = useState(event?.title ?? "");
   const [day, setDay] = useState(event?.day ?? startDay);
-  const [clock, setClock] = useState(
-    event?.minute === undefined ? "" : clockOf(event.minute),
-  );
-  const [kind, setKind] = useState<WorldEventKind>(event?.kind ?? "meeting");
+  const [mark, setMark] = useState<Mark>({
+    icon: event?.icon ?? "star",
+    color: event?.color ?? "blue",
+  });
   const [text, setText] = useState(event?.text ?? "");
-  const [secret, setSecret] = useState(event?.secret ?? false);
+  const [isShown, setIsShown] = useState(!event?.secret);
 
   const save = (submitted: FormEvent) => {
     submitted.preventDefault();
     if (!title.trim()) return;
-    const minute = minuteOf(clock);
     onSave({
       id: event?.id ?? newEventId(),
       day,
-      ...(minute === null ? {} : { minute }),
-      kind,
+      ...mark,
       title: title.trim(),
       ...(text.trim() ? { text: text.trim() } : {}),
-      ...(canHide && secret ? { secret: true } : {}),
+      ...(canHide && !isShown ? { secret: true } : {}),
     });
     onClose();
   };
@@ -78,51 +76,53 @@ export function EventDialog({
     <ResponsiveDialog
       opened
       onClose={onClose}
-      size="sm"
+      size="md"
       title={event ? "Wydarzenie" : "Nowe wydarzenie"}
     >
       <form onSubmit={save}>
         <Stack gap="md">
-          <TextInput
-            label="Co się wydarzy"
-            placeholder="np. Narada w Wichrogrodzie"
-            maxLength={MAX_EVENT_TITLE}
-            value={title}
-            onChange={({ currentTarget }) => setTitle(currentTarget.value)}
-          />
-          <Segmented<WorldEventKind>
-            aria-label="Rodzaj"
-            fullWidth
-            value={kind}
-            onChange={setKind}
-            options={EVENT_KINDS.map((value) => ({
-              value,
-              label: EVENT_NAMES[value],
-            }))}
-          />
-          <DateField label="Data" day={day} onChange={setDay} />
-          {hasTime ? (
+          <div className={s.name}>
+            <Popover
+              title="Ikona i kolor"
+              width={380}
+              placement="bottom-start"
+              trigger={
+                <PlainButton
+                  className={s.mark}
+                  aria-label={`Ikona i kolor: ${MARK_ICON_NAMES[mark.icon]}, ${MARK_COLOR_NAMES[mark.color]}`}
+                  style={{ "--mark": MARK_TONES[mark.color] } as CSSProperties}
+                >
+                  <MarkPicture icon={mark.icon} size={20} />
+                  <ChevronDown size={14} aria-hidden />
+                </PlainButton>
+              }
+            >
+              <MarkPicker mark={mark} onChange={setMark} />
+            </Popover>
             <TextInput
-              type="time"
-              label="Godzina"
-              description="Puste pole oznacza cały dzień."
-              value={clock}
-              onChange={({ currentTarget }) => setClock(currentTarget.value)}
+              label="Co się wydarzy"
+              placeholder="np. Narada w Wichrogrodzie"
+              maxLength={MAX_EVENT_TITLE}
+              value={title}
+              onChange={({ currentTarget }) => setTitle(currentTarget.value)}
             />
-          ) : null}
+          </div>
+          <DateField label="Data" day={day} onChange={setDay} />
           <Textarea
             label="Szczegóły"
-            minRows={2}
-            maxRows={8}
+            minRows={8}
+            maxRows={18}
             maxLength={MAX_EVENT_TEXT}
             value={text}
             onChange={({ currentTarget }) => setText(currentTarget.value)}
           />
           {canHide ? (
             <Switch
-              label="Widzę tylko ja"
-              checked={secret}
-              onChange={({ currentTarget }) => setSecret(currentTarget.checked)}
+              label="Widoczne dla graczy"
+              checked={isShown}
+              onChange={({ currentTarget }) =>
+                setIsShown(currentTarget.checked)
+              }
             />
           ) : (
             <Text size="xs" color="muted">

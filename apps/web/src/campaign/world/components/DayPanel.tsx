@@ -1,10 +1,17 @@
 /**
  * Why: everything about the day picked in the calendar: how far it is, what is planned with the details, the feast and the notes
- * pinned to it. Here the GM makes it today, and writes or pins a note. Players see the events and the notes they were shown.
+ * pinned to it. Here the GM makes it today, and writes a note or finds one to add. Players see the events and the notes they were shown.
  * Use in: CampaignCalendarPage, beside the month (under it on a narrow page).
- * Keep out: the editors themselves (EventDialog, PinNoteDialog) and sending.
+ * Keep out: the editors themselves (EventDialog, FindNoteDialog) and sending.
  */
-import { Button, IconButton, PlainButton, Text, Title } from "@/ui";
+import {
+  Button,
+  IconButton,
+  PlainButton,
+  SplitButton,
+  Text,
+  Title,
+} from "@/ui";
 import { entryHref } from "@/wiki/lib/kinds";
 import type { CampaignNote, WorldEvent } from "@wrpg/campaign";
 import {
@@ -14,21 +21,14 @@ import {
   NotebookPen,
   PartyPopper,
   Pencil,
-  Pin,
+  Search,
 } from "lucide-react";
-import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { NoteKindIcon } from "../../notes/components/NoteKindIcon";
 import { FEASTS_TABLE, feastsOn } from "../feasts";
-import {
-  EVENT_NAMES,
-  clockOf,
-  dayAndMonth,
-  relativeDay,
-  weekday,
-} from "../worldText";
+import { dayAndMonth, relativeDay, weekday } from "../worldText";
 import s from "./DayPanel.module.css";
-import { EventIcon } from "./WorldIcons";
+import { MarkSign } from "./WorldIcons";
 
 export function DayPanel({
   day,
@@ -36,7 +36,6 @@ export function DayPanel({
   events,
   notes,
   upcoming,
-  hasTime,
   authorOf,
   canEdit,
   onAdd,
@@ -52,7 +51,6 @@ export function DayPanel({
   notes: readonly CampaignNote[];
   /** The nearest events from today on, whatever day is picked. */
   upcoming: readonly WorldEvent[];
-  hasTime: boolean;
   /** Who added it, when it was a player. */
   authorOf: (event: WorldEvent) => string | undefined;
   canEdit: (event: WorldEvent) => boolean;
@@ -65,16 +63,10 @@ export function DayPanel({
   gm?: {
     onMakeToday: () => void;
     onAddNote: () => void;
-    onPinNote: () => void;
+    onFindNote: () => void;
   };
 }) {
   const feasts = feastsOn(day);
-  const hour = (event: WorldEvent) =>
-    hasTime && event.minute !== undefined ? clockOf(event.minute) : null;
-  const facts = (event: WorldEvent): ReactNode =>
-    [EVENT_NAMES[event.kind], hour(event), authorOf(event)]
-      .filter(Boolean)
-      .join(" · ");
   return (
     <div className={s.side}>
       <section className={s.panel} aria-label="Wybrany dzień">
@@ -112,19 +104,18 @@ export function DayPanel({
         {events.length ? (
           <ul className={s.list} aria-label="Wydarzenia">
             {events.map((event) => (
-              <li key={event.id} className={s.event} data-kind={event.kind}>
-                <EventIcon kind={event.kind} size={18} />
+              <li key={event.id} className={s.event}>
+                <MarkSign mark={event} size={18} />
                 <div className={s.words}>
                   <strong>{event.title}</strong>
-                  <span className={s.facts}>
-                    {facts(event)}
-                    {event.secret ? (
-                      <>
-                        {" · "}
-                        <EyeOff size={13} aria-hidden /> tylko ty
-                      </>
-                    ) : null}
-                  </span>
+                  {authorOf(event) ? (
+                    <span className={s.facts}>{authorOf(event)}</span>
+                  ) : null}
+                  {event.secret ? (
+                    <span className={s.facts}>
+                      <EyeOff size={13} aria-hidden /> Niewidoczne dla graczy
+                    </span>
+                  ) : null}
                   {event.text ? <p className={s.text}>{event.text}</p> : null}
                 </div>
                 {canEdit(event) ? (
@@ -173,22 +164,22 @@ export function DayPanel({
             </Button>
           ) : null}
           {gm ? (
-            <div className={s.pair}>
-              <Button
-                variant="default"
-                leftSection={<NotebookPen size={16} />}
-                onClick={gm.onAddNote}
-              >
-                Nowa notatka
-              </Button>
-              <Button
-                variant="default"
-                leftSection={<Pin size={16} />}
-                onClick={gm.onPinNote}
-              >
-                Przypnij notatkę
-              </Button>
-            </div>
+            <SplitButton
+              quiet
+              className={s.pair}
+              actions={[
+                {
+                  label: "Dodaj notatkę",
+                  icon: <NotebookPen size={16} />,
+                  onClick: gm.onAddNote,
+                },
+                {
+                  label: "Znajdź",
+                  icon: <Search size={16} />,
+                  onClick: gm.onFindNote,
+                },
+              ]}
+            />
           ) : null}
         </div>
       </section>
@@ -203,20 +194,13 @@ export function DayPanel({
               <li key={event.id}>
                 <PlainButton
                   className={s.coming}
-                  data-kind={event.kind}
                   onClick={() => onSelect(event.day)}
                 >
-                  <EventIcon kind={event.kind} size={17} />
+                  <MarkSign mark={event} size={17} />
                   <span className={s.words}>
                     <span>{event.title}</span>
                     <span className={s.facts}>
-                      {[
-                        relativeDay(event.day, today),
-                        dayAndMonth(event.day),
-                        hour(event),
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
+                      {relativeDay(event.day, today)} · {dayAndMonth(event.day)}
                     </span>
                   </span>
                 </PlainButton>

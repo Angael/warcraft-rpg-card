@@ -1,43 +1,55 @@
 /**
- * Why: one icon for each kind of weather, part of the day and event, so they are the same in the strip, the calendar and the editors.
- * Use in: campaign/world. Keep out: the names (worldText).
+ * Why: one icon for each part of the day and each mark (the picture and colour an event or the GM's own weather was given), so they
+ * are the same in the strip, the calendar and the editors.
+ * Use in: campaign/world. Keep out: the names (worldText) and the pictures of the weather (WeatherScene).
  */
-import type { WeatherKind, WorldEventKind } from "@wrpg/campaign";
+import type { Mark, MarkColor, MarkIcon } from "@wrpg/campaign";
 import {
-  Cloud,
-  CloudFog,
-  CloudLightning,
-  CloudRain,
-  CloudSnow,
+  Anchor,
+  Beer,
+  Bell,
+  Castle,
+  Coins,
+  Compass,
+  Crown,
+  Droplets,
+  Eye,
   Flag,
+  Flame,
+  Gem,
+  Gift,
+  Hammer,
   Handshake,
+  Heart,
+  Hourglass,
+  Key,
+  Landmark,
+  Leaf,
   type LucideIcon,
+  Map as MapIcon,
   Moon,
   MoonStar,
+  Music,
+  Orbit,
+  PawPrint,
+  Scroll,
+  Shield,
+  Ship,
+  Skull,
+  Snowflake,
+  Sparkles,
   Star,
   Sun,
   SunMedium,
   Sunrise,
   Sunset,
-  ThermometerSnowflake,
-  ThermometerSun,
-  Tornado,
-  Wind,
+  Swords,
+  Target,
+  Tent,
+  Zap,
 } from "lucide-react";
 import type { PartOfDay } from "../worldText";
 
-const WEATHER: Record<WeatherKind, LucideIcon> = {
-  clear: Sun,
-  clouds: Cloud,
-  fog: CloudFog,
-  rain: CloudRain,
-  storm: CloudLightning,
-  wind: Wind,
-  snow: CloudSnow,
-  frost: ThermometerSnowflake,
-  heat: ThermometerSun,
-  sandstorm: Tornado,
-};
 const PARTS: Record<PartOfDay, LucideIcon> = {
   dawn: Sunrise,
   morning: SunMedium,
@@ -45,20 +57,58 @@ const PARTS: Record<PartOfDay, LucideIcon> = {
   evening: Sunset,
   night: MoonStar,
 };
-const EVENTS: Record<WorldEventKind, LucideIcon> = {
-  meeting: Handshake,
-  deadline: Flag,
-  other: Star,
+const MARKS: Record<MarkIcon, LucideIcon> = {
+  star: Star,
+  flag: Flag,
+  handshake: Handshake,
+  crown: Crown,
+  swords: Swords,
+  shield: Shield,
+  skull: Skull,
+  target: Target,
+  compass: Compass,
+  map: MapIcon,
+  ship: Ship,
+  anchor: Anchor,
+  tent: Tent,
+  castle: Castle,
+  landmark: Landmark,
+  scroll: Scroll,
+  key: Key,
+  coins: Coins,
+  gem: Gem,
+  hammer: Hammer,
+  beer: Beer,
+  music: Music,
+  gift: Gift,
+  heart: Heart,
+  bell: Bell,
+  hourglass: Hourglass,
+  eye: Eye,
+  moon: Moon,
+  sparkles: Sparkles,
+  orbit: Orbit,
+  flame: Flame,
+  zap: Zap,
+  snowflake: Snowflake,
+  droplets: Droplets,
+  leaf: Leaf,
+  paw: PawPrint,
+};
+/** The saved colour as the theme's own. */
+export const MARK_TONES: Record<MarkColor, string> = {
+  blue: "var(--tone-info)",
+  indigo: "var(--tone-resource-indigo)",
+  purple: "var(--tone-magic)",
+  rose: "var(--tone-resource-rose)",
+  red: "var(--tone-danger)",
+  orange: "var(--tone-accent)",
+  brown: "var(--tone-resource-umber)",
+  green: "var(--tone-success)",
+  teal: "var(--tone-resource-teal)",
+  gray: "var(--tone-resource-slate)",
 };
 
-export function WeatherIcon({
-  kind,
-  isNight = false,
-  size = 18,
-}: { kind: WeatherKind; isNight?: boolean; size?: number }) {
-  const Icon = isNight && kind === "clear" ? Moon : WEATHER[kind];
-  return <Icon size={size} aria-hidden />;
-}
 export function PartOfDayIcon({
   part,
   size = 18,
@@ -66,10 +116,19 @@ export function PartOfDayIcon({
   const Icon = PARTS[part];
   return <Icon size={size} aria-hidden />;
 }
-export function EventIcon({
-  kind,
-  size = 15,
-}: { kind: WorldEventKind; size?: number }) {
-  const Icon = EVENTS[kind];
+/** The picture in the colour of the text around it. */
+export function MarkPicture({
+  icon,
+  size = 18,
+}: { icon: MarkIcon; size?: number }) {
+  const Icon = MARKS[icon];
   return <Icon size={size} aria-hidden />;
+}
+export function MarkSign({
+  mark: { icon, color },
+  size = 15,
+}: { mark: Mark; size?: number }) {
+  // An event written before events had icons has none.
+  const Icon = MARKS[icon] ?? Star;
+  return <Icon size={size} style={{ color: MARK_TONES[color] }} aria-hidden />;
 }

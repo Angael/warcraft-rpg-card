@@ -22,22 +22,78 @@ export const WEATHER_KINDS = [
   "sandstorm",
 ] as const;
 export type WeatherKind = (typeof WEATHER_KINDS)[number];
-export interface Weather {
-  kind: WeatherKind;
-  /** What it does to the heroes, in the GM's words; players read it. Absent when empty. */
-  note?: string;
+
+/** The pictures and colours to choose from for an event or the GM's own weather. They are saved: never rename one. */
+export const MARK_ICONS = [
+  "star",
+  "flag",
+  "handshake",
+  "crown",
+  "swords",
+  "shield",
+  "skull",
+  "target",
+  "compass",
+  "map",
+  "ship",
+  "anchor",
+  "tent",
+  "castle",
+  "landmark",
+  "scroll",
+  "key",
+  "coins",
+  "gem",
+  "hammer",
+  "beer",
+  "music",
+  "gift",
+  "heart",
+  "bell",
+  "hourglass",
+  "eye",
+  "moon",
+  "sparkles",
+  "orbit",
+  "flame",
+  "zap",
+  "snowflake",
+  "droplets",
+  "leaf",
+  "paw",
+] as const;
+export type MarkIcon = (typeof MARK_ICONS)[number];
+export const MARK_COLORS = [
+  "blue",
+  "indigo",
+  "purple",
+  "rose",
+  "red",
+  "orange",
+  "brown",
+  "green",
+  "teal",
+  "gray",
+] as const;
+export type MarkColor = (typeof MARK_COLORS)[number];
+export interface Mark {
+  icon: MarkIcon;
+  color: MarkColor;
 }
 
-export const EVENT_KINDS = ["meeting", "deadline", "other"] as const;
-export type WorldEventKind = (typeof EVENT_KINDS)[number];
+/** One of the ready kinds, or the GM's own: its name and its look. */
+export type WeatherLook =
+  | { kind: WeatherKind }
+  | ({ kind: "custom"; name: string } & Mark);
+export type Weather = WeatherLook & {
+  /** What it does to the heroes, in the GM's words; players read it. Absent when empty. */
+  note?: string;
+};
 
-export interface WorldEvent {
+export interface WorldEvent extends Mark {
   /** Made by the sender (`newEventId`). */
   id: string;
   day: number;
-  /** Minutes from midnight. Absent: the whole day. */
-  minute?: number;
-  kind: WorldEventKind;
   title: string;
   /** Absent when empty. */
   text?: string;
@@ -63,8 +119,9 @@ export const DAWN = 6 * 60;
 export const MIN_YEAR = -15_000;
 export const MAX_YEAR = 9_999;
 const MAX_EVENTS = 500;
-export const MAX_EVENT_TEXT = 1000;
+export const MAX_EVENT_TEXT = 4000;
 export const MAX_EVENT_TITLE = 80;
+export const MAX_WEATHER_NAME = 40;
 export const MAX_WEATHER_NOTE = 120;
 
 const DAY_MS = 86_400_000;
@@ -159,14 +216,32 @@ const isMinute = (value: unknown): value is number =>
 const isEventId = (value: unknown): value is string =>
   typeof value === "string" && /^[\w-]{8,64}$/.test(value);
 
+const parseMark = ({ icon, color }: Json): Mark | null =>
+  oneOf(MARK_ICONS, icon) && oneOf(MARK_COLORS, color) ? { icon, color } : null;
+
+const parseWeather = (value: unknown): Weather | null => {
+  if (!isObject(value)) return null;
+  const { kind, name, note = "" } = value;
+  if (!text(note, MAX_WEATHER_NOTE)) return null;
+  const words = note.trim() ? { note: note.trim() } : {};
+  if (oneOf(WEATHER_KINDS, kind)) return { kind, ...words };
+  const mark = parseMark(value);
+  return kind === "custom" &&
+    mark &&
+    text(name, MAX_WEATHER_NAME) &&
+    name.trim()
+    ? { kind, name: name.trim(), ...mark, ...words }
+    : null;
+};
+
 const parseEvent = (value: unknown): Omit<WorldEvent, "byId"> | null => {
   if (!isObject(value)) return null;
-  const { id, day, minute, kind, title, text: body = "", secret } = value;
+  const { id, day, title, text: body = "", secret } = value;
+  const mark = parseMark(value);
   if (
     !isEventId(id) ||
     !isWorldDay(day) ||
-    !(minute === undefined || isMinute(minute)) ||
-    !oneOf(EVENT_KINDS, kind) ||
+    !mark ||
     !text(title, MAX_EVENT_TITLE) ||
     !title.trim() ||
     !text(body, MAX_EVENT_TEXT) ||
@@ -176,8 +251,7 @@ const parseEvent = (value: unknown): Omit<WorldEvent, "byId"> | null => {
   return {
     id,
     day,
-    ...(minute === undefined ? {} : { minute }),
-    kind,
+    ...mark,
     title: title.trim(),
     ...(body.trim() ? { text: body.trim() } : {}),
     ...(secret ? { secret } : {}),
@@ -209,14 +283,8 @@ export const parseWorldAction = (a: Json): WorldAction | null | undefined => {
     }
     case "setWeather": {
       if (a.weather === null) return { type, weather: null };
-      if (!isObject(a.weather)) return null;
-      const { kind, note = "" } = a.weather;
-      return oneOf(WEATHER_KINDS, kind) && text(note, MAX_WEATHER_NOTE)
-        ? {
-            type,
-            weather: { kind, ...(note.trim() ? { note: note.trim() } : {}) },
-          }
-        : null;
+      const weather = parseWeather(a.weather);
+      return weather && { type, weather };
     }
     case "putEvent": {
       const event = parseEvent(a.event);
@@ -236,9 +304,6 @@ export const parseWorldAction = (a: Json): WorldAction | null | undefined => {
       return undefined;
   }
 };
-
-const byTime = (a: WorldEvent, b: WorldEvent) =>
-  a.day - b.day || (a.minute ?? -1) - (b.minute ?? -1);
 
 /** Returns the same world when the action changes nothing or its player may not do it. */
 export const applyWorldAction = (
@@ -282,7 +347,11 @@ export const applyWorldAction = (
         : { ...shared, ...(secret ? { secret } : {}) };
       return {
         ...world,
-        events: [...world.events.filter((e) => e !== old), next].sort(byTime),
+        // In the order they were added within a day; a change keeps the place.
+        events: (old
+          ? world.events.map((e) => (e === old ? next : e))
+          : [...world.events, next]
+        ).sort((a, b) => a.day - b.day),
       };
     }
     case "removeEvent": {
@@ -330,6 +399,17 @@ export const nightMinutes = (world: CampaignWorld | undefined): number =>
         (DAWN - world.minute + MINUTES_PER_DAY) % MINUTES_PER_DAY,
       )
     : 8 * 60;
+
+/** How long it is to the next such hour; it crosses into a new day at dawn, as a night does. */
+export const timeUntil = (
+  { minute: now }: Pick<CampaignWorld, "minute">,
+  minute: number,
+): { minutes: number; newDay: boolean } => {
+  const ahead = (minute - now + MINUTES_PER_DAY) % MINUTES_PER_DAY;
+  const minutes = ahead || MINUTES_PER_DAY;
+  const dawn = now < DAWN ? DAWN : DAWN + MINUTES_PER_DAY;
+  return { minutes, newDay: now + minutes >= dawn };
+};
 
 /** Only the parts that are on, without the GM's secret events. Undefined when all are off. */
 export const worldForPlayers = (
