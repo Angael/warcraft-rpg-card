@@ -32,6 +32,9 @@ export const Cloud: Story = {
     onDelete: () => {},
   },
 };
+export const Exportable: Story = {
+  args: { onDelete: () => {}, onExport: () => {} },
+};
 export const Loading: Story = { args: { isLoading: true } };
 export const LongName: Story = {
   args: {

@@ -4,6 +4,7 @@
  * player's account (the shell shows OwnerBanner meanwhile).
  * "Eksportuj wszystkie" downloads all stored saves as one JSON file, for checking them outside the app;
  * "Importuj" reads such a file back and lets the admin pick what to put on the server (AdminImportDialog).
+ * Each card also downloads its own character, in the same format as the character menu's export.
  * Any character can be deleted from its card, after a confirmation.
  * Use in: App route `/admin` (only admins, `isAdmin` from /api/auth/me; the API enforces it too).
  * Keep out: save routing (persistence/characterSync) and HTTP details (cloudCharacterRepository).
@@ -11,6 +12,7 @@
 import { ConfirmDialog } from "@/campaign/components/ConfirmDialog";
 import { CharacterCard } from "@/components/characters/CharacterCard";
 import {
+  downloadCharacterJson,
   downloadJson,
   readTextFile,
 } from "@/components/characters/characterFile";
@@ -26,6 +28,7 @@ import {
   fetchCharactersExportAsAdmin,
   fetchCharactersForUser,
   importCharactersAsAdmin,
+  loadCharacter,
 } from "@/store/cloudCharacterRepository";
 import { openCloudCharacter } from "@/store/openCloudCharacter";
 import { flushCloudSaves } from "@/store/persistence/characterSync";
@@ -128,6 +131,22 @@ export function AdminPage() {
       ]);
     } catch {
       setError("Nie udało się usunąć postaci. Sprawdź połączenie.");
+    } finally {
+      setLoadingKey(null);
+    }
+  };
+
+  const exportOne = async (meta: AdminCharacterMeta) => {
+    setError(null);
+    setLoadingKey(`${meta.owner.id}/${meta.slug}`);
+    try {
+      // The server may not have the last edits of the open character yet.
+      if (isOpenCharacter(meta)) await flushCloudSaves();
+      const save = await loadCharacter(meta.slug, meta.owner.id);
+      if (save) downloadCharacterJson(JSON.stringify(save, null, 2), meta.name);
+      else setError("Nie znaleziono postaci.");
+    } catch {
+      setError("Nie udało się wyeksportować postaci. Sprawdź połączenie.");
     } finally {
       setLoadingKey(null);
     }
@@ -291,6 +310,11 @@ export function AdminPage() {
                     isLoading={loadingKey === key}
                     disabled={loadingKey !== null}
                     onSelect={() => void open(meta)}
+                    onExport={
+                      loadingKey === null
+                        ? () => void exportOne(meta)
+                        : undefined
+                    }
                     onDelete={
                       loadingKey === null ? () => setToDelete(meta) : undefined
                     }
