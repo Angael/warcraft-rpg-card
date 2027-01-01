@@ -16,6 +16,24 @@ interface AlchemyItemCardProps {
   children: ReactNode;
 }
 
+/** Pieces that can be used, and the ones a mount carries. */
+export function AlchemyStockCount({
+  carried,
+  packed,
+}: { carried: number; packed: number }) {
+  return (
+    <>
+      x{carried}
+      {packed ? (
+        <Text as="span" size="xs" weight="regular" color="muted">
+          {" "}
+          w jukach {packed}
+        </Text>
+      ) : null}
+    </>
+  );
+}
+
 export function AlchemyItemCard({
   name,
   imageSrc,

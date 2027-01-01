@@ -80,10 +80,13 @@ describe("v6 → v7 alchemy migration", () => {
       { character: input },
       { now },
     );
-    expect(character?.alchemy).toMatchObject({
-      brewedPotionStockByRecipeId: { [RECIPE]: 2 },
-    });
-    expect(character?.equipment.items).toEqual(save.equipment.items);
+    expect(
+      character?.gear.map(({ alchemyId, count }) => [alchemyId, count]),
+    ).toEqual([
+      [INGREDIENT, 3],
+      ["ingredient:sine_ziele", 1],
+      [RECIPE, 2],
+    ]);
   });
 
   it("preserves and reports an unknown ID once across multiple fields", () => {

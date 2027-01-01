@@ -1,48 +1,42 @@
-import { createDefaultCharacterAlchemyState } from "@/types/alchemy";
-import { describe, expect, it } from "vitest";
-import { calculateAlchemyStockWeight, validateBrewIngredients } from "./engine";
+import { characterLoad } from "@/domain/character/combatSummary";
+import { createGear } from "@/domain/character/gear";
+import { createDefaultCharacter } from "@/types/character";
+import { expect, it } from "vitest";
+import { validateBrewIngredients } from "./engine";
 
-describe("alchemy engine", () => {
-  it("validates missing ingredients for brew", () => {
-    const alchemy = createDefaultCharacterAlchemyState();
-    alchemy.ingredientStockById["ingredient:korzen_ziemny"] = 1;
+const stock = (alchemyId: string, count: number, carriedBy?: string) =>
+  createGear({ name: "", alchemyId, count, carriedBy });
 
-    const result = validateBrewIngredients(
-      alchemy,
-      "recipe:mniejsza_mikstura_energii",
-      1,
-    );
-
-    expect(result.ok).toBe(false);
-    expect(result.missing).toEqual([
-      {
-        ingredientId: "ingredient:korzen_ziemny",
-        required: 2,
-        available: 1,
-      },
-    ]);
+it("says what is missing for a brew; a mount's bags do not count", () => {
+  const gear = [
+    stock("ingredient:korzen_ziemny", 1),
+    stock("ingredient:korzen_ziemny", 9, "horse"),
+  ];
+  expect(
+    validateBrewIngredients(gear, "recipe:mniejsza_mikstura_energii", 1),
+  ).toEqual({
+    ok: false,
+    missing: [
+      { ingredientId: "ingredient:korzen_ziemny", required: 2, available: 1 },
+    ],
   });
+});
 
-  it("accepts recipe ingredient inputs from brewed potion stock", () => {
-    const alchemy = createDefaultCharacterAlchemyState();
-    alchemy.brewedPotionStockByRecipeId["recipe:mniejsza_mikstura_energii"] = 1;
-    alchemy.ingredientStockById["ingredient:krolewski_mago_kwiat"] = 1;
-
-    const result = validateBrewIngredients(
-      alchemy,
-      "recipe:mikstura_energii",
-      1,
-    );
-
-    expect(result.ok).toBe(true);
-    expect(result.missing).toHaveLength(0);
+it("accepts a potion as an ingredient", () => {
+  const gear = [
+    stock("recipe:mniejsza_mikstura_energii", 1),
+    stock("ingredient:krolewski_mago_kwiat", 1),
+  ];
+  expect(validateBrewIngredients(gear, "recipe:mikstura_energii", 1)).toEqual({
+    ok: true,
+    missing: [],
   });
+});
 
-  it("weighs structured stock: potions 0.25 j., plants 0.05 j.", () => {
-    const state = createDefaultCharacterAlchemyState();
-    state.ingredientStockById["ingredient:korzen_ziemny"] = 10;
-    state.brewedPotionStockByRecipeId["recipe:mikstura_prawdziwego_spokoju"] =
-      3;
-    expect(calculateAlchemyStockWeight(state)).toBe(1.25);
-  });
+it("weighs potions 0.25 j. and plants 0.05 j.", () => {
+  const gear = [
+    stock("ingredient:korzen_ziemny", 10),
+    stock("recipe:mikstura_prawdziwego_spokoju", 2),
+  ];
+  expect(characterLoad({ ...createDefaultCharacter(), gear })).toBe(1);
 });

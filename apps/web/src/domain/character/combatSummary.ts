@@ -10,7 +10,6 @@ import {
   wornArmorValue,
 } from "@/domain/character/gear";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
-import { calculateAlchemyStockWeight } from "@/lib/alchemy/engine";
 import {
   calculateChargeDamageBonus,
   calculateCourage,
@@ -79,12 +78,8 @@ export const characterChargeDamage = (character: Character): number =>
   );
 
 /** What the character carries themselves; a mount's bags are not counted. */
-export const characterLoad = ({ gear, alchemy }: Character): number =>
-  Math.round(
-    (gearLoad(gear.filter(isOnCharacter)) +
-      calculateAlchemyStockWeight(alchemy)) *
-      10,
-  ) / 10;
+export const characterLoad = ({ gear }: Character): number =>
+  gearLoad(gear.filter(isOnCharacter));
 
 export const characterMaxLoad = (character: Character): number => {
   const { STR, STA } = deriveCharacter(character).characteristics;

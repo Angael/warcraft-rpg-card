@@ -29,8 +29,6 @@ export interface AlchemyQuestDefinition {
 
 export interface CharacterAlchemyState {
   knownRecipeIds: string[];
-  ingredientStockById: Record<string, number>;
-  brewedPotionStockByRecipeId: Record<string, number>;
   herbalismPrepSpentTotal: number;
   alchemyPreparationPoints: number;
 }
@@ -38,8 +36,6 @@ export interface CharacterAlchemyState {
 export const createDefaultCharacterAlchemyState =
   (): CharacterAlchemyState => ({
     knownRecipeIds: [],
-    ingredientStockById: {},
-    brewedPotionStockByRecipeId: {},
     herbalismPrepSpentTotal: 0,
     alchemyPreparationPoints: 0,
   });

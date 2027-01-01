@@ -9,7 +9,6 @@ import {
   characterMaxLoad,
 } from "@/domain/character/combatSummary";
 import { gearLoad, isOnCharacter, isWeapon } from "@/domain/character/gear";
-import { calculateAlchemyStockWeight } from "@/lib/alchemy/engine";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { statBreakdowns } from "@/lib/statBreakdowns";
 import { useCharacterStore } from "@/store/characterStore";
@@ -23,7 +22,6 @@ const oneDecimal = (value: number) => Math.round(value * 10) / 10;
 export function LoadTile() {
   const owned = useCharacterStore((state) => state.character.gear);
   const gear = owned.filter(isOnCharacter);
-  const alchemy = useCharacterStore((state) => state.character.alchemy);
   const character = useCharacterStore((state) => state.character);
   const derived = useDerivedCharacter();
   const limit = characterMaxLoad(character);
@@ -42,13 +40,16 @@ export function LoadTile() {
       key: "notes",
       label: "Reszta plecaka",
       load: gearLoad(
-        gear.filter((item) => !isWeapon(item.type) && item.type !== "armor"),
+        gear.filter(
+          (item) =>
+            !isWeapon(item.type) && item.type !== "armor" && !item.alchemyId,
+        ),
       ),
     },
     {
       key: "alchemy",
       label: "Alchemia",
-      load: calculateAlchemyStockWeight(alchemy),
+      load: gearLoad(gear.filter((item) => item.alchemyId)),
     },
   ].filter((part) => part.load > 0);
   const load = characterLoad(character);

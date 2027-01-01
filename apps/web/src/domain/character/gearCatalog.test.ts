@@ -3,6 +3,7 @@ import { gearFromText } from "./gear";
 import {
   GEAR_CATALOG,
   gearFromCatalog,
+  namedAlchemy,
   namedItem,
   suggestGear,
 } from "./gearCatalog";
@@ -16,6 +17,7 @@ const named = (name: string) => {
 describe("handbook items for the inventory", () => {
   it("reads weight, description and the numbers of each type", () => {
     expect(named("Mikstura Lecząca")).toEqual({
+      alchemyId: "recipe:mikstura_leczaca",
       name: "Mikstura Lecząca",
       type: "potion",
       weight: 0.25,
@@ -96,7 +98,22 @@ describe("handbook items for the inventory", () => {
     const bottle = named("Butelka Feromonów (T)");
     expect(
       gearFromCatalog(bottle, gearFromText("butelka feromonów (T)")).notes,
-    ).toBe(bottle.notes);
+    ).toBe("");
+  });
+
+  it("links a plant to the handbook and keeps only the player's note", () => {
+    const written = gearFromText("3x czarny lotos (od Zhaary) 2 j");
+    const lotus = namedAlchemy(written);
+    expect(lotus && gearFromCatalog(lotus, written)).toEqual({
+      id: expect.any(String),
+      alchemyId: "ingredient:czarny_lotos",
+      name: "Czarny Lotos",
+      type: "other",
+      count: 3,
+      weight: 0.05,
+      notes: "od Zhaary",
+    });
+    expect(namedAlchemy(gearFromText("Kostur"))).toBeUndefined();
   });
 
   it("keeps the quantity, weight and bonuses the player wrote", () => {

@@ -1,10 +1,11 @@
+import { alchemyStock } from "@/domain/character/alchemyStock";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyIngredientDefinition } from "@/types/alchemy";
 import { IconButton, Text, Tooltip } from "@/ui";
 import { Minus, Plus } from "lucide-react";
 import { AlchemyDescriptionText } from "./AlchemyDescriptionText";
-import { AlchemyItemCard } from "./AlchemyItemCard";
+import { AlchemyItemCard, AlchemyStockCount } from "./AlchemyItemCard";
 import classes from "./HerbalismHelperPanel.module.css";
 
 interface IngredientCardProps {
@@ -12,13 +13,11 @@ interface IngredientCardProps {
 }
 
 export function IngredientCard({ ingredient }: IngredientCardProps) {
-  const stock = useCharacterStore(
-    (state) => state.character.alchemy.ingredientStockById[ingredient.id] ?? 0,
-  );
-  const setIngredientStock = useCharacterStore(
-    (state) => state.setAlchemyIngredientStock,
-  );
-  const hasStock = stock > 0;
+  const gear = useCharacterStore((state) => state.character.gear);
+  const addAlchemy = useCharacterStore((state) => state.addAlchemy);
+  const takeAlchemy = useCharacterStore((state) => state.takeAlchemy);
+  const stock = alchemyStock(gear, ingredient.id);
+  const hasStock = stock.carried > 0;
 
   return (
     <AlchemyItemCard
@@ -32,7 +31,7 @@ export function IngredientCard({ ingredient }: IngredientCardProps) {
           </Text>
         </Tooltip>
       }
-      stockCount={`x${stock}`}
+      stockCount={<AlchemyStockCount {...stock} />}
       hasStock={hasStock}
       stockActions={
         <>
@@ -41,7 +40,7 @@ export function IngredientCard({ ingredient }: IngredientCardProps) {
             tone="success"
             size="lg"
             aria-label={`Dodaj 1 składnik: ${ingredient.name}`}
-            onClick={() => setIngredientStock(ingredient.id, stock + 1)}
+            onClick={() => addAlchemy(ingredient.id, 1)}
             tooltip="Dodaj 1 składnik."
           >
             <Plus size={18} />
@@ -52,7 +51,7 @@ export function IngredientCard({ ingredient }: IngredientCardProps) {
             size="lg"
             disabled={!hasStock}
             aria-label={`Odejmij 1 składnik: ${ingredient.name}`}
-            onClick={() => setIngredientStock(ingredient.id, stock - 1)}
+            onClick={() => takeAlchemy(ingredient.id, 1)}
             tooltip="Odejmij 1 składnik."
           >
             <Minus size={18} />

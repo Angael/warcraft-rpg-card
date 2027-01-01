@@ -5,20 +5,18 @@
  * load bar read the same items.
  * Use in: EquipmentTab, BattleTab.
  */
-import {
-  AlchemyInventoryList,
-  useAlchemyInventory,
-} from "@/components/alchemy/AlchemyInventoryList";
 import { useBags } from "@/components/companions/useCompanions";
 import { useFormulaValues } from "@/components/shared/FormulaText";
 import { isOnCharacter, wornArmorValue } from "@/domain/character/gear";
 import { grantedPathOptionIds } from "@/domain/engine/progression";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
+import type { GearItem } from "@/types/schemas";
 import { Button, EmptyState, IconButton, Stack, TextInput, UiTile } from "@/ui";
 import { GEAR_REWARDS } from "@wrpg/handbook";
 import { Backpack, ListChecks, Search, X } from "lucide-react";
 import { useRef, useState } from "react";
+import { AlchemyRow } from "./AlchemyRow";
 import { BagLoad } from "./BagLoad";
 import { GearAdd } from "./GearAdd";
 import { GearRow } from "./GearRow";
@@ -30,6 +28,7 @@ import {
   GEAR_TYPE_INFO,
   type GearSection,
   OTHER_SECTIONS,
+  gearGroup,
 } from "./gearTypes";
 
 export function InventoryTile() {
@@ -44,7 +43,15 @@ export function InventoryTile() {
   );
   const values = useFormulaValues();
   const [query, setQuery] = useState("");
-  const alchemy = useAlchemyInventory(query);
+  // A plant or potion taken down to 0 stays until the tab is left, so a slip can be undone.
+  const [usedUp] = useState(
+    () =>
+      new Set(
+        gear.flatMap(({ id, alchemyId, count }) =>
+          alchemyId && count === 0 ? [id] : [],
+        ),
+      ),
+  );
   const bags = useBags();
   const [packedId, setPackedId] = useState<string | null>(null);
   const packed = bags.find((bag) => bag.companionId === packedId);
@@ -56,12 +63,37 @@ export function InventoryTile() {
         fuzzySearch(gear, query, (item) => [
           item.name,
           item.notes,
-          GEAR_TYPE_INFO[item.type].label,
+          gearGroup(item) === "ingredient"
+            ? "Składnik"
+            : GEAR_TYPE_INFO[item.type].label,
         ]),
       )
     : null;
-  const shown = found ? gear.filter((item) => found.has(item)) : gear;
+  const shown = gear.filter(
+    (item) =>
+      (!found || found.has(item)) && (item.count > 0 || !usedUp.has(item.id)),
+  );
   const carried = shown.filter(isOnCharacter);
+
+  const renderItem = (item: GearItem) =>
+    item.alchemyId ? (
+      <AlchemyRow
+        key={item.id}
+        item={item}
+        values={values}
+        isNew={item.id === addedId}
+        bags={bags}
+      />
+    ) : (
+      <GearRow
+        key={item.id}
+        item={item}
+        rewards={rewards}
+        values={values}
+        isNew={item.id === addedId}
+        bags={bags}
+      />
+    );
   const shownBags = bags.flatMap((bag) => {
     const items = bag.items.filter((item) => shown.includes(item));
     return items.length || !found ? [{ bag, items }] : [];
@@ -70,7 +102,14 @@ export function InventoryTile() {
   const renderSections = (sections: readonly GearSection[]) =>
     sections.flatMap(({ label, types }) => {
       const items = types.flatMap((type) =>
-        carried.filter((item) => item.type === type),
+        carried
+          .filter((item) => gearGroup(item) === type)
+          // The handbook's by name, then the player's own in their order.
+          .sort((a, b) =>
+            a.alchemyId && b.alchemyId
+              ? a.name.localeCompare(b.name, "pl")
+              : Number(!a.alchemyId) - Number(!b.alchemyId),
+          ),
       );
       if (items.length === 0) return [];
       const armor = items.reduce((sum, item) => sum + wornArmorValue(item), 0);
@@ -80,16 +119,7 @@ export function InventoryTile() {
           label={label}
           note={armor > 0 ? `razem ${armor}` : undefined}
         >
-          {items.map((item) => (
-            <GearRow
-              key={item.id}
-              item={item}
-              rewards={rewards}
-              values={values}
-              isNew={item.id === addedId}
-              bags={bags}
-            />
-          ))}
+          {items.map(renderItem)}
         </InventorySection>,
       ];
     });
@@ -137,20 +167,14 @@ export function InventoryTile() {
             setAddedId(id);
           }}
         />
-        {carried.length + alchemy.length === 0 &&
-        !(found && shownBags.length) ? (
+        {carried.length === 0 && !(found && shownBags.length) ? (
           <EmptyState size="sm">
             {found ? "Nic nie pasuje." : "Plecak jest pusty."}
           </EmptyState>
         ) : null}
         <div className={s.columns}>
           {combat.length > 0 ? <Stack gap="md">{combat}</Stack> : null}
-          {other.length > 0 || alchemy.length > 0 ? (
-            <Stack gap="md">
-              {other}
-              <AlchemyInventoryList entries={alchemy} />
-            </Stack>
-          ) : null}
+          {other.length > 0 ? <Stack gap="md">{other}</Stack> : null}
         </div>
         {shownBags.length > 0 ? (
           <div className={s.columns}>
@@ -179,15 +203,7 @@ export function InventoryTile() {
                 }
               >
                 {items.length ? (
-                  items.map((item) => (
-                    <GearRow
-                      key={item.id}
-                      item={item}
-                      rewards={rewards}
-                      values={values}
-                      bags={bags}
-                    />
-                  ))
+                  items.map(renderItem)
                 ) : (
                   <li className={s.emptyBag}>
                     Puste. Rzeczy w jukach nie ważą i nie dają premii.

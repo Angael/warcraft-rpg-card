@@ -64,17 +64,19 @@ export const Full: Story = {
           "Skrzynka ze srebrnymi monetami",
         ].map((line) => gearFromText(line)),
       ];
-      character.alchemy = {
-        ...character.alchemy,
-        brewedPotionStockByRecipeId: {
-          "recipe:mikstura_leczaca": 2,
-          "recipe:mikstura_magicznego_oczyszczenia_t": 1,
-        },
-        ingredientStockById: {
-          "ingredient:sloneczna_trawa": 3,
-          "ingredient:krew_krolow": 12,
-        },
-      };
+      character.gear.push(
+        ...(
+          [
+            ["recipe:mikstura_leczaca", 2, "Od Zhaary, leczy 1d8+5"],
+            ["recipe:mikstura_magicznego_oczyszczenia_t", 1, ""],
+            ["ingredient:sloneczna_trawa", 3, ""],
+            ["ingredient:krew_krolow", 12, ""],
+            ["ingredient:krew_krolow", 2, "Z targu w Darkshire, 5 zł"],
+          ] as const
+        ).map(([alchemyId, count, notes]) =>
+          createGear({ alchemyId, name: "", count, notes }),
+        ),
+      );
       return { character };
     },
   ],

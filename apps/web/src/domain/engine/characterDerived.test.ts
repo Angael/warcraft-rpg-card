@@ -1,4 +1,5 @@
 import { setSkillRank } from "@/domain/character/mutations";
+import { createAlchemyWithStock } from "@/domain/save/legacyInventory";
 import {
   parseStoredCharacter,
   parseStoredCharacterAsync,
@@ -36,7 +37,7 @@ const load = async (
       other: { name: "", current: 0, max: 0 },
       maxEnergyBonus: 0,
     },
-    alchemy: { ...defaults.alchemy, completedQuestIds: [] },
+    alchemy: { ...createAlchemyWithStock(), completedQuestIds: [] },
     grantLedger: createEmptyGrantLedger(),
     skills: {} as V1CharacterRecord["skills"],
   };

@@ -1,5 +1,5 @@
 /**
- * Why: the save format (#35; v20 keeps the charges the handbook gives under their own ids, what was done this turn and the level abilities were bought at, v19 remembers when abilities were used and what is on, v18 links gear to handbook rewards, v17 tracks one active stance, v16 adds favourite abilities, v15 records held gear, v14 adds PU from play, v13 adds companions, v12 keeps every owned thing in one typed `gear` list, v10 gives Triumf and Moc Runiczna
+ * Why: the save format (#35; v21 keeps plants and potions in `gear`, v20 keeps the charges the handbook gives under their own ids, what was done this turn and the level abilities were bought at, v19 remembers when abilities were used and what is on, v18 links gear to handbook rewards, v17 tracks one active stance, v16 adds favourite abilities, v15 records held gear, v14 adds PU from play, v13 adds companions, v12 keeps every owned thing in one typed `gear` list, v10 gives Triumf and Moc Runiczna
  * fields of their own and keeps any number of the player's own resources, v8 keeps Energia and Gniew apart, v7 uses
  * handbook alchemy IDs, v6 uses handbook skills,
  * v5 uses handbook identities, v4 uses handbook path and talent picks, and v3 uses
@@ -35,6 +35,7 @@ import {
   normalizeHealthCurrentValue,
   normalizeResourceValue,
 } from "@/domain/character/characterValues";
+import { createGear } from "@/domain/character/gear";
 import {
   type HandbookSchoolId,
   LEGACY_ABILITY_SOURCE,
@@ -74,7 +75,11 @@ import type {
   V1TalentDecisionRecord,
 } from "@/types/v1Decisions";
 import type { ExtraPu } from "@wrpg/campaign";
-import type { LegacyInventory } from "./legacyInventory";
+import type {
+  AlchemyWithStock,
+  EquipmentWithMirror,
+  LegacyInventory,
+} from "./legacyInventory";
 import type { UnmappedV1Decision } from "./v1Decisions";
 
 /** v2 saves name abilities by v1 id; ./migrations/v2ToV3.ts maps them. */
@@ -109,14 +114,16 @@ export const SAVE_V17_VERSION = 17 as const;
 export const SAVE_V18_VERSION = 18 as const;
 /** v19 saves have charges only as resources the player made. */
 export const SAVE_V19_VERSION = 19 as const;
+/** v20 saves count plants and potions beside the inventory. */
+export const SAVE_V20_VERSION = 20 as const;
 /** Latest save version written by persist. */
-export const SAVE_VERSION = 20 as const;
+export const SAVE_VERSION = 21 as const;
 
 /** Source of the equipment column modifiers (characteristic grid). */
 export const EQUIPMENT_MODIFIER_SOURCE = "equipment";
 
-/** The v20 save: player inputs only, with handbook IDs. */
-export interface SaveV20 {
+/** The v21 save: player inputs only, with handbook IDs. */
+export interface SaveV21 {
   schemaVersion: typeof SAVE_VERSION;
   // Identity and description
   name: string;
@@ -175,7 +182,7 @@ export interface SaveV20 {
    */
   abilityOrder?: string[];
   permanentBonuses: PermanentBonus[];
-  /** Known recipes, stock, quests, preparation spent… (all player state). */
+  /** Known recipes, preparation spent… (all player state); plants and potions are in `gear`. */
   alchemy: CharacterAlchemyState;
   // Equipment
   gear: GearItem[];
@@ -211,6 +218,15 @@ export interface SaveV20 {
   migration?: SaveMigrationInfo;
 }
 
+/** A v20 save: alchemy stock in two maps, copied into `equipment.items`. */
+export type SaveV20 = Omit<
+  SaveV21,
+  "schemaVersion" | "alchemy" | "equipment"
+> & {
+  schemaVersion: typeof SAVE_V20_VERSION;
+  alchemy: AlchemyWithStock;
+  equipment: EquipmentWithMirror;
+};
 /** A v19 save: charges are resources the player made up. */
 export type SaveV19 = Omit<SaveV20, "schemaVersion" | "tally"> & {
   schemaVersion: typeof SAVE_V19_VERSION;
@@ -250,7 +266,7 @@ export type SaveV11 = Omit<SaveV12, "schemaVersion" | "gear" | "equipment"> &
 /** A v10 save: custom resources without icons and colors. */
 export type SaveV10 = Omit<SaveV11, "schemaVersion"> & { schemaVersion: 10 };
 /** Alchemy up to v9: the "Zielarz" quests were marked done by hand, beside the counter that measures them. */
-export type AlchemyWithQuestMarks = CharacterAlchemyState & {
+export type AlchemyWithQuestMarks = AlchemyWithStock & {
   completedQuestIds: string[];
 };
 
@@ -392,7 +408,7 @@ const sortedLevels = (levels: readonly number[]) =>
     .sort((a, b) => a - b);
 
 /** Strips everything derived: the save keeps only the player's inputs. */
-export const toSave = (character: Character): SaveV20 => {
+export const toSave = (character: Character): SaveV21 => {
   const skills = Object.fromEntries(
     Object.keys(character.skills)
       .sort()
@@ -412,7 +428,7 @@ export const toSave = (character: Character): SaveV20 => {
       }),
   );
   const { resources, combatStats } = character;
-  const save: SaveV20 = {
+  const save: SaveV21 = {
     schemaVersion: SAVE_VERSION,
     ...(character.activeStanceId
       ? { activeStanceId: character.activeStanceId }
@@ -722,7 +738,7 @@ const savedPool = (current: number | undefined): Resource | undefined =>
   current === undefined ? undefined : { current, max: 0 };
 
 /** Hydrates an in-memory character from a current save (derived fields filled from derive()). */
-export const characterFromSave = (save: SaveV20): Character => {
+export const characterFromSave = (save: SaveV21): Character => {
   const defaults = createDefaultCharacter();
   // Older saves also hold `unlockedPerkIds` and `completedQuestIds`; the Herbalizm counter says both.
   const {
@@ -731,7 +747,7 @@ export const characterFromSave = (save: SaveV20): Character => {
     ...alchemy
   } = structuredClone(
     save.alchemy ?? defaults.alchemy,
-  ) as SaveV20["alchemy"] & {
+  ) as SaveV21["alchemy"] & {
     unlockedPerkIds?: string[];
     completedQuestIds?: string[];
   };
@@ -816,7 +832,9 @@ export const characterFromSave = (save: SaveV20): Character => {
         !(save.companions ?? []).some(({ id }) => id === item.carriedBy)
           ? { ...item, carriedBy: undefined }
           : item,
-      ),
+      )
+      // The handbook names and weighs plants and potions, whatever the save says.
+      .map((item) => (item.alchemyId ? createGear(item) : item)),
     equipment: structuredClone(save.equipment ?? defaults.equipment),
     companions: structuredClone(save.companions ?? []),
     riddenCompanionId: save.riddenCompanionId ?? null,
@@ -950,6 +968,10 @@ export const isSaveV18 = (value: unknown): value is SaveV18 =>
 export const isSaveV19 = (value: unknown): value is SaveV19 =>
   isSaveShape(value, SAVE_V19_VERSION);
 
+/** True for a v20 save (alchemy stock beside the inventory). */
+export const isSaveV20 = (value: unknown): value is SaveV20 =>
+  isSaveShape(value, SAVE_V20_VERSION);
+
 /** True for a record in the latest save shape. */
-export const isSave = (value: unknown): value is SaveV20 =>
+export const isSave = (value: unknown): value is SaveV21 =>
   isSaveShape(value, SAVE_VERSION);

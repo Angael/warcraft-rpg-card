@@ -40,7 +40,11 @@ export const itemsOf = (
 ): GearItem[] =>
   gear.filter(
     (item) =>
-      item.count > 0 && isOnCharacter(item) && isThing(thing, item.name),
+      // "Prosta Trucizna" is drunk: it is not a dose for weapons.
+      !item.alchemyId &&
+      item.count > 0 &&
+      isOnCharacter(item) &&
+      isThing(thing, item.name),
   );
 
 export const countOf = (character: Pick<Character, "gear">, thing: ThingId) =>

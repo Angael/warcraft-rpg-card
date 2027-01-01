@@ -1,3 +1,4 @@
+import { INGREDIENT_WEIGHT } from "@/domain/alchemy/alchemyItems";
 /**
  * Why: the handbook items a player can own, ready to become a GearItem: adding "Mikstura Lecząca" brings its
  * description, weight and the fields its type needs. Names, texts and numbers come from the handbook entries; only the
@@ -9,7 +10,6 @@ import {
   ALCHEMY_INGREDIENTS,
   ALCHEMY_RECIPES,
 } from "@/domain/alchemy/handbookAlchemy";
-import { getIngredientWeight } from "@/lib/alchemy/engine";
 import { foldText, fuzzySearch, splitWords } from "@/lib/fuzzy";
 import { ruleNumber, tableRow } from "@/lib/handbookRules";
 import type { ArmorSlot, GearItem, GearType } from "@/types/schemas";
@@ -199,12 +199,14 @@ function builtItem(
 
 function readCatalog(): CatalogItem[] {
   const all: CatalogItem[] = [
-    ...ALCHEMY_RECIPES.map(({ name, weight, effect }) =>
-      item(name, "potion", weight, plain(effect)),
+    ...ALCHEMY_RECIPES.map(({ id, name, weight, effect }) =>
+      item(name, "potion", weight, plain(effect), { alchemyId: id }),
     ),
     // Before the shop: there the same herbs have only a price.
     ...ALCHEMY_INGREDIENTS.map(({ id, name, sourceExcerpt }) =>
-      item(name, "other", getIngredientWeight(id), plain(sourceExcerpt)),
+      item(name, "other", INGREDIENT_WEIGHT, plain(sourceExcerpt), {
+        alchemyId: id,
+      }),
     ),
   ];
   const built: CatalogItem[] = [];
@@ -235,6 +237,7 @@ function readCatalog(): CatalogItem[] {
 }
 
 export const GEAR_CATALOG: readonly CatalogItem[] = readCatalog();
+export const ALCHEMY_CATALOG = GEAR_CATALOG.filter((found) => found.alchemyId);
 
 const MAX_SUGGESTIONS = 6;
 const MIN_QUERY = 2;
@@ -274,6 +277,10 @@ export function namedItem(
   return short.length === 1 ? short[0] : undefined;
 }
 
+/** A plant or potion written by its whole name. It is always the handbook's, picked from the list or not. */
+export const namedAlchemy = (written: Pick<Written, "name" | "notes">) =>
+  namedItem(ALCHEMY_CATALOG, written);
+
 /** The handbook item, with the quantity, weight and description the player wrote along ("2x Kostur +3 INT"). */
 export function gearFromCatalog(
   found: CatalogItem,
@@ -285,7 +292,10 @@ export function gearFromCatalog(
     ...found,
     count: written.count,
     weight: written.weight || found.weight,
-    notes: [own, found.notes].filter(Boolean).join("\n"),
+    // The text of an alchemy item is read from the handbook; the notes are the player's alone.
+    notes: found.alchemyId
+      ? own
+      : [own, found.notes].filter(Boolean).join("\n"),
     // Otherwise the name would change the type as soon as the player clicks it.
     ...(inferGearType(found.name) === found.type ? {} : { typePicked: true }),
   });
