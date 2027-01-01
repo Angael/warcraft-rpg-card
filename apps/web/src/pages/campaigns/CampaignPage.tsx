@@ -48,7 +48,15 @@ import { TimePassedPopover } from "@/campaign/renewal/TimePassed";
 import { timeGains } from "@/campaign/renewal/localTime";
 import { statusView } from "@/campaign/statusEffects";
 import { WorldStrip } from "@/campaign/world/components/WorldStrip";
-import { Button, EmptyState, Group, IconButton, Text, cx } from "@/ui";
+import {
+  Button,
+  EmberwakeLoader,
+  EmptyState,
+  Group,
+  IconButton,
+  Text,
+  cx,
+} from "@/ui";
 import {
   type CampaignAction,
   type CampaignNote,
@@ -64,11 +72,23 @@ import {
   viewForPlayer,
 } from "@wrpg/campaign";
 import { Hourglass, Settings, Sparkles, Users } from "lucide-react";
-import { type ReactElement, type ReactNode, useEffect, useState } from "react";
+import {
+  type ReactElement,
+  type ReactNode,
+  Suspense,
+  lazy,
+  useEffect,
+  useState,
+} from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { CampaignProblems, LiveCampaignGate } from "./CampaignGate";
-import { GmNotes } from "./GmNotes";
 import s from "./campaigns.module.css";
+
+const loadGmNotes = () => import("./GmNotes");
+/** With its text editor: players never load it. */
+const GmNotes = lazy(() =>
+  loadGmNotes().then(({ GmNotes }) => ({ default: GmNotes })),
+);
 
 /** The GM passes time for the whole party; the panel has already said what it gives. */
 const passTime = (id: string, elapsed: Elapsed): Promise<boolean> =>
@@ -341,13 +361,11 @@ function CampaignContent({
 /** Everything the GM has shown, newest first: a single gallery. */
 function Handouts({
   campaignId,
-  gmName,
   notes,
   openId,
   onOpen,
 }: {
   campaignId: string;
-  gmName: string;
   notes: CampaignNote[];
   openId: string | null;
   onOpen: (id: string | null) => void;
@@ -356,7 +374,6 @@ function Handouts({
     <>
       <ShownMaterials
         campaignId={campaignId}
-        gmName={gmName}
         notes={notes}
         onOpen={({ id }) => onOpen(id)}
       />
@@ -392,7 +409,6 @@ function GmTable({
         campaignId={campaignId}
         notes={notes}
         slots={slots}
-        compact
         onOpen={({ id }) => onOpen(id)}
         onShare={share}
       />
@@ -424,8 +440,16 @@ function CampaignScreen({
   const { notes } = useCampaignNotes(view);
   const isGm = view.role === "gm";
   const preview = isGm && wantsPreview;
+  // Ready before the GM goes there.
+  useEffect(() => {
+    if (isGm) void loadGmNotes().catch(() => {});
+  }, [isGm]);
   if (isGm && pathname.startsWith(`/campaigns/${view.id}/materials`))
-    return <GmNotes view={view} noteId={noteId} />;
+    return (
+      <Suspense fallback={<EmberwakeLoader label="Wczytywanie materiałów…" />}>
+        <GmNotes view={view} noteId={noteId} />
+      </Suspense>
+    );
   return (
     <main className={s.page}>
       {preview ? <PreviewBar onLeave={() => setPreview(false)} /> : null}
@@ -449,7 +473,6 @@ function CampaignScreen({
           ) : (
             <Handouts
               campaignId={view.id}
-              gmName={view.gmName}
               notes={isGm ? notesForPlayers(notes) : notes}
               openId={isGm ? previewNoteId : noteId}
               onOpen={

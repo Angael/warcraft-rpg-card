@@ -26,13 +26,8 @@ const loaded = (picture: Locator) =>
     )
     .toBeGreaterThan(0);
 
-/** The text is read rendered; a click opens the raw Markdown. */
-async function writeText(gm: Page, text: string) {
-  const field = gm.getByRole("textbox", { name: "Treść" });
-  if (!(await field.isVisible())) await gm.getByLabel("Treść").click();
-  await field.fill(text);
-}
-const textOf = (gm: Page) => gm.getByLabel("Treść");
+const textOf = (gm: Page) => gm.getByRole("textbox", { name: "Treść" });
+const writeText = (gm: Page, text: string) => textOf(gm).fill(text);
 
 async function openNotes(gm: Page) {
   await gm.getByRole("link", { name: "Materiały", exact: true }).click();
@@ -123,9 +118,9 @@ test("the GM shows a map and a text, and players get them where they are", async
   // The old address still leads there.
   await gm.goto(`${gm.url().split("/materials")[0]}/notes`);
   await expect(gm).toHaveURL(/\/materials$/);
-  await expect(
-    gm.getByRole("list", { name: "Materiały na stole" }).getByRole("listitem"),
-  ).toHaveCount(2);
+  // With nothing in the address, the last thing worked on is open.
+  await expect(gm.getByRole("textbox", { name: "Tytuł" })).toHaveValue("List");
+  await expect(textOf(gm)).toContainText("O świcie");
 });
 
 test("notes are arranged by dragging and with the keyboard, and survive a reload", async ({
@@ -317,11 +312,12 @@ test("the GM drags things onto the table and off it, and players read Markdown",
   await field.fill(
     "## Uwaga\n**Podłoga** się zapada\n\n> [!warning] Nie wchodź\n> Kolce\n\n<b>html</b>",
   );
-  // Left, the text is shown as it will look.
-  await gm.getByRole("textbox", { name: "Tytuł" }).focus();
-  await expect(
-    textOf(gm).getByRole("heading", { name: "Uwaga" }),
-  ).toBeVisible();
+  // It looks finished while it is written: marks show only on the line with the caret.
+  await expect(field).not.toContainText("##");
+  await expect(field).not.toContainText("**");
+  await field.getByText("Uwaga").click();
+  await expect(field).toContainText("## Uwaga");
+  await expect(field).not.toContainText("**");
   await gm.locator("input[type=file]").setInputFiles(MAP);
   await expect(gm.getByRole("textbox", { name: "Tytuł" })).toHaveValue(
     MAP_TITLE,

@@ -11,17 +11,11 @@ import { PlainButton, Tooltip, cx } from "@/ui";
 import { useDraggable } from "@dnd-kit/core";
 import type { CampaignNote } from "@wrpg/campaign";
 import { Eye, EyeOff, Mail } from "lucide-react";
-import {
-  type CSSProperties,
-  type ReactNode,
-  type Ref,
-  useLayoutEffect,
-  useRef,
-} from "react";
-import { plainText } from "../markdown/plainText";
+import { type CSSProperties, type Ref, useLayoutEffect, useRef } from "react";
 import { noteThumbUrl } from "../notesApi";
 import s from "./HandoutGallery.module.css";
 import { NoteKindIcon, kindLabel } from "./NoteKindIcon";
+import { NoteText } from "./NoteText";
 
 /** Width by height; extreme shapes are cropped, so a banner does not become a thread. */
 const shapeOf = ({ file }: CampaignNote) =>
@@ -83,7 +77,6 @@ export function HandoutGallery({
   size = "normal",
   held,
   "data-surface": surface,
-  children,
 }: {
   campaignId: string;
   notes: readonly CampaignNote[];
@@ -98,8 +91,6 @@ export function HandoutGallery({
   held?: HeldTile;
   /** "day" on the GM's dark screen: the same paper as on the table. */
   "data-surface"?: "day";
-  /** Tiles after the last one. */
-  children?: ReactNode;
 }) {
   const Item = isDraggable ? DragTile : Tile;
   const list = useTileSlides(isDraggable);
@@ -132,7 +123,6 @@ export function HandoutGallery({
           />
         ),
       )}
-      {children}
     </ul>
   );
 }
@@ -186,7 +176,7 @@ function Tile({
                 <NoteKindIcon note={note} size={26} /> {kindLabel(note)}
               </span>
             ) : (
-              <span className={s.paperText}>{plainText(note.text)}</span>
+              <NoteText className={s.paperText} text={note.text} excerpt />
             )}
           </>
         )}

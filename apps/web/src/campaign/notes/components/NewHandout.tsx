@@ -1,6 +1,6 @@
 /**
  * Why: when the GM shows something, every player gets it where they are, on the sheet or in the handbook: a card with the
- * picture that leads to the Kampania page with it open (the viewer is there, among everything else shown). Things
+ * picture or the first lines that leads to the Kampania page with it open (the viewer is there, among everything else shown). Things
  * shown while the player was away wait for them the same way.
  * Use in: App, for a player with a campaign; `NewHandoutCard` is the card alone.
  * Keep out: the list of everything shown and the viewer (Kampania page, CampaignPage).
@@ -16,6 +16,7 @@ import { useCampaignNotes } from "../notesStore";
 import { HandoutArt } from "./HandoutArt";
 import s from "./NewHandout.module.css";
 import { NoteKindIcon } from "./NoteKindIcon";
+import { NoteText } from "./NoteText";
 
 const storageKey = (campaignId: string) => `wrpg-handouts-seen:${campaignId}`;
 /** Null = this browser has never shown this campaign. */
@@ -47,18 +48,24 @@ export function NewHandoutCard({
   return (
     <output className={s.card} key={`${note.id}${note.sharedAt}`}>
       <PlainButton className={s.open} onClick={onOpen}>
-        <span className={s.face}>
-          {note.kind === "image" ? (
-            <HandoutArt campaignId={campaignId} note={note} />
-          ) : (
-            <NoteKindIcon note={note} size={30} />
-          )}
-        </span>
         <span className={s.words}>
           <span>{gmName} pokazuje</span>
           <strong>{title}</strong>
           {moreCount ? <span>i jeszcze {moreCount}</span> : null}
         </span>
+        {note.kind === "note" ? (
+          note.text ? (
+            <NoteText className={s.excerpt} text={note.text} excerpt />
+          ) : null
+        ) : (
+          <span className={s.face} data-kind={note.kind}>
+            {note.kind === "image" ? (
+              <HandoutArt campaignId={campaignId} note={note} />
+            ) : (
+              <NoteKindIcon note={note} size={36} />
+            )}
+          </span>
+        )}
       </PlainButton>
       <PlainButton className={s.close} aria-label="Zamknij" onClick={onDismiss}>
         <X size={18} />

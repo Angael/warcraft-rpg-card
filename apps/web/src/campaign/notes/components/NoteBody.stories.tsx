@@ -6,7 +6,7 @@ const SAMPLE = `## Port w Kul Tiras
 Strażnicy biorą **łapówki**, ale ~~nie wszyscy~~ tylko nocna zmiana.
 
 > [!warning] Pułapka
-> Podłoga w magazynie się zapada. Sprawdź [[Pancerz|keyword:pancerz]].
+> Podłoga w magazynie się zapada. Sprawdź [Pancerz](/wiki/wpis/keyword%3Apancerz).
 
 - [x] Spotkanie z kapitanem
 - [ ] Przemyt skrzyń
@@ -25,8 +25,7 @@ function Demo({ initial }: { initial: string }) {
       <NoteBody
         text={text}
         label="Treść"
-        placeholder="Pisz tutaj… [[ wstawia wpis z wiki"
-        minRows={6}
+        placeholder="Pisz tutaj…"
         onChange={setText}
       />
     </div>
@@ -42,12 +41,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Markdown: Story = { args: { initial: SAMPLE } };
 export const Empty: Story = { args: { initial: "" } };
-/** `[[` and a few letters: the entries open under that line. */
-export const LinkPicker: Story = {
-  args: { initial: "Straż w porcie nosi " },
+/** The line with the caret shows its marks. */
+export const Writing: Story = {
+  args: { initial: SAMPLE },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByLabelText("Treść"));
-    // `[[` types one bracket.
-    await userEvent.type(canvas.getByRole("textbox"), "[[[[panc");
+    await userEvent.click(canvas.getByText("Port w Kul Tiras"));
   },
 };
