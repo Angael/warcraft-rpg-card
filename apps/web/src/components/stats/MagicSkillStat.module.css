@@ -21,3 +21,32 @@
 .stat[data-open] .chevron {
   rotate: 180deg;
 }
+
+.short {
+  display: none;
+}
+@container tile (max-width: 600px) {
+  .full {
+    display: none;
+  }
+  .short {
+    display: inline;
+    color: var(--text);
+  }
+  .stat {
+    align-items: center;
+  }
+  .readout {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .short,
+  .value {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}

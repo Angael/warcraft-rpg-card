@@ -207,18 +207,27 @@
   }
 }
 
+.abilitiesTile {
+  container: tile / inline-size;
+}
 .abilityTools {
   display: flex;
   align-items: center;
   gap: var(--sp-md);
 }
+/* Takes what the title and UM leave, so the header stays on one line. */
 .abilitySearch {
-  width: min(280px, 45vw);
+  width: clamp(110px, 100cqw - 270px, 280px);
 }
-/* Two columns: title, UM and search share one line. */
-@media (min-width: 1200px) {
+@container tile (max-width: 380px) {
   .abilitySearch {
-    width: clamp(140px, 11vw, 280px);
+    width: clamp(110px, 100cqw - 228px, 280px);
+  }
+}
+/* Too narrow for one line: UM and search go under the title. */
+@container tile (max-width: 335px) {
+  .abilitySearch {
+    width: 150px;
   }
 }
 

@@ -2,6 +2,7 @@
  * Why: Umiejętności Magiczne (UM), the number most spells are rolled against, as a counter in the header of the
  * abilities it belongs to: label and percentage only. Clicking it opens how it adds up, including bonuses from
  * the backpack and weapons.
+ * A narrow tile (the parent sets `container: tile / inline-size`) gets one line, "UM 22%", in the display face.
  * Use in: the "Zdolności" tile header on AbilitiesTab and BattleTab.
  * Keep out: the UM maths (lib/calculations).
  */
@@ -45,7 +46,13 @@ export function MagicSkillStat() {
           aria-label={`Umiejętności Magiczne: ${total}%`}
         >
           <Readout
-            label="Umiejętności Magiczne"
+            className={s.readout}
+            label={
+              <>
+                <span className={s.full}>Umiejętności Magiczne</span>
+                <span className={s.short}>UM</span>
+              </>
+            }
             tone="accent"
             align="end"
             value={

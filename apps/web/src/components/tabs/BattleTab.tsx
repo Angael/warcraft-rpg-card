@@ -103,6 +103,7 @@ export function BattleTab() {
 
         <Stack gap="md">
           <UiTile
+            className={classes.abilitiesTile}
             title="Zdolności"
             titleIcon={<WandSparkles size={18} />}
             collapsible={false}
@@ -111,7 +112,8 @@ export function BattleTab() {
                 <MagicSkillStat />
                 <TextInput
                   className={classes.abilitySearch}
-                  placeholder="Szukaj zdolności..."
+                  placeholder="Szukaj…"
+                  aria-label="Szukaj zdolności"
                   autoComplete="one-time-code"
                   name="battle-ability-search"
                   value={abilityQuery}

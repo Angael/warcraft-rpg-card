@@ -5,6 +5,7 @@ import { useCharacterStore } from "@/store/characterStore";
 import { FactStrip, Readout, UiTile } from "@/ui";
 import { Sparkles } from "lucide-react";
 import { useMemo } from "react";
+import s from "./AbilitiesTab.module.css";
 
 export function AbilitiesTab() {
   const abilities = useCharacterStore(
@@ -21,6 +22,7 @@ export function AbilitiesTab() {
   );
   return (
     <UiTile
+      className={s.tile}
       title="Zdolności"
       titleIcon={<Sparkles size={18} />}
       rightSection={
