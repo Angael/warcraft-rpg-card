@@ -8,28 +8,16 @@ export const playtest: Playtest = {
   date: "2026-12-26",
   known: [
     {
-      id: "gwiezdny_pyl",
-      affects: ["classPath:druid:adept_astromancji"],
-      works: "manual",
-      text: "Ładunki Gwiezdnego Pyłu liczysz samodzielnie. Dodaj na nie własny zasób i podnoś jego maksimum z poziomem.",
-    },
-    {
       id: "pora_dnia",
       affects: ["classPath:druid:adept_astromancji"],
       works: "manual",
-      text: "Premie za noc, dzień i otwarte niebo doliczasz do czarów samodzielnie.",
+      text: "Karta podaje osobno szansę i obrażenia pod gołym niebem w nocy i w dzień. Sam wybierasz, która liczba teraz obowiązuje.",
     },
     {
       id: "efekty",
       affects: ["class:druid"],
       works: "manual",
       text: "Czas trwania czarów z Księgi Równowagi i ich skutki na wrogach pamiętasz samodzielnie.",
-    },
-    {
-      id: "napiecie",
-      affects: ["race:sethrakowie"],
-      works: "manual",
-      text: "Ładunki Napięcia z „Dzieci Loa Błyskawic” liczysz samodzielnie. Możesz dodać na nie własny zasób.",
     },
   ],
 };
@@ -481,6 +469,7 @@ export const notes: PlaytestNotes = {
     "Dotyczy też tego buildu, opisane w pliku Gladiatora (ludzie-upadle_krolestwa--wojownik-gladiator.ts): okno wyboru pomija koszt (tu 2 GP „Leczących gwiazd”), a lista zdolności w walce ma 632 px przy 4161 px treści. Kostur +5 UM wpisuje się ręcznie (#86): karta mówi 64, z kosturem jest 69.",
   ],
   remarks: [
+    "2027-01-01, po #172, sprawdzono w aplikacji tylko wpisy z `known` na postaci wczytanej z testu: Gwiezdny Pył rośnie po użyciu czarów, Napięcie na koniec tury z 3+ Energii, a dymek szansy podaje wynik w nocy pod gołym niebem (104%). Czasu trwania Filaru karta dalej nie liczy. Reszta raportu opisuje stan z `date`.",
     "„OK” znaczy, że liczby na karcie zgadzają się ze źródłem. Brak przycisku użycia i licznika odnowień to znana luka (#86).",
     "Życie: 1/5 STA + poziom×STA/20 + 10. Energia: 1/5 SPT + poziom×SPT/50 + 4. UM druida: 1/2 × (SPT + STA) + Sztuka Magiczna.",
     "Zakupy: Krąg III bez talentu jest zamknięty. Obce księgi widać dopiero po włączeniu „Wszystkie księgi i kręgi”. Brak PU pozwala zejść na -2, co karta pokazuje na czerwono.",
