@@ -6,7 +6,7 @@
 import { FormulaText } from "@/components/shared/FormulaText";
 import { circleLabel } from "@/domain/abilities/abilityBook";
 import { alchemyStock } from "@/domain/character/alchemyStock";
-import { recipeLearningWarning } from "@/lib/alchemy/access";
+import { recipeWarning } from "@/lib/alchemy/access";
 import { recipeIngredients } from "@/lib/alchemy/recipeIngredients";
 import { useCharacterStore } from "@/store/characterStore";
 import type { AlchemyRecipeDefinition } from "@/types/alchemy";
@@ -33,8 +33,8 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
   const hasPotionStock = stock.carried > 0;
   const isKnown = alchemy.knownRecipeIds.includes(recipe.id);
   const isAlwaysKnown = recipe.puCost === 0;
-  const learningWarning = useCharacterStore((state) =>
-    recipeLearningWarning(state.character, recipe.id),
+  const warning = useCharacterStore((state) =>
+    recipeWarning(state.character, recipe.id),
   );
 
   return (
@@ -55,10 +55,12 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
         ) : null
       }
       commonness={
-        learningWarning ? (
+        warning ? (
           <Text size="xs" weight="bold" className={classes.accessWarning}>
             <TriangleAlert size={12} aria-hidden />
-            {circleLabel(recipe.circle)} niedostępny
+            {recipe.circle
+              ? `${circleLabel(recipe.circle)} niedostępny`
+              : warning}
           </Text>
         ) : null
       }
@@ -73,10 +75,10 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
               }
               onClick={() => setRecipeKnown(recipe.id, !isKnown)}
               tooltip={
-                learningWarning
-                  ? `${learningWarning} Możesz oznaczyć ją mimo to.`
-                  : isKnown
-                    ? "Kliknij, aby oznaczyć jako nieznaną."
+                isKnown
+                  ? `${warning ? `${warning} ` : ""}Kliknij, aby oznaczyć jako nieznaną.`
+                  : warning
+                    ? `${warning} Możesz oznaczyć ją mimo to.`
                     : "Kliknij, aby oznaczyć jako znaną."
               }
             >

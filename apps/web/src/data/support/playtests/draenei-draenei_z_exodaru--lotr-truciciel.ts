@@ -14,12 +14,6 @@ export const playtest: Playtest = {
       text: "Karta liczy jedną zatrutą broń naraz i nie zapamiętuje rodzaju trucizny. Drugi sztylet i bronie sojuszników licz osobno.",
     },
     {
-      id: "receptury",
-      affects: ["classPath:lotr:truciciel"],
-      works: "partly",
-      text: "Przed warzeniem sprawdź wymagania mikstury. Alchemia nie zawsze ostrzega o brakującej zdolności lub kręgu.",
-    },
-    {
       id: "meczenski",
       affects: ["race:draenei"],
       works: "manual",
@@ -89,8 +83,7 @@ export const notes: PlaytestNotes = {
         "s. 282: „Na raz możesz mieć 1 truciznę na broni”, s. 92: „zatruć do 4 broni”.",
     },
     {
-      known: "receptury",
-      state: "open",
+      state: "fixed",
       title: "Alchemia pomija wymagania księgi",
       kind: "brak ostrzeżenia, średnia",
       where: "Alchemia, Mikstury",
@@ -100,6 +93,7 @@ export const notes: PlaytestNotes = {
         "s. 421: „Specyficzne Wywary” i „Wymagania: Poziom 5”, s. 422: „wymaga zdolności”, s. 425: „KRĄG III”, s. 92: „Prawdziwy Alchemik – otrzymujesz dostęp do 3-ciego Kręgu”.",
       repro:
         "Bez kupowania Wywarów dodaj Czarny Lotos, otwórz znane i uwarz. Na nowej postaci włącz Wszystkie i wybierz recepturę III poziomu.",
+      fix: "Sprawdzone na tej samej postaci 2027-01-01: każda mikstura specyficzna ma na karcie „Wymaga zdolności Specyficzne Wywary”, a mikstura ponad dostępny krąg „Krąg III niedostępny”. Przed oznaczeniem ostrzeżenie o kręgu już było, ale znikało po nim. Teraz zostaje. Darmowa receptura III z 16 poziomu nie ostrzega.",
     },
     {
       state: "open",
