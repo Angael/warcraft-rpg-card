@@ -32,6 +32,7 @@ import {
   useId,
   useState,
 } from "react";
+import { OutsidePressMark } from "./OutsidePressMark";
 import s from "./Popover.module.css";
 import { IconButton } from "./Surface";
 import { cx } from "./styleProps";
@@ -119,6 +120,7 @@ export function Popover({
       )}
       {open ? (
         <FloatingPortal>
+          <OutsidePressMark />
           <FloatingFocusManager
             context={context}
             modal={false}
