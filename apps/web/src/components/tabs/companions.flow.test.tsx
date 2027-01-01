@@ -217,7 +217,7 @@ it("creatures called in the battle view stay there", async () => {
   expect(window.location.pathname).toBe("/battle");
 });
 
-it("creatures called elsewhere open the companions tab, and undo returns them with the price", async () => {
+it("creatures called on the abilities tab stand on the ability's card, and undo returns them with the price", async () => {
   await withSaplings();
   const user = await openApp("/abilities");
   // The words only tell who comes.
@@ -236,11 +236,19 @@ it("creatures called elsewhere open the companions tab, and undo returns them wi
     await screen.findByRole("button", { name: "Ile istot: więcej" }),
   );
   await user.click(await screen.findByRole("button", { name: /^Udane/ }));
-  await waitFor(() => expect(saplings()).toHaveLength(4));
-  expect(window.location.pathname).toBe("/companions");
+  const called = () =>
+    screen.queryAllByRole("slider", { name: /^Życie: Sadzonka/ });
+  await waitFor(() => expect(called()).toHaveLength(4));
+  expect(window.location.pathname).toBe("/abilities");
+  // The name opens the whole card.
+  await user.click(
+    await screen.findByRole("button", { name: "Otwórz: Sadzonka (1)" }),
+  );
+  await waitFor(() => expect(saplings()).toHaveLength(1));
+  await user.keyboard("{Escape}");
 
   await user.click(await screen.findByRole("button", { name: "Cofnij" }));
-  await waitFor(() => expect(saplings()).toEqual([]));
+  await waitFor(() => expect(called()).toEqual([]));
 });
 
 it("a companion at 0 Życie is removed from its bar with one click", async () => {

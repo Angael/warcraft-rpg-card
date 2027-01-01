@@ -114,7 +114,7 @@ describe("ability book", () => {
     expect(offer(smith(15), id)?.state.kind).toBe("open");
   });
 
-  it("locks circles above the cap", () => {
+  it("marks circles above the cap as closed", () => {
     const book = buildAbilityBook(input());
     expect(offer(book, "ability:orez:masywne_ciecie")?.state).toEqual({
       kind: "locked",
@@ -122,12 +122,18 @@ describe("ability book", () => {
     });
   });
 
-  it("opens a warrior's locked circle and mage books only in the full catalog", () => {
+  it("lists mage books only in the full catalog, where everything closed says why", () => {
     const warrior = input();
     const mageSpell = "ability:ksiega_mrozu:zlodowacenie";
     const all = buildAbilityBook(warrior, "all");
-    expect(offer(all, "ability:orez:masywne_ciecie")?.state.kind).toBe("open");
-    expect(offer(all, mageSpell)?.state.kind).toBe("open");
+    expect(offer(all, "ability:orez:masywne_ciecie")?.state).toEqual({
+      kind: "locked",
+      reason: "Krąg III niedostępny",
+    });
+    expect(offer(all, mageSpell)?.state).toEqual({
+      kind: "locked",
+      reason: "Księga niedostępna",
+    });
     expect(offer(buildAbilityBook(warrior), mageSpell)).toBeUndefined();
   });
 

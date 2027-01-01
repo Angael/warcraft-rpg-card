@@ -23,6 +23,9 @@ export const AllPools: Story = {
 export const WithClassChoice: Story = { args: { pendingClassChoices: 2 } };
 export const Overspent: Story = { args: { general: -2, basic: 1 } };
 
+/** Put away by the player: hover or focus unrolls it. */
+export const PutAway: Story = { args: { collapsed: true } };
+
 /** Settled pools render nothing: no PU chrome while browsing day to day. */
 export const Settled: Story = {
   args: { general: 0, basic: 0 },

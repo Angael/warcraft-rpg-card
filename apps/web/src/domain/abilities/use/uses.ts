@@ -31,6 +31,7 @@ import {
   type ChargeId,
   ENGINE_ABILITY_INDEX,
   type LimitUnit,
+  STANDING_THINGS,
   type ThingId,
   type UseCost,
   type UseNeed,
@@ -93,7 +94,12 @@ export interface OwnUse
   stays?: OwnStay;
   isStance?: boolean;
   /** Creatures it calls, one entry per phrase of the rule. `usual` null: the rule leaves the number to dice. */
-  calls?: { creatures: CatalogCreature[]; usual: number | null }[];
+  calls?: {
+    creatures: CatalogCreature[];
+    usual: number | null;
+    /** Always this many: nothing to ask. */
+    fixed?: true;
+  }[];
   /** Every phrase of `calls` comes, not one of them. */
   isTogether?: true;
   /** A basic attack, no ability: `basicAttack`. */
@@ -326,6 +332,8 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
   });
 
   const ability = derived.abilities[abilityId];
+  const standing = STANDING_THINGS[abilityId];
+  const creature = standing && getCatalogCreature(abilityId);
   const possible = actionsOf(abilityId, derived).filter(({ needs }) =>
     isMet(needs, character, ability),
   );
@@ -410,6 +418,17 @@ export const usesOf = (character: Character, abilityId: string): OwnUse[] => {
                 ...(left?.length === 1 ? only?.stays : {}),
               }),
             },
+          }
+        : {}),
+      ...(standing && creature && !at
+        ? {
+            calls: [
+              {
+                creatures: [creature],
+                usual: standing.count ?? 1,
+                ...(standing.count ? {} : { fixed: true as const }),
+              },
+            ],
           }
         : {}),
       ...(calls && entry?.summons

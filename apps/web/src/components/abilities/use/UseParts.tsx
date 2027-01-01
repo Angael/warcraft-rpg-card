@@ -226,7 +226,7 @@ export interface Calling {
 
 /** The rule gives exactly one creature a use, so its number is no question. */
 export const isOnlyOne = ({ calls, per }: OwnUse) =>
-  calls?.length === 1 && per?.max === 1;
+  calls?.length === 1 && (per?.max === 1 || calls[0]?.fixed === true);
 
 /** Which creature, or whose bones, has to be said. */
 export const isWhoAsked = ({ calls = [] }: OwnUse) =>

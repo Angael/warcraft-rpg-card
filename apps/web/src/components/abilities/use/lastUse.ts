@@ -5,6 +5,7 @@
  */
 import type { Undo } from "@/domain/abilities/use/applyUse";
 import type { Moment } from "@/domain/abilities/use/useStatus";
+import type { Companion } from "@/types/companions";
 import type { EnergyHold } from "@wrpg/campaign";
 import { create } from "zustand";
 
@@ -13,6 +14,8 @@ export interface LastUse {
   at: Moment;
   /** Companions it called. */
   companionIds: string[];
+  /** Companions that made room for them: a totem of the same type. */
+  replaced?: Companion[];
   /** What puts the turn's Energia back as it was. */
   hold?: EnergyHold;
 }

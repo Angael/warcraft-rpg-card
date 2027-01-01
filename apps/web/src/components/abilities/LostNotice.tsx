@@ -30,8 +30,8 @@ export function LostNotice({
 export function ClosedCircleNotice({ circle }: { circle: string }) {
   return (
     <Text size="sm" color="muted">
-      {circle} tej księgi jest dla tej postaci zamknięty. Zdolność zostaje,
-      dopóki jej nie usuniesz.
+      {circle} tej księgi jest dla tej postaci zamknięty. Graj tą zdolnością
+      tylko za zgodą mistrza gry.
     </Text>
   );
 }

@@ -20,7 +20,7 @@ it("abilities are one list until circles are grouped", async () => {
   const passive = screen
     .getAllByRole("article")
     .map((card) =>
-      /pasywna$/.test(
+      /pasywna( ·|$)/.test(
         card.querySelector("h4")?.parentElement?.nextElementSibling
           ?.textContent ?? "",
       ),

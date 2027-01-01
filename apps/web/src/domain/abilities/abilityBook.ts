@@ -1,7 +1,7 @@
 /**
  * Why: what the buy book offers (#35): the character's books or the full catalog with each
- * ability's circle, PU price, purchase requirements and access (open,
- * locked and why, affordable), from the handbook text index and the engine's
+ * ability's circle, PU price, purchase requirements and access (open, or
+ * closed and why: the GM may still allow it, so it can be bought with a warning), from the handbook text index and the engine's
  * book access (unlocked/lost books, max circle, circle III unlocks). Pure, so
  * the rules are tested without React.
  * Use in: AbilityEditorModal.
@@ -33,6 +33,7 @@ export { bookSchoolIds } from "./bookAccess";
 
 export type OfferState =
   | { kind: "open"; affordable: boolean }
+  /** Not for this character by the rules. Never a ban: the sheet warns, and the GM may allow it. */
   | { kind: "locked"; reason: string };
 
 export interface BookOffer {
@@ -153,10 +154,10 @@ export const buildAbilityBook = (
   input: AbilityBookInput,
   scope: "character" | "all" = "character",
 ): BookSection[] => {
-  const schools =
-    scope === "all"
-      ? allSchoolIds
-      : bookSchoolIds(input).map(({ schoolId }) => schoolId);
+  const reachable = new Set(
+    bookSchoolIds(input).map(({ schoolId }) => schoolId),
+  );
+  const schools = scope === "all" ? allSchoolIds : [...reachable];
   return schools.flatMap((schoolId) => {
     const school = handbookSchool(schoolId);
     if (!school) return [];
@@ -171,12 +172,11 @@ export const buildAbilityBook = (
         text,
       }));
       let state: OfferState;
-      if (
-        scope === "character" &&
-        Object.hasOwn(input.derived.lostAbilities, ability.id)
-      )
+      if (Object.hasOwn(input.derived.lostAbilities, ability.id))
         state = { kind: "locked", reason: "Utracona" };
-      else if (scope === "character" && circle > maxCircle)
+      else if (!reachable.has(schoolId))
+        state = { kind: "locked", reason: "Księga niedostępna" };
+      else if (circle > maxCircle)
         state = {
           kind: "locked",
           reason: closedReason(schoolId, own, circle, input.derived),

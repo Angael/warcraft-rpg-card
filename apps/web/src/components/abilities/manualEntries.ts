@@ -181,6 +181,7 @@ const OFFENSIVE: ManualEntry = {
 };
 
 const CHARGES: readonly string[] = [
+  "pathOption:wojownik:gladiator:22:rozdzierajace_uderzenia",
   "ability:orkowie:szal_bitewny",
   "ability:ogry_mok_nathal:szal_bitewny",
   "pathOption:kaplan:wyznawca_swietego_swiatla:11:swiatlo_naaru",
@@ -322,6 +323,10 @@ const WORDED: Readonly<Record<string, ManualEntry>> = {
   },
   "ability:wladza_nad_zwierzetami:drapieznik_doskonaly": {
     hint: "Przy ofensywnym Towarzyszu dolicz sobie 3% szansy na trafienie krytyczne.",
+  },
+  "pathOption:druid:druid_kla:1:wezowe_formy": {
+    part: "Strzał Kobry",
+    hint: "Za Strzał Kobry odejmij 3 Energii na pasku i odlicz 3 tury.",
   },
   "ability:cien:zanikanie": {
     hint: "Dolicz +1 Pancerza do początku następnej tury.",
