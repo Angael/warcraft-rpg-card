@@ -59,7 +59,11 @@ export function ChargeKeeper() {
     // The charges first: a form that ends with this turn still counted for it.
     const uses = usesAt(charged.uses, moment);
     const next = uses === charged.uses ? charged : { ...charged, uses };
-    if (next.uses === current.uses && next.resources === current.resources) {
+    if (
+      next.uses === current.uses &&
+      next.resources === current.resources &&
+      next.alchemy === current.alchemy
+    ) {
       if (JSON.stringify(next.tally) === JSON.stringify(current.tally)) return;
       // Looking at a sheet is no change of it: out of a fight a use saves the moment (applyUse), not this.
       if (moment.fight === undefined && before?.fight === undefined) {

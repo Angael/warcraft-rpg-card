@@ -9,6 +9,7 @@ import { withResourceValues } from "@/campaign/resourceValues";
 import { chargesAfterTime } from "@/domain/abilities/charges/charges";
 import { usesAfterTime } from "@/domain/abilities/use/useStatus";
 import { extraPools } from "@/domain/character/extraPools";
+import { maxAlchemyPreparation } from "@/domain/character/mutations/alchemy";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Character } from "@/types/character";
@@ -22,6 +23,7 @@ import { useSoloTurns } from "./soloStore";
 export const resourceSnapshotOf = (character: Character): ResourceSnapshot => {
   const { resources } = deriveCharacter(character);
   const own = character.resources;
+  const alchemyMax = maxAlchemyPreparation(character);
   return {
     health: { current: own.health.current, max: resources.health.max },
     ...(own.energy && resources.energy
@@ -41,6 +43,14 @@ export const resourceSnapshotOf = (character: Character): ResourceSnapshot => {
       current: own.preparationPoints,
       max: resources.preparationPoints.max,
     },
+    ...(alchemyMax
+      ? {
+          alchemyPreparationPoints: {
+            current: character.alchemy.alchemyPreparationPoints,
+            max: alchemyMax,
+          },
+        }
+      : {}),
     destinyPoints: {
       current: own.destinyPoints,
       max: resources.destinyPoints.max,

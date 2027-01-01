@@ -1,7 +1,9 @@
+import { catalogAbility } from "@/domain/abilities/editor";
+import { addAbility } from "@/domain/character/mutations";
 import { setAlchemyRecipeKnown } from "@/domain/character/mutations/alchemy";
 import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
-import { recipeLearningWarning } from "./access";
+import { recipeWarning } from "./access";
 import { calculateAlchemyRecipePuSpending } from "./freeRecipes";
 
 const CIRCLE_3_RECIPE = "recipe:wieksza_mikstura_leczenia";
@@ -22,23 +24,23 @@ const pick = (optionId: string) => ({
 });
 
 describe("alchemy recipe learning warnings", () => {
-  it("warns about Circle III before the unlock and still allows learning", () => {
+  it("warns about Circle III before the unlock, allows learning and keeps the warning", () => {
     const base = poisoner();
-    expect(recipeLearningWarning(base, CIRCLE_3_RECIPE)).toBe(NO_CIRCLE_3);
+    expect(recipeWarning(base, CIRCLE_3_RECIPE)).toBe(NO_CIRCLE_3);
     const learned = setAlchemyRecipeKnown(base, CIRCLE_3_RECIPE, true);
     expect(learned.alchemy.knownRecipeIds).toContain(CIRCLE_3_RECIPE);
-    expect(recipeLearningWarning(learned, CIRCLE_3_RECIPE)).toBeUndefined();
+    expect(recipeWarning(learned, CIRCLE_3_RECIPE)).toBe(NO_CIRCLE_3);
   });
 
   it("still warns about Circle III with Lepsze Trucizny", () => {
-    expect(
-      recipeLearningWarning(pick("lepsze_trucizny"), CIRCLE_3_RECIPE),
-    ).toBe(NO_CIRCLE_3);
+    expect(recipeWarning(pick("lepsze_trucizny"), CIRCLE_3_RECIPE)).toBe(
+      NO_CIRCLE_3,
+    );
   });
 
   it("Prawdziwy Alchemik removes the warning and grants 3 restricted alchemy PU", () => {
     const updated = pick("prawdziwy_alchemik");
-    expect(recipeLearningWarning(updated, CIRCLE_3_RECIPE)).toBeUndefined();
+    expect(recipeWarning(updated, CIRCLE_3_RECIPE)).toBeUndefined();
     const learned = setAlchemyRecipeKnown(updated, CIRCLE_3_RECIPE, true);
     expect(learned.alchemy.knownRecipeIds).toContain(CIRCLE_3_RECIPE);
 
@@ -55,17 +57,12 @@ describe("alchemy recipe learning warnings", () => {
     expect(
       calculateAlchemyRecipePuSpending(rolledBack).restrictedPU.total,
     ).toBe(0);
-    expect(recipeLearningWarning(rolledBack, OTHER_CIRCLE_3_RECIPE)).toBe(
-      NO_CIRCLE_3,
-    );
+    expect(recipeWarning(rolledBack, OTHER_CIRCLE_3_RECIPE)).toBe(NO_CIRCLE_3);
   });
 
-  it("warns for a character of any class without book access, except at Circle 0", () => {
+  it("warns for a character of any class without book access", () => {
     const rogue = { ...createDefaultCharacter(), classId: "class:lotr" };
-    expect(recipeLearningWarning(rogue, CIRCLE_3_RECIPE)).toBe(NO_BOOK);
-    expect(
-      recipeLearningWarning(rogue, "recipe:mikstura_prawdziwego_spokoju"),
-    ).toBeUndefined();
+    expect(recipeWarning(rogue, CIRCLE_3_RECIPE)).toBe(NO_BOOK);
   });
 
   it("uses a different path's granted circle cap", () => {
@@ -77,9 +74,9 @@ describe("alchemy recipe learning warnings", () => {
       "pathOption:majster:goblinska_inzynieria:5:goblinska_alchemia",
     ];
     expect(
-      recipeLearningWarning(character, "recipe:mniejsza_mikstura_energii"),
+      recipeWarning(character, "recipe:mniejsza_mikstura_energii"),
     ).toBeUndefined();
-    expect(recipeLearningWarning(character, "recipe:mikstura_energii")).toBe(
+    expect(recipeWarning(character, "recipe:mikstura_energii")).toBe(
       "Brak dostępu do Kręgu II Księgi Tajemnic Alchemicznych.",
     );
   });
@@ -90,10 +87,25 @@ describe("alchemy recipe learning warnings", () => {
     character.pathOptionIds = [
       "pathOption:lotr:truciciel:16:1_wybrana_mikstura_trzeciego_poziomu_nawet",
     ];
-    expect(recipeLearningWarning(character, CIRCLE_3_RECIPE)).toBeUndefined();
+    expect(recipeWarning(character, CIRCLE_3_RECIPE)).toBeUndefined();
     const learned = setAlchemyRecipeKnown(character, CIRCLE_3_RECIPE, true);
-    expect(recipeLearningWarning(learned, OTHER_CIRCLE_3_RECIPE)).toBe(
-      NO_CIRCLE_3,
+    expect(recipeWarning(learned, CIRCLE_3_RECIPE)).toBeUndefined();
+    expect(recipeWarning(learned, OTHER_CIRCLE_3_RECIPE)).toBe(NO_CIRCLE_3);
+  });
+
+  it("the specific potions need Specyficzne Wywary", () => {
+    const recipe = "recipe:mikstura_prawdziwego_spokoju";
+    const character = poisoner();
+    expect(recipeWarning(character, recipe)).toBe(
+      "Wymaga zdolności „Specyficzne Wywary”.",
     );
+    const brewer = addAbility(
+      character,
+      catalogAbility(
+        "ability:ksiega_tajemnic_alchemicznych:specyficzne_wywary",
+        13,
+      ),
+    );
+    expect(recipeWarning(brewer, recipe)).toBeUndefined();
   });
 });
