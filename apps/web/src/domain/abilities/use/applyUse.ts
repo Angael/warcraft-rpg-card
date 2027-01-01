@@ -29,6 +29,8 @@ import {
   type UseRecords,
   tidyRecord,
   usesAfterHit,
+  usesAt,
+  usesProlonged,
 } from "./useStatus";
 import { type OwnUse, type Price, inPool } from "./uses";
 
@@ -222,7 +224,8 @@ export const applyUse = (
     use.attack &&
     character.uses &&
     (result === "success" || (result === "failure" && use.attack === "shot"));
-  if (isWorn) undo.uses = character.uses;
+  const isProlonging = use.prolongs && result === "success";
+  if (isWorn || isProlonging) undo.uses = character.uses ?? {};
   const spent = withPoints(pack?.character ?? store.character, paid, -1);
   // A form turned on or off may lower a maximum, and what no longer fits is lost.
   if (use.stays || use.isStance)
@@ -230,7 +233,12 @@ export const applyUse = (
       ...paid,
       ...cutFrom(character, withResourceValues(spent, {}), paid),
     ];
-  const done = isWorn ? { ...spent, uses: usesAfterHit(spent.uses) } : spent;
+  const done = isWorn
+    ? { ...spent, uses: usesAfterHit(spent.uses) }
+    : use.prolongs && isProlonging
+      ? // What has run out by now is not brought back.
+        { ...spent, uses: usesProlonged(usesAt(spent.uses, now), use.prolongs) }
+      : spent;
   const isUse = result === "success" || result === "failure";
   if (!isUse && result !== "upkeep" && result !== "dropped")
     return { character: done, undo };

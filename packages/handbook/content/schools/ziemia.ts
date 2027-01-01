@@ -284,6 +284,18 @@ const data: SchoolFile = {
             has: "talent:szaman:10:mistrzostwo_zywiolow_ziemia",
           },
         },
+        {
+          kind: "characteristic",
+          stat: "STA",
+          amount: 4,
+          when: {
+            has: "talent:szaman:10:mistrzostwo_zywiolow_ziemia",
+            lacks: [
+              "talent:szaman:15:mistrzostwo_zywiolow_rozwoj",
+              "talent:szaman:25:mistrzostwo_zywiolow_rozwoj",
+            ],
+          },
+        },
       ],
     },
     {

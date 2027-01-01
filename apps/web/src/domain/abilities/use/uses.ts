@@ -66,6 +66,7 @@ export interface OwnUse
     | "fullOnFail"
     | "againOnFail"
     | "castTurns"
+    | "prolongs"
   > {
   /** Stable: `<handbook id>` or `<handbook id>#<at>`. Saved. */
   key: string;

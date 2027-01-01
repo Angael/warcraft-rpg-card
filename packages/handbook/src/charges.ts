@@ -56,6 +56,8 @@ export interface ChargeRule {
   from: readonly string[];
   /** A number or a formula; `health`: as much as the most Życia. */
   max: number | string;
+  /** An entry that makes the maximum higher, and how high. */
+  raised?: { by: string; max: number | string };
   /** At the start of every fight there are this many. */
   start?: number;
   /** When they are lost. `minutes` out of a fight: all of them, or one for each such time with `one`. */
@@ -353,10 +355,45 @@ export const CHARGES = {
     name: "Wir Duchów",
     from: ["pathOption:szaman:mowca_duchow:1:duchowy_wir"],
     max: 10,
+    raised: {
+      by: "pathOption:szaman:mowca_duchow:18:komunia_z_zywiolami",
+      max: 15,
+    },
+    gains: [
+      {
+        on: "used",
+        of: [
+          "pathOption:szaman:mowca_duchow:12:to_ten_totem",
+          "pathOption:szaman:mowca_duchow:18:duch_zycia",
+        ],
+      },
+    ],
     byHand: "O świcie dodaj 2d4.",
     known: /wir duch|^wd$/i,
     icon: "moon",
     color: "teal",
+  },
+  "pula-rytualna": {
+    name: "Pula Rytualna",
+    from: [
+      "ability:harmonia_zywiolow:zasoby_rytualne",
+      "ability:ksiega_zmierzchu:zasoby_rytualne",
+    ],
+    max: 15,
+    gains: [
+      {
+        on: "used",
+        of: [
+          "ability:harmonia_zywiolow:zasoby_rytualne",
+          "ability:ksiega_zmierzchu:zasoby_rytualne",
+        ],
+      },
+      { on: "day", owner: "pathOption:szaman:mowca_duchow:8:rytualista" },
+    ],
+    byHand: "Gdy płacisz z niej za rytuał, odejmij punkty na pasku.",
+    known: /pul\p{L}* rytualn/iu,
+    icon: "leaf",
+    color: "umber",
   },
   pieczecie: {
     name: "Pieczęcie",

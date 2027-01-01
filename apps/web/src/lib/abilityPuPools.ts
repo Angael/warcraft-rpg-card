@@ -64,13 +64,14 @@ export const assignAbilityPuPools = (
     return forward;
   };
 
+  // Fewest books first: a gift for one book is spent before a pool that opens many.
   const orderedPools = pools
     .map((pool, index) => ({ pool, index }))
     .sort(
       ({ pool: first }, { pool: second }) =>
-        restrictions(second) - restrictions(first) ||
         (first.schoolIds?.length ?? Number.MAX_SAFE_INTEGER) -
           (second.schoolIds?.length ?? Number.MAX_SAFE_INTEGER) ||
+        restrictions(second) - restrictions(first) ||
         (first.maxCircle ?? Number.MAX_SAFE_INTEGER) -
           (second.maxCircle ?? Number.MAX_SAFE_INTEGER),
     );

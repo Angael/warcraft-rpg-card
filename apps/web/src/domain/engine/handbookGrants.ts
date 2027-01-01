@@ -251,6 +251,7 @@ export const grantApplies = (
       (when.situation === undefined ||
         inSituation(when.situation, context.situation)) &&
       (when.has === undefined || ownedIds.has(when.has)) &&
+      !when.lacks?.some((id) => ownedIds.has(id)) &&
       (when.pick === undefined || picks[when.pick.key] === when.pick.option) &&
       (when.notPick === undefined ||
         (picks[when.notPick.key] !== undefined &&

@@ -1,10 +1,12 @@
 /**
  * The buy book's rules (#35): which books a character sees, the circle cap (Krąg III only through
- * an unlock for some classes), purchase warnings and affordable prices.
+ * an unlock or a level), purchase warnings and affordable prices.
  */
 import { deriveCharacter } from "@/domain/engine/characterDerived";
+import { circleThreeLevel } from "@/domain/engine/handbookUnlocks";
 import { calculateComputedPUSpending } from "@/lib/puSpending";
 import { createDefaultCharacter } from "@/types/character";
+import { HANDBOOK_GRANTS } from "@wrpg/handbook";
 import { describe, expect, it } from "vitest";
 import {
   type AbilityBookInput,
@@ -13,6 +15,11 @@ import {
   buildAbilityBook,
   maxCircleOf,
 } from "./abilityBook";
+import {
+  allSchoolIds,
+  handbookSchool,
+  schoolAbilities,
+} from "./handbookAbilities";
 
 const character = createDefaultCharacter();
 const noAccess = deriveCharacter(character);
@@ -49,30 +56,62 @@ describe("ability book", () => {
     });
   });
 
-  it("caps own books at Krąg II for warriors without an unlock, not for others", () => {
-    expect(
-      maxCircleOf("abilitySchool:orez", true, "class:wojownik", noAccess),
-    ).toBe(2);
-    expect(
-      maxCircleOf("abilitySchool:orez", true, "class:wojownik", {
-        ...noAccess,
-        schoolCircles: {
-          "abilitySchool:orez": {
-            total: 3,
-            parts: [{ sourceId: "talent", amount: 3 }],
-          },
+  it("opens Krąg III with a talent, or with the level the book's note gives (p. 248)", () => {
+    const opened = {
+      ...noAccess,
+      schoolCircles: {
+        "abilitySchool:orez": {
+          total: 3,
+          parts: [{ sourceId: "talent", amount: 3 }],
         },
-      }),
-    ).toBe(3);
+      },
+    };
+    expect(maxCircleOf("abilitySchool:orez", true, noAccess)).toBe(2);
+    expect(maxCircleOf("abilitySchool:orez", true, opened)).toBe(3);
+    const harmony = "abilitySchool:harmonia_zywiolow";
+    const at = (level: number) => ({ ...noAccess, level });
+    expect(maxCircleOf(harmony, true, at(14))).toBe(2);
+    expect(maxCircleOf(harmony, true, at(15))).toBe(3);
     expect(
-      maxCircleOf("abilitySchool:ksiega_ognia", true, "class:szaman", noAccess),
-    ).toBe(3);
-    expect(
-      maxCircleOf("abilitySchool:powietrze", false, "class:druid", {
-        ...noAccess,
+      maxCircleOf("abilitySchool:powietrze", false, {
+        ...at(25),
         schoolMaxCircle: { "abilitySchool:powietrze": 1 },
       }),
     ).toBe(1);
+  });
+
+  // A book with neither a talent nor a level in its note would never open its last circle.
+  it("leaves no class book with a Krąg III nothing opens", () => {
+    const openers = JSON.stringify(HANDBOOK_GRANTS.grants);
+    const stuck = allSchoolIds.filter(
+      (id) =>
+        handbookSchool(id)?.classId &&
+        schoolAbilities(id).some(({ circle }) => circle === 3) &&
+        !circleThreeLevel(id) &&
+        !openers.includes(`"schoolCircle","schoolId":"${id}"`),
+    );
+    expect(stuck).toEqual([]);
+  });
+
+  it("opens Krąg III of another class's book at its level, unless the access is limited", () => {
+    const smith = (level: number) =>
+      buildAbilityBook(
+        abilityBookInputOf({
+          ...createDefaultCharacter(),
+          classId: "class:wojownik",
+          pathId: "classPath:wojownik:kowal_wojenny",
+          pathOptionIds: [
+            "pathOption:wojownik:kowal_wojenny:3:zaklety_arsenal",
+          ],
+          experience: { ...character.experience, level },
+        }),
+      );
+    const id = "ability:ksiega_zaklinania:istota_wszechrzeczy";
+    expect(offer(smith(14), id)?.state).toEqual({
+      kind: "locked",
+      reason: "Krąg III od 15 poziomu",
+    });
+    expect(offer(smith(15), id)?.state.kind).toBe("open");
   });
 
   it("locks circles above the cap", () => {

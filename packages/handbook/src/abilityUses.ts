@@ -98,6 +98,8 @@ export interface AbilityUse {
   againOnFail?: true;
   limits: UseLimit[];
   stays?: UseStay;
+  /** A success makes these last longer, as long as they are on ("wydłuża czas działania wszystkich aktywnych totemów"). */
+  prolongs?: { of: readonly string[]; turns: number };
   /** Turns of casting, when more than one. */
   castTurns?: number;
   /** `false` in a rule: printed as a "stan", but it runs out by itself. */

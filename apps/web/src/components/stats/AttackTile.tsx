@@ -249,6 +249,7 @@ export function AttackTile() {
   const chargeHit = withHitBonuses(
     calculateWeaponHitCalculation("melee", ws, bs, mbbRank, mbsRank, 10),
     derived,
+    derived.derivedStats.chargeHit.bonus,
   );
   const shotHit = withHitBonuses(
     calculateWeaponHitCalculation("ranged", ws, bs, mbbRank, mbsRank, 0),

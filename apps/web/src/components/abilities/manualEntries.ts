@@ -137,9 +137,9 @@ const CHARGE_SOURCES: Readonly<Record<string, readonly [string, string]>> = {
     "Fragmenty Duszy",
     "Dodaj 2 za co trzecie spowolnienie wroga.",
   ],
-  "pathOption:szaman:mowca_duchow:12:to_ten_totem": [
+  "pathOption:szaman:mowca_duchow:18:komunia_z_zywiolami": [
     "Wir Duchów",
-    "Dodaj 1 na koniec tury, gdy masz co najmniej dwa totemy.",
+    "O świcie dodaj 3d4 zamiast 2d4.",
   ],
   "pathOption:szaman:goblinska_szkola_szamanizmu:10:totem_hydrologiczny_mistrzostwo_zywiolu":
     ["Przypływ", "Dodaj ładunek, gdy totem zadziała."],
@@ -187,16 +187,13 @@ const CHARGES: readonly string[] = [
   "pathOption:kaplan:dziedzic_starozytnych:17:ksiegi_uldum",
   "pathOption:kaplan:opiekun_swietych_plomieni:9:przybylem_oczyscic_te_kraine",
   "pathOption:druid:nauki_cenariusa:13:rownowaga_w_naturze",
-  "pathOption:szaman:mowca_duchow:8:rytualista",
   "pathOption:mag:piromanta:4:ogien_dzikosci",
   "pathOption:mag:alchemik:9:energetyczne_lekarstwa",
   "pathOption:mag:alchemik:12:poznanie_szerszej_prawdy",
   "pathOption:mag:technomag:7:przegrzanie",
   "ability:dzikosc:zelaznokora_skora",
-  "ability:harmonia_zywiolow:zasoby_rytualne",
   "ability:zniszczenie:niestabilnosc_dusz",
   "ability:ksiega_magii_chaosu:serce_demona",
-  "ability:ksiega_zmierzchu:zasoby_rytualne",
 ];
 
 const SHEET_NUMBERS: readonly string[] = [
@@ -228,10 +225,8 @@ const SHEET_NUMBERS: readonly string[] = [
   "pathOption:majster:tytaniczna_inzynieria:17:pradawna_wiedza",
   "ability:swiatlo:nauki_milosierdzia",
   "ability:gorzelnik:czysty_umysl_brak_zmartwien",
-  "ability:ziemia:sila_z_ziemi",
   "ability:zakazana_ksiega_nekromancji:filakterium",
   "talent:druid:15:oczy_ziemi",
-  "talent:szaman:25:wybraniec_wladcy_zywiolow",
   "talent:czarnoksieznik:5:grymuar",
   "pathOption:wojownik:wojownik_zywiolow:7:barbarzynca",
   "pathOption:paladyn:smoczy_czempion:19:smocze_oltarze",
@@ -259,7 +254,6 @@ const PARTS: Readonly<Record<string, string>> = {
   "ability:smoczy_sluzebnicy:dziedzictwo_porzadku":
     "Pierwsze Szaleństwo w ciągu dnia",
   "pathOption:czarnoksieznik:nekrolita:17:pomor": "Energia po śmierci celu",
-  "pathOption:szaman:mowca_duchow:8:rytualista": "Pula Rytualna",
   "pathOption:lotr:bukanier:1:zycie_portowe":
     "STA i Współczynnik Doświadczenia za księgi",
   "ability:czarna_ksiega_smierci:runy_smierci":
@@ -274,7 +268,6 @@ const PARTS: Readonly<Record<string, string>> = {
     "Współczynnik Doświadczenia",
   "pathOption:majster:tytaniczna_inzynieria:17:pradawna_wiedza": "Dar tytana",
   "ability:swiatlo:nauki_milosierdzia": "Kara do obrażeń",
-  "ability:ziemia:sila_z_ziemi": "STA przy jedynym Mistrzostwie",
   "pathOption:druid:grzybomanta:21:arcygrzybnia": "Życie z Grzybów",
   "pathOption:paladyn:rycerz_smierci:11:moc_krwi": "Życie za trafienie",
   "ability:vrykule_ymirjar:wola_nieumarlego": "Życie po Punkcie Przeznaczenia",
@@ -313,9 +306,9 @@ const WORDED: Readonly<Record<string, ManualEntry>> = {
     part: "Obrażenia Szarży",
     hint: "Do Szarży dolicz +1d4 obrażeń.",
   },
-  "ability:taureni_taureni_wysokogorscy:dar_cenariusa": {
-    part: "Szansa Szarży",
-    hint: "Szarża ma +15 do szansy zamiast +10.",
+  "talent:szaman:25:wybraniec_wladcy_zywiolow": {
+    part: "Dar Therazane",
+    hint: "Po turze bez ruchu dolicz 1d4 Pancerza do początku następnej.",
   },
   "pathOption:paladyn:rycerz_srebrnej_dloni:11:wzor_cnot": {
     hint: "Przy 0 Szaleństwa dolicz +5 do szans akcji i 2% szansy na trafienie krytyczne.",

@@ -57,9 +57,14 @@ const leadOf = (value: string) =>
 
 export const splitSpellStats = (stats: AbilityTextStat[]): SpellStats => {
   const out: SpellStats = { side: {}, rest: [] };
-  for (const stat of stats) {
-    const label = stat.label.toLowerCase();
+  for (const printed of stats) {
+    const label = printed.label.toLowerCase();
     const field = FIELD_BY_LABEL[label];
+    // Talents are printed as sentences ("brak.", "2 Energii."); "10 j." keeps its dot.
+    const stat =
+      label === "typ" || (field && field !== "range")
+        ? { ...printed, value: printed.value.replace(/\.$/, "") }
+        : printed;
     if (label === "szansa" && !out.chance) out.chance = stat;
     else if (label === "typ" && !out.type) out.type = stat;
     else if (field && !out.side[field]) {

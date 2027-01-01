@@ -784,6 +784,54 @@ const data: ClassFile = {
           level: 25,
           activation: "pasywna",
           pageEnd: 353,
+          grants: [
+            {
+              kind: "movement",
+              movement: 1,
+              charge: 1,
+              run: 3,
+              when: {
+                has: "talent:szaman:10:mistrzostwo_zywiolow_powietrze",
+                lacks: ["talent:szaman:15:mistrzostwo_zywiolow_rozwoj"],
+              },
+            },
+            {
+              kind: "derivedStat",
+              stat: "reactions",
+              amount: 1,
+              when: {
+                has: "talent:szaman:10:mistrzostwo_zywiolow_powietrze",
+                lacks: ["talent:szaman:15:mistrzostwo_zywiolow_rozwoj"],
+              },
+            },
+            {
+              kind: "derivedStat",
+              stat: "resistance",
+              amount: 2,
+              when: {
+                has: "talent:szaman:10:mistrzostwo_zywiolow_powietrze",
+                lacks: ["talent:szaman:15:mistrzostwo_zywiolow_rozwoj"],
+              },
+            },
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 4,
+              when: {
+                has: "talent:szaman:10:mistrzostwo_zywiolow_ogien",
+                lacks: ["talent:szaman:15:mistrzostwo_zywiolow_rozwoj"],
+              },
+            },
+            {
+              kind: "derivedStat",
+              stat: "resistance",
+              amount: 3,
+              when: {
+                has: "talent:szaman:10:mistrzostwo_zywiolow_woda",
+                lacks: ["talent:szaman:15:mistrzostwo_zywiolow_rozwoj"],
+              },
+            },
+          ],
         },
         {
           id: "talent:szaman:25:totemiczny_golem",

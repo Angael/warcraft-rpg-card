@@ -131,8 +131,10 @@ export const withCharges = (character: Character): Character => {
     return character;
 
   const asRule = (id: ChargeId, old?: CustomResource): CustomResource => {
-    const rule = CHARGE_RULES[id];
-    const max = Math.max(1, numberOf(rule.max, character));
+    const rule: ChargeRule = CHARGE_RULES[id];
+    const { raised } = rule;
+    const most = raised && owned.has(raised.by) ? raised.max : rule.max;
+    const max = Math.max(1, numberOf(most, character));
     missing.delete(id);
     return {
       id,

@@ -343,8 +343,11 @@ export const unlockGrantIssues = (
     const issues = opsAndNoteIssues(grant, text).map(
       (issue) => `${at}: ${issue}`,
     );
-    if (!/zdolności|wszystkie zadawane/i.test(text))
-      issues.push(`${at}: text never speaks of abilities`);
+    const named =
+      grant.ofType === "totem"
+        ? /totemu|totemów/i
+        : /zdolności|wszystkie zadawane/i;
+    if (!named.test(text)) issues.push(`${at}: text never speaks of abilities`);
     if (grant.books === "class" && !/klasy/i.test(text))
       issues.push(`${at}: text never names the character's class`);
     return issues;

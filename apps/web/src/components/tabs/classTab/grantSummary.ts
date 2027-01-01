@@ -72,6 +72,7 @@ const DERIVED_STAT_LABEL: Record<DerivedStat, string> = {
   criticalChance: "% do trafienia krytycznego",
   courage: " Odwagi",
   chargeDamage: " do obrażeń Szarży",
+  chargeHit: " do trafienia Szarżą",
   maxLoad: " j. Obciążenia",
   magicSkills: " UM",
   resistance: " Odporności na Magię",
@@ -258,7 +259,9 @@ const summarizeEffect = (
             ? `Zmienia księgę: ${schoolName(grant.schoolId)}`
             : grant.books === "class"
               ? "Zmienia zdolności z ksiąg klasy"
-              : "Zmienia wszystkie zdolności",
+              : grant.ofType === "totem"
+                ? "Zmienia wszystkie totemy"
+                : "Zmienia wszystkie zdolności",
         },
       ];
     case "abilityOrPoints":

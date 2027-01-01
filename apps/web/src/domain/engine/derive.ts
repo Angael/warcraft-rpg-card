@@ -218,6 +218,7 @@ export interface DerivedStatModifiers {
 export interface DerivedCharacter {
   /** Class identity used by rules that check access to class books. */
   classId?: EngineInputs["classId"];
+  level: number;
   characteristics: Record<Characteristic, DerivedCharacteristic>;
   skills: Record<SkillKey, DerivedSkill>;
   resources: {
@@ -247,7 +248,7 @@ export interface DerivedCharacter {
   lostAbilities: Record<string, string[]>;
   /** Books opened by grants (handbook `abilitySchool:` ids): book → sources. */
   unlockedSchools: Partial<Record<HandbookSchoolId, string[]>>;
-  /** Highest circle (1 or 2) reachable in each opened book; III comes from `schoolCircles`. */
+  /** Highest circle reachable in each opened book: III comes from `schoolCircles`, or from a level where this is 3. */
   schoolMaxCircle: Partial<Record<HandbookSchoolId, number>>;
   /** Books lost and not given back (class books too): book → the losing sources. */
   lostSchools: Partial<Record<HandbookSchoolId, string[]>>;
@@ -1010,6 +1011,7 @@ const deriveWith = (
 
   return {
     classId: inputs.classId,
+    level: inputs.level,
     characteristics,
     skills,
     resources: {
