@@ -90,6 +90,9 @@ A change of order is listed as `<list>.order`.
   resulting gear list with distinct IDs. Use `riddenCompanionId: null` to dismount.
 - For catalog abilities supply `abilityId`, `bought` and optionally `helperNote` and
   `favorite` (starred: first in the battle view; custom abilities take it too).
+  `takenAtLevel` (1-25) is the character level a bought ability was bought at: its
+  "Awanse (x)" work from level `takenAtLevel + x`. Without it none of them do.
+  `learn_ability` sets it to the current level.
   For a note on a granted ability set `bought: false`. Removing its note leaves
   the grant intact. Custom abilities have a name, optional description, cost
   (`puCost`), `isPassive`, `bought` and `helperNote`, with no catalog ID.

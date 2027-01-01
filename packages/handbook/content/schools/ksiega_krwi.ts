@@ -135,6 +135,7 @@ const data: SchoolFile = {
       id: "ability:ksiega_krwi:sciezka_krwawych_bostw",
       kind: "ability",
       name: "Ścieżka Krwawych Bóstw",
+      grants: [{ kind: "talentTree", tree: "class:krwowego_kultysty" }],
       page: 415,
       text: "Daje dostęp do Drzewka talentów Krwawego Kultysty. Gracz sam wybiera, z którego z Drzewek (swojej klasy czy Krwawego Kultysty) talent wybierze na danym poziomie.",
       circle: 1,

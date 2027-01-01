@@ -413,6 +413,12 @@ const data: PathFile = {
                 },
               ],
             },
+            {
+              kind: "derivedStat",
+              stat: "resistance",
+              amount: 0,
+              per: { of: "madness", every: 90, times: 2, max: 2 },
+            },
           ],
         },
         {

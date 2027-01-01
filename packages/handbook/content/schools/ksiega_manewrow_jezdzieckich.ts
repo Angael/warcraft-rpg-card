@@ -81,6 +81,17 @@ const data: SchoolFile = {
       id: "ability:ksiega_manewrow_jezdzieckich:zaufanie",
       kind: "ability",
       name: "Zaufanie",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "courage",
+          amount: 15,
+          when: {
+            mounted: true,
+            has: "ability:ksiega_manewrow_jezdzieckich:wiernosc",
+          },
+        },
+      ],
       page: 479,
       text: "Kiedy dosiadasz wierzchowca, jego szansa na „Odwagę” wzrasta o 15.",
       circle: 1,
@@ -165,6 +176,14 @@ const data: SchoolFile = {
       id: "ability:ksiega_manewrow_jezdzieckich:wiernosc",
       kind: "ability",
       name: "Wierność",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "courage",
+          amount: 10,
+          when: { mounted: true },
+        },
+      ],
       page: 480,
       text: "Zwiększa bonus do „Odwagi” zapewniany przez zdolność „Zaufanie” o dodatkowe 10. Całość bonusu otrzymuje również jeździec.",
       circle: 2,

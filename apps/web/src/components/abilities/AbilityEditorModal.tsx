@@ -220,7 +220,7 @@ function AbilityEditor({
   };
   const buy = (entry: EditorEntry) => {
     setPickedKey(entry.key);
-    addAbility(catalogAbility(entry.key));
+    addAbility(catalogAbility(entry.key, character.experience.level));
   };
   const remove = (entry: EditorEntry) => {
     if (!entry.item) return;

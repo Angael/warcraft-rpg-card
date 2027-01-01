@@ -36,7 +36,7 @@ it("edits the current value of every resource and leaves its maximum", async () 
     "health",
     "energy",
     "stamina",
-    "custom:1",
+    "custom:napiecie",
   ]);
   for (const { key, max } of resources) {
     const edited = withResourceValues(sali, { [key]: 1 });

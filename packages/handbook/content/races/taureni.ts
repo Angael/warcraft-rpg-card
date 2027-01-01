@@ -145,6 +145,14 @@ const data: RaceFile = {
           id: "ability:taureni_taureni_wysokogorscy:dar_cenariusa",
           kind: "ability",
           name: "Dar Cenariusa",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "chargeDamage",
+              amount: 0,
+              per: { of: "STA", every: 20 },
+            },
+          ],
           page: 29,
           text: "zwiększa bonus do szansy na sukces „Szarży” do 15 [zamiast 10]. Zwiększa obrażenia akcji „Szarża” o 1/20 STA.",
         },

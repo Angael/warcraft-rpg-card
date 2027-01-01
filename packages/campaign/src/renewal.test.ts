@@ -371,3 +371,41 @@ test("parses elapsed minutes and defaults to the same day", () => {
   ])
     assert.equal(parseTimePassed(body), null, JSON.stringify(body));
 });
+
+test("holds suppress only natural energy, overlap and expire once per own turn", () => {
+  const priest = pool({ energy: 1, rage: 1 }, [FORM, "ability:furia:gniew"]);
+  const first = turnStartStep(
+    {
+      renewal: {
+        holds: [
+          { abilityId: "ability:powietrze:furia_burzy", turns: 3 },
+          { abilityId: "ability:cien:siec_mysli", turns: 1 },
+        ],
+      },
+    },
+    priest,
+    1,
+  );
+  assert.deepEqual(first.values, { rage: 2 });
+  assert.deepEqual(openQuestions(first, priest), []);
+  assert.deepEqual(turnStartStep(first, priest, 1).renewal, first.renewal);
+  const second = turnStartStep(first, priest, 2);
+  const third = turnStartStep(second, priest, 3);
+  assert.equal(third.renewal.holds, undefined);
+  assert.deepEqual(openQuestions(third, priest), []);
+  assert.equal(
+    openQuestions(turnStartStep(third, priest, 4), priest)[0]?.id,
+    FORM,
+  );
+});
+test("changing a daily answer neither replays gains nor resets the turn limit", () => {
+  const panda = pool({ energy: 1 }, [APPETITE]);
+  const paid = answerStep(turnStartStep({}, panda, 1), panda, APPETITE, true);
+  const off = answerStep(paid, panda, APPETITE, false);
+  assert.deepEqual(off.values, {});
+  assert.deepEqual(turnStartStep(off, panda, 2).values, { energy: 2 });
+  const on = answerStep(off, panda, APPETITE, true);
+  assert.deepEqual(on.values, {});
+  assert.deepEqual(on.renewal.used, paid.renewal.used);
+  assert.deepEqual(turnStartStep(on, panda, 2).values, { energy: 3 });
+});

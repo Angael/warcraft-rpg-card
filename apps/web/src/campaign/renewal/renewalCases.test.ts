@@ -24,9 +24,11 @@ import {
 } from "../mockCampaign";
 import { withResourceValues } from "../resourceValues";
 import { questionText, sheetRenewalOf } from "./ownRenewal";
+import { soloStep, soloTable } from "./soloTurns";
 import { questionNow } from "./useOwnRenewal";
 
 interface Who {
+  activeStanceId?: string;
   race?: string;
   /** "class" or "class:path". */
   class: string;
@@ -45,6 +47,7 @@ const characterOf = (who: Who): Character => {
     toSave({
       ...base,
       isCreated: true,
+      activeStanceId: who.activeStanceId,
       raceId: `race:${who.race ?? "ludzie"}`,
       classId: `class:${classId}`,
       pathId,
@@ -252,20 +255,6 @@ const ASKED: AskCase[] = [
     gives: { health: 1, energy: 1, stamina: 1 },
     before: { health: 1, energy: 1, stamina: 1 },
   },
-  {
-    rule: "ability:furia:ulepszony_stan_berserkera",
-    class: "wojownik",
-    level: 10,
-    abilities: ["ability:furia:ulepszony_stan_berserkera"],
-    certain: 0,
-    at: "end",
-    yes: "Zdrowie +2",
-    no: "Bez zmian",
-    pays: "yes",
-    gives: { health: 2 },
-    // The turn's own point makes it the six the rule needs.
-    before: { health: 1, rage: 5 },
-  },
 ];
 
 interface CountedCase extends Who {
@@ -278,7 +267,26 @@ interface CountedCase extends Who {
   end: ResourceValues;
 }
 
+const berserk = {
+  class: "wojownik",
+  level: 10,
+  abilities: [
+    "ability:furia:ulepszony_stan_berserkera",
+    "ability:furia:stan_berserkera",
+  ],
+  activeStanceId: "ability:furia:stan_berserkera",
+};
 const COUNTED: CountedCase[] = [
+  {
+    ...berserk,
+    name: "Active Berserker at six rage",
+    rules: [berserk.abilities[0]!],
+    before: { health: 1, rage: 5 },
+    begin: { health: 1 },
+    start: { health: 1, rage: 6 },
+    end: { health: 3 },
+  },
+
   {
     name: "Gladiator with Zapas Gniewu",
     rules: [
@@ -477,12 +485,84 @@ describe.each(ASKED)("$rule", (who) => {
 });
 
 it("Ulepszony Stan Berserkera is not asked about below 6 Gniewu", () => {
-  const berserk = ASKED.find(({ rule }) => rule.endsWith("berserkera"));
-  if (!berserk) throw new Error("Missing case");
   const fight = fightOf(berserk, { health: 1, rage: 4 });
   fight.begin();
   fight.startTurn();
   fight.endTurn();
   expect(fight.pools().rage).toBe(5);
   expect(fight.ask()).toBeUndefined();
+});
+
+it("does not heal or ask for an inactive stance on a current sheet", () => {
+  const fight = fightOf(
+    { ...berserk, activeStanceId: undefined },
+    { health: 1, rage: 6 },
+  );
+  fight.begin();
+  fight.startTurn();
+  fight.endTurn();
+  expect(fight.pools().health).toBe(1);
+  expect(fight.ask()).toBeUndefined();
+});
+
+it("offers only holds of owned abilities", async () => {
+  const { ENERGY_HOLDS, parseAction, holdTurns } = await import(
+    "@wrpg/campaign"
+  );
+  const { HANDBOOK_ENTRIES } = await import("@wrpg/handbook");
+  const { holdOptions } = await import("./RenewalControls");
+  const { deriveCharacter } = await import("@/domain/engine/characterDerived");
+  for (const [abilityId] of ENERGY_HOLDS) {
+    const entry = HANDBOOK_ENTRIES.find((e) => e.id === abilityId);
+    if (entry?.kind !== "ability") throw Error(abilityId);
+    expect([entry.text, entry.fields?.Koszt].join(" "), abilityId).toMatch(
+      /regenerac/i,
+    );
+    expect(
+      parseAction({
+        type: "setEnergyHold",
+        participantId: "a",
+        hold: { abilityId, turns: holdTurns(abilityId) },
+      }),
+    ).toBeTruthy();
+  }
+  const abilities = ["ability:powietrze:furia_burzy"];
+  const options = holdOptions(
+    deriveCharacter(characterOf({ class: "szaman", level: 10, abilities })),
+  );
+  expect(options).toEqual([{ abilityId: abilities[0], turns: 3 }]);
+});
+
+it("uses the same turn limits, and hold rules at a one-person table", () => {
+  const character = withResourceValues(
+    characterOf({ class: "szaman", level: 5 }),
+    { energy: 0 },
+  );
+  let game = soloStep(soloTable, character, { type: "startCombat" });
+  const participantId = game.state.combat?.activeId;
+  if (!participantId) throw Error("no solo participant");
+  const abilityId = "ability:powietrze:furia_burzy";
+  game = soloStep(game.state, game.character, {
+    type: "setEnergyHold",
+    participantId,
+    hold: { abilityId, turns: 3 },
+  });
+  const before = game.character.resources.energy?.current;
+  for (let round = 1; round <= 3; round++) {
+    const end = { type: "endTurn" as const, round, activeId: participantId };
+    game = soloStep(game.state, game.character, end);
+    expect(soloStep(game.state, game.character, end)).toEqual(game);
+    expect(game.character.resources.energy?.current).toBe(before);
+  }
+  expect(game.state.participants[0]?.renewal?.holds).toBeUndefined();
+  game = soloStep(game.state, game.character, {
+    type: "endTurn",
+    round: 4,
+    activeId: participantId,
+  });
+  expect(game.character.resources.energy?.current).toBe((before ?? 0) + 1);
+  expect(
+    soloStep(game.state, game.character, { type: "endCombat" }).state
+      .participants[0]?.renewal,
+  ).toBeUndefined();
 });

@@ -84,6 +84,16 @@ const data: RaceFile = {
           id: "ability:orkowie_orkowie_maghar:ochrona_przodkow",
           kind: "ability",
           name: "Ochrona Przodków",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "resistance",
+              amount: 5,
+              when: {
+                active: "ability:orkowie_orkowie_maghar:ochrona_przodkow",
+              },
+            },
+          ],
           page: 28,
           text: "prosisz przodków o pomoc. Generujesz 1d6+2 punktów Energii / Gniewu i zwiększasz swoją Odporność na Magię o 5 do początku swojej kolejnej tury. Można użyć raz na godzinę. Jest to darmowa akcja pewna „Inne”.",
           fields: {

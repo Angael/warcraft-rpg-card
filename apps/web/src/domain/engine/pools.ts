@@ -5,6 +5,7 @@
  * Use in: derive.ts (the maxima), abilityMentions.ts and where a pool is reset. Keep out: single entries and their
  * formulas (handbook content), UI, save writes, and what a pool regains (packages/campaign › renewal.ts).
  */
+import { restingCharge } from "@/domain/abilities/charges/charges";
 import { calculateMaxEnergy } from "@/lib/calculations";
 import { type FormulaInput, compileFormula } from "@/lib/handbookRules";
 import type { Size } from "@/types/enums";
@@ -123,7 +124,9 @@ export const restingPools = ({
   ...(rage ? { rage: { ...rage, current: 0 } } : {}),
   ...(triumph ? { triumph: full(triumph) } : {}),
   ...(runicPower ? { runicPower: full(runicPower) } : {}),
-  custom: custom.map((pool) =>
-    pool.startsEmpty ? { ...pool, current: 0 } : full(pool),
+  custom: custom.map(
+    (pool) =>
+      restingCharge(pool) ??
+      (pool.startsEmpty ? { ...pool, current: 0 } : full(pool)),
   ),
 });

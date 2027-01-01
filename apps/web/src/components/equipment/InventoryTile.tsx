@@ -12,9 +12,11 @@ import {
 import { useBags } from "@/components/companions/useCompanions";
 import { useFormulaValues } from "@/components/shared/FormulaText";
 import { isOnCharacter, wornArmorValue } from "@/domain/character/gear";
+import { grantedPathOptionIds } from "@/domain/engine/progression";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
 import { Button, EmptyState, IconButton, Stack, TextInput, UiTile } from "@/ui";
+import { GEAR_REWARDS } from "@wrpg/handbook";
 import { Backpack, ListChecks, Search, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { BagLoad } from "./BagLoad";
@@ -31,7 +33,15 @@ import {
 } from "./gearTypes";
 
 export function InventoryTile() {
-  const gear = useCharacterStore((state) => state.character.gear);
+  const character = useCharacterStore((state) => state.character);
+  const { gear } = character;
+  const owned = new Set([
+    ...grantedPathOptionIds(character),
+    ...character.abilities.abilities.map((a) => a.abilityId),
+  ]);
+  const rewards = GEAR_REWARDS.filter(
+    (id) => owned.has(id) && !gear.some((item) => item.rewardId === id),
+  );
   const values = useFormulaValues();
   const [query, setQuery] = useState("");
   const alchemy = useAlchemyInventory(query);
@@ -74,6 +84,7 @@ export function InventoryTile() {
             <GearRow
               key={item.id}
               item={item}
+              rewards={rewards}
               values={values}
               isNew={item.id === addedId}
               bags={bags}
@@ -172,14 +183,14 @@ export function InventoryTile() {
                     <GearRow
                       key={item.id}
                       item={item}
+                      rewards={rewards}
                       values={values}
                       bags={bags}
                     />
                   ))
                 ) : (
                   <li className={s.emptyBag}>
-                    Puste. Rzeczy w jukach nie obciążają postaci, ale też nic
-                    jej nie dają.
+                    Puste. Rzeczy w jukach nie ważą i nie dają premii.
                   </li>
                 )}
               </InventorySection>

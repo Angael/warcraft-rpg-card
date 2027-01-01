@@ -33,10 +33,12 @@
  * Keep out: state mutation, one-off actions (current HP on level-up), UI.
  * Formulas come from @/lib/calculations so they cannot drift from main.
  */
+import { isStrike } from "@/domain/abilities/abilityTypes";
 import {
   FIELD_EXPERIENCE_ID,
   HERBALISM_QUESTS,
 } from "@/domain/alchemy/handbookAlchemy";
+import { boughtRecipeCount } from "@/domain/alchemy/recipeSlots";
 import {
   type MissingGearFact,
   missingGearFacts,
@@ -66,6 +68,7 @@ import {
   type DerivedStat,
   type GrantPointPool,
   type PoolResource,
+  type SituationId,
 } from "@wrpg/handbook";
 import { abilityCount } from "./abilityCounts";
 import {
@@ -79,8 +82,10 @@ import { type ScaleValues, hasScales, resolveScales } from "./grantScales";
 import {
   type GrantedEntry,
   type MovementKey,
+  OWNED_ORDER,
   type WalkResult,
   collectWalkedSkillGrants,
+  situationsOf,
   walkGrants,
 } from "./handbookGrants";
 import {
@@ -179,6 +184,10 @@ export interface DerivedAbility {
   values?: ChangedValue[];
   /** Per-source modifications (rename, notes, mechanics ops), in apply order. */
   modifications: AbilityModification[];
+  /** The level it was gained at, for its "Awanse"; absent when it was bought and the player did not say. */
+  gainedAt?: number;
+  /** How many levels ago that was; 0 while it is unknown. */
+  advances?: number;
   /**
    * Standing success chance bonus from `abilityChance` and `schoolChance` grants.
    */
@@ -195,6 +204,9 @@ export interface DerivedPool extends Pick<PoolRule, "entryId" | "formula"> {
 
 /** The grants' part of a number with its own formula (lib/calculations has the formula). */
 export interface DerivedStatModifiers {
+  averageShields?: true;
+  /** Chances to block that need no shield: `amount` alone, `more` beside another. */
+  own?: { sourceId: string; amount: number; more: number }[];
   /** Whole bonuses. */
   bonus: Breakdown;
   /** "1/20 STA": further terms of the formula; the sum is rounded down once. */
@@ -270,6 +282,8 @@ export interface DerivedCharacter {
   unresolvedChoices: string[];
   /** Handbook grant choices the player has not picked yet (`<entryId>/<choiceId>`). */
   pendingChoices: string[];
+  /** The situations the character has a rule for, whether or not it changes a number now. */
+  situations: SituationId[];
 }
 
 const CREATION_ORDER = 0;
@@ -291,7 +305,6 @@ const RIDING_ACTIONS_SOURCE = "riding:actions";
 // tier. Other owned abilities (bought or legacy) come last, under their own id,
 // so a talent that is also an owned ability keeps its talent source. `picked`
 // lists the granted path options and talents (owned entries in their own right).
-const OWNED_ORDER = Number.MAX_SAFE_INTEGER;
 const grantedHandbookEntries = (
   inputs: EngineInputs,
   ownedHandbookIds: readonly string[],
@@ -307,6 +320,7 @@ const grantedHandbookEntries = (
     level: inputs.level,
     pathOptionIds: inputs.pathOptionIds,
     talentIds: inputs.talentIds,
+    abilityIds: ownedHandbookIds,
   });
   for (const id of progression.unknownPicks) unresolved.push(id);
   const picked = progression.granted.filter(({ alternative }) => !alternative);
@@ -347,6 +361,9 @@ const addPart = (
   if (existing) existing.amount += amount;
   else target.parts.push({ sourceId, amount });
 };
+
+const sum = (parts: readonly { amount: number }[] | undefined) =>
+  (parts ?? []).reduce((total, { amount }) => total + amount, 0);
 
 const breakdownMap = <K extends string>(
   record: Partial<Record<K, Breakdown>>,
@@ -404,14 +421,32 @@ const walkWith = (inputs: EngineInputs, doneQuests: ReadonlySet<string>) => {
       inputs.level,
       bought,
       inactive,
-      inputs.gearFacts?.conditions,
+      {
+        gear: inputs.gearFacts?.conditions,
+        activeStanceId:
+          inputs.activeStanceId && !inactive(inputs.activeStanceId)
+            ? inputs.activeStanceId
+            : undefined,
+        activeIds: new Set(inputs.activeIds?.filter((id) => !inactive(id))),
+        rage: inputs.rage,
+        mounted: inputs.mounted,
+        pools: inputs.pools,
+        situation: inputs.situation,
+      },
+      inputs.takenAt,
     );
   const pending = (id: string) => isQuest(id) && !doneQuests.has(id);
-  let walked = walk(pending);
+  let inactive = pending;
+  let walked = walk(inactive);
   if (walked.grants.some(({ grant }) => grant.kind === "abilityLoss")) {
     const { lostAbilities } = collectUnlocks(walked.grants);
-    walked = walk((id) => pending(id) || Object.hasOwn(lostAbilities, id));
+    inactive = (id) => pending(id) || Object.hasOwn(lostAbilities, id);
+    walked = walk(inactive);
   }
+  // Only the completed walk knows about stances granted by a path. Ignore a stale
+  // selection even on a live character that has not gone through hydration yet.
+  if (inputs.activeStanceId && !walked.reachedIds.has(inputs.activeStanceId))
+    walked = walk((id) => id === inputs.activeStanceId || inactive(id));
   return { bought, picked, unresolved, walked };
 };
 
@@ -451,14 +486,31 @@ const withScales = (walked: WalkResult, inputs: EngineInputs): WalkResult => {
       resolveScales(walked, values),
       inputs.grantChoices,
     );
-  const sum = (parts: readonly { amount: number }[] | undefined) =>
-    (parts ?? []).reduce((total, { amount }) => total + amount, 0);
 
   const countAbilities = abilityCount(inputs.boughtAbilityIds, [
     ...walked.reachedIds,
   ]);
-  const plain: ScaleValues = (source, abilities) =>
-    source === "magicalItems" || source === "clothPieces"
+  let boughtRecipes: number | undefined;
+  const plain: ScaleValues = (source, abilities) => {
+    // Own interpretation: the handbook does not define "bazowa Charyzma". The highest starting value is 24, so
+    // creation alone never reaches 40: raises bought with PU count too, bonuses (race, class, path, items) do not.
+    if (source === "baseCHA") {
+      const { base, development } = inputs.characteristics.CHA;
+      return base + development;
+    }
+    if (source === "boughtRecipes") {
+      if (boughtRecipes === undefined) {
+        const { alchemyFreeRecipes } = collectUnlocks(walked.grants);
+        boughtRecipes = boughtRecipeCount(
+          inputs.knownRecipeIds ?? [],
+          (circle) => sum(alchemyFreeRecipes[circle]),
+        );
+      }
+      return boughtRecipes;
+    }
+    return source === "magicalItems" ||
+      source === "clothPieces" ||
+      source === "leatherPieces"
       ? (inputs.gearFacts?.[source] ?? 0)
       : source === "boughtAbilities" || source === "knownAbilities"
         ? countAbilities(source, abilities)
@@ -467,6 +519,7 @@ const withScales = (walked: WalkResult, inputs: EngineInputs): WalkResult => {
           : source === "madness"
             ? (inputs.madness ?? 0)
             : undefined;
+  };
   const { ranks, increases } = collect(plain);
   const skills = deriveSkills({
     grants: withCustomSkillRanks(ranks, inputs.customSkillRanks ?? {}),
@@ -633,11 +686,17 @@ const deriveWith = (
     if (effective.text) ability.text = effective.text;
     if (effective.values) ability.values = effective.values;
     ability.modifications = effective.modifications;
+    const gainedAt = walked.gainedAt.get(ability.handbookId);
+    if (gainedAt !== undefined) {
+      ability.gainedAt = gainedAt;
+      ability.advances = Math.max(0, inputs.level - gainedAt);
+    }
     const name = effective.name ?? handbookNameOf(ability.handbookId);
     if (name) ability.name = name;
     if (ability.handbookId.startsWith("ability:")) {
       for (const part of [
         ...unlocks.abilityChances,
+        ...(isStrike(ability.handbookId) ? unlocks.strikeChances : []),
         ...(unlocks.ownChances[ability.handbookId] ?? []),
       ])
         addPart(ability.chanceBonus, part.sourceId, part.amount);
@@ -828,6 +887,15 @@ const deriveWith = (
     )
       addPart(improvisedHit, sourceId, amount);
     const target = derivedStats[stat];
+    if (grant.stat === "blockChance" && grant.more !== undefined) {
+      target.own = [
+        ...(target.own ?? []),
+        { sourceId, amount, more: grant.more },
+      ];
+      continue;
+    }
+    if (grant.stat === "blockChance" && grant.averageShields)
+      target.averageShields = true;
     addPart(target.bonus, sourceId, amount);
     if (per)
       target.terms.push({
@@ -925,6 +993,21 @@ const deriveWith = (
     if (pool) classResources[key] = pool;
   }
 
+  const ownMovement = {
+    movement: calculateMovement(total("AGY")),
+    charge: calculateCharge(total("AGY")),
+    run: calculateRun(total("AGY")),
+  };
+  const { fixedMovement } = stats;
+  // A form's own ranges stand for the character's and their bonuses; a status still slows it.
+  if (fixedMovement)
+    for (const key of ["movement", "charge", "run"] as const)
+      addPart(
+        movementBonus[key],
+        fixedMovement.sourceId,
+        fixedMovement[key] - ownMovement[key] - sum(stats.movement[key]),
+      );
+
   return {
     classId: inputs.classId,
     characteristics,
@@ -992,9 +1075,9 @@ const deriveWith = (
     schoolChance,
     alchemyFreeRecipeSlots,
     movement: {
-      movement: calculateMovement(total("AGY")) + movementBonus.movement.total,
-      charge: calculateCharge(total("AGY")) + movementBonus.charge.total,
-      run: calculateRun(total("AGY")) + movementBonus.run.total,
+      movement: ownMovement.movement + movementBonus.movement.total,
+      charge: ownMovement.charge + movementBonus.charge.total,
+      run: ownMovement.run + movementBonus.run.total,
       bonus: movementBonus,
     },
     speed,
@@ -1015,5 +1098,6 @@ const deriveWith = (
     ),
     unresolvedChoices,
     pendingChoices: handbookSkills.pendingChoices,
+    situations: situationsOf(walked.reachedIds),
   };
 };

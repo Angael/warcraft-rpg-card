@@ -55,11 +55,11 @@ it.each([
 });
 
 it("a resource of the player's own stays theirs and gives Triumf back", async () => {
-  const other = { name: "Determinacja", current: 3, max: 7 };
+  const other = { name: "Honor", current: 3, max: 7 };
   const loaded = await parseStoredCharacterAsync({
     character: v8(WARRIOR, other),
   });
-  expect(loaded?.resources.custom).toEqual([{ id: "1", ...other }]);
+  expect(loaded?.resources.custom[0]).toEqual({ id: "1", ...other });
   // The old save had lost its value, so it starts full.
   const triumph = loaded?.resources.triumph;
   expect(triumph?.max).toBeGreaterThan(0);

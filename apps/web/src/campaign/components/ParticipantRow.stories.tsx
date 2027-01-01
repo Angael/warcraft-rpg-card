@@ -130,3 +130,12 @@ export const SeenByPlayer: Story = { args: { isGm: false } };
 export const OwnTurn: Story = {
   args: { isGm: false, isMine: true, isActive: true },
 };
+
+export const Stance: Story = {
+  args: {
+    character: {
+      ...createMockCharacter(),
+      activeStanceId: "ability:orez:stan_bitewny",
+    },
+  },
+};

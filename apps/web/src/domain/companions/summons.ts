@@ -48,15 +48,6 @@ export const summonCount = (
     ? { count: Number.parseInt(count, 10), dice: count }
     : { count: count + moreAtLevels.filter((from) => level >= from).length };
 
-/** "2d4" thrown once. */
-export const rollDice = (dice: string, random = Math.random): number => {
-  const [times = 1, sides = 1] = dice.split("d").map(Number);
-  return Array.from(
-    { length: times },
-    () => 1 + Math.floor(random() * sides),
-  ).reduce((sum, roll) => sum + roll, 0);
-};
-
 export const summonedCreatures = (summon: AbilitySummon): CatalogCreature[] =>
   summon.creatures.flatMap((id) => getCatalogCreature(id) ?? []);
 

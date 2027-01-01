@@ -1,5 +1,9 @@
 import { AlreadyAdded, useAlreadyAdded } from "@/campaign/renewal/AlreadyAdded";
 import {
+  RenewalControls,
+  holdOptions,
+} from "@/campaign/renewal/RenewalControls";
+import {
   RenewalDelta,
   renewalPoolProps,
 } from "@/campaign/renewal/RenewalMarks";
@@ -20,6 +24,7 @@ import { hasHealth, restedHealth } from "@/domain/character/vital";
 import { restingPools } from "@/domain/engine/pools";
 import { grantedPathOptionIds } from "@/domain/engine/progression";
 import { calculateAlchemyPreparationPoints } from "@/lib/calculations";
+import { chargeHint } from "@/lib/chargeHint";
 import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { maxBreakdown } from "@/lib/maxBreakdown";
 import { poolHint } from "@/lib/poolHint";
@@ -242,12 +247,17 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
   );
 
   const [isEditOpen, setIsEditOpen] = useState(false);
-  const { participant, state } = useOwnRenewal();
+  const own = useOwnRenewal();
+  const { participant, state } = own;
   const { added, onManual } = useAlreadyAdded(state, participant);
 
   const deathThreshold = Math.floor(10 + health.max / 2);
 
   const handleResourcesReset = () => {
+    const { character: rested, replaceCharacter } =
+      useCharacterStore.getState();
+    // Everything is as after a long rest: nothing is on, nothing waits.
+    if (rested.uses) replaceCharacter({ ...rested, uses: undefined });
     updateResource("health", restedHealth({ health }));
     const { custom, ...known } = restingPools(character.resources);
     for (const key of ["energy", "rage", "triumph", "runicPower"] as const) {
@@ -307,6 +317,9 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
             Reset
           </Button>
         </Group>
+        {participant ? (
+          <RenewalControls own={own} options={holdOptions(derived)} />
+        ) : null}
 
         {hasHealth({ health }) ? (
           <SidebarResourceSlider
@@ -385,10 +398,11 @@ export const SidebarResourcesPanel = memo(function SidebarResourcesPanel() {
           />
         ))}
         {customPools(character).map(
-          ({ id, field, label, current, max, appearance }) => (
+          ({ id, field, label, current, max, appearance, sourceId }) => (
             <SidebarResourceSlider
               key={field}
               label={label}
+              tooltip={sourceId && chargeHint(sourceId)}
               value={current}
               pool={field}
               max={max}

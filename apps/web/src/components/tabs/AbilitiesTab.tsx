@@ -26,7 +26,6 @@ export function AbilitiesTab() {
       <UiTile
         title="Zdolności"
         titleIcon={<Sparkles size={18} />}
-        description="Zarządzaj aktywnymi i pasywnymi zdolnościami postaci."
         rightSection={
           <Readout label="Wykorzystane PU" value={totalPuUsed} align="end" />
         }

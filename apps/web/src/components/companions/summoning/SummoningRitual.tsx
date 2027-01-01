@@ -1,16 +1,16 @@
 /**
  * Why: calling creatures is the great moment of a summoner. A spark leaves the words that called them, a circle opens
- * in the dark, the creatures rise out of it and fly to their cards on the companions tab, which has opened meanwhile.
- * A click or any key ends it at once. With less motion the tab just opens on the new cards.
+ * in the dark, the creatures rise out of it and fly to their cards: in the battle view to those beside the abilities,
+ * elsewhere on the companions tab, which has opened meanwhile. A click or any key ends it at once. With less motion
+ * the cards are just there.
  * Use in: App, once: it outlives the change of the tab. Started by `summon` (./summoning), which has already saved them.
  */
 import { TAB_TO_PATH } from "@/components/shell/sheetPaths";
 import { lessMotion } from "@/lib/lessMotion";
-import { useCharacterStore } from "@/store/characterStore";
 import { Button, closeToast, showToast, toneVar } from "@/ui";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { CompanionPortrait } from "../CompanionDetails";
 import { MagicCircle } from "./MagicCircle";
 import s from "./SummoningRitual.module.css";
@@ -47,20 +47,21 @@ const SPARKS = [
   [89, 1200, 260],
 ] as const;
 
-/** Only on the companions tab: the battle view has cards of the same creatures, gone once the tab changes. */
-const cardOf = (id: string) =>
+/** On the companions tab only its own board counts: the page left behind may still show the same creatures. */
+const cardOf = (id: string, isHere: boolean) =>
   document.querySelector<HTMLElement>(
-    `[data-companion-board] [data-companion="${id}"]`,
+    `${isHere ? "" : "[data-companion-board] "}[data-companion="${id}"]`,
   );
 
 /** Runs `then` once the new cards are on the page. */
 const whenCardsStand = (
   ids: string[],
+  isHere: boolean,
   then: (cards: HTMLElement[]) => void,
 ) => {
   let frame = 0;
   const look = () => {
-    const cards = ids.flatMap((id) => cardOf(id) ?? []);
+    const cards = ids.flatMap((id) => cardOf(id, isHere) ?? []);
     if (cards.length === ids.length) then(cards);
     else frame = requestAnimationFrame(look);
   };
@@ -68,19 +69,27 @@ const whenCardsStand = (
   return () => cancelAnimationFrame(frame);
 };
 
-const announce = ({ creature, ids }: Summoning) =>
+/** "2 × Mikro-mumia, Czcigodna Mumia" */
+const whoCame = ({ arrivals }: Summoning) =>
+  [...new Set(arrivals.map(({ creature }) => creature))]
+    .map((creature) => {
+      const count = arrivals.filter((it) => it.creature === creature).length;
+      return count > 1 ? `${count} × ${creature.name}` : creature.name;
+    })
+    .join(", ");
+
+const announce = (summoning: Summoning) =>
   showToast({
     id: TOAST,
     tone: "success",
-    title: `Przywołano: ${ids.length > 1 ? `${ids.length} × ` : ""}${creature.name}`,
+    title: `Przywołano: ${whoCame(summoning)}`,
     autoClose: 8000,
     message: (
       <Button
         size="compact-sm"
         variant="light"
         onClick={() => {
-          const { removeCompanion } = useCharacterStore.getState();
-          for (const id of ids) removeCompanion(id);
+          summoning.undo();
           closeToast(TOAST);
         }}
       >
@@ -90,8 +99,11 @@ const announce = ({ creature, ids }: Summoning) =>
   });
 
 function Ritual({ summoning }: { summoning: Summoning }) {
-  const { creature, ids, from } = summoning;
+  const { arrivals, from } = summoning;
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  // Read once: the ritual itself may change the tab.
+  const isHere = useRef(pathname === TAB_TO_PATH.battle).current;
   const go = useRef(navigate);
   go.current = navigate;
   const circle = useRef<HTMLDivElement>(null);
@@ -110,9 +122,10 @@ function Ritual({ summoning }: { summoning: Summoning }) {
     const openTab = (then: (cards: HTMLElement[]) => void) => {
       if (hasLeft) return;
       hasLeft = true;
-      go.current(TAB_TO_PATH.companions);
-      stopLooking = whenCardsStand(ids, (cards) => {
-        cards[0]?.scrollIntoView?.({ block: "start" });
+      if (!isHere) go.current(TAB_TO_PATH.companions);
+      const ids = arrivals.map(({ id }) => id);
+      stopLooking = whenCardsStand(ids, isHere, (cards) => {
+        if (!isHere) cards[0]?.scrollIntoView?.({ block: "start" });
         then(cards);
       });
     };
@@ -187,7 +200,7 @@ function Ritual({ summoning }: { summoning: Summoning }) {
             setLeaving(true);
             [...(flyers.current?.children ?? [])].forEach((flyer, i) => {
               // Looked up again: the page may have drawn its cards anew since.
-              const card = cardOf(ids[i] ?? "");
+              const card = cardOf(arrivals[i]?.id ?? "", isHere);
               if (card) fly(flyer as HTMLElement, card, i * BETWEEN);
             });
           });
@@ -213,9 +226,10 @@ function Ritual({ summoning }: { summoning: Summoning }) {
       // After a skip the tab still has to scroll to the cards.
       if (useSummoning.getState().now) stopLooking();
     };
-  }, [ids, isStill, summoning]);
+  }, [arrivals, isHere, isStill, summoning]);
 
-  if (isStill) return null;
+  const [first] = arrivals;
+  if (isStill || !first) return null;
   return createPortal(
     <div
       ref={circle}
@@ -225,7 +239,7 @@ function Ritual({ summoning }: { summoning: Summoning }) {
       aria-hidden
       style={
         {
-          "--light": toneVar(lightOf(creature)),
+          "--light": toneVar(lightOf(first.creature)),
           "--from-x": `${from.x}px`,
           "--from-y": `${from.y}px`,
         } as CSSProperties
@@ -252,9 +266,11 @@ function Ritual({ summoning }: { summoning: Summoning }) {
         <div
           ref={flyers}
           className={s.creatures}
-          style={{ "--many": Math.min(ids.length, SHOWN) } as CSSProperties}
+          style={
+            { "--many": Math.min(arrivals.length, SHOWN) } as CSSProperties
+          }
         >
-          {ids.slice(0, SHOWN).map((id, i) => (
+          {arrivals.slice(0, SHOWN).map(({ id, creature }, i) => (
             <div key={id} className={s.flyer}>
               <div
                 className={s.riser}
@@ -268,9 +284,7 @@ function Ritual({ summoning }: { summoning: Summoning }) {
             </div>
           ))}
         </div>
-        <p className={s.name}>
-          {ids.length > 1 ? <span>{ids.length} ×</span> : null} {creature.name}
-        </p>
+        <p className={s.name}>{whoCame(summoning)}</p>
       </div>
     </div>,
     document.body,
@@ -280,6 +294,6 @@ function Ritual({ summoning }: { summoning: Summoning }) {
 export function SummoningRitual() {
   const summoning = useSummoning((state) => state.now);
   return summoning ? (
-    <Ritual key={summoning.ids[0]} summoning={summoning} />
+    <Ritual key={summoning.arrivals[0]?.id} summoning={summoning} />
   ) : null;
 }

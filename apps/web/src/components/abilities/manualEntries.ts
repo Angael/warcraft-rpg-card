@@ -3,7 +3,8 @@
  * left to do. Reviewed over the whole catalog (2026-12-24), in three kinds:
  * - `POINTS`: points of the character's own that come or go by themselves, on a turn or an event the app cannot see
  *   (what comes from the flow of turns alone is counted: packages/campaign › renewalRules.ts);
- * - `CHARGES`: charges and pools of an ability with no place on the sheet;
+ * - `CHARGES`: what an ability builds up with no bar on the sheet. Charges with a bar say themselves what the player
+ *   adds to them (`byHand` in packages/handbook › charges.ts); `CHARGE_SOURCES` are other entries that feed those;
  * - `SHEET_NUMBERS`: standing bonuses to numbers the sheet shows, which it does not add: they hang on what is worn,
  *   on items the app does not know, on a companion, or need a pool of their own. A bonus that is always on is never
  *   here: it belongs in the entry's grants, also when it grows with another number (`per`).
@@ -12,10 +13,14 @@
  * An effect that becomes a handbook grant or a renewal rule leaves the list. Keyed by handbook entry id.
  * Use in: ManualMark. Keep out: rule texts (the handbook has them).
  */
+import { CHARGE_RULES } from "@wrpg/handbook";
+
 export interface ManualEntry {
   /** The part that is the player's, when the app counts the rest of the entry. */
   part?: string;
   hint: string;
+  /** Its charges have a bar: the player only adds what the app cannot see. */
+  onBar?: true;
 }
 
 const POINTS: readonly string[] = [
@@ -71,7 +76,6 @@ const POINTS: readonly string[] = [
   "pathOption:druid:kaznodzieja_xaviusa:1:znamie_sargerasa",
   "pathOption:druid:nauki_cenariusa:17:rytual_arcydruida_zadanie",
   "pathOption:druid:druid_plomieni:16:przysiega_wladcy_plomieni_zadanie",
-  "pathOption:szaman:mroczny_szaman:1:mistrz_ewolucji",
   "pathOption:szaman:mroczny_szaman:7:groteskowa_persona",
   "pathOption:szaman:medrzec_glebin:1:ukajajace_wody",
   "pathOption:czarnoksieznik:lowca_demonow:17:cienisty_calun",
@@ -80,7 +84,6 @@ const POINTS: readonly string[] = [
   "pathOption:czarnoksieznik:czarownik_pustki:4:energia_z_pustki",
   "pathOption:czarnoksieznik:lamacz_umyslow:15:chaos_i_panika",
   "pathOption:czarnoksieznik:lamacz_umyslow:22:mroczna_triada",
-  "pathOption:mag:technomag:11:mana_bomby",
   "pathOption:mag:wedrujacy_w_czasie:7:przejscie_czasoprzestrzenne",
   "pathOption:majster:goblinska_inzynieria:5:wybuch_niezbyt_kontrolowany",
   "ability:furia:podwojna_satysfakcja",
@@ -124,85 +127,76 @@ const POINTS: readonly string[] = [
   "talent:krwowego_kultysty:25:kradziez_krwi",
 ];
 
+/** Charges an entry adds to a bar that another entry gives (packages/handbook › charges.ts). */
+const CHARGE_SOURCES: Readonly<Record<string, readonly [string, string]>> = {
+  "pathOption:kaplan:straznik_umarlych:8:ryty_auchenai_ow": [
+    "Fragmenty Duszy",
+    "Dodaj 1 na koniec tury, w której uzdrowisz sojusznika.",
+  ],
+  "pathOption:mag:akolita_kultu_potepionych:18:sluga_chlodu_i_ciemnosci": [
+    "Fragmenty Duszy",
+    "Dodaj 2 za co trzecie spowolnienie wroga.",
+  ],
+  "pathOption:szaman:mowca_duchow:12:to_ten_totem": [
+    "Wir Duchów",
+    "Dodaj 1 na koniec tury, gdy masz co najmniej dwa totemy.",
+  ],
+  "pathOption:szaman:goblinska_szkola_szamanizmu:10:totem_hydrologiczny_mistrzostwo_zywiolu":
+    ["Przypływ", "Dodaj ładunek, gdy totem zadziała."],
+  "pathOption:majster:gnomia_inzynieria:9:perfekcyjna_symetria": [
+    "Perfekcjonizm",
+    "Dodaj ładunek za wynik z dwiema takimi samymi cyframi.",
+  ],
+  "pathOption:mag:technomag:11:mana_bomby": [
+    "Energia i Lodowe Sople",
+    "Dodaj je po wybuchu na paskach.",
+  ],
+  "ability:ksiega_mrozu:lodowe_wlocznie": [
+    "Lodowe Sople",
+    "Dodaj 2, gdy trzy sople trafią jednego wroga.",
+  ],
+  "ability:czarna_ksiega_smierci:natarcie_lodowca": [
+    "Lodowe Sople",
+    "Dodaj 1, gdy dwa ataki podstawowe trafią tego samego wroga w jednej turze.",
+  ],
+  "ability:czarna_ksiega_smierci:mroczne_porazenie": [
+    "Lodowe Sople",
+    "Dodaj 1 po „Ugryzieniu Zimy” z wynikiem 1–40 na spowolnionym celu.",
+  ],
+  "ability:ksiega_paktow:obrot_kruczkow_prawnych": [
+    "Szczodrość Pracodawcy",
+    "Dodaj 1, gdy kończysz dzień z 2 Punktami Przygotowania.",
+  ],
+  "talent:lotr:25:komfort_przede_wszystkim": [
+    "Zabójcza Kombinacja",
+    "Dodaj 1 na koniec tury bez wroga w promieniu 8 j.",
+  ],
+};
+
+/** What builds up over a few uses or turns, and has no bar. */
+/** "Szansa akcji ofensywnych": the sheet does not know which abilities are attacks on somebody. */
+const OFFENSIVE: ManualEntry = {
+  part: "Szansa zdolności ofensywnych",
+  hint: "Ataki bronią mają tę premię. Do szans zdolności ofensywnych dolicz ją samodzielnie.",
+};
+
 const CHARGES: readonly string[] = [
-  "ability:ludzie:determinacja",
-  "ability:krolestwo_gilneas_ludzie_z_gilneas:determinacja",
-  "ability:nieumarli_porzuceni_mieszkancy_lordaeronu:determinacja",
-  "ability:mogu:potega_krola_grzmotu",
-  "ability:saurokowie:lud_brutali",
-  "ability:vrykule_nadmorskie_klany:atak_lupiezcy",
-  "ability:tortollanie:pancerna_skorupa",
   "ability:orkowie:szal_bitewny",
   "ability:ogry_mok_nathal:szal_bitewny",
-  "pathOption:lowca:wybraniec_dzikich_ostepow:21:potega_konstelacji",
-  "pathOption:lotr:szybkostrzelny:14:strzelecka_satysfakcja",
   "pathOption:kaplan:wyznawca_swietego_swiatla:11:swiatlo_naaru",
-  "pathOption:kaplan:kaplan_tytanow:11:przeplyw_mocy",
-  "pathOption:kaplan:kaplan_tytanow:11:sprzezenie_tajemne",
-  "pathOption:kaplan:kaplan_dzikich_bogow:1:opieka_bogow",
-  "pathOption:kaplan:straznik_umarlych:8:ryty_auchenai_ow",
   "pathOption:kaplan:dziedzic_starozytnych:17:ksiegi_uldum",
-  "pathOption:kaplan:kaplan_banku_swiatowego:10:slowo_cienia_wyzysk",
   "pathOption:kaplan:opiekun_swietych_plomieni:9:przybylem_oczyscic_te_kraine",
-  "pathOption:mnich:droga_piesci:4:fala",
   "pathOption:druid:nauki_cenariusa:13:rownowaga_w_naturze",
-  "pathOption:druid:adept_astromancji:1:materia_miedzygwiezdna",
-  "pathOption:szaman:szaman_bitewny:3:furia_przodkow",
-  "pathOption:szaman:medrzec_glebin:9:zamarzajace_nurty",
-  "pathOption:szaman:mowca_duchow:1:duchowy_wir",
   "pathOption:szaman:mowca_duchow:8:rytualista",
-  "pathOption:szaman:mowca_duchow:12:to_ten_totem",
-  "pathOption:szaman:zaklinacz_bojowy:9:pieczec_ognia",
-  "pathOption:szaman:zaklinacz_bojowy:9:pieczec_wody",
-  "pathOption:szaman:zaklinacz_bojowy:9:pieczec_wiatru",
-  "pathOption:szaman:zaklinacz_bojowy:9:pieczec_ziemi",
-  "pathOption:szaman:goblinska_szkola_szamanizmu:10:totem_hydrologiczny_mistrzostwo_zywiolu",
-  "pathOption:czarnoksieznik:nekrolita:17:infuzja",
-  "pathOption:czarnoksieznik:plugawiciel_krwi:1:zasilenie_zyciem",
-  "pathOption:mag:akolita_kultu_potepionych:18:sluga_chlodu_i_ciemnosci",
-  "pathOption:mag:spaczony_mag:20:piromanta",
   "pathOption:mag:piromanta:4:ogien_dzikosci",
   "pathOption:mag:alchemik:9:energetyczne_lekarstwa",
   "pathOption:mag:alchemik:12:poznanie_szerszej_prawdy",
   "pathOption:mag:technomag:7:przegrzanie",
-  "pathOption:mag:zaklinacz_bojowy:9:pieczec_lodu",
-  "pathOption:mag:zaklinacz_bojowy:9:pieczec_tajemna",
-  "pathOption:mag:zaklinacz_bojowy:9:pieczec_ognia",
-  "pathOption:mag:wedrujacy_w_czasie:1:skradziony_czas",
-  "pathOption:majster:gnomia_inzynieria:4:perfekcjonizm",
-  "pathOption:majster:gnomia_inzynieria:9:perfekcyjna_symetria",
-  "ability:furia:pragnienie_juchy",
-  "ability:ochrona:niezachwiany_obronca",
-  "ability:pomsta:moc_pomsty",
-  "ability:strzelectwo:staly_grunt",
-  "ability:zabojstwo:skrytobojca",
-  "ability:mistrzostwo_cieni:zabojcza_kombinacja",
-  "ability:swiatlo_kaplana:boski_hymn",
-  "ability:dyscyplina:kontrola_nad_soba",
-  "ability:cien:slowo_cienia_widmo_spoza_czasu",
   "ability:dzikosc:zelaznokora_skora",
   "ability:harmonia_zywiolow:zasoby_rytualne",
-  "ability:powietrze:natarcie_burzy",
-  "ability:ziemia:starozytna_sila",
-  "ability:woda:przyplyw",
   "ability:zniszczenie:niestabilnosc_dusz",
-  "ability:ksiega_ognia:nagrzewanie",
-  "ability:ksiega_mrozu:lodowe_sople",
-  "ability:ksiega_mrozu:lodowe_wlocznie",
-  "ability:ksiega_mocy_tajemnych:mistrzostwo_energii",
-  "ability:inzynieria_ogolna:wiekszy_zlom",
-  "ability:rozbiorka:specyfikacja_broni_karabin_maszynowy",
-  "ability:wsparcie:analiza_postepowania_leczniczego",
-  "ability:wsparcie:oslepiajace_flary",
-  "ability:czarna_ksiega_smierci:natarcie_lodowca",
-  "ability:czarna_ksiega_smierci:mroczne_porazenie",
   "ability:ksiega_magii_chaosu:serce_demona",
-  "ability:ksiega_paktow:duchowe_transakcje",
-  "ability:ksiega_paktow:obrot_kruczkow_prawnych",
-  "ability:ksiega_kosmosu:ucielesnienie_magii_tajemnej",
   "ability:ksiega_zmierzchu:zasoby_rytualne",
-  "talent:lotr:25:komfort_przede_wszystkim",
-  "talent:paladyn:25:ladunek_antymagiczny",
 ];
 
 const SHEET_NUMBERS: readonly string[] = [
@@ -212,10 +206,8 @@ const SHEET_NUMBERS: readonly string[] = [
   "ability:pandareni:dusza_podroznika",
   "ability:eteryczni:cialo_z_energii",
   "ability:murloki:dlugim_marszem_zycie_jest",
-  "ability:koboldy:swiecunia",
   "pathOption:wojownik:pogromca:1:harpun",
   "pathOption:wojownik:pogromca:10:orez_pogromcy_specjalizacja_orez",
-  "pathOption:wojownik:karczemny_awanturnik:1:ulubiony_kufel",
   "pathOption:wojownik:kowal_wojenny:8:sila_przygotowania",
   "pathOption:wojownik:dziki_barbarzynca:22:bratnia_dusza",
   "pathOption:wojownik:zolnierz_upadlych:19:odrzucenie_smiertelnosci",
@@ -228,10 +220,7 @@ const SHEET_NUMBERS: readonly string[] = [
   "pathOption:mnich:droga_niebian:1:niebianskie_style",
   "pathOption:mnich:droga_ziol:19:kolekcjoner_panaceum",
   "pathOption:mnich:droga_pokoju:18:rozwijajaca_sztuka",
-  "pathOption:druid:nauki_cenariusa:3:bliskosc_natury",
-  "pathOption:szaman:wiedzma:1:szaty_obrzadkow",
   "pathOption:szaman:stroz_duchow_dziczy:13:ryty_dzikich_duchow",
-  "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:7:zlotousty",
   "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:13:twarde_prawo_ale_prawo",
   "pathOption:mag:mag_dalaranu:1:autorytet_kirin_tor",
   "pathOption:mag:mag_dalaranu:1:ksiega_zaklec",
@@ -241,28 +230,36 @@ const SHEET_NUMBERS: readonly string[] = [
   "ability:gorzelnik:czysty_umysl_brak_zmartwien",
   "ability:ziemia:sila_z_ziemi",
   "ability:zakazana_ksiega_nekromancji:filakterium",
-  "ability:ksiega_magii_chaosu:wola_lamiaca_przeznaczenie",
-  "ability:wielka_ksiega_grzybow:zgrzybialy_osobnik",
   "talent:druid:15:oczy_ziemi",
   "talent:szaman:25:wybraniec_wladcy_zywiolow",
   "talent:czarnoksieznik:5:grymuar",
   "pathOption:wojownik:wojownik_zywiolow:7:barbarzynca",
   "pathOption:paladyn:smoczy_czempion:19:smocze_oltarze",
-  "pathOption:lotr:zawodowiec:1:sila_strzalu",
-  "pathOption:lotr:msciciel:8:pancerz_sprawiedliwosci",
   "pathOption:mnich:droga_rownowagi:7:dobrze_wywazony_kij",
+  "pathOption:mnich:droga_ostrza:1:szybkosc_ostrza",
+  "pathOption:lowca:treser_cyrkowy:1:bicz_tresera",
+  "talent:krwowego_kultysty:5:talizman_krwi",
 ];
 
 /** Entries of the lists above that the app counts in part: what is left for the player. */
 const PARTS: Readonly<Record<string, string>> = {
+  "pathOption:wojownik:pogromca:1:harpun": "Obrażenia Harpuna",
+  "pathOption:wojownik:pogromca:10:orez_pogromcy_specjalizacja_orez":
+    "Obrażenia dwuręcznego Harpuna",
+  "pathOption:lotr:szef_kuchni:1:noz_szefa_kuchni": "Czas Porcjowania Mięsa",
+  "pathOption:paladyn:rycerz_srebrnej_dloni:11:sprawiedliwosc_i_pomsta":
+    "Energia po śmierci wroga",
+  "pathOption:mag:mag_dalaranu:1:ksiega_zaklec":
+    "Pula PU i zmiana zaklęć w księdze",
+  "talent:czarnoksieznik:5:grymuar": "Pula PU i wymiana zaklęć w Grymuarze",
+  "pathOption:mnich:droga_ziol:19:kolekcjoner_panaceum":
+    "Drugi rzut na efekt mikstury",
   "pathOption:wojownik:wojownik_zywiolow:7:barbarzynca":
     "Dodatkowa reakcja i szanse zdolności",
   "ability:smoczy_sluzebnicy:dziedzictwo_porzadku":
     "Pierwsze Szaleństwo w ciągu dnia",
   "pathOption:czarnoksieznik:nekrolita:17:pomor": "Energia po śmierci celu",
   "pathOption:szaman:mowca_duchow:8:rytualista": "Pula Rytualna",
-  "ability:ksiega_kosmosu:ucielesnienie_magii_tajemnej":
-    "Kosmiczna Moc i obrażenia od Mocy Tajemnej",
   "pathOption:lotr:bukanier:1:zycie_portowe":
     "STA i Współczynnik Doświadczenia za księgi",
   "ability:czarna_ksiega_smierci:runy_smierci":
@@ -275,22 +272,16 @@ const PARTS: Readonly<Record<string, string>> = {
     "Reputacja i Punkt Przygotowania",
   "pathOption:mag:mag_dalaranu:1:autorytet_kirin_tor":
     "Współczynnik Doświadczenia",
-  "pathOption:czarnoksieznik:prawnik_z_piekla_rodem:7:zlotousty":
-    "PU na Księgę Paktów",
   "pathOption:majster:tytaniczna_inzynieria:17:pradawna_wiedza": "Dar tytana",
   "ability:swiatlo:nauki_milosierdzia": "Kara do obrażeń",
   "ability:ziemia:sila_z_ziemi": "STA przy jedynym Mistrzostwie",
-  "ability:wielka_ksiega_grzybow:zgrzybialy_osobnik": "Energia po awansach",
   "pathOption:druid:grzybomanta:21:arcygrzybnia": "Życie z Grzybów",
   "pathOption:paladyn:rycerz_smierci:11:moc_krwi": "Życie za trafienie",
-  "pathOption:lowca:wybraniec_dzikich_ostepow:21:potega_konstelacji":
-    "Ładunki Konstelacji",
   "ability:vrykule_ymirjar:wola_nieumarlego": "Życie po Punkcie Przeznaczenia",
   "ability:jinyu:harmonia_wod": "Energia i Szaleństwo",
   "ability:orez:prawdziwa_szarza": "Gniew",
   "ability:ksiega_pojedynkow:temperament": "Gniew za trafienie",
   "ability:ksiega_harpunnika:zasoby_morz": "Gniew za trafienie",
-  "ability:koboldy:swiecunia": "Odwaga przy palącej się Świecuni",
   "pathOption:wojownik:pogromca:14:okrzyk_pogromcy": "Triumf",
   "pathOption:lowca:lowca_glow:1:zacieklosc": "Gniew",
   "pathOption:kaplan:wyznawca_swietego_swiatla:7:odrzucenie_mroku":
@@ -299,55 +290,137 @@ const PARTS: Readonly<Record<string, string>> = {
     "Punkt Przeznaczenia po walce",
   "pathOption:druid:kaznodzieja_xaviusa:1:znamie_sargerasa": "Szaleństwo",
   "pathOption:druid:nauki_cenariusa:17:rytual_arcydruida_zadanie": "Nordrassil",
-  "pathOption:mag:technomag:11:mana_bomby": "Energia i Lodowe Sople",
   "pathOption:kaplan:wyznawca_swietego_swiatla:11:swiatlo_naaru":
     "Premia do leczenia",
-  "pathOption:kaplan:straznik_umarlych:8:ryty_auchenai_ow": "Fragmenty Duszy",
   "pathOption:kaplan:opiekun_swietych_plomieni:9:przybylem_oczyscic_te_kraine":
     "Przywrócone Życie",
 };
 
 /** Entries that need words of their own. */
 const WORDED: Readonly<Record<string, ManualEntry>> = {
+  "ability:kolcobestie:dar_agamaggana": OFFENSIVE,
+  "pathOption:wojownik:pogromca:3:pogromca_krakenow": OFFENSIVE,
+  "pathOption:czarnoksieznik:imp_onujacy_czarownik:4:prawdziwi_przyjaciele":
+    OFFENSIVE,
+  "talent:mnich:20:pospiech_do_sukcesu": OFFENSIVE,
+  "pathOption:kaplan:opiekun_swietych_plomieni:18:infulat": {
+    hint: "Dolicz 1/10 szansy Przekonywania do Energii i +5 do umiejętności interpersonalnych.",
+  },
+  "pathOption:kaplan:opiekun_swietych_plomieni:14:samobiczowanie": {
+    hint: "Przez dobę odejmuj 15% maksymalnego Życia i dolicz +1 do obrażeń od Ognia i Mocy Świętej.",
+  },
+  "talent:lowca:20:inicjacja": {
+    part: "Obrażenia Szarży",
+    hint: "Do Szarży dolicz +1d4 obrażeń.",
+  },
+  "ability:taureni_taureni_wysokogorscy:dar_cenariusa": {
+    part: "Szansa Szarży",
+    hint: "Szarża ma +15 do szansy zamiast +10.",
+  },
+  "pathOption:paladyn:rycerz_srebrnej_dloni:11:wzor_cnot": {
+    hint: "Przy 0 Szaleństwa dolicz +5 do szans akcji i 2% szansy na trafienie krytyczne.",
+  },
+  "pathOption:druid:druid_koszmaru:15:cialo_koszmarow": {
+    part: "Bonus wybranej formy",
+    hint: "Dolicz bonus formy, którą wybierzesz. Resztę liczy aplikacja.",
+  },
+  "pathOption:czarnoksieznik:sluzebnik_legionu:5:rytual_ofiarny": {
+    hint: "Przez dobę dolicz +5 do wszystkich Cech.",
+  },
+  "ability:wladza_nad_zwierzetami:drapieznik_doskonaly": {
+    hint: "Przy ofensywnym Towarzyszu dolicz sobie 3% szansy na trafienie krytyczne.",
+  },
+  "ability:cien:zanikanie": {
+    hint: "Dolicz +1 Pancerza do początku następnej tury.",
+  },
+  "ability:ksiega_ognia:plomien_feniksa": {
+    hint: "Dolicz +2 Odporności na Magię, a w dwóch kolejnych turach odejmij po 1.",
+  },
+  "talent:lowca:25:aspekt_zelaznego_jastrzebia": {
+    part: "Zasięg",
+    hint: "Dolicz +2 j. zasięgu strzałów.",
+  },
+  "ability:nagi_myrmidon:sila_nazjatar": {
+    part: "Zwiadowca i Anomalia",
+    hint: "Zwiadowca: +1 BS i PER za każdy poziom Sztuki Przetrwania. Anomalia: wpisz wybraną Mutację.",
+  },
+  "ability:dzikosc:forma_jelenia": {
+    part: "Szarża i duży ruch",
+    hint: "Szarża zadaje 1d4+1/10 AGY więcej. Gdy masz ruch co najmniej 5/8/13, dolicz do niego +1/+2/+4.",
+  },
+  "pathOption:mnich:droga_rownowagi:10:wiatr_wiatr_jak_podloga": {
+    hint: "Masz 15% szansy na blok strzałów i pocisków.",
+  },
+  "talent:druid:25:konstelacja": {
+    hint: "Powyżej 2/3 Energii dolicz 2+1/20 SPT do obrażeń zdolności.",
+  },
+  "ability:saurokowie:lud_brutali": {
+    part: "Premie z Brutalności",
+    hint: "Trafienie krytyczne: −4% przy 0–1, +3% przy 2–5, +4% przy 6–7. Szansa akcji ofensywnych: −5% przy 0–1, +5% przy 6–7.",
+  },
+  "talent:czarnoksieznik:15:demoniczne_opetanie": {
+    hint: "Za każdą opętaną istotę odejmij 2 od maksymalnej Energii (4 za Pomniejszego Demona).",
+  },
+  "ability:czarna_ksiega_smierci:mroczna_sztuka_kontroli_zmarlych": {
+    hint: "Za każde takie Zwłoki odejmij 2 od maksymalnej Energii.",
+  },
+  "ability:zakazana_ksiega_nekromancji:mroczna_sztuka_kontroli_zmarlych": {
+    hint: "Za każde takie Zwłoki odejmij 2 od maksymalnej Energii.",
+  },
+  "ability:harmonia_zywiolow:harmonia_zywiolakow": {
+    hint: "Przy Żywiołaku na stałe odejmij 6 od maksymalnej Energii.",
+  },
+  "ability:ksiega_zmierzchu:wyzwolone_zywiolaki": {
+    hint: "Przy Żywiołaku na stałe odejmij 4 od maksymalnej Energii.",
+  },
+  "ability:ksiega_magii_chaosu:esencja_demona": {
+    part: "Pozostałe talenty",
+    hint: "Mistrzostwo Zniszczenia liczy aplikacja. Premię innego talentu dolicz w Formie Demona.",
+  },
+  "ability:furia:stan_berserkera": {
+    hint: "Po otrzymaniu obrażeń dodaj Gniew na pasku.",
+  },
+  "ability:ksiega_pojedynkow:pozycja_bojowa": {
+    hint: "Dodaj dodatkowy Gniew za atak podstawowy na pasku.",
+  },
+  "ability:woda:dar_tronu_glebin": {
+    hint: "Zwiększ Życie Żywiołaka na początku tury.",
+  },
+  "ability:wladza_nad_zwierzetami:aspekt_geparda": {
+    part: "Towarzysz",
+    hint: "Dolicz premię do ruchu Towarzysza.",
+  },
   "ability:ksiega_kosmosu:wywyzszenie_konstelara": {
     part: "Obrażenia i leczenie",
-    hint: "Obrażenia odejmuj od Energii. Efekt, który przywraca Życie, daje połowę tej wartości jako Energię (minimum 1). Dodaj ją na pasku.",
+    hint: "Obrażenia odejmuj od Energii. Leczenie dodaje jej połowę swojej wartości (minimum 1).",
   },
   "pathOption:wojownik:berserker:23:niepohamowany_szal": {
-    hint: "Aplikacja nie podwaja Gniewu w szale. Dodaj go na pasku.",
+    part: "Podwojony Gniew",
+    hint: "W szale dodaj drugie tyle Gniewu na pasku.",
   },
   "ability:cien:forma_cienia": {
     part: "Forma Pustki",
-    hint: "Aplikacja nie odejmuje punktu Energii (lub Życia) za turę w Formie Pustki. Odejmij go na pasku.",
+    hint: "Za każdą turę odejmij na pasku punkt Energii lub Życia.",
   },
   "ability:zakazana_ksiega_nekromancji:udreczone_fragmenty": {
-    hint: "Aplikacja nie liczy Fragmentów Duszy. Punkt Życia lub Energii na koniec tury dodaj na pasku.",
+    hint: "Punkt Życia lub Energii na koniec tury dodaj na pasku.",
   },
   "pathOption:mag:akolita_kultu_potepionych:22:nekrolord": {
-    hint: "Aplikacja nie liczy Fragmentów Duszy. Życie i Energię na koniec tury dodaj na pasku.",
-  },
-  "ability:zakazana_ksiega_nekromancji:kolekcjoner_dusz": {
-    hint: "Aplikacja nie liczy Fragmentów Duszy. Gdy zatrzymasz Dusze po walce, cofnij na pasku powrót Kondycji i Przygotowania.",
+    hint: "Życie i Energię na koniec tury dodaj na pasku.",
   },
   "pathOption:majster:inzynieria_plagi:12:duma_konstruktora": {
     part: "Fragment Dusz, Osłona i Szaleństwo",
-    hint: "Aplikacja pyta i dodaje tylko Życie, Energię i Kondycję. Resztę dolicz samodzielnie.",
+    hint: "Życie, Energię i Kondycję dodaje aplikacja, resztę dodaj na paskach.",
   },
 };
 
 const KINDS: readonly [ids: readonly string[], hint: string][] = [
-  [
-    POINTS,
-    "Aplikacja nie wie, kiedy ten efekt działa. Punkty dodaj lub odejmij na pasku.",
-  ],
+  [POINTS, "Gdy ten efekt zadziała, dodaj lub odejmij punkty na pasku."],
   [
     CHARGES,
-    "Aplikacja nie liczy tych ładunków. Dodaj na nie własny zasób (ołówek przy Zasobach) albo zapisuj stan w notatce zdolności.",
+    "Zapisuj stan w notatce zdolności albo dodaj własny zasób (ołówek przy Zasobach).",
   ],
-  [
-    SHEET_NUMBERS,
-    "Karta nie dodaje tej premii do statystyk. Dolicz ją samodzielnie.",
-  ],
+  [SHEET_NUMBERS, "Tej premii nie ma w statystykach. Dolicz ją samodzielnie."],
 ];
 
 const listed: Record<string, ManualEntry> = {};
@@ -359,6 +432,13 @@ for (const [ids, hint] of KINDS)
       hint: before ? `${before} ${hint}` : hint,
     };
   }
+
+for (const { name, from, byHand } of Object.values(CHARGE_RULES))
+  if (byHand)
+    for (const id of from)
+      listed[id] = { part: name, hint: byHand, onBar: true };
+for (const [id, [part, hint]] of Object.entries(CHARGE_SOURCES))
+  listed[id] = { part, hint, onBar: true };
 
 export const MANUAL_ENTRIES: Readonly<Record<string, ManualEntry>> = {
   ...listed,

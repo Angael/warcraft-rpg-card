@@ -60,6 +60,34 @@ const data: PathFile = {
           id: "pathOption:mag:dziedzic_tytanow:1:forma_wykuta_przez_tytanow",
           kind: "pathOption",
           name: "Forma Wykuta przez Tytanów",
+          grants: [
+            {
+              kind: "armor",
+              amount: 1,
+              when: {
+                active:
+                  "pathOption:mag:dziedzic_tytanow:1:forma_wykuta_przez_tytanow",
+              },
+            },
+            {
+              kind: "skillChance",
+              skillId: "skill:koncentracja",
+              amount: 10,
+              when: {
+                active:
+                  "pathOption:mag:dziedzic_tytanow:1:forma_wykuta_przez_tytanow",
+              },
+            },
+            {
+              kind: "skillChance",
+              skillId: "skill:wytrzymalosc",
+              amount: 10,
+              when: {
+                active:
+                  "pathOption:mag:dziedzic_tytanow:1:forma_wykuta_przez_tytanow",
+              },
+            },
+          ],
           page: 165,
           text: "zyskujesz możliwość chwilowego przezwyciężenia Klątwy Ciała i przybrania formy z kamienia, metalu i magii. Jako akcję darmową (pewną) możesz przybrać te formę. Kiedy w niej jesteś, zyskujesz +1 Pancerza, odporność na Strach, +10% szansy na sukces „Koncentracji” i „Wytrzymałości”, jak również odporność na efekty czytania w myślach.\n\nW tej formie możesz przebywać łącznie 2+poziom tur dziennie (minione tury nalicza się na początku każdej kolejnej tury Maga). Na początku swojej tury Mag może zdecydować czy wychodzi z formy (akcja pewna, darmowa) czy pozostaje w niej na kolejną turę.",
           classPathId: "classPath:mag:dziedzic_tytanow",
@@ -179,6 +207,34 @@ const data: PathFile = {
           id: "pathOption:mag:dziedzic_tytanow:22:zlamanie_klatwy_ciala",
           kind: "pathOption",
           name: "Złamanie Klątwy Ciała",
+          grants: [
+            {
+              kind: "armor",
+              amount: 1,
+              when: {
+                active:
+                  "pathOption:mag:dziedzic_tytanow:1:forma_wykuta_przez_tytanow",
+              },
+            },
+            {
+              kind: "skillChance",
+              skillId: "skill:koncentracja",
+              amount: 5,
+              when: {
+                active:
+                  "pathOption:mag:dziedzic_tytanow:1:forma_wykuta_przez_tytanow",
+              },
+            },
+            {
+              kind: "skillChance",
+              skillId: "skill:wytrzymalosc",
+              amount: 5,
+              when: {
+                active:
+                  "pathOption:mag:dziedzic_tytanow:1:forma_wykuta_przez_tytanow",
+              },
+            },
+          ],
           page: 165,
           text: "na zawsze łamiesz Klątwę Ciała i na stałe przyjmujesz „Formę Wykutą przez Tytanów”, wraz ze wszystkimi jej bonusami. Bonusy, jakie zapewnia ona do „Koncentracji” i „Wytrzymałości” rosną do +15%, a zapewniana wartość bonusu do pancerza zwiększa się do +2.\n\nWszystkie efekty, które przy wykorzystaniu pobierają 1 turę z dostępnego czasu „Formy Wykutej przez Tytanów” stają się od tej pory pozbawione kosztu. Od tej pory nie musisz jeść, spać, pić, ani oddychać.",
           classPathId: "classPath:mag:dziedzic_tytanow",
@@ -303,6 +359,17 @@ const data: PathFile = {
           id: "pathOption:mag:dziedzic_tytanow:8:cialo_z_elementium",
           kind: "pathOption",
           name: "Ciało z Elementium",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "resistance",
+              amount: 1,
+              when: {
+                active:
+                  "pathOption:mag:dziedzic_tytanow:1:forma_wykuta_przez_tytanow",
+              },
+            },
+          ],
           page: 165,
           text: "w „Formie Wykutej przez Tytanów” zyskujesz +1 Odporności na Magię.",
           classPathId: "classPath:mag:dziedzic_tytanow",
@@ -339,6 +406,18 @@ const data: PathFile = {
           id: "pathOption:mag:dziedzic_tytanow:8:cialo_z_mithrilu",
           kind: "pathOption",
           name: "Ciało z Mithrilu",
+          grants: [
+            {
+              kind: "movement",
+              movement: 1,
+              charge: 2,
+              run: 3,
+              when: {
+                active:
+                  "pathOption:mag:dziedzic_tytanow:1:forma_wykuta_przez_tytanow",
+              },
+            },
+          ],
           page: 165,
           text: "w „Formie Wykutej przez Tytanów” zyskujesz +1/+2/+3 do ruchu.",
           classPathId: "classPath:mag:dziedzic_tytanow",

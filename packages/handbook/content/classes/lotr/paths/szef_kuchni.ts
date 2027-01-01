@@ -63,6 +63,28 @@ const data: PathFile = {
           text: "rozpoczynasz grę z „Nożem Szefa Kuchni” – przedmiotem, który zapewnia +2+1/5 poziomu AGY i PER, jak również +10 do „Kuglarstwa”. Skraca czas „Porcjowania Mięsa” do 10 minut. Nóż może liczyć się jako talizman lub sztylet (dla potrzeby bonusów liczy się jako przedmiot magiczny).",
           classPathId: "classPath:lotr:szef_kuchni",
           level: 1,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "AGY",
+              amount: 2,
+              when: { gear: "pathOption:lotr:szef_kuchni:1:noz_szefa_kuchni" },
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "PER",
+              amount: 2,
+              when: { gear: "pathOption:lotr:szef_kuchni:1:noz_szefa_kuchni" },
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "skillChance",
+              skillId: "skill:kuglarstwo",
+              amount: 10,
+              when: { gear: "pathOption:lotr:szef_kuchni:1:noz_szefa_kuchni" },
+            },
+          ],
         },
         {
           id: "pathOption:lotr:szef_kuchni:1:otrzymujesz_sztuka_przetrwania_1_i_2",
@@ -185,6 +207,14 @@ const data: PathFile = {
           id: "pathOption:lotr:szef_kuchni:12:ciasna_kuchnia",
           kind: "pathOption",
           name: "Ciasna kuchnia",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 4,
+              when: { situation: "closeShot" },
+            },
+          ],
           page: 100,
           text: "[[strzały|keyword:strzal]] oddane w zwarciu posiadają +4% do szansy na [[trafienie krytyczne|keyword:trafienie_krytyczne]].",
           classPathId: "classPath:lotr:szef_kuchni",

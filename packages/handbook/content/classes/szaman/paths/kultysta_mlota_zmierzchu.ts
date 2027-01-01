@@ -298,12 +298,19 @@ const data: PathFile = {
                   label: "Powietrze",
                   grants: [
                     { kind: "derivedStat", stat: "criticalChance", amount: 2 },
+                    { kind: "derivedStat", stat: "reactions", amount: 1 },
                   ],
                 },
                 {
                   id: "ogien",
                   label: "Ogień",
-                  grants: [],
+                  grants: [
+                    {
+                      kind: "modifySchool",
+                      books: "all",
+                      ops: [{ op: "addValue", value: "damage", formula: "1" }],
+                    },
+                  ],
                 },
                 {
                   id: "ziemia",

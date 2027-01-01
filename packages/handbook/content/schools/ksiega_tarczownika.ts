@@ -63,6 +63,15 @@ const data: SchoolFile = {
       id: "ability:ksiega_tarczownika:niegodziwe_narzedzia_dwie_tarcze_sprawiedliwosci",
       kind: "ability",
       name: "Niegodziwe narzędzia: Dwie tarcze sprawiedliwości",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "blockChance",
+          amount: 5,
+          averageShields: true,
+          when: { gear: "twoShields" },
+        },
+      ],
       page: 469,
       text: "Paladyn odrzuca możliwość dzierżenia jakichkolwiek broni poza tarczą. Trzymanie broni nie będącej tarczą zadaje Paladynowi 1d4 obrażeń [[prawdziwych|keyword:prawdziwe]] [Moc Święta] pod koniec jego tury.\n\nTarcza podniesiona przez Tarczownika staje się bronią jednoręczną, która zadaje 1d4 + 1/20 SPT obrażeń. Możesz korzystać z dwóch tarcz, wówczas szansa na blok to średnia wartość bloku obu tarcz +5%. Przy trafionym ataku jedną z tarczy, możesz wykonać atak drugą z tarcz w ten sam cel.",
       circle: 1,
@@ -177,6 +186,7 @@ const data: SchoolFile = {
       id: "ability:ksiega_tarczownika:sciezka_tarczy",
       kind: "ability",
       name: "Ścieżka Tarczy",
+      grants: [{ kind: "talentTree", tree: "classPath:paladyn:tarczownik" }],
       page: 471,
       text: "Daje dostęp do Drzewka talentów Tarczownika. Gracz sam wybiera, z którego z Drzewek (Paladyna czy Tarczownika) talent wybierze na danym poziomie.",
       circle: 2,
@@ -315,6 +325,13 @@ const data: SchoolFile = {
       id: "ability:ksiega_tarczownika:przekazanie_ochrony",
       kind: "ability",
       name: "Przekazanie ochrony",
+      grants: [
+        {
+          kind: "armor",
+          amount: 2,
+          when: { active: "ability:ksiega_tarczownika:przekazanie_ochrony" },
+        },
+      ],
       page: 472,
       text: "Tarcza rozpada się na drobne elementy, które otaczają twoje ciało zapewniając +2 pancerza oraz zamieniając twoje ręce w bronie jednoręczne zadające 1d6+1/10 SPT obrażeń. W tym stanie nie możesz blokować ani korzystać z innych zdolności.",
       circle: 3,
@@ -346,6 +363,15 @@ const data: SchoolFile = {
       id: "ability:ksiega_tarczownika:w_miejscu_ucisnionych",
       kind: "ability",
       name: "W miejscu uciśnionych",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "resistance",
+          amount: 0,
+          per: { of: "CHA", every: 20 },
+          when: { active: "ability:ksiega_tarczownika:w_miejscu_ucisnionych" },
+        },
+      ],
       page: 472,
       text: "Poświata światłości otacza wybranego sojusznika i tarczownika. Do początku kolejnej tury tarczownika, wszystkie obrażenia, które ma otrzymać cel, przekierowywane są na Ciebie. Dodatkowo otrzymujesz na ten okres 1/20 CHA Odporności na Magię. Można użyć raz na 4 tury.",
       circle: 3,

@@ -9,8 +9,13 @@
  */
 import { AbilityModifications } from "@/components/abilities/AbilityModifications";
 import { AbilityNote } from "@/components/abilities/AbilityNote";
-import { AbilityProse } from "@/components/abilities/AbilityProse";
+import {
+  AbilityProse,
+  ActionRow,
+  placeActions,
+} from "@/components/abilities/AbilityProse";
 import { AbilityQuest } from "@/components/abilities/AbilityQuest";
+import { AdvancesLine } from "@/components/abilities/AdvancesLine";
 import {
   AbilityTypeTags,
   renderRuleText,
@@ -40,14 +45,28 @@ import {
   abilityTextView,
   repeatsName,
 } from "@/components/abilities/abilityText";
-import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
+import {
+  type DerivedAbilityView,
+  type OtherwiseStat,
+  advancesOfView,
+} from "@/components/abilities/derivedAbilityView";
+import { UseButton } from "@/components/abilities/use/UseButton";
+import { stockOf } from "@/components/abilities/use/UseParts";
+import type { UseTable } from "@/components/abilities/use/useTable";
 import {
   FormulaBreakdown,
   FormulaText,
   useFormulaValues,
 } from "@/components/shared/FormulaText";
+import {
+  type OtherwiseLine,
+  OtherwiseLines,
+  OtherwiseMark,
+} from "@/components/shared/Otherwise";
 import { RESOURCE_VISUALS } from "@/components/shared/resourceVisuals";
+import { hasAdvances } from "@/domain/abilities/advances";
 import type { ResolvedAbility } from "@/domain/abilities/handbookAbilities";
+import { usesOf } from "@/domain/abilities/use/uses";
 import type { QuestState } from "@/domain/quests/quests";
 import {
   type ChanceBonus,
@@ -56,9 +75,10 @@ import {
   resolveChance,
   resolveFormulas,
 } from "@/lib/formula";
+import { lessMotion } from "@/lib/lessMotion";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useCharacterStore } from "@/store/characterStore";
-import { Group, IconButton, Tooltip, cx } from "@/ui";
+import { IconButton, Tooltip, cx } from "@/ui";
 import {
   Crosshair,
   Edit3,
@@ -71,7 +91,15 @@ import {
   StickyNote,
   Trash2,
 } from "lucide-react";
-import { type ReactNode, useCallback, useMemo, useState } from "react";
+import {
+  Fragment,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import s from "./AbilityCard.module.css";
 
 interface AbilityCardProps {
@@ -93,6 +121,8 @@ interface AbilityCardProps {
   noteEditable?: boolean;
   /** Override the character's formula values (stories). */
   values?: FormulaValues | null;
+  /** The player's own sheet: what the "use" buttons work on. Without it there are none. */
+  table?: UseTable;
 }
 
 const FIELD_ICONS: Record<Exclude<SideField, "cost">, LucideIcon> = {
@@ -119,10 +149,15 @@ const resolvePlain = (value: string, values: FormulaValues | null) => {
 function SpellChance({
   stat,
   chanceBonuses,
+  changed,
+  otherwise,
   values,
 }: {
   stat?: AbilityTextStat;
+  otherwise?: readonly OtherwiseStat[];
   chanceBonuses?: readonly ChanceBonus[];
+  /** A temporary bonus counts in it now. */
+  changed?: boolean;
   values: FormulaValues | null;
 }) {
   if (!stat) return <span className={s.noRoll}>bez rzutu</span>;
@@ -136,15 +171,82 @@ function SpellChance({
   const number = seg ? seg.result : raw;
   const isNumber = /^-?\d+([,.]\d+)?$/.test(number);
   return (
+    <ChanceNumber
+      number={number}
+      isNumber={isNumber}
+      changed={changed}
+      seg={seg}
+      raw={raw}
+      otherwise={
+        isNumber
+          ? otherwise?.map(({ label, change = 0, from }) => ({
+              label,
+              value: `${Number(number) + change}%`,
+              from,
+            }))
+          : undefined
+      }
+    />
+  );
+}
+
+/** It jumps when the number changes on screen: a stance taken on one card shows on the cards it helps. */
+function ChanceNumber({
+  number,
+  isNumber,
+  changed,
+  seg,
+  raw,
+  otherwise,
+}: {
+  otherwise?: readonly OtherwiseLine[];
+  number: string;
+  isNumber: boolean;
+  changed?: boolean;
+  seg?: Formula;
+  raw: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const seen = useRef(number);
+  useEffect(() => {
+    if (seen.current === number) return;
+    seen.current = number;
+    if (lessMotion()) return;
+    ref.current?.animate(
+      [
+        { scale: 1 },
+        { scale: 1.32, offset: 0.35 },
+        { scale: 0.96, offset: 0.7 },
+        { scale: 1 },
+      ],
+      { duration: 520, easing: "ease-out" },
+    );
+  }, [number]);
+  return (
     <Tooltip
       kicker="Szansa na sukces"
-      {...(seg
-        ? { content: <FormulaBreakdown segment={seg} /> }
+      {...(seg || otherwise?.length
+        ? {
+            content: (
+              <>
+                {seg ? <FormulaBreakdown segment={seg} /> : raw}
+                <OtherwiseLines lines={otherwise} />
+              </>
+            ),
+          }
         : { title: raw })}
     >
-      <span className={cx(s.chance, !isNumber && s.chanceText)}>
+      <span
+        ref={ref}
+        className={cx(
+          s.chance,
+          changed && s.modified,
+          !isNumber && s.chanceText,
+        )}
+      >
         {number}
         {isNumber ? <small>%</small> : null}
+        <OtherwiseMark lines={otherwise} />
       </span>
     </Tooltip>
   );
@@ -168,8 +270,10 @@ function FactTooltip({
   value,
   formulas,
   changed,
+  otherwise,
   children,
 }: {
+  otherwise?: readonly OtherwiseLine[];
   label: string;
   value: string;
   formulas: Formula[];
@@ -199,6 +303,7 @@ function FactTooltip({
               Zmienia: {changed.sources.join(", ")}.
             </span>
           ) : null}
+          <OtherwiseLines lines={otherwise} />
         </div>
       }
     >
@@ -248,8 +353,10 @@ function CostRow({
 
 function SideFacts({
   side,
+  otherwise,
   values,
 }: {
+  otherwise?: DerivedAbilityView["otherwise"];
   side: ReturnType<typeof splitSpellStats>["side"];
   values: FormulaValues | null;
 }) {
@@ -277,6 +384,12 @@ function SideFacts({
           : "";
         const { text, formulas } = resolvePlain(raw, values);
         const shown = field === "cooldown" ? shortCooldown(text) : text;
+        const lines = otherwise?.[label.toLowerCase()]?.map(
+          ({ value = "", ...line }) => ({
+            ...line,
+            value: resolvePlain(value, values).text,
+          }),
+        );
         return [
           <FactTooltip
             key={field}
@@ -284,12 +397,14 @@ function SideFacts({
             value={empty ? "brak" : (stat?.full ?? text)}
             formulas={formulas}
             changed={stat?.changed}
+            otherwise={lines}
           >
             <div className={s.fact} data-empty={empty || undefined}>
               <Icon size={13} aria-hidden />
               <span className={s.factValue}>
                 <span className={s.srOnly}>{label}: </span>
                 {empty ? "—" : shown}
+                <OtherwiseMark lines={lines} />
               </span>
             </div>
           </FactTooltip>,
@@ -299,12 +414,37 @@ function SideFacts({
   );
 }
 
+/** An asterisk with a tooltip of its own, for a value that is more than one number. */
+export function OtherwiseHint({
+  lines,
+  values,
+}: {
+  lines: readonly OtherwiseStat[] | undefined;
+  values: FormulaValues | null;
+}) {
+  if (!lines?.length) return null;
+  const shown = lines.map(({ value = "", ...line }) => ({
+    ...line,
+    value: resolvePlain(value, values).text,
+  }));
+  return (
+    <Tooltip content={<OtherwiseLines lines={shown} />}>
+      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: opens the tooltip from the keyboard */}
+      <span className={s.otherwise} tabIndex={0}>
+        <OtherwiseMark lines={shown} />
+      </span>
+    </Tooltip>
+  );
+}
+
 /** Stats outside the side column (Wartość, Obrażenia…): one label + value line each. */
 function ExtraStats({
   stats,
   values,
   chanceBonuses,
+  otherwise,
 }: {
+  otherwise?: DerivedAbilityView["otherwise"];
   stats: AbilityTextStat[];
   values: FormulaValues | null;
   chanceBonuses?: readonly ChanceBonus[];
@@ -323,6 +463,10 @@ function ExtraStats({
               chanceBonuses={chanceBonuses}
               values={values}
               renderText={renderRuleText}
+            />
+            <OtherwiseHint
+              lines={otherwise?.[stat.label.toLowerCase()]}
+              values={values}
             />
           </dd>
         </div>
@@ -343,6 +487,7 @@ export function AbilityCard({
   readOnly = false,
   noteEditable = false,
   values: valuesOverride,
+  table,
 }: AbilityCardProps) {
   const setAbilityNote = useCharacterStore((state) => state.setAbilityNote);
   const setAbilityFavorite = useCharacterStore(
@@ -418,8 +563,7 @@ export function AbilityCard({
         <Trash2 size={15} />
       </IconButton>,
     );
-  // In the strip's empty corner; by the name when there is no strip. The header's right side belongs to
-  // what is done with the ability, and a star by the name would wrap it on phones.
+  // With the stats there is room for the card's own actions; beside the name they would wrap it.
   const isStrip = isSpell && (isBattle || isPhone);
   const star = noteEditable ? (
     <IconButton
@@ -447,10 +591,37 @@ export function AbilityCard({
   // "+2 wybrane mikstury pierwszego poziomu": the name is the whole rule, so it is printed once.
   const prose = repeatsName(text.prose, ability.name) ? "" : text.prose;
 
+  // Nothing to use in an ability a path took away, or one of a circle that is closed now.
+  const grows = hasAdvances(prose);
+  const isUsable = !derived?.lostBy && !derived?.closedCircle;
+  const uses = useMemo(
+    () =>
+      table && ability.abilityId && isUsable
+        ? usesOf(table.character, ability.abilityId)
+        : [],
+    [table, ability.abilityId, isUsable],
+  );
+  const buttons = table
+    ? uses.map((own) => ({
+        at: own.at ?? "",
+        button: <UseButton key={own.key} use={own} table={table} />,
+        stock: stockOf(own, table),
+      }))
+    : [];
+  const named = buttons.filter(({ at }) => !at);
+  const useActions = buttons.filter(({ at }) => at);
+  const placed = new Set([...placeActions(prose, useActions).values()].flat());
+
   const body = (
     <>
       <header className={s.head}>
-        <div className={s.titleBlock}>
+        {(actions.length && !isSpell) || named.length ? (
+          <div className={s.headEnd}>
+            {isSpell ? null : actions}
+            {named.map(({ button }) => button)}
+          </div>
+        ) : null}
+        <div>
           <div className={s.nameRow}>
             <h4 className={s.name}>
               {isSpell ? null : (
@@ -479,39 +650,57 @@ export function AbilityCard({
               entryId={ability.abilityId}
               lead=" · "
             />
+            {named.map(({ stock }, i) =>
+              stock ? (
+                <Fragment key={i}>
+                  {" · "}
+                  {stock}
+                </Fragment>
+              ) : null,
+            )}
           </span>
         </div>
-        {actions.length ? (
-          <Group gap={2} wrap="nowrap">
-            {actions}
-          </Group>
-        ) : null}
       </header>
       {derived?.lostBy ? <LostNotice sources={derived.lostBy} /> : null}
       {derived?.closedCircle ? (
         <ClosedCircleNotice circle={derived.closedCircle} />
       ) : null}
 
+      {derived && grows ? (
+        <AdvancesLine
+          derived={derived}
+          index={abilityIndex}
+          canEdit={noteEditable}
+        />
+      ) : null}
       {prose || tables ? (
         <AbilityProse
+          advances={grows ? advancesOfView(derived) : undefined}
           text={prose}
           tables={tables}
           chanceBonuses={derived?.chanceBonuses}
           values={values}
           summons={ability.summons}
-          canSummon={noteEditable && !derived?.lostBy}
+          actions={useActions}
           className={s.prose}
         />
       ) : text.prose || ability.quest ? null : (
         <p className={s.prose}>Brak opisu.</p>
       )}
 
+      {useActions
+        .filter((action) => !placed.has(action))
+        .map((action) => (
+          <ActionRow key={action.at} actions={[action]}>
+            <strong>{action.at}</strong>
+          </ActionRow>
+        ))}
+
       {ability.quest ? (
         <AbilityQuest
           quest={ability.quest}
           compact={isBattle}
           summons={ability.summons}
-          canSummon={noteEditable && !derived?.lostBy}
         >
           {!quest || !ability.abilityId ? null : noteEditable ? (
             <SheetQuestTracker
@@ -527,6 +716,7 @@ export function AbilityCard({
 
       <ExtraStats
         stats={isSpell ? stats.rest : text.stats}
+        otherwise={derived?.otherwise}
         values={values}
         chanceBonuses={derived?.chanceBonuses}
       />
@@ -559,14 +749,28 @@ export function AbilityCard({
       className={cx(s.card, isBattle && s.battle)}
       data-layout={isStrip ? "strip" : "side"}
     >
-      <aside className={s.side}>
+      <aside className={s.side} lang="pl">
         <SpellChance
           stat={stats.chance}
           chanceBonuses={derived?.chanceBonuses}
+          changed={derived?.chanceChanged}
+          otherwise={derived?.otherwise?.szansa}
           values={values}
         />
-        <SideFacts side={stats.side} values={values} />
-        {isStrip && star ? <div className={s.corner}>{star}</div> : null}
+        <SideFacts
+          side={stats.side}
+          otherwise={derived?.otherwise}
+          values={values}
+        />
+        {(isStrip && star) || actions.length ? (
+          <div
+            className={s.corner}
+            data-count={actions.length + (isStrip && star ? 1 : 0)}
+          >
+            {isStrip ? star : null}
+            {actions}
+          </div>
+        ) : null}
       </aside>
       <div className={s.main}>{body}</div>
     </article>

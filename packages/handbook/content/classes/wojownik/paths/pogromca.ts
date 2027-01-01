@@ -43,6 +43,29 @@ const data: PathFile = {
           text: "rozpoczynasz grę ze „Szczęśliwym Harpunem”, który możesz trzymać w swojej drugiej dłoni. Harpun na wyposażeniu zwiększa twoją szansę na „Paradę” o 3+1/5 poziomu. Jest to jednoręczna broń do walki w zwarciu. Obrażenia harpuna to 1d6+1/20 STR.\n\nHarpun zapewnia dodatkowo STR i STA o wartości 1+1/5 Poziomu i na potrzeby bonusów liczy się jako przedmiot magiczny.",
           classPathId: "classPath:wojownik:pogromca",
           level: 1,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "STR",
+              amount: 1,
+              when: { gear: "pathOption:wojownik:pogromca:1:harpun" },
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: 1,
+              when: { gear: "pathOption:wojownik:pogromca:1:harpun" },
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "skillChance",
+              skillId: "skill:parada",
+              amount: 3,
+              when: { gear: "pathOption:wojownik:pogromca:1:harpun" },
+              per: { of: "level", every: 5 },
+            },
+          ],
         },
         {
           id: "pathOption:wojownik:pogromca:1:techniki_pogromcy",
@@ -64,6 +87,12 @@ const data: PathFile = {
             {
               kind: "schoolAccess",
               schoolId: "abilitySchool:ksiega_harpunnika",
+            },
+            {
+              kind: "abilityPoints",
+              amount: 2,
+              per: { of: "level", every: 5 },
+              schoolIds: ["abilitySchool:ksiega_harpunnika"],
             },
           ],
         },
@@ -189,6 +218,26 @@ const data: PathFile = {
           id: "pathOption:wojownik:pogromca:3:pogromca_krakenow",
           kind: "pathOption",
           name: "Pogromca Krakenów",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "meleeHit",
+              amount: 5,
+              when: { situation: "againstLarge" },
+            },
+            {
+              kind: "derivedStat",
+              stat: "shotHit",
+              amount: 5,
+              when: { situation: "againstLarge" },
+            },
+            {
+              kind: "derivedStat",
+              stat: "throwHit",
+              amount: 5,
+              when: { situation: "againstLarge" },
+            },
+          ],
           page: 61,
           text: "szansa na akcje ofensywne przeciwko celom dużym lub większym jest zwiększona o 5. Zadajesz dodakowe 2 obrażeń celom bardzo dużym lub większym.",
           classPathId: "classPath:wojownik:pogromca",
@@ -253,7 +302,10 @@ const data: PathFile = {
           text: "zwiększa [[Odporność na Magię|keyword:odpornosc_na_magie]] o 2. Zwiększa [[Kondycję|keyword:kondycja]] o 3.",
           classPathId: "classPath:wojownik:pogromca",
           level: 10,
-          grants: [{ kind: "derivedStat", stat: "resistance", amount: 2 }],
+          grants: [
+            { kind: "derivedStat", stat: "resistance", amount: 2 },
+            { kind: "resourceMax", resource: "stamina", amount: 3 },
+          ],
         },
         {
           id: "pathOption:wojownik:pogromca:10:furia_mysliwego_specjalizacja_furia",
@@ -272,6 +324,34 @@ const data: PathFile = {
           text: "Harpun staje się przystosowany do trzymania jako broń dwuręczna. Jego obrażenia stają się równe 1d12+1/8 STR. Harpun zapewnia od teraz również 2+1/5 poziomu Percepcji (PER) i Zręczności (AGY), oraz 1 Siły (STR) i Żywotności (STA).",
           classPathId: "classPath:wojownik:pogromca",
           level: 10,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "PER",
+              amount: 2,
+              when: { gear: "pathOption:wojownik:pogromca:1:harpun" },
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "AGY",
+              amount: 2,
+              when: { gear: "pathOption:wojownik:pogromca:1:harpun" },
+              per: { of: "level", every: 5 },
+            },
+            {
+              kind: "characteristic",
+              stat: "STR",
+              amount: 1,
+              when: { gear: "pathOption:wojownik:pogromca:1:harpun" },
+            },
+            {
+              kind: "characteristic",
+              stat: "STA",
+              amount: 1,
+              when: { gear: "pathOption:wojownik:pogromca:1:harpun" },
+            },
+          ],
         },
       ],
     },
@@ -290,6 +370,26 @@ const data: PathFile = {
           id: "pathOption:wojownik:pogromca:21:harpun_przeznaczenia",
           kind: "pathOption",
           name: "Harpun Przeznaczenia",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 3,
+              when: {
+                active: "pathOption:wojownik:pogromca:21:harpun_przeznaczenia",
+                gear: "noShield",
+              },
+            },
+            {
+              kind: "derivedStat",
+              stat: "blockChance",
+              amount: 3,
+              when: {
+                active: "pathOption:wojownik:pogromca:21:harpun_przeznaczenia",
+                gear: "shield",
+              },
+            },
+          ],
           page: 61,
           text: "możesz użyć swojego [[Punktu Przeznaczenia|keyword:punkty_przeznaczenia]], by wzmocnić się do końca walki (maksymalnie do 3 minut). Szansa za sukces [[ataku podstawowego|keyword:atak_podstawowy]] wyprowadzanego „Szczęśliwym Harpunem” wzrasta o 5, a twoja Inicjatywa w tej walce rośnie o 4. Dodatkowo, twoja szansa na [[trafienie krytyczne|keyword:trafienie_krytyczne]] rośnie o 3% (jeśli nie korzystasz z tarczy) lub szansa na blok rośnie o 3% (jeśli korzystasz z tarczy).\n\nDecyzja podejmowana jest na początku walki (w momencie rzutu na inicjatywę lub zaraz po otrzymaniu wartości tego rzutu).",
           classPathId: "classPath:wojownik:pogromca",

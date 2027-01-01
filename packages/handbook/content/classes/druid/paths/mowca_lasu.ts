@@ -48,6 +48,26 @@ const data: PathFile = {
           id: "pathOption:druid:mowca_lasu:1:forma_drzewca",
           kind: "pathOption",
           name: "Forma Drzewca",
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "health",
+              amount: 2,
+              when: { active: "pathOption:druid:mowca_lasu:1:forma_drzewca" },
+            },
+            {
+              kind: "armor",
+              amount: 1,
+              when: { active: "pathOption:druid:mowca_lasu:1:forma_drzewca" },
+            },
+            {
+              kind: "movement",
+              movement: -1,
+              charge: -1,
+              run: -1,
+              when: { active: "pathOption:druid:mowca_lasu:1:forma_drzewca" },
+            },
+          ],
           page: 129,
           text: "możesz przemienić się w formę Drzewca. Powrót do postaci bazowej podstawowej zabiera 1 turę.",
           classPathId: "classPath:druid:mowca_lasu",
@@ -326,6 +346,22 @@ const data: PathFile = {
           id: "pathOption:druid:mowca_lasu:19:forma_pradrzewca",
           kind: "pathOption",
           name: "Forma Pradrzewca",
+          grants: [
+            {
+              kind: "resourceMax",
+              resource: "health",
+              amount: 10,
+              when: { active: "pathOption:druid:mowca_lasu:1:forma_drzewca" },
+            },
+            {
+              kind: "movement",
+              movement: 2,
+              charge: 4,
+              run: 6,
+              fixed: true,
+              when: { active: "pathOption:druid:mowca_lasu:1:forma_drzewca" },
+            },
+          ],
           page: 129,
           text: "w formie Drzewca przyjmujesz rozmiar duży, zwiększa bonus do Życia do +12, a zasięg ruchów wynosi stałe, niemodyfikowalne 2/4/6. Obrażenia zwiększają się do 1d8+1/15 SPT, a „Drewniany Młot” sprawia, że atak nim wzmocniony w zakresie trafienia krytycznego powoduje [[Ogłuszenie|keyword:ogluszenie_x]] (0).\n\nPonadto, raz na 4 tury (jako akcja darmowa) możesz zniszczyć obudzoną Sadzonkę (która nie wykonała jeszcze akcji w tej turze), by odzyskać 2d4+1/10 STA Życia.",
           fields: {

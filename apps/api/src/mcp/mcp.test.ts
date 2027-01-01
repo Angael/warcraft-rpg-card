@@ -249,6 +249,13 @@ test("the sheet engine prices purchases and the browser restores the previous ve
     ],
   });
   expect(update.abilities).toContain(abilityId);
+  const { abilities, experience } = (
+    await call("get_character", { slug, section: "inputs" })
+  ).result;
+  expect(
+    abilities.find((a: { abilityId: string }) => a.abilityId === abilityId)
+      .takenAtLevel,
+  ).toBe(experience.level);
   expect(update.decisions.talentIds).toContain(talents[0].talentIds[0]);
   expect(
     (await call("explain_stat", { slug, stat: "speed" })).text,
@@ -544,6 +551,11 @@ test("manual edits round-trip player inputs, show diffs and debt, and can be und
         helperNote: "Reminder",
         favorite: true,
       },
+      {
+        abilityId: "ability:orez:heroiczny_cios",
+        bought: true,
+        takenAtLevel: 5,
+      },
       { name: "Custom", description: "Gift", bought: true, puCost: 1000 },
     ],
     permanentBonuses: [{ name: "Bonus", description: "Gift", effect: "Free" }],
@@ -592,8 +604,14 @@ test("manual edits round-trip player inputs, show diffs and debt, and can be und
   const edited = await confirmed(call, args);
   const { skillRanks, ...expected } = fields;
   const result = await read();
+  // The race's own charge comes with it, whatever the edit says.
+  const charge = expect.objectContaining({ id: "determinacja", current: 0 });
   expect(result).toMatchObject({
     ...expected,
+    resources: {
+      ...expected.resources,
+      custom: [...expected.resources.custom, charge],
+    },
     grantChoices: { "class:wojownik/characteristic": "cha" },
   });
   expect(result.gear[1]).toMatchObject({ carriedBy: "horse", stowed: true });
@@ -628,7 +646,7 @@ test("manual edits round-trip player inputs, show diffs and debt, and can be und
     riddenCompanionId: null,
     abilities: [],
     modifiers: [],
-    resources: { custom: [] },
+    resources: { custom: [charge] },
     experience: { level: 1 },
     characteristics: { STA: { development: 0 } },
   });

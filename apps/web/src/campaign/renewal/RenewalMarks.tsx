@@ -15,6 +15,7 @@ import {
   type LucideIcon,
   Sunrise,
   Swords,
+  Zap,
 } from "lucide-react";
 import type { CSSProperties } from "react";
 import s from "./RenewalMarks.module.css";
@@ -92,6 +93,7 @@ const ICONS: Record<RenewalReason["kind"], LucideIcon> = {
   turnEnd: Swords,
   answer: History,
   time: Hourglass,
+  use: Zap,
   fightEnd: Flag,
   gm: Crown,
 };

@@ -5,6 +5,7 @@
  * Use in: InventoryTile.
  */
 import { FormulaBreakdown } from "@/components/shared/FormulaText";
+import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import { BREWER_RULE, brewerRoll } from "@/domain/character/brewerStats";
 import {
   inferArmorSlot,
@@ -13,7 +14,12 @@ import {
   isWeapon,
 } from "@/domain/character/gear";
 import { targetsFor } from "@/domain/character/gearEffects";
-import { shieldBlock } from "@/domain/character/gearFacts";
+import {
+  heldReward,
+  isMagicGear,
+  magicalReward,
+  shieldBlock,
+} from "@/domain/character/gearFacts";
 import type { Bag } from "@/domain/companions/bags";
 import { parseBackpackNotes } from "@/lib/backpackNotes";
 import { type FormulaValues, resolveFormulas } from "@/lib/formula";
@@ -32,6 +38,7 @@ import {
   closeToast,
   showToast,
 } from "@/ui";
+import type { GearRewardId } from "@wrpg/handbook";
 import { ChevronDown, NotebookPen, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { GearBonus, SwitchChip } from "./GearBonus";
@@ -155,8 +162,10 @@ export function GearRow({
   values,
   isNew = false,
   bags = [],
+  rewards = [],
 }: {
   item: GearItem;
+  rewards?: readonly GearRewardId[];
   values: FormulaValues | null;
   /** Just added: scrolled into view and highlighted for a moment. */
   isNew?: boolean;
@@ -175,6 +184,7 @@ export function GearRow({
   }, [isNew]);
 
   const { id, notes } = item;
+  const reward = heldReward(item);
   const name = item.name.trim() || "Przedmiot bez nazwy";
   const marks = useCallback(
     (text: string) => noteMarks(item, text, values),
@@ -195,6 +205,7 @@ export function GearRow({
   const setType = (next: GearType, typePicked?: boolean) =>
     updateGear(id, {
       type: next,
+      ...(next !== "melee" && next !== "other" ? { rewardId: undefined } : {}),
       ...(typePicked ? { typePicked } : {}),
       ...(next === "armor"
         ? {
@@ -244,18 +255,36 @@ export function GearRow({
         extra={
           type !== "potion" ? (
             <>
-              <MenuItem
-                onSelect={() =>
-                  updateGear(id, {
-                    magical: !item.magical,
-                    enchanted: undefined,
-                  })
-                }
-              >
-                {item.magical
-                  ? "Usuń oznaczenie magiczne"
-                  : "Oznacz jako magiczny"}
-              </MenuItem>
+              {reward ? (
+                <MenuItem
+                  onSelect={() => updateGear(id, { rewardId: undefined })}
+                >
+                  Odłącz premię • {handbookAbility(reward)?.name}
+                </MenuItem>
+              ) : type === "melee" || type === "other" ? (
+                rewards.map((rewardId) => (
+                  <MenuItem
+                    key={rewardId}
+                    onSelect={() => updateGear(id, { rewardId })}
+                  >
+                    Przypisz • {handbookAbility(rewardId)?.name}
+                  </MenuItem>
+                ))
+              ) : null}
+              {magicalReward(item) ? null : (
+                <MenuItem
+                  onSelect={() =>
+                    updateGear(id, {
+                      magical: !item.magical,
+                      enchanted: undefined,
+                    })
+                  }
+                >
+                  {item.magical
+                    ? "Usuń oznaczenie magiczne"
+                    : "Oznacz jako magiczny"}
+                </MenuItem>
+              )}
               {isWeapon(type) ? (
                 <MenuItem
                   onSelect={() =>
@@ -344,7 +373,8 @@ export function GearRow({
         </IconButton>
       </div>
       <div className={s.details}>
-        {isWeapon(item.type) || (item.magical && item.type === "other") ? (
+        {isWeapon(item.type) ||
+        ((item.magical || reward) && item.type === "other") ? (
           <div className={s.facts}>
             {isOnCharacter(item) ? (
               <SwitchChip
@@ -386,9 +416,10 @@ export function GearRow({
                 />
               </>
             ) : null}
+            {reward ? <small>{handbookAbility(reward)?.name}</small> : null}
             {item.enchanted ? (
               <small>Zaklęty</small>
-            ) : item.magical ? (
+            ) : isMagicGear(item) ? (
               <small>Magiczny</small>
             ) : null}
           </div>

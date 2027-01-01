@@ -66,6 +66,27 @@ const data: SchoolFile = {
       id: "ability:ksiega_moczarow:forma_zaby",
       kind: "ability",
       name: "Forma Żaby",
+      grants: [
+        {
+          kind: "resourceMax",
+          resource: "health",
+          amount: 5,
+          when: { active: "ability:ksiega_moczarow:forma_zaby" },
+        },
+        {
+          kind: "movement",
+          movement: -1,
+          charge: -1,
+          run: -1,
+          when: { active: "ability:ksiega_moczarow:forma_zaby" },
+        },
+        {
+          kind: "skillChance",
+          skillId: "skill:wytrzymalosc",
+          amount: 10,
+          when: { active: "ability:ksiega_moczarow:forma_zaby" },
+        },
+      ],
       page: 445,
       images: [
         {
@@ -143,6 +164,58 @@ const data: SchoolFile = {
       id: "ability:ksiega_moczarow:forma_krokoliszka",
       kind: "ability",
       name: "Forma Krokoliszka",
+      grants: [
+        {
+          kind: "resourceMax",
+          resource: "health",
+          amount: 4,
+          when: { active: "ability:ksiega_moczarow:forma_krokoliszka" },
+        },
+        {
+          kind: "movement",
+          movement: -1,
+          charge: -1,
+          run: -1,
+          when: {
+            active: "ability:ksiega_moczarow:forma_krokoliszka",
+            situation: "land",
+          },
+        },
+        {
+          kind: "skillChance",
+          skillId: "skill:wytrzymalosc",
+          amount: 10,
+          when: { active: "ability:ksiega_moczarow:forma_krokoliszka" },
+        },
+        {
+          kind: "skillChance",
+          skillId: "skill:unik",
+          amount: -10,
+          when: {
+            active: "ability:ksiega_moczarow:forma_krokoliszka",
+            situation: "land",
+          },
+        },
+        {
+          kind: "movement",
+          movement: 0,
+          charge: 2,
+          run: 3,
+          when: {
+            situation: "water",
+            active: "ability:ksiega_moczarow:forma_krokoliszka",
+          },
+        },
+        {
+          kind: "skillChance",
+          skillId: "skill:unik",
+          amount: 5,
+          when: {
+            situation: "water",
+            active: "ability:ksiega_moczarow:forma_krokoliszka",
+          },
+        },
+      ],
       page: 446,
       images: [
         {

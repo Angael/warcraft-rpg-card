@@ -1,6 +1,6 @@
 /**
  * Why: the class tab's talent levels (5, 10, 15, 20, 25) from the handbook: per reached level the
- * picked talent (one from the class tree or, for Tarczownik/Grzybomanta, the path's tree) as level
+ * picked talent (from the class tree or another one the character has) as level
  * tabs (later levels previewed), with a dialog to pick or change it. Saved as handbook talent ids (`character.talentIds`); open levels
  * are derived from the level (domain/engine/progression.ts).
  * Use in: components/tabs/ClassTab.tsx.
@@ -13,11 +13,7 @@ import {
   setTalentPick as draftTalentPick,
   walkCharacter,
 } from "@/domain/character/grantPicks";
-import {
-  grantedPathOptionIds,
-  talentLevelsOf,
-  talentPickAt,
-} from "@/domain/engine/progression";
+import { offeredTalentLevels, talentPickAt } from "@/domain/engine/progression";
 import { useCharacterStore } from "@/store/characterStore";
 import { LevelTabs, Stack, Text } from "@/ui";
 import { memo, useMemo, useState } from "react";
@@ -29,12 +25,7 @@ export const TalentsTable = memo(function TalentsTable() {
 
   const level = character.experience.level;
   const talentLevels = useMemo(
-    () =>
-      talentLevelsOf(
-        character.classId,
-        character.pathId,
-        grantedPathOptionIds(character),
-      ),
+    () => offeredTalentLevels(character),
     [character],
   );
   const picked = character.talentIds;
@@ -66,7 +57,7 @@ export const TalentsTable = memo(function TalentsTable() {
             level: entry.level,
             subtitle:
               entry.tierIds.length > 1
-                ? "Drzewko klasy lub ścieżki"
+                ? `${entry.tierIds.length} drzewka do wyboru`
                 : undefined,
             entryIds: chosen ? [chosen] : [],
             optionIds: entry.talentIds,

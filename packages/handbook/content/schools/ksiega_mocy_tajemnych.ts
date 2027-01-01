@@ -609,6 +609,15 @@ const data: SchoolFile = {
       id: "ability:ksiega_mocy_tajemnych:skupienie_magii",
       kind: "ability",
       name: "Skupienie Magii",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "criticalChance",
+          amount: 1,
+          per: { of: "INT", every: 10 },
+          when: { active: "ability:ksiega_mocy_tajemnych:skupienie_magii" },
+        },
+      ],
       page: 382,
       text: "Pasywna: Zapewnia dodatkowo 1 [[Punkt Przygotowania|keyword:punkty_przygotowania]].\n\nAktywna: Mag skupia magię tajemną zwiększając swoją szansę na [[trafienie krytyczne|keyword:trafienie_krytyczne]] o 1+1/10 INT %. Trafienie krytyczne wpływa na zdolności Maga – zamiast jednak zwiększać wartość obrażeń do 150%, zapewnia w przypadku rzucenia zdolności w ich zakresie bonus do obrażeń (tej zdolności) o wartości +3, a w przypadku zdolności typu „grad”, zwiększa ilość instancji o 1.",
       circle: 3,

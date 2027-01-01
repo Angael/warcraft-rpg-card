@@ -17,7 +17,16 @@ export const STATUS_TONES: readonly StatusTone[] = [
   "magic",
 ];
 
+export const STATUS_STATS = ["armor", "speed", "resistance"] as const;
+export type StatusStat = (typeof STATUS_STATS)[number];
+export interface StatusEffect {
+  stat: StatusStat;
+  amount: number;
+}
+
 export interface CampaignStatus {
+  /** An explicit GM adjustment. Never inferred from the name or note. */
+  effect?: StatusEffect;
   id: string;
   name: string;
   /** What to remember about it, typed by the GM. */
@@ -31,7 +40,13 @@ export interface CampaignStatus {
   keywordId?: string;
 }
 
+/** An ability stops natural Energia. Without a number of turns it lasts until dismissed or the fight ends. */
+export interface EnergyHold {
+  abilityId: string;
+  turns: number | null;
+}
 export interface RenewalState {
+  holds?: EnergyHold[];
   /** Answers to the day's questions, by rule id. Kept until the next day. */
   answers?: Record<string, boolean>;
   /** This fight: the opening resources were given. */
@@ -112,6 +127,10 @@ export interface CampaignState {
   lastTimePassed?: TimePassed;
   /** Minutes the GM has passed in all, so short rests add up. Absent until then. */
   clock?: number;
+  /** New days the GM has passed in all. Absent until the first. */
+  days?: number;
+  /** Fights begun so far: tells one from the next ("raz na walkę"). Absent until the first. */
+  fights?: number;
   /** Absent when nobody hands anything over. */
   offers?: CompanionOffer[];
 }

@@ -4,6 +4,7 @@ import {
   type AbilityListGroup,
 } from "@/components/abilities/AbilityList";
 import { buildAbilityItems } from "@/components/abilities/abilityItems";
+import { pickedItems } from "@/components/abilities/pickedItems";
 import { AttackTile } from "@/components/stats/AttackTile";
 
 import { BattleCompanions } from "@/components/companions/BattleCompanions";
@@ -16,7 +17,10 @@ import { SkillList } from "@/components/stats/SkillList";
 import { WeaponsTile } from "@/components/weapons/WeaponsTile";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
-import { useDerivedCharacter } from "@/store/useDerivedCharacter";
+import {
+  useDerivedCharacter,
+  useLastingCharacter,
+} from "@/store/useDerivedCharacter";
 import { IconButton, Stack, Text, TextInput, UiTile } from "@/ui";
 import { BookOpenText, WandSparkles, X } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -35,9 +39,15 @@ export function BattleTab() {
   const [{ query: abilityQuery, notes: searchedNotes }, setAbilitySearch] =
     useState({ query: "", notes: new Map<string, string>() });
   const derived = useDerivedCharacter();
+  const lasting = useLastingCharacter();
 
   const battleAbilityGroups = useMemo<AbilityListGroup[]>(() => {
-    const resolved = buildAbilityItems(character.abilities.abilities, derived);
+    const own = buildAbilityItems(
+      character.abilities.abilities,
+      derived,
+      lasting,
+    );
+    const resolved = [...own, ...pickedItems(character, own)];
 
     const favorite = resolved.filter((entry) => entry.ability.favorite);
     const others = resolved.filter((entry) => !entry.ability.favorite);
@@ -49,7 +59,7 @@ export function BattleTab() {
       { key: "active", label: "Aktywne", items: active },
       { key: "passive", label: "Pasywne", items: passive },
     ];
-  }, [character.abilities.abilities, derived]);
+  }, [character, derived, lasting]);
 
   const setAbilityQuery = (query: string) =>
     setAbilitySearch({
@@ -121,7 +131,7 @@ export function BattleTab() {
             }
           >
             <Stack gap="md">
-              {character.abilities.abilities.length > 0 ? (
+              {battleAbilityGroups.some(({ items }) => items.length) ? (
                 <div className={classes.abilitiesScroll}>
                   <AbilityList
                     groups={filteredBattleAbilityGroups}

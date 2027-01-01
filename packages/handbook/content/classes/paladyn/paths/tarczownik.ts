@@ -218,6 +218,15 @@ const data: PathFile = {
           id: "pathOption:paladyn:tarczownik:11:ciezar_tarcz_lekkosc_serca",
           kind: "pathOption",
           name: "Ciężar Tarcz, Lekkość Serca",
+          grants: [
+            {
+              kind: "movement",
+              movement: 1,
+              charge: 1,
+              run: 2,
+              when: { gear: "twoShields" },
+            },
+          ],
           page: 79,
           text: "jeśli korzystasz z 2 tarczy, twoja prędkość ruchu zwiększa się o +1/+1/+2. Akcja Sprint zwiększa szansę na blok o 10 do początku twojej kolejnej tury.",
           classPathId: "classPath:paladyn:tarczownik",

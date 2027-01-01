@@ -317,6 +317,8 @@ const data: RaceFile = {
               stat: "AGY",
               amount: -2,
             },
+            { kind: "derivedStat", stat: "courage", amount: 10 },
+            { kind: "derivedStat", stat: "blockChance", amount: 15, more: 5 },
           ],
         },
       ],

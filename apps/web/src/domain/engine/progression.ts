@@ -5,8 +5,8 @@
  * - A path level with `choose` gives the options the player picked (save: `pathOptionIds`).
  * - A path level without `choose` gives all of its options once the character reaches it.
  * - A talent level (5, 10, 15, 20, 25) gives the one talent the player picked from all the tiers
- *   they have at that level: the class's own tree and their path's extra tree (Tarczownik,
- *   Grzybomanta: "Gracz sam wybiera, z którego z Drzewek… talent wybierze").
+ *   they have at that level: the class's own tree, their path's extra tree (Tarczownik, Grzybomanta) and
+ *   the trees a bought ability opens (`talentTree`: "Gracz sam wybiera, z którego z Drzewek… talent wybierze").
  * Granted path options can add picks, replace a talent or remove a level.
  * Nothing pending is stored: a decision is open while the character's level reaches it and the
  * picks are missing.
@@ -79,14 +79,36 @@ export interface TalentLevel {
   talentIds: string[];
 }
 
+const treesOpenedBy = (abilityIds: readonly string[]): string[] =>
+  abilityIds.flatMap((id) =>
+    handbookGrantsFor(id).flatMap((grant) =>
+      grant.kind === "talentTree" ? grant.tree : [],
+    ),
+  );
+
+/** Talents of every tree some ability opens: a pick from one is kept when that ability is sold. */
+const BOOK_TREE_TALENTS: ReadonlySet<string> = (() => {
+  const trees = new Set(treesOpenedBy(Object.keys(INDEX.abilities)));
+  return new Set(
+    Object.values(INDEX.talentTiers).flatMap(({ parentId, talents }) =>
+      parentId && trees.has(parentId) ? talents : [],
+    ),
+  );
+})();
+
 const resolveTalentLevels = (
   handbookClassIdValue: string | undefined,
   classPathId: string | undefined,
   pathOptionIds: readonly string[],
+  abilityIds: readonly string[],
 ): Array<TalentLevel & { lost?: true }> => {
   if (!handbookClassIdValue) return [];
   const byLevel = new Map<number, TalentLevel & { lost?: true }>();
-  const owners = [handbookClassIdValue, classPathId].filter(Boolean);
+  const owners = new Set(
+    [handbookClassIdValue, classPathId, ...treesOpenedBy(abilityIds)].filter(
+      Boolean,
+    ),
+  );
   for (const owner of owners) {
     for (const [tierId, tier] of Object.entries(INDEX.talentTiers)) {
       if (tier.parentId !== owner) continue;
@@ -129,13 +151,14 @@ const resolveTalentLevels = (
   return [...byLevel.values()].sort((a, b) => a.level - b.level);
 };
 
-/** The offered talent levels after applying the path options granted at the current level. */
+/** The offered talent levels after applying the path options granted at the current level and the owned abilities. */
 export const talentLevelsOf = (
   classId: string | undefined,
   pathId: string | undefined,
   pathOptionIds: readonly string[],
+  abilityIds: readonly string[] = [],
 ): TalentLevel[] =>
-  resolveTalentLevels(classId, pathId, pathOptionIds).filter(
+  resolveTalentLevels(classId, pathId, pathOptionIds, abilityIds).filter(
     ({ lost }) => !lost,
   );
 
@@ -180,6 +203,8 @@ export const progressionState = (input: {
   level: number;
   pathOptionIds: readonly string[];
   talentIds: readonly string[];
+  /** Bought abilities: some open one more talent tree. */
+  abilityIds?: readonly string[];
 }): ProgressionState => {
   const state: ProgressionState = {
     granted: [],
@@ -190,6 +215,7 @@ export const progressionState = (input: {
   const picks = new Set(input.pathOptionIds);
   const known = new Set<string>();
   const knownPathOptions: string[] = [];
+  const abilityIds = input.abilityIds ?? [];
   const classPathId = input.pathId;
   for (const level of pathLevelsOf(classPathId)) {
     for (const optionId of level.options) known.add(optionId);
@@ -212,16 +238,21 @@ export const progressionState = (input: {
     if (!known.has(optionId)) state.unknownPicks.push(optionId);
 
   // Keep dormant picks known when a character drops below the path option that offered them.
-  const knownTalents = new Set(
-    resolveTalentLevels(input.classId, classPathId, knownPathOptions).flatMap(
-      ({ talentIds }) => talentIds,
-    ),
-  );
+  const knownTalents = new Set([
+    ...BOOK_TREE_TALENTS,
+    ...resolveTalentLevels(
+      input.classId,
+      classPathId,
+      knownPathOptions,
+      abilityIds,
+    ).flatMap(({ talentIds }) => talentIds),
+  ]);
   const grantedOptions = state.granted.map(({ entryId }) => entryId);
   for (const talentLevel of resolveTalentLevels(
     input.classId,
     classPathId,
     grantedOptions,
+    abilityIds,
   )) {
     for (const id of talentLevel.talentIds) knownTalents.add(id);
     if (talentLevel.lost || talentLevel.level > input.level) continue;
@@ -282,7 +313,8 @@ export const listsAsAbility = (entryId: string): boolean => {
   return !grants.every(
     (grant) =>
       BONUS_KINDS.has(grant.kind) ||
-      // "+2 STA lub +2 SPT": a pick between bonuses is a bonus row too.
+      // "+5 do Umiejętności Magicznych"; "+2 STA lub +2 SPT": a pick between bonuses is a bonus row too.
+      (titleOnly && grant.kind === "derivedStat") ||
       (titleOnly &&
         grant.kind === "choice" &&
         grant.options.every((option) =>
@@ -295,21 +327,41 @@ export const listsAsAbility = (entryId: string): boolean => {
 export const classPathName = (pathId: string): string | undefined =>
   classPathEntry(pathId)?.name;
 
-/** `progressionState` of a sheet character. */
-export const progressionOf = (character: {
+interface PickingCharacter {
   classId: string;
   pathId: string;
   experience: { level: number };
   pathOptionIds: readonly string[];
   talentIds: readonly string[];
-}): ProgressionState =>
+  abilities?: {
+    abilities: readonly { abilityId?: string | null | undefined }[];
+  };
+}
+
+const boughtIds = ({ abilities }: PickingCharacter): string[] =>
+  (abilities?.abilities ?? []).flatMap(({ abilityId }) => abilityId ?? []);
+
+/** `progressionState` of a sheet character. */
+export const progressionOf = (character: PickingCharacter): ProgressionState =>
   progressionState({
     classId: character.classId,
     pathId: character.pathId || undefined,
     level: character.experience.level,
     pathOptionIds: character.pathOptionIds ?? [],
     talentIds: character.talentIds ?? [],
+    abilityIds: boughtIds(character),
   });
+
+/** The talent levels a sheet character is offered now. */
+export const offeredTalentLevels = (
+  character: PickingCharacter,
+): TalentLevel[] =>
+  talentLevelsOf(
+    character.classId,
+    character.pathId,
+    grantedPathOptionIds(character),
+    boughtIds(character),
+  );
 
 /** Ids of the path options a sheet character has now. */
 export const grantedPathOptionIds = (

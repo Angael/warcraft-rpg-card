@@ -85,6 +85,15 @@ const data: SchoolFile = {
       id: "ability:ksiega_kosmosu:plaszcz_mglawicy",
       kind: "ability",
       name: "Płaszcz Mgławicy",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "blockChance",
+          amount: 15,
+          more: 7,
+          when: { active: "ability:ksiega_kosmosu:plaszcz_mglawicy" },
+        },
+      ],
       page: 442,
       text: "Otaczasz się niebiańską opoką, która zapewnia Ci 15% szansy na blok lub zwiększa twoją obecną szansę na blok o +7%.",
       activation: "aktywna",

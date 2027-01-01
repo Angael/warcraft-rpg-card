@@ -5,6 +5,7 @@
  * ones uses its field (`resources.triumph`), never its name.
  * Keep out: icons and colours (components/shared/resourceVisuals), and what the resources regain (packages/campaign).
  */
+import { chargeSource } from "@/domain/abilities/charges/charges";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import {
   CLASS_RESOURCES,
@@ -12,6 +13,7 @@ import {
 } from "@/domain/engine/classResources";
 import type { Character } from "@/types/character";
 import { type CustomField, customField } from "@wrpg/campaign";
+import { isChargeId } from "@wrpg/handbook";
 
 import type { CustomResource } from "@/types/schemas/resources";
 interface PoolNumbers {
@@ -24,6 +26,8 @@ export type CustomPool = PoolNumbers & {
   field: CustomField;
   id: string;
   appearance: Pick<CustomResource, "icon" | "color">;
+  /** A charge the handbook gives: the entry that says how it works. */
+  sourceId?: string;
 };
 
 /** Class resources with the maximum the rules give now. */
@@ -47,8 +51,9 @@ export const classResourcePools = (
   });
 };
 
-export const customPools = ({ resources }: Character): CustomPool[] =>
-  resources.custom.map(({ id, name, current, max, icon, color }) => ({
+export const customPools = (character: Character): CustomPool[] =>
+  character.resources.custom.map(({ id, name, current, max, icon, color }) => ({
+    ...(isChargeId(id) ? { sourceId: chargeSource(character, id) } : {}),
     appearance: { ...(icon ? { icon } : {}), ...(color ? { color } : {}) },
     id,
     field: customField(id),

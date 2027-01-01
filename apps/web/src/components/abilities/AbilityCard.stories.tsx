@@ -1,4 +1,5 @@
 import { resolveAbility } from "@/domain/abilities/handbookAbilities";
+import { loadDalinar, withCharacter } from "@/storybook/CharacterFixture";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AbilityCard } from "./AbilityCard";
 
@@ -223,6 +224,16 @@ export const PartlyManual: Story = {
       bought: true,
       grantedBySourceIds: [],
     }),
+    derived: undefined,
+  },
+};
+
+export const Stance: Story = {
+  loaders: [loadDalinar],
+  decorators: [withCharacter],
+  args: {
+    ability: resolveAbility({ abilityId: "ability:orez:stan_bitewny" }),
+    noteEditable: true,
     derived: undefined,
   },
 };

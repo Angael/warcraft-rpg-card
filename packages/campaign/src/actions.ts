@@ -7,14 +7,17 @@ import {
   renewalOnNewDay,
   renewalOutsideFight,
 } from "./renewal.ts";
-import { renewalRule } from "./renewalRules.ts";
+import { ENERGY_HOLDS, holdTurns, renewalRule } from "./renewalRules.ts";
 import {
   type CampaignState,
   type CampaignStatus,
   type CompanionOffer,
+  type EnergyHold,
   type Participant,
   type RenewalState,
+  STATUS_STATS,
   STATUS_TONES,
+  type StatusStat,
   type StatusTone,
   type TimePassed,
   advanceTurn,
@@ -38,6 +41,7 @@ export type CampaignAction =
   /** Corrects the counter alone: statuses and resources stay as they are. */
   | { type: "setRound"; round: number }
   | { type: "setTurn"; participantId: string }
+  | { type: "setEnergyHold"; participantId: string; hold: EnergyHold }
   /** The answer to a rule that asks; the API also pays back the turns that passed without it. */
   | {
       type: "answerRenewal";
@@ -81,9 +85,11 @@ export type CampaignAction =
       turns: number | null;
       tone: StatusTone;
       keywordId?: string;
+      effect?: CampaignStatus["effect"];
     }
   | {
       type: "setStatusTurns";
+      effect?: CampaignStatus["effect"] | null;
       participantId: string;
       statusId: string;
       turns: number | null;
@@ -205,6 +211,19 @@ export const parseAction = (body: unknown): CampaignAction | null => {
       return { type, participantId };
     case "cloneNpc":
       return isNpcId(a.id) ? { type, participantId, id: a.id } : null;
+    case "setEnergyHold": {
+      if (!a.hold || typeof a.hold !== "object") return null;
+      const { abilityId, turns } = a.hold as Json;
+      if (!text(abilityId, 200) || !ENERGY_HOLDS.has(abilityId)) return null;
+      const full = holdTurns(abilityId);
+      return turns === 0 || turns === full
+        ? {
+            type,
+            participantId,
+            hold: { abilityId, turns: turns === 0 ? 0 : full },
+          }
+        : null;
+    }
     case "answerRenewal":
       return typeof a.yes === "boolean" &&
         text(a.ruleId, 200) &&
@@ -263,10 +282,40 @@ export const parseAction = (body: unknown): CampaignAction | null => {
         ? { type, participantId, statusId: a.statusId }
         : null;
     case "setStatusTurns":
-      return text(a.statusId, 100) && isTurns(a.turns)
-        ? { type, participantId, statusId: a.statusId, turns: a.turns }
-        : null;
-    case "addStatus":
+    case "addStatus": {
+      let effect: CampaignStatus["effect"];
+      if (
+        a.effect !== undefined &&
+        !(type === "setStatusTurns" && a.effect === null)
+      ) {
+        if (
+          !a.effect ||
+          typeof a.effect !== "object" ||
+          !("stat" in a.effect) ||
+          !("amount" in a.effect)
+        )
+          return null;
+        const { stat, amount } = a.effect;
+        if (
+          !STATUS_STATS.includes(stat as StatusStat) ||
+          typeof amount !== "number" ||
+          !Number.isInteger(amount) ||
+          !amount ||
+          Math.abs(amount) > 99
+        )
+          return null;
+        effect = { stat: stat as StatusStat, amount };
+      }
+      if (type === "setStatusTurns")
+        return text(a.statusId, 100) && isTurns(a.turns)
+          ? {
+              type,
+              participantId,
+              statusId: a.statusId,
+              turns: a.turns,
+              ...(a.effect === undefined ? {} : { effect: effect ?? null }),
+            }
+          : null;
       return isName(a.name) &&
         text(a.note, MAX_NOTE) &&
         isTurns(a.turns) &&
@@ -280,9 +329,11 @@ export const parseAction = (body: unknown): CampaignAction | null => {
             note: a.note.trim(),
             turns: a.turns,
             tone: a.tone as StatusTone,
+            ...(effect ? { effect } : {}),
             ...(a.keywordId === undefined ? {} : { keywordId: a.keywordId }),
           }
         : null;
+    }
   }
   return null;
 };
@@ -336,6 +387,7 @@ const cloneName = (original: string, taken: ReadonlySet<string>): string => {
 const PLAYER_ACTIONS: ReadonlySet<CampaignAction["type"]> = new Set([
   "setInitiative",
   "answerRenewal",
+  "setEnergyHold",
   "offerCompanion",
   "takeCompanion",
   "receiveCompanion",
@@ -418,12 +470,27 @@ export const applyAction = (
         ...state,
         lastTimePassed: passed,
         clock: (state.clock ?? 0) + passed.minutes,
+        ...(passed.newDay ? { days: (state.days ?? 0) + 1 } : {}),
         participants: passed.newDay
           ? participants.map((p) =>
               p.renewal ? withRenewal(p, renewalOnNewDay(p.renewal)) : p,
             )
           : participants,
       };
+    }
+    case "setEnergyHold": {
+      if (!state.combat) return state;
+      const { hold } = action;
+      return update(action.participantId, (p) => {
+        if (p.kind !== "character" || !p.inCombat) return p;
+        const { holds = [], ...rest } = p.renewal ?? {};
+        const next = holds.filter((it) => it.abilityId !== hold.abilityId);
+        if (hold.turns !== 0) next.push(hold);
+        return withRenewal(p, {
+          ...rest,
+          ...(next.length ? { holds: next } : {}),
+        });
+      });
     }
     case "renewalCounted":
       return update(action.participantId, (p) =>
@@ -508,6 +575,7 @@ export const applyAction = (
           ...withRenewal(p, renewalOutsideFight(p.renewal)),
           ended: [],
         })),
+        fights: (state.fights ?? 0) + 1,
         combat: { round: 1, activeId: first.id },
       };
     }
@@ -592,6 +660,7 @@ export const applyAction = (
       const sameName = (name: string) =>
         name.toLowerCase() === status.name.toLowerCase();
       return update(participantId, (p) => {
+        if (status.effect && p.kind !== "character") return p;
         // Effects of the same name do not add up (handbook p. 11): the new one replaces the old one.
         const others = p.statuses.filter(({ name }) => !sameName(name));
         return others.length >= MAX_STATUSES
@@ -609,11 +678,17 @@ export const applyAction = (
     case "setStatusTurns":
       return update(action.participantId, (p) => ({
         ...p,
-        statuses: p.statuses.map((status) =>
-          status.id === action.statusId
-            ? withTurns(status, action.turns)
-            : status,
-        ),
+        statuses: p.statuses.map((status) => {
+          if (status.id !== action.statusId) return status;
+          const next =
+            status.turns === action.turns
+              ? status
+              : withTurns(status, action.turns);
+          if (action.effect === undefined || p.kind !== "character")
+            return next;
+          const { effect: _old, ...rest } = next;
+          return action.effect ? { ...rest, effect: action.effect } : rest;
+        }),
       }));
     case "removeStatus":
       return update(action.participantId, (p) => ({

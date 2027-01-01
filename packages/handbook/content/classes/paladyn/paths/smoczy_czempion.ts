@@ -71,6 +71,11 @@ const data: PathFile = {
           id: "pathOption:paladyn:smoczy_czempion:4:dziedzictwo_porzadku",
           kind: "pathOption",
           name: "Dziedzictwo Porządku",
+          grants: [
+            { kind: "skillChance", skillId: "skill:koncentracja", amount: 5 },
+            { kind: "derivedStat", stat: "courage", amount: 5 },
+            { kind: "derivedStat", stat: "magicSkills", amount: 5 },
+          ],
           page: 77,
           text: "zwiększa „Koncentrację”, [[Odwagę|keyword:odwaga]] i Umiejętności Magiczne postaci o 5.",
           classPathId: "classPath:paladyn:smoczy_czempion",
@@ -182,6 +187,20 @@ const data: PathFile = {
           id: "pathOption:paladyn:smoczy_czempion:14:swiadectwa_zeszlych_wojen",
           kind: "pathOption",
           name: "Świadectwa zeszłych wojen",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "meleeHit",
+              amount: 5,
+              when: { situation: "againstElements" },
+            },
+            {
+              kind: "derivedStat",
+              stat: "criticalChance",
+              amount: 3,
+              when: { situation: "againstElements" },
+            },
+          ],
           page: 77,
           text: "zwiększa szansę na sukces [[ataku podstawowego|keyword:atak_podstawowy]] 5, jak również [[trafienia krytyczne|keyword:trafienie_krytyczne]] o 3% w walce przeciwko Żywiołakom, Smokom i Demonom.",
           classPathId: "classPath:paladyn:smoczy_czempion",

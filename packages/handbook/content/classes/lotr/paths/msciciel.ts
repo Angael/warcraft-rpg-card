@@ -290,6 +290,14 @@ const data: PathFile = {
           text: "daje Mścicielowi możliwość korzystania z pancerzy lekkich i płytowych. Jeśli nosisz jeden z nich (chociaż 1 element), zmniejsza Zręczność (AGY) o 4.",
           classPathId: "classPath:lotr:msciciel",
           level: 8,
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "AGY",
+              amount: -4,
+              when: { gear: "lightOrPlate" },
+            },
+          ],
         },
         {
           id: "pathOption:lotr:msciciel:8:2_sta_lub_2_spt",

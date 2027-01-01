@@ -34,10 +34,14 @@ export const toAbilityDraft = (ability: Ability): AbilityDraft => {
   };
 };
 
-/** A catalog ability the player adds from a book: bought, id only. */
-export const catalogAbility = (abilityId: string): Ability => ({
+/** A catalog ability the player adds from a book: bought, with the level its "Awanse" count from. */
+export const catalogAbility = (
+  abilityId: string,
+  takenAtLevel: number,
+): Ability => ({
   abilityId,
   bought: true,
+  takenAtLevel,
   grantedBySourceIds: [],
 });
 

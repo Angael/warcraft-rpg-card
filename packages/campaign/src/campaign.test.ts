@@ -302,6 +302,52 @@ test("a clone copies the creature next to it under the next free name", () => {
   assert.equal(run(started, clone("a")), started);
 });
 
+test("numeric statuses validate, replace by name and leave on the holder's last turn", () => {
+  const base = stun("a", 1);
+  for (const effect of [
+    null,
+    {},
+    { stat: "health", amount: 1 },
+    ...[0, 1.5, -100, "1"].map((amount) => ({ stat: "armor", amount })),
+  ]) {
+    assert.equal(parseAction({ ...base, effect }), null);
+  }
+  const penalized = parseAction({
+    ...base,
+    effect: { stat: "armor", amount: -2 },
+  });
+  const corrected = parseAction({
+    ...base,
+    effect: { stat: "armor", amount: 3, extra: true },
+  });
+  assert.ok(penalized && corrected);
+  const state = run(started, penalized, corrected);
+  assert.deepEqual(
+    of(state, "a").statuses.map((s) => s.effect),
+    [{ stat: "armor", amount: 3 }],
+  );
+  const status = of(state, "a").statuses[0];
+  assert.ok(status);
+  const edit = {
+    type: "setStatusTurns",
+    participantId: "a",
+    statusId: status.id,
+    turns: 1,
+    effect: null,
+  };
+  const clear = parseAction(edit);
+  assert.ok(clear);
+  assert.equal(isAllowed(clear, { isGm: false, ownIds: ["a"] }), false);
+  assert.equal(
+    parseAction({ ...edit, effect: { stat: "armor", amount: 0 } }),
+    null,
+  );
+  const cleared = of(run(state, clear), "a").statuses[0];
+  assert.equal(cleared?.effect, undefined);
+  assert.equal(cleared?.id, status.id);
+  assert.deepEqual(of(endTurn(state), "a").statuses, []);
+});
+
 test("the bench accepts statuses and initiative but takes no turns", () => {
   const prepared = run(started, addNpc("Ork"));
   const [enemy] = prepared.bench;
@@ -633,6 +679,9 @@ test("only the owner answers a rule that asks; the day's answer lasts until the 
   });
   assert.equal(of(morning, "a").renewal, undefined);
   assert.equal(morning.clock, 480);
+  assert.equal(morning.days, 1);
+  assert.equal(morning.fights, 1);
+  assert.equal(run(morning, { type: "startCombat" }).fights, 2);
 });
 
 test("a corrected round neither repeats the turn being played nor skips the next", () => {
@@ -705,4 +754,28 @@ test("a companion is offered, taken once and finished by its giver", () => {
   assert.equal(run(offered, { ...drop, participantId: "c" }), offered);
   assert.equal(syncCharacters(offered, ["a", "c"]).offers, undefined);
   assert.equal(syncCharacters(offered, ["a", "b"]).offers?.length, 1);
+});
+
+test("energy holds are known, owner controlled and cleared after the fight", () => {
+  const hold = {
+    abilityId: "ability:cien:siec_mysli",
+    turns: null,
+  } as const;
+  const a = { type: "setEnergyHold", participantId: "a", hold } as const;
+  assert.deepEqual(parseAction(a), a);
+  for (const bad of [
+    { ...hold, turns: 100 },
+    { ...hold, abilityId: "ability:orez:heroiczny_cios" },
+  ])
+    assert.equal(parseAction({ ...a, hold: bad }), null);
+  assert.equal(isAllowed(a, { isGm: false, ownIds: ["b"] }), false);
+  assert.equal(isAllowed(a, { isGm: false, ownIds: ["a"] }), true);
+  assert.equal(run(party, a), party);
+  const active = run(started, a, a);
+  assert.deepEqual(of(active, "a").renewal?.holds, [hold]);
+  assert.equal(
+    of(run(active, { ...a, hold: { ...hold, turns: 0 } }), "a").renewal,
+    undefined,
+  );
+  assert.equal(of(run(active, { type: "endCombat" }), "a").renewal, undefined);
 });

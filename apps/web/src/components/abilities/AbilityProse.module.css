@@ -32,3 +32,55 @@
 .rowName {
   font-weight: 600;
 }
+
+/* The button stands at the card's edge, in one line with those of the other cards. */
+.actionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.actionRow .heading {
+  margin: 0;
+}
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.actionRow .actions {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Under a paragraph or a list item: each button with what is left for it. */
+.under {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 16px;
+  margin: 6px 0 4px;
+}
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* A part that waits for more levels stays readable, only quieter than what works. */
+.prose [data-waiting] {
+  color: var(--text-muted);
+}
+.advance {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+.advance[data-earned] {
+  color: var(--tone-success);
+}

@@ -3,10 +3,12 @@
  * Ksiąg Druida zapewnia postaci 1 INT").
  * Use in: derive.ts, as a source of GrantScale. Keep out: which bonus counts what (handbook grants).
  */
+import { isForm } from "@/domain/abilities/abilityTypes";
 import { ABILITY_TEXT_INDEX, type AbilityFilter } from "@wrpg/handbook";
 import { handbookSchoolOf } from "./handbookUnlocks";
 
 const matches = (id: string, filter: AbilityFilter = {}): boolean => {
+  if (filter.formsOnly) return isForm(id);
   const book = handbookSchoolOf(id);
   if (!book) return false;
   const { schoolIds, exceptSchoolIds, activeOnly } = filter;
@@ -18,7 +20,7 @@ const matches = (id: string, filter: AbilityFilter = {}): boolean => {
   );
 };
 
-/** Only abilities from books count: a race's own ability is not bought or learned from one. */
+/** Only abilities from books count, except forms: a race's own ability is not bought or learned from one. */
 export const abilityCount =
   (boughtIds: readonly string[], reachedIds: readonly string[]) =>
   (

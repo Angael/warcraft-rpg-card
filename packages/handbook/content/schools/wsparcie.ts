@@ -156,6 +156,14 @@ const data: SchoolFile = {
       id: "ability:wsparcie:oslona_awaryjna",
       kind: "ability",
       name: "Osłona awaryjna",
+      grants: [
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:wsparcie:bariera_energii",
+          ops: [{ op: "addValue", value: "healing", formula: "1" }],
+          when: { advances: 4 },
+        },
+      ],
       page: 392,
       text: "Postać może użyć zdolności „Bariera Energii” jako darmowej reakcji, bez kosztu Energii. Efekt tej zdolności pasywnej można aktywować nie częściej niż raz na 10 minut. Takie użycie zdolności liczy się względem określenia wartości osłony (obecnej i przyszłych), jak również kosztu kolejnych użyć.\n\n### Awanse (4)\n\nwartość osłony zapieniana przez „Barierę Energii” wzrasta o +1.",
       circle: 2,
@@ -359,6 +367,19 @@ const data: SchoolFile = {
       id: "ability:wsparcie:wyzsze_napiecia",
       kind: "ability",
       name: "Wyższe napięcia",
+      grants: [
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:wsparcie:defibrylacja",
+          ops: [{ op: "setValue", value: "healing", formula: "1d8+1/15 INT" }],
+        },
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:wsparcie:defibrylacja",
+          ops: [{ op: "setValue", value: "healing", formula: "1d8+1/10 INT" }],
+          when: { advances: 6 },
+        },
+      ],
       page: 393,
       text: "Zwiększa wartość uzdrowienia „Defibrylacji” do 1d8+1/15 INT.\n\n### Awanse (3)\n\nkiedy postać używa zdolności „Defibrylacja” (zdaje test na szansę zdolności), może ona podjąć decyzję by dopłacić 1 punkt Energii, by zwiększyć wartość uzdrowienia o 1d4.\n\n### Awanse (6)\n\nzwiększa wartość uzdrowienia „Defibrylacji” do 1d8+1/10 INT.",
       circle: 3,

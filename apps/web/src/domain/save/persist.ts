@@ -1,7 +1,7 @@
 /**
  * Reads and writes character saves in localStorage, the cloud and JSON files.
  * The envelope carries what the API needs to count campaign renewal: resource limits and the owned renewal rules.
- * parseStoredCharacter reads v16 synchronously. needsStoredCharacterMigration
+ * parseStoredCharacter reads v20 synchronously. needsStoredCharacterMigration
  * identifies older records, which parseStoredCharacterAsync upgrades on demand.
  * loadCharacterFromStorage returns a promise only when a migration is needed.
  * Mirrors preserve the previous save when an older tab overwrites it with v1.
@@ -11,7 +11,7 @@ import type { ResourceLimits } from "@wrpg/campaign";
 import { renewalIdsOf } from "./ownedEntries";
 import {
   SAVE_VERSION,
-  type SaveV16,
+  type SaveV20,
   characterFromSave,
   isSave,
   toSave,
@@ -67,7 +67,7 @@ export interface PersistedCharacterEnvelope {
     renewalIds?: string[];
     schemaVersion: typeof SAVE_VERSION;
   };
-  character: SaveV16;
+  character: SaveV20;
 }
 
 const stableStringify = (value: unknown): string => {
@@ -97,7 +97,7 @@ const hashPersistedSave = (serialized: string): string => {
   return `fnv1a-${(hash >>> 0).toString(16).padStart(8, "0")}`;
 };
 
-/** The v16 envelope written everywhere. */
+/** The v20 envelope written everywhere. */
 export const toPersistedCharacter = (
   character: Character,
   savedAt: string = new Date().toISOString(),

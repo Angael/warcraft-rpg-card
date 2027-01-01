@@ -266,11 +266,33 @@ const data: SchoolFile = {
           turns: 1,
         },
       },
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "reactions",
+          amount: 1,
+          when: { activeStance: "ability:ksiega_pojedynkow:pozycja_obronna" },
+        },
+      ],
     },
     {
       id: "ability:ksiega_pojedynkow:rytm_walki",
       kind: "ability",
       name: "Rytm Walki",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "meleeHit",
+          amount: 5,
+          when: { active: "ability:ksiega_pojedynkow:rytm_walki" },
+        },
+        {
+          kind: "derivedStat",
+          stat: "criticalChance",
+          amount: 3,
+          when: { active: "ability:ksiega_pojedynkow:rytm_walki" },
+        },
+      ],
       page: 477,
       text: "Zwadźca wczuwa się w rytm walki, zdobywając na okres 3 tur [wliczając turę rzucania] bonusy: +5 szansy na trafienie ataku podstawowego, +3% szansy na trafienie krytyczne.",
       circle: 3,

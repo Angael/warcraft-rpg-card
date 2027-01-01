@@ -7,6 +7,7 @@
  * Keep out: numbers. A standing change of a cost, range, damage or chance is a grant (packages/handbook › FORMAT.md),
  * and this only adds its words when the grant has no note.
  */
+import { advancesOf } from "@/domain/abilities/advances";
 import { handbookAbility } from "@/domain/abilities/handbookAbilities";
 import { CLASS_RESOURCES } from "@/domain/engine/classResources";
 import type { DerivedCharacter } from "@/domain/engine/derive";
@@ -42,6 +43,8 @@ interface Sentence {
   linked: readonly string[];
   /** Words of each quoted name. */
   quoted: string[][];
+  /** The "Awanse" it waits for: those of its own list item, or of the heading above it. */
+  advances: number;
   /** Every word, and whether it is written with a capital letter. */
   words: { word: string; capital: boolean }[];
 }
@@ -51,23 +54,32 @@ const sentencesOf = (entryId: string): Sentence[] => {
   const cached = SENTENCES.get(entryId);
   if (cached) return cached;
   const raw = ABILITY_TEXT_INDEX.abilities[entryId]?.text ?? "";
-  const sentences = raw
-    .split(SENTENCE_END)
-    .filter((part) => part.trim() && !part.startsWith("#"))
-    .map((part): Sentence => {
+  let underHeading = 0;
+  const sentences = raw.split(/\n+/).flatMap((line) => {
+    if (line.startsWith("#")) {
+      underHeading = advancesOf(line) ?? 0;
+      return [];
+    }
+    const advances = Math.max(underHeading, advancesOf(line) ?? 0);
+    return line.split(SENTENCE_END).flatMap((part): Sentence[] => {
+      if (!part.trim()) return [];
       const text = stripLinks(part)
         .trim()
         .replace(/^[-–] /, "");
-      return {
-        text,
-        linked: linkTargets(part),
-        quoted: [...text.matchAll(QUOTED)].map(([, name]) => wordsOf(name!)),
-        words: (text.match(/\p{L}+/gu) ?? []).flatMap((token) => {
-          const [word] = wordsOf(token);
-          return word ? [{ word, capital: /^\p{Lu}/u.test(token) }] : [];
-        }),
-      };
+      return [
+        {
+          text,
+          advances,
+          linked: linkTargets(part),
+          quoted: [...text.matchAll(QUOTED)].map(([, name]) => wordsOf(name!)),
+          words: (text.match(/\p{L}+/gu) ?? []).flatMap((token) => {
+            const [word] = wordsOf(token);
+            return word ? [{ word, capital: /^\p{Lu}/u.test(token) }] : [];
+          }),
+        },
+      ];
     });
+  });
   SENTENCES.set(entryId, sentences);
   return sentences;
 };
@@ -112,7 +124,9 @@ const collect = (
   });
   for (const source of owned) {
     if (!isStanding(source.handbookId)) continue;
-    const sentences = sentencesOf(source.handbookId);
+    const sentences = sentencesOf(source.handbookId).filter(
+      ({ advances }) => advances <= (source.advances ?? 0),
+    );
     const named = sentences.map((sentence) =>
       targets.filter(({ handbookId, name }) =>
         names(sentence, handbookId, name),

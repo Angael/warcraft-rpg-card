@@ -39,6 +39,8 @@ export interface RenewalRule {
   lowHealth?: true;
   /** Works only with at least this much Gniew. */
   minRage?: number;
+  /** Apply only while this handbook stance is active. */
+  stance?: string;
 }
 
 export const RENEWAL_RULES: readonly RenewalRule[] = [
@@ -161,6 +163,7 @@ export const RENEWAL_RULES: readonly RenewalRule[] = [
     at: "end",
     gain: { health: 2 },
     minRage: 6,
+    stance: "ability:furia:stan_berserkera",
   },
 ];
 
@@ -177,3 +180,38 @@ export const RENEWAL_IDS: readonly string[] = [
   RAGE_ID,
   HARPOON_ID,
 ].sort();
+
+/** What the caster confirms. A recipient never starts a hold for receiving a spell. */
+export const ENERGY_HOLDS: ReadonlyMap<string, "casting" | "effect" | "storm"> =
+  new Map([
+    ...[
+      "ability:cien:mroczne_wizje",
+      "ability:woda:rytual_stworzenia_wody",
+      "ability:magia_uniwersalna:wyczarowanie_jedzenia",
+      "ability:magia_uniwersalna:wyczarowanie_napoju",
+      "ability:magia_uniwersalna:utworzenie_krysztalow_komunikacji",
+      "ability:magia_uniwersalna:utworzenie_krysztalu_many",
+      "ability:inzynieria_ogolna:mecha_zwierzak",
+      "ability:wladza_nad_zwierzetami:zwierzecy_towarzysz",
+    ].map((id) => [id, "casting"] as const),
+    ...[
+      "ability:cien:siec_mysli",
+      "ability:cien:forma_cienia",
+      "ability:cien:kontrola_cieni",
+      "ability:cien:wejrzenie_w_cienie",
+      "ability:zakazana_ksiega_nekromancji:wejrzenie_w_cienie",
+      "ability:czarna_ksiega_smierci:oczy_ciemnosci",
+      "ability:mistrzostwo_cieni:oczy_ciemnosci",
+      "ability:dzikosc:mowca_zwierzat",
+      "ability:woda:banka",
+      "ability:magia_uniwersalna:lewitacja",
+      "ability:magia_uniwersalna:iluzja",
+      "ability:magia_uniwersalna:specjalizacja_w_iluzjach",
+      "ability:zniszczenie:mroczny_portal",
+      "ability:demonologia:rytual_komunikacji_z_wirujaca_otchlania",
+    ].map((id) => [id, "effect"] as const),
+    ["ability:powietrze:furia_burzy", "storm"] as const,
+  ]);
+
+export const holdTurns = (id: string) =>
+  ENERGY_HOLDS.get(id) === "storm" ? 3 : null;

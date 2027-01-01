@@ -249,6 +249,17 @@ const data: PathFile = {
           id: "pathOption:lowca:demoniczny_tropiciel:9:aspekt_ogara_spaczenia",
           kind: "pathOption",
           name: "Aspekt Ogara Spaczenia",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "resistance",
+              amount: 2,
+              when: {
+                activeStance:
+                  "pathOption:lowca:demoniczny_tropiciel:9:aspekt_ogara_spaczenia",
+              },
+            },
+          ],
           page: 86,
           text: "zapewnia 2 [[Odporności na Magię|keyword:odpornosc_na_magie]] tobie i towarzyszowi, a wasze skuteczne ataki i [[strzały podstawowe|keyword:strzal_podstawowy]] [wykonano rzut na obrażenia] spalają 1 [[Energii|keyword:energia]] celu i zmniejszają szansę na sukces jego kolejnej zdolności o 5",
           classPathId: "classPath:lowca:demoniczny_tropiciel",
@@ -270,6 +281,18 @@ const data: PathFile = {
           id: "pathOption:lowca:demoniczny_tropiciel:9:aspekt_bestii_spaczenia",
           kind: "pathOption",
           name: "Aspekt Bestii Spaczenia",
+          grants: [
+            {
+              kind: "modifySchool",
+              books: "all",
+              ofType: "pocisk",
+              ops: [{ op: "addValue", value: "damage", formula: "1" }],
+              when: {
+                activeStance:
+                  "pathOption:lowca:demoniczny_tropiciel:9:aspekt_bestii_spaczenia",
+              },
+            },
+          ],
           page: 86,
           text: "zwiększa obrażenia od zdolności typu “pocisk” o 1. Po wykonaniu takiej zdolności, kolejny atak/[[strzał podstawowy|keyword:strzal_podstawowy]] towarzysza zadaje dodatkowe 1 obrażeń.",
           classPathId: "classPath:lowca:demoniczny_tropiciel",
@@ -392,6 +415,23 @@ const data: PathFile = {
           id: "pathOption:lowca:demoniczny_tropiciel:22:forma_demona",
           kind: "pathOption",
           name: "Forma Demona",
+          grants: [
+            {
+              kind: "armor",
+              amount: 1,
+              when: {
+                active: "pathOption:lowca:demoniczny_tropiciel:22:forma_demona",
+              },
+            },
+            {
+              kind: "modifySchool",
+              books: "all",
+              ops: [{ op: "addCost", resource: "energy", amount: -1 }],
+              when: {
+                active: "pathOption:lowca:demoniczny_tropiciel:22:forma_demona",
+              },
+            },
+          ],
           page: 87,
           text: "na 10 tur uwalniasz pełnię mocy swojego Demona. Twój [[Pancerz|keyword:pancerz]] rośnie o 1, a koszt [[Energii|keyword:energia]] twoich zdolności zmniejsza się o 1. Wejście w stan przywraca Ci 1+1/20 STA [[Życia|keyword:zycie]]. Zdolności można użyć raz na dzień. (dzieli czas odnowienia ze „Zwierzęcą Formą Demona”)",
           classPathId: "classPath:lowca:demoniczny_tropiciel",

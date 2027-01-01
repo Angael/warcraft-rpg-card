@@ -15,6 +15,15 @@ const data: SchoolFile = {
       id: "ability:dzikosc:forma_kota",
       kind: "ability",
       name: "Forma Kota",
+      grants: [
+        {
+          kind: "movement",
+          movement: 0,
+          charge: 0,
+          run: 1,
+          when: { active: "ability:dzikosc:forma_kota" },
+        },
+      ],
       page: 321,
       text: "Przemienia Druida w postać drapieżnego Kota, który jest niezwykle niebezpieczny. Powrót do postaci bazowej zabiera 0,5 tury.\n\nMożna wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.",
       circle: 1,
@@ -39,6 +48,26 @@ const data: SchoolFile = {
       id: "ability:dzikosc:forma_niedzwiedzia",
       kind: "ability",
       name: "Forma Niedźwiedzia",
+      grants: [
+        {
+          kind: "armor",
+          amount: 2,
+          when: { active: "ability:dzikosc:forma_niedzwiedzia" },
+        },
+        {
+          kind: "resourceMax",
+          resource: "health",
+          amount: 2,
+          when: { active: "ability:dzikosc:forma_niedzwiedzia" },
+        },
+        {
+          kind: "movement",
+          movement: -1,
+          charge: 1,
+          run: 1,
+          when: { active: "ability:dzikosc:forma_niedzwiedzia" },
+        },
+      ],
       page: 321,
       text: "Przemienia Druida w postać potężnego Niedźwiedzia, który jest niezwykle wytrzymały. Powrót do postaci bazowej zabiera 0,5 tury.\n\nMożna wykonywać jedynie zdolności z księgi Dzikości oraz typu „Inne”. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.",
       circle: 1,
@@ -64,6 +93,22 @@ const data: SchoolFile = {
       id: "ability:dzikosc:forma_wrony",
       kind: "ability",
       name: "Forma Wrony",
+      grants: [
+        {
+          kind: "movement",
+          movement: -1,
+          charge: 0,
+          run: 0,
+          when: { active: "ability:dzikosc:forma_wrony", situation: "land" },
+        },
+        {
+          kind: "movement",
+          movement: 0,
+          charge: 0,
+          run: 1,
+          when: { situation: "air", active: "ability:dzikosc:forma_wrony" },
+        },
+      ],
       page: 321,
       text: "Przemienia Druida w postać skrzydlatej wrony, który jest w stanie latać. Zasięg lotu na turę jest równy zasięgowi Biegu+1. Za każdą turę zakończoną w locie Druid zużywa 1 punkt Kondycji. Powrót do postaci bazowej zabiera 0,5 tury.\n\nNie można wykonywać zdolności i rozmawiać. Można używać umiejętności nie wymagających mowy. Nie można używać broni ani innych przedmiotów z ekwipunku. Rozmiar Wrony to 1/2 rozmiaru pierwotnego Druida. Można przenosić przedmioty o masie do 1+1/20 STR jednostek.\n\n### Awanse (3)\n\nPostać przywykła do lotów na większe odległości. W sytuacjach poza walką, koszt Kondycji utrzymania się w locie spada do 1 na minutę.\n\n### Awanse (6)\n\nW sytuacjach poza walką koszt Kondycji utrzymania się w locie spada do 1 na godzinę.",
       circle: 1,
@@ -88,6 +133,14 @@ const data: SchoolFile = {
       id: "ability:dzikosc:wejscie_w_cienie",
       kind: "ability",
       name: "Wejście w cienie",
+      grants: [
+        {
+          kind: "skillChance",
+          skillId: "skill:ukrycie",
+          amount: 10,
+          when: { active: "ability:dzikosc:forma_kota" },
+        },
+      ],
       page: 321,
       text: "Będąc w formie Kota zwiększa szansę na sukces akcji „Ukrycie” o 10. Pierwszy atak podstawowy po wyjściu z ukrycia zadaje dodatkowo 2 obrażenia.",
       circle: 1,
@@ -123,6 +176,16 @@ const data: SchoolFile = {
       id: "ability:dzikosc:forma_jelenia",
       kind: "ability",
       name: "Forma Jelenia",
+      grants: [
+        {
+          kind: "movement",
+          movement: 5,
+          charge: 8,
+          run: 13,
+          fixed: true,
+          when: { active: "ability:dzikosc:forma_jelenia" },
+        },
+      ],
       page: 322,
       images: [
         {
@@ -200,6 +263,14 @@ const data: SchoolFile = {
       id: "ability:dzikosc:pazur",
       kind: "ability",
       name: "Pazur",
+      grants: [
+        {
+          kind: "armor",
+          amount: 1,
+          per: { of: "STA", every: 20 },
+          when: { active: "ability:dzikosc:pazur" },
+        },
+      ],
       page: 322,
       text: "Zwiększasz wartość [[Pancerza|keyword:pancerz]] oraz wzmacniasz kolejny atak podstawowy do końca swojej kolejnej tury. Zdolności można użyć tylko podczas przebywania w jednej ze Zwierzęcych Form.",
       circle: 1,
@@ -228,6 +299,27 @@ const data: SchoolFile = {
       id: "ability:dzikosc:forma_morsa",
       kind: "ability",
       name: "Forma Morsa",
+      grants: [
+        {
+          kind: "armor",
+          amount: 1,
+          when: { active: "ability:dzikosc:forma_morsa" },
+        },
+        {
+          kind: "movement",
+          movement: -1,
+          charge: -2,
+          run: -3,
+          when: { active: "ability:dzikosc:forma_morsa", situation: "land" },
+        },
+        {
+          kind: "movement",
+          movement: 2,
+          charge: 3,
+          run: 5,
+          when: { situation: "water", active: "ability:dzikosc:forma_morsa" },
+        },
+      ],
       page: 323,
       text: "Przemienia Druida w postać grubego morsa, który jest w stanie zwinnie poruszać się pod wodą, jak również wstrzymać oddech na godzinę. Powrót do postaci bazowej zabiera 1 turę.\n\nNie można wykonywać zdolności. Można rozmawiać i używać umiejętności. Nie można używać broni ani innych przedmiotów z ekwipunku.",
       circle: 1,
@@ -395,7 +487,20 @@ const data: SchoolFile = {
       circle: 3,
       activation: "pasywna",
       puCost: 3,
-      grants: [{ kind: "derivedStat", stat: "resistance", amount: 1 }],
+      grants: [
+        { kind: "derivedStat", stat: "resistance", amount: 1 },
+        {
+          kind: "armor",
+          amount: 1,
+          when: { active: "ability:dzikosc:forma_niedzwiedzia" },
+        },
+        {
+          kind: "resourceMax",
+          resource: "health",
+          amount: 3,
+          when: { active: "ability:dzikosc:forma_niedzwiedzia" },
+        },
+      ],
     },
     {
       id: "ability:dzikosc:mocarne_uderzenie",

@@ -2,6 +2,7 @@ import { createGear } from "@/domain/character/gear";
 import { useCharacterStore } from "@/store/characterStore";
 import { createDefaultCharacter } from "@/types/character";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { choiceKey } from "@wrpg/handbook";
 import { type ReactNode, useLayoutEffect } from "react";
 import { DerivedStatsTile } from "./DerivedStatsTile";
 
@@ -92,6 +93,36 @@ export const OwnMount: StoryObj<typeof meta> = {
       },
     ];
     character.riddenCompanionId = "mount";
+    useCharacterStore.setState({ character });
+    return () => useCharacterStore.setState({ character: previous });
+  },
+};
+
+export const PairedShields: Story = {
+  beforeEach: () => {
+    const previous = useCharacterStore.getState().character;
+    const character = createDefaultCharacter();
+    character.classId = "class:paladyn";
+    character.pathId = "classPath:paladyn:tarczownik";
+    const key = choiceKey(
+      "pathOption:paladyn:tarczownik:1:droga_wyrozumialosci",
+      "narzedzie",
+    );
+    character.grantChoices[key] = "dwie_tarcze";
+    character.gear = [
+      createGear({
+        type: "shield",
+        name: "Pawęż",
+        blockChance: 15,
+        inUse: true,
+      }),
+      createGear({
+        type: "shield",
+        name: "Puklerz",
+        blockChance: 20,
+        inUse: true,
+      }),
+    ];
     useCharacterStore.setState({ character });
     return () => useCharacterStore.setState({ character: previous });
   },

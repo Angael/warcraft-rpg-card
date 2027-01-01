@@ -193,6 +193,7 @@ const data: SchoolFile = {
       id: "ability:wielka_ksiega_grzybow:talent_do_grzybow",
       kind: "ability",
       name: "Talent do grzybów",
+      grants: [{ kind: "talentTree", tree: "classPath:druid:grzybomanta" }],
       page: 450,
       text: "Daje dostęp do Drzewka talentów Wielkiej Księgi Grzybów. Gracz sam wybiera, z którego z Drzewek (swojej klasy czy Wielkiej Księgi Grzybów) talent wybierze na danym poziomie.",
       activation: "pasywna",
@@ -222,7 +223,21 @@ const data: SchoolFile = {
           },
         ],
       ],
-      grants: [{ kind: "resourceMax", resource: "energy", amount: -1 }],
+      grants: [
+        { kind: "resourceMax", resource: "energy", amount: -1 },
+        {
+          kind: "resourceMax",
+          resource: "energy",
+          amount: -1,
+          when: { advances: 3 },
+        },
+        {
+          kind: "resourceMax",
+          resource: "energy",
+          amount: -1,
+          when: { advances: 5 },
+        },
+      ],
     },
     {
       id: "ability:wielka_ksiega_grzybow:grzybowa_nova",

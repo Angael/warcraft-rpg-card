@@ -108,7 +108,7 @@ it("keeps the current value beside custom resources through a save", () => {
       ...character.resources,
       custom: [
         { id: "a", name: "Ładunki", current: 4, max: 9 },
-        { id: "b", name: "Determinacja", current: 2, max: 7 },
+        { id: "b", name: "Honor", current: 2, max: 7 },
       ],
     },
   }));
@@ -119,7 +119,8 @@ it("keeps the current value beside custom resources through a save", () => {
     rage: { current: 5, max: 6 },
     custom: [
       { id: "a", name: "Ładunki", current: 4, max: 9 },
-      { id: "b", name: "Determinacja", current: 2, max: 7 },
+      { id: "b", name: "Honor", current: 2, max: 7 },
+      { id: "determinacja" },
     ],
   });
   expect(toSave(loaded)).toEqual(save);

@@ -63,6 +63,14 @@ const data: PathFile = {
           id: "pathOption:mnich:droga_piesci:1:cialo_i_duch",
           kind: "pathOption",
           name: "Ciało i Duch",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "meleeHit",
+              amount: 0,
+              per: { of: "SPT", every: 35, times: 10, max: 10 },
+            },
+          ],
           page: 122,
           text: "jeśli masz przynajmniej 35 Ducha (SPT), możesz wykonywać w ciągu tury wiele akcji tego samego typu, a twoja szansa na sukces ataków podstawowych rośnie o 10.",
           classPathId: "classPath:mnich:droga_piesci",

@@ -56,6 +56,13 @@ const data: RaceFile = {
           skillId: "skill:plywanie",
           rank: 4,
         },
+        {
+          kind: "movement",
+          movement: 0,
+          charge: 1,
+          run: 2,
+          when: { situation: "water" },
+        },
       ],
     },
   ],
@@ -136,6 +143,14 @@ const data: RaceFile = {
           id: "ability:nagi_syrena:blask_azshary",
           kind: "ability",
           name: "Blask Azshary",
+          grants: [
+            {
+              kind: "characteristic",
+              stat: "CHA",
+              amount: 1,
+              per: { of: "INT", every: 10 },
+            },
+          ],
           page: 41,
           text: "Charyzma postaci rośnie o 1+1/10 INT. Raz na minutę możesz przywrócić celowi w zasięgu do 5+1/10 INT j. Energię o wartości 1d4+1/20 CHA (akcja pewna typu „Inne” o czasie rzucania 0,5 tury).",
           fields: {
@@ -313,7 +328,14 @@ const data: RaceFile = {
                 {
                   id: "czempion",
                   label: "Czempion",
-                  grants: [],
+                  grants: [
+                    {
+                      kind: "derivedStat",
+                      stat: "criticalChance",
+                      amount: 2,
+                      when: { gear: "twoHandedMelee" },
+                    },
+                  ],
                 },
                 {
                   id: "zwiadowca",

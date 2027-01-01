@@ -315,6 +315,14 @@ const data: SchoolFile = {
       id: "ability:ksiega_ognia:nagrzewanie",
       kind: "ability",
       name: "Nagrzewanie",
+      grants: [
+        {
+          kind: "derivedStat",
+          stat: "criticalChance",
+          amount: 10,
+          when: { active: "ability:ksiega_ognia:nagrzewanie" },
+        },
+      ],
       page: 374,
       text: "Rzuty w zakresie [[trafienia krytycznego|keyword:trafienie_krytyczne]] przy rzucaniu zdolności zwiększają Inicjatywę Maga do końca obecnej walki o 1, oraz dają Magowi ładunek „Nagrzania”. Kiedy masz 3 ładunki możesz je zużyć, zwiększyć swoją szansę na trafienie krytyczne o 10% na 3 kolejne tury. Efekt ten nie kumuluje się.",
       circle: 3,
@@ -381,7 +389,21 @@ const data: SchoolFile = {
           },
         ],
       ],
-      grants: [{ kind: "derivedStat", stat: "criticalChance", amount: 4 }],
+      grants: [
+        { kind: "derivedStat", stat: "criticalChance", amount: 4 },
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:ksiega_ognia:podpalenie",
+          ops: [{ op: "setValue", value: "damage", formula: "2d4+1+1/20 INT" }],
+          when: { advances: 4 },
+        },
+        {
+          kind: "modifyAbility",
+          abilityId: "ability:ksiega_ognia:podpalenie",
+          ops: [{ op: "setValue", value: "damage", formula: "2d4+1+1/15 INT" }],
+          when: { advances: 8 },
+        },
+      ],
     },
     {
       id: "ability:ksiega_ognia:ogniste_pociski",

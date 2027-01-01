@@ -1,10 +1,11 @@
+import { renewalIdsOf } from "@/domain/save/ownedEntries";
 /**
  * Why: the open character's renewal as its sheet knows it: the facts the shared rules count with, and the words of the
  * questions about what only the player knows, with what each answer gives.
  * Use in: RenewalQuestion, OwnCampaignSync, localTime. Keep out: the counting (packages/campaign › renewal.ts) and
  * React.
  */
-import { renewalIdsOf } from "@/domain/save/ownedEntries";
+import { SAVE_VERSION } from "@/domain/save/saveV2";
 import type { Character } from "@/types/character";
 import {
   type Participant,
@@ -68,6 +69,8 @@ export const sheetRenewalOf = (character: Character): SheetRenewal => {
   const { resources } = character;
   const facts = renewalFacts(
     {
+      schemaVersion: SAVE_VERSION,
+      activeStanceId: character.activeStanceId,
       resources: {
         ...resources,
         health: resources.health.current,

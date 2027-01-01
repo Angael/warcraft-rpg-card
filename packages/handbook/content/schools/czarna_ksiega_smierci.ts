@@ -122,6 +122,7 @@ const data: SchoolFile = {
       id: "ability:czarna_ksiega_smierci:sekrety_zza_grobu",
       kind: "ability",
       name: "Sekrety zza Grobu",
+      grants: [{ kind: "talentTree", tree: "class:rycerz_smierci" }],
       page: 401,
       text: "Daje dostęp do Drzewka talentów Rycerza Śmierci. Gracz sam wybiera, z którego z Drzewek (swojego czy Rycerza Śmierci) talent wybierze na danym poziomie. Możliwa jest zmiana do 2 wcześniej wybranych talentów w przypadku, jeśli wybór Ścieżki Rycerza Śmierci wystąpił po poziomie 5.",
       circle: 1,

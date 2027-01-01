@@ -247,6 +247,9 @@ const data: PathFile = {
           id: "pathOption:mnich:droga_cieni:16:skoczek",
           kind: "pathOption",
           name: "Skoczek",
+          grants: [
+            { kind: "skillChance", skillId: "skill:akrobatyka", amount: 10 },
+          ],
           page: 120,
           text: "zyskujesz bonus do rzutów na „Akrobatykę” o wartości +10. Jeśli w czasie akcji „Szarża” przemieściłeś się przynajmniej 4 jednostki w linii prostej, zadaje ona dodatkowo 1d4+1 natychmiastowych obrażeń [[prawdziwych|keyword:prawdziwe]] [nie mnożą się przy trafieniu krytycznym].",
           classPathId: "classPath:mnich:droga_cieni",

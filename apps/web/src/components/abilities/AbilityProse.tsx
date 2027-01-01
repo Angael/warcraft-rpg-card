@@ -9,12 +9,75 @@
  */
 import { withSummons } from "@/components/companions/summoning/SummonPhrase";
 import { FormulaText } from "@/components/shared/FormulaText";
+import { advancesOf } from "@/domain/abilities/advances";
 import type { ChanceBonus, FormulaValues } from "@/lib/formula";
 import { Table, cx } from "@/ui";
-import type { AbilitySummon, AbilityTable } from "@wrpg/handbook";
+import {
+  type AbilitySummon,
+  type AbilityTable,
+  stripLinks,
+} from "@wrpg/handbook";
+import { Fragment, type ReactNode } from "react";
 import s from "./AbilityProse.module.css";
 import { renderRuleText } from "./KeywordText";
 import { parseProse } from "./proseBlocks";
+
+export interface ProseAction {
+  at: string;
+  button: ReactNode;
+  /** What is left of the things it takes. */
+  stock?: ReactNode;
+}
+
+/** The block of the text each action belongs to. An action whose words a path has replaced is left out. */
+export const placeActions = <A extends { at: string }>(
+  text: string,
+  actions: readonly A[],
+): ReadonlyMap<string, A[]> => {
+  const placed = new Map<string, A[]>();
+  if (!actions.length) return placed;
+  const blocks = parseProse(text);
+  const starts = blocks.flatMap((block) =>
+    block.kind === "heading"
+      ? [block.text]
+      : block.kind === "paragraph"
+        ? []
+        : block.items,
+  );
+  const paragraphs = blocks.flatMap((block) =>
+    block.kind === "paragraph" ? [block.text] : [],
+  );
+  for (const action of actions) {
+    const block =
+      starts.find((words) => stripLinks(words).startsWith(action.at)) ??
+      paragraphs.find((words) => stripLinks(words).includes(action.at));
+    if (block !== undefined)
+      placed.set(block, [...(placed.get(block) ?? []), action]);
+  }
+  return placed;
+};
+
+/** The name of an action, what is left for it under the name, and its button at the end of the row. */
+export function ActionRow({
+  actions,
+  children,
+}: { actions: readonly ProseAction[]; children: ReactNode }) {
+  return (
+    <div className={s.actionRow}>
+      <div className={s.about}>
+        {children}
+        {actions.map(({ at, stock }) => (
+          <Fragment key={at}>{stock}</Fragment>
+        ))}
+      </div>
+      <div className={s.actions}>
+        {actions.map(({ at, button }) => (
+          <Fragment key={at}>{button}</Fragment>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 interface AbilityProseProps {
   text: string;
@@ -22,10 +85,31 @@ interface AbilityProseProps {
   chanceBonuses?: readonly ChanceBonus[];
   /** Override the character's values (stories); null shows the formulas. */
   values?: FormulaValues | null;
-  /** Phrases that call creatures: each opens the creature, and the sheet's owner calls it from there. */
+  /** Phrases that call creatures: each opens the creature. */
   summons?: readonly AbilitySummon[];
-  canSummon?: boolean;
+  /** A button at the heading or list item that starts with these words, or at the paragraph that has them. */
+  actions?: readonly ProseAction[];
+  /** The "Awanse" the character has of this ability: the parts that wait for more are dimmed. */
+  advances?: AbilityAdvances;
   className?: string;
+}
+
+export interface AbilityAdvances {
+  /** The level it was gained at. */
+  from: number;
+  count: number;
+}
+
+/** Beside "Awanse (5)": whether that part works, or from which level it will. */
+function AdvanceMark({
+  needed,
+  advances: { from, count },
+}: { needed: number; advances: AbilityAdvances }) {
+  return (
+    <span className={s.advance} data-earned={needed <= count || undefined}>
+      {needed <= count ? "działa" : `od ${from + needed}. poziomu`}
+    </span>
+  );
 }
 
 export function AbilityProse({
@@ -34,10 +118,11 @@ export function AbilityProse({
   chanceBonuses,
   values,
   summons,
-  canSummon,
+  actions = [],
+  advances,
   className,
 }: AbilityProseProps) {
-  const rule = withSummons(summons, canSummon, (value) => (
+  const rule = withSummons(summons, (value) => (
     <FormulaText
       text={value}
       chanceBonuses={chanceBonuses}
@@ -45,21 +130,79 @@ export function AbilityProse({
       renderText={renderRuleText}
     />
   ));
-  const blocks = (value: string) =>
-    parseProse(value).map((block, i) => {
-      if (block.kind === "heading")
-        return (
+  const placed = placeActions(text, actions);
+  /** Long words keep the whole width: their buttons stand under them. */
+  const withAction = (block: string, content: ReactNode) => {
+    const here = placed.get(block);
+    return here ? (
+      <>
+        {content}
+        <div className={s.under}>
+          {here.map(({ at, button, stock }) => (
+            <div key={at} className={s.action}>
+              {stock}
+              {button}
+            </div>
+          ))}
+        </div>
+      </>
+    ) : (
+      content
+    );
+  };
+  const isWaiting = (words: string) =>
+    advances !== undefined && (advancesOf(words) ?? 0) > advances.count;
+  const markOf = (words: string) => {
+    const needed = advancesOf(words);
+    return advances && needed ? (
+      <>
+        {" "}
+        <AdvanceMark needed={needed} advances={advances} />
+      </>
+    ) : null;
+  };
+  const blocks = (value: string) => {
+    let isUnder = false;
+    return parseProse(value).map((block, i) => {
+      if (block.kind === "heading") {
+        isUnder = isWaiting(block.text);
+        const here = placed.get(block.text);
+        return here ? (
+          <ActionRow key={i} actions={here}>
+            <h5 className={s.heading}>
+              {block.text}
+              {markOf(block.text)}
+            </h5>
+          </ActionRow>
+        ) : (
           <h5 key={i} className={s.heading}>
             {block.text}
+            {markOf(block.text)}
           </h5>
         );
+      }
+      const waiting = isUnder || undefined;
       if (block.kind === "paragraph")
-        return (
-          <p key={i} className={s.paragraph}>
+        return placed.has(block.text) ? (
+          <div key={i} className={s.paragraph} data-waiting={waiting}>
+            {withAction(block.text, rule(block.text))}
+          </div>
+        ) : (
+          <p key={i} className={s.paragraph} data-waiting={waiting}>
             {rule(block.text)}
           </p>
         );
-      const items = block.items.map((item, j) => <li key={j}>{rule(item)}</li>);
+      const items = block.items.map((item, j) => (
+        <li key={j} data-waiting={isWaiting(item) || waiting || undefined}>
+          {withAction(
+            item,
+            <>
+              {rule(item)}
+              {markOf(item)}
+            </>,
+          )}
+        </li>
+      ));
       return block.ordered ? (
         <ol key={i} className={s.list} start={block.start}>
           {items}
@@ -70,6 +213,7 @@ export function AbilityProse({
         </ul>
       );
     });
+  };
   return (
     <div className={cx(s.prose, className)}>
       {blocks(text)}

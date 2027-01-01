@@ -18,6 +18,7 @@ import {
   Text,
   TextInput,
 } from "@/ui";
+import { isChargeId } from "@wrpg/handbook";
 import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import classes from "./GmBonusDialog.module.css";
@@ -77,10 +78,9 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
   );
 
   const [custom, setCustom] = useState<CustomDraft[]>(() =>
-    character.resources.custom.map((resource) => ({
-      ...resource,
-      max: String(resource.max),
-    })),
+    character.resources.custom
+      .filter(({ id }) => !isChargeId(id))
+      .map((resource) => ({ ...resource, max: String(resource.max) })),
   );
   const editCustom = (id: string, change: Partial<CustomDraft>) =>
     setCustom((drafts) =>
@@ -109,7 +109,13 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
   const save = () => {
     replaceCharacter({
       ...edited,
-      resources: { ...edited.resources, custom: savedCustom(custom) },
+      resources: {
+        ...edited.resources,
+        custom: [
+          ...edited.resources.custom.filter(({ id }) => isChargeId(id)),
+          ...savedCustom(custom),
+        ],
+      },
     });
     onClose();
   };
@@ -117,7 +123,7 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
   const body = (
     <Stack gap="md">
       <Text size="sm" color="muted">
-        Maksima liczą się same z zasad. Wpisz tu tylko to, co dodał MG.
+        Wpisz tylko to, co dodał MG. Resztę liczą zasady.
       </Text>
 
       <Stack gap="sm">
@@ -159,8 +165,7 @@ export function GmBonusDialog({ onClose }: { onClose: () => void }) {
       <Stack gap="xs">
         <Text weight="semibold">Własne zasoby</Text>
         <Text size="xs" color="muted">
-          Ładunki i liczniki, których aplikacja nie zna, np. „Determinacja”.
-          Zmieniasz je samodzielnie na pasku.
+          Np. od MG. Ładunki zdolności pojawiają się same.
         </Text>
         {custom.map(({ id, name, max, startsEmpty, icon, color }, index) => (
           <div key={id} className={classes.custom}>

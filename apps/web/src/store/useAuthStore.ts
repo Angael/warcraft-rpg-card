@@ -3,6 +3,7 @@
  * Use in: auth lifecycle events where signing in should ignore local saves and signing out can restore them.
  * Keep out: character HTTP calls (cloudCharacterRepository).
  */
+import { clearSoloTurns } from "@/campaign/renewal/soloStore";
 import { createDefaultLoadedCharacter } from "@/domain/save/persist";
 import {
   useCharacterStore,
@@ -116,6 +117,7 @@ export const useAuthStore = create<AuthState>(() => ({
 async function applyUser(user: AuthUser | null) {
   setCloudUserId(user?.id ?? null);
   resetCloudIdentity();
+  clearSoloTurns();
   if (!user) {
     useCloudCharacterListStore.getState().clearCharacters();
     useAuthStore.setState({ user: null, isAuthLoading: true });

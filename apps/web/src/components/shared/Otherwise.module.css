@@ -1,0 +1,36 @@
+.mark {
+  /* Beside the number, not a part of it: aligned columns of numbers stay aligned. */
+  display: inline-block;
+  width: 0;
+  overflow: visible;
+  color: var(--tone-info);
+  font-weight: 700;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.lines > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 12px;
+}
+.lines dt {
+  color: var(--tone-info);
+  font-weight: 600;
+}
+.lines dd {
+  display: contents;
+  font-weight: 700;
+}
+.lines small {
+  grid-column: 1 / -1;
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--text-muted);
+}

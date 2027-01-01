@@ -13,6 +13,7 @@
     "build-storybook": "pnpm --filter @wrpg/storybook build",
     "e2e": "pnpm --filter web e2e",
     "test": "pnpm -r --if-present test",
+    "test:abilities": "pnpm --filter web test:abilities",
     "lint": "biome lint .",
     "lint:fix": "biome check . --write --unsafe && pnpm -r --if-present typecheck",
     "format": "biome format --write .",

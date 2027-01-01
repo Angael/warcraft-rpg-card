@@ -352,6 +352,15 @@ const data: ClassFile = {
           id: "talent:wojownik:25:prawdziwy_berserker",
           kind: "talent",
           name: "Prawdziwy Berserker",
+          grants: [
+            {
+              kind: "derivedStat",
+              stat: "meleeDamage",
+              amount: 0,
+              per: { of: "STR", every: 20 },
+              when: { activeStance: "ability:furia:stan_berserkera" },
+            },
+          ],
           page: 260,
           classId: "class:wojownik",
           level: 25,

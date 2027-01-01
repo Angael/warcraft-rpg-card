@@ -27,6 +27,7 @@ These files are rules, not background. Put new detail there and keep this file s
 - Existing localStorage chars migrated with `isCreated: true`.
 
 ## UI
+- Players roll real dice at their table. The app never rolls for them and never tells them to roll: it only takes the result.
 - Build on `@/ui` with semantic tokens only; no component library, raw colours, all-caps text or native `title=` hints.
 - Visual changes are done only after you have looked at them. Typecheck/lint/tests can't catch layout bugs. Run the app (`pnpm dev`) or the story (`pnpm storybook`), screenshot at desktop width (~1400px) and phone width (~400px), and check width use, alignment, overflow. Say in your report what you looked at; if you couldn't render it, say so plainly instead of implying it's done.
 
@@ -57,7 +58,7 @@ These files are rules, not background. Put new detail there and keep this file s
 ## Validation commands
 - Package manager: `pnpm`.
 - Default post-change validation: `pnpm lint:fix`. It reformats JSON: list byte-compared fixture dirs in `biome.json` › `files.ignore`.
-- If handbook data or grants changed: also run `pnpm validate:handbook` and `pnpm test`.
+- If handbook data or grants changed: also run `pnpm validate:handbook`, `pnpm test` and `pnpm test:abilities` (every ability; its own workflow in CI).
 - Flows (saves, creation, level-up, buy book, alchemy, cloud): `*.flow.test.tsx` in vitest, run by `pnpm test`. They mount the whole app in happy-dom with `src/test/renderApp.tsx` (`openApp` again = reload). New flow tests go here.
 - `pnpm e2e` (Playwright, `apps/web/e2e`; locally set `PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium`) is only for what needs a real browser: layout, scrolling, drag, hover, chunk loading. `campaign.spec.ts` runs several players against the real API (`apps/api/e2e/server.ts`); set `E2E_PORT` when another worktree uses port 5197.
   Browser tests are most of the CI time: a rule covered in `packages/campaign`, the API or a flow test gets no browser test of its own. A test runs on the desktop only; add `@phone` to its title when the phone lays out or handles that thing differently, `@phone-only` for touch.
