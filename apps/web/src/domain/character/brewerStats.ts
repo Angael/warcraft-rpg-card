@@ -1,7 +1,7 @@
 /**
  * Why: the sheet works formulas out for the character who carries the item. That is right for weapons and gadgets,
  * but a potion counts the characteristics of the alchemist who brewed it, so its numbers need a check by the player.
- * Use in: GearRow. Own brews are not gear: they wait in the alchemy stock.
+ * Use in: GearRow and AlchemyRow.
  */
 import type { BackpackToken } from "@/lib/backpackNotes";
 import { ruleExcerpt } from "@/lib/handbookRules";

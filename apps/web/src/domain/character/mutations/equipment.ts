@@ -1,3 +1,4 @@
+import { createGear } from "@/domain/character/gear";
 /** Changes to what the character owns: the gear list, its switched-on bonuses and money. */
 import {
   remapBonuses,
@@ -24,7 +25,7 @@ export const addGear = (
 
 /**
  * Changes an item. A new description keeps the bonuses whose target did not change;
- * `caret` tells which of two equal lines was edited.
+ * `caret` tells which of two equal lines was edited. What the handbook says of a plant or potion cannot change.
  */
 export const updateGear = (
   character: Character,
@@ -35,16 +36,18 @@ export const updateGear = (
   ...character,
   gear: character.gear.map((item) =>
     item.id === id
-      ? {
-          ...item,
-          ...change,
-          enabledBonuses: remapBonuses(
-            item.notes,
-            change.notes ?? item.notes,
-            item.enabledBonuses,
-            caret,
-          ),
-        }
+      ? item.alchemyId
+        ? createGear({ ...item, ...change, alchemyId: item.alchemyId })
+        : {
+            ...item,
+            ...change,
+            enabledBonuses: remapBonuses(
+              item.notes,
+              change.notes ?? item.notes,
+              item.enabledBonuses,
+              caret,
+            ),
+          }
       : item,
   ),
 });

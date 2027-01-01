@@ -58,11 +58,12 @@ import { migrateV16ToV17 } from "./migrations/v16ToV17";
 import { migrateV17ToV18 } from "./migrations/v17ToV18";
 import { migrateV18ToV19 } from "./migrations/v18ToV19";
 import { migrateV19ToV20 } from "./migrations/v19ToV20";
+import { migrateV20ToV21 } from "./migrations/v20ToV21";
 import {
   EQUIPMENT_MODIFIER_SOURCE,
   SAVE_V2_VERSION,
   type SaveV2,
-  type SaveV20,
+  type SaveV21,
   characterFromSave,
   toSave,
 } from "./saveV2";
@@ -468,7 +469,7 @@ const migrateAbilityOverrides = (
 };
 
 export interface V1MigrationResult {
-  save: SaveV20;
+  save: SaveV21;
   character: Character;
   report: MigrationReportItem[];
 }
@@ -571,6 +572,7 @@ export const migrateV1 = (
     equipment: {
       armor: [],
       inventoryNotes: "",
+      items: [],
       ...structuredClone(v1.equipment),
     },
     bumBonusFromEquipment: v1.abilities.bumBonusFromEquipment ?? 0,
@@ -587,18 +589,20 @@ export const migrateV1 = (
   ).save;
   const v6 = migrateV5ToV6(v5, now).save;
   const character = characterFromSave(
-    migrateV19ToV20(
-      migrateV18ToV19(
-        migrateV17ToV18(
-          migrateV16ToV17(
-            migrateV15ToV16(
-              migrateV14ToV15(
-                migrateV13ToV14(
-                  migrateV12ToV13(
-                    migrateV11ToV12(
-                      migrateV10ToV11(
-                        migrateV8ToV10(
-                          migrateV7ToV8(migrateV6ToV7(v6, now).save),
+    migrateV20ToV21(
+      migrateV19ToV20(
+        migrateV18ToV19(
+          migrateV17ToV18(
+            migrateV16ToV17(
+              migrateV15ToV16(
+                migrateV14ToV15(
+                  migrateV13ToV14(
+                    migrateV12ToV13(
+                      migrateV11ToV12(
+                        migrateV10ToV11(
+                          migrateV8ToV10(
+                            migrateV7ToV8(migrateV6ToV7(v6, now).save),
+                          ),
                         ),
                       ),
                     ),

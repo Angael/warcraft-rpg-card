@@ -5,6 +5,7 @@
  */
 import { FormulaText } from "@/components/shared/FormulaText";
 import { circleLabel } from "@/domain/abilities/abilityBook";
+import { alchemyStock } from "@/domain/character/alchemyStock";
 import { recipeLearningWarning } from "@/lib/alchemy/access";
 import { recipeIngredients } from "@/lib/alchemy/recipeIngredients";
 import { useCharacterStore } from "@/store/characterStore";
@@ -12,7 +13,7 @@ import type { AlchemyRecipeDefinition } from "@/types/alchemy";
 import { Badge, Button, Group, IconButton, Text, Tooltip } from "@/ui";
 import { BookCheck, BookX, Minus, Plus, TriangleAlert } from "lucide-react";
 import { AlchemyDescriptionText } from "./AlchemyDescriptionText";
-import { AlchemyItemCard } from "./AlchemyItemCard";
+import { AlchemyItemCard, AlchemyStockCount } from "./AlchemyItemCard";
 import classes from "./HerbalismHelperPanel.module.css";
 
 interface RecipeCardProps {
@@ -25,11 +26,11 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
   const setRecipeKnown = useCharacterStore(
     (state) => state.setAlchemyRecipeKnown,
   );
-  const setPotionStock = useCharacterStore(
-    (state) => state.setAlchemyBrewedPotionStock,
-  );
-  const craftedCount = alchemy.brewedPotionStockByRecipeId[recipe.id] ?? 0;
-  const hasPotionStock = craftedCount > 0;
+  const gear = useCharacterStore((state) => state.character.gear);
+  const addAlchemy = useCharacterStore((state) => state.addAlchemy);
+  const takeAlchemy = useCharacterStore((state) => state.takeAlchemy);
+  const stock = alchemyStock(gear, recipe.id);
+  const hasPotionStock = stock.carried > 0;
   const isKnown = alchemy.knownRecipeIds.includes(recipe.id);
   const isAlwaysKnown = recipe.puCost === 0;
   const learningWarning = useCharacterStore((state) =>
@@ -84,7 +85,7 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
           </Group>
         ) : null
       }
-      stockCount={`x${craftedCount}`}
+      stockCount={<AlchemyStockCount {...stock} />}
       hasStock={hasPotionStock}
       stockActions={
         <>
@@ -93,7 +94,7 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
             tone="success"
             size="lg"
             aria-label={`Dodaj 1 miksturę: ${recipe.name}`}
-            onClick={() => setPotionStock(recipe.id, craftedCount + 1)}
+            onClick={() => addAlchemy(recipe.id, 1)}
             tooltip="Dodaj 1 miksturę do ekwipunku."
           >
             <Plus size={18} />
@@ -104,7 +105,7 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
             size="lg"
             disabled={!hasPotionStock}
             aria-label={`Odejmij 1 miksturę: ${recipe.name}`}
-            onClick={() => setPotionStock(recipe.id, craftedCount - 1)}
+            onClick={() => takeAlchemy(recipe.id, 1)}
             tooltip="Odejmij 1 miksturę."
           >
             <Minus size={18} />
@@ -128,11 +129,10 @@ export function RecipeCard({ recipe, onOpenBrew }: RecipeCardProps) {
         <div>
           <dt>Składniki</dt>
           <dd>
-            {recipeIngredients(recipe, alchemy).map((ingredient, index) => (
+            {recipeIngredients(recipe, gear).map((ingredient, index) => (
               <span key={ingredient.id}>
                 {index > 0 ? ", " : null}
-                {ingredient.amount}× {ingredient.name} (masz{" "}
-                {ingredient.available})
+                {ingredient.amount}× {ingredient.name} (masz {ingredient.owned})
               </span>
             ))}
           </dd>

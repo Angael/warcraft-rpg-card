@@ -2,12 +2,14 @@
  * Why: adding an item starts with its name. While the player types, the type is guessed from the name, until they
  * choose one. Quantity, weight and bonuses may be typed along ("2x Lina 1 j"); a pasted description becomes
  * one item. Items the handbook knows are suggested, and a picked one brings its description, weight and numbers.
+ * A plant or potion of the handbook joins the pieces the character already has.
  * Use in: InventoryTile.
  */
 import { createGear, gearFromText } from "@/domain/character/gear";
 import {
   type CatalogItem,
   gearFromCatalog,
+  namedAlchemy,
 } from "@/domain/character/gearCatalog";
 import { useCharacterStore } from "@/store/characterStore";
 import type { GearType } from "@/types/schemas";
@@ -20,6 +22,7 @@ import { GearTypeMenu } from "./GearTypeMenu";
 
 export function GearAdd({ onAdded }: { onAdded: (id: string) => void }) {
   const addGear = useCharacterStore((state) => state.addGear);
+  const addAlchemy = useCharacterStore((state) => state.addAlchemy);
   const [text, setText] = useState("");
   const [picked, setPicked] = useState<GearType | null>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -31,15 +34,20 @@ export function GearAdd({ onAdded }: { onAdded: (id: string) => void }) {
       return;
     }
     const written = gearFromText(source);
-    const { type, ...read } = found ? gearFromCatalog(found, written) : written;
-    const item = createGear({
-      ...read,
-      name: read.name || "Nowy przedmiot",
-      type: picked ?? type,
-      ...(picked ? { typePicked: true } : {}),
-    });
-    addGear(item);
-    onAdded(item.id);
+    const known = found ?? namedAlchemy(written);
+    const { type, ...read } = known ? gearFromCatalog(known, written) : written;
+    if (read.alchemyId)
+      onAdded(addAlchemy(read.alchemyId, read.count, read.notes));
+    else {
+      const item = createGear({
+        ...read,
+        name: read.name || "Nowy przedmiot",
+        type: picked ?? type,
+        ...(picked ? { typePicked: true } : {}),
+      });
+      addGear(item);
+      onAdded(item.id);
+    }
     setText("");
     setPicked(null);
     suggestions.close();
@@ -94,6 +102,8 @@ export function GearAdd({ onAdded }: { onAdded: (id: string) => void }) {
         size="sm"
         variant="light"
         leftSection={<Plus size={15} />}
+        // A press must not take the focus from the field: that closes the list and forgets the marked item.
+        onMouseDown={(event) => event.preventDefault()}
       >
         Dodaj
       </Button>

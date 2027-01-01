@@ -123,11 +123,27 @@
   --text-faint: rgba(93, 74, 45, 0.72);
   --text-on-tone: #fff;
 
+  /* The page under everything: parchment lit from the top left, sage in the far corner, darker at the edges.
+   * It ends in the solid colour on the right, where the scrollbar's gutter can only be flat. Painted in index.css. */
+  --bg-page-solid: #ebe4d6;
+  --bg-page: linear-gradient(90deg, transparent 90%, var(--bg-page-solid)),
+    radial-gradient(
+      120% 110% at 50% 42%,
+      transparent 58%,
+      rgba(122, 88, 44, 0.16)
+    ), radial-gradient(70% 80% at 14% 0%, rgba(255, 253, 246, 0.8), transparent),
+    radial-gradient(
+      75% 85% at 100% 100%,
+      rgba(150, 178, 156, 0.32),
+      transparent
+    ), linear-gradient(140deg, #f1ebde, var(--bg-page-solid) 50%, #dee0d0);
+  --page-ink: rgba(96, 62, 24, 0.26); /* the map engraved on it */
+
   /* Backgrounds (may be gradients: use with `background`, not `background-color`) */
   --bg-panel: linear-gradient(
     165deg,
-    rgba(255, 255, 255, 0.7),
-    rgba(255, 248, 236, 0.93)
+    rgba(255, 254, 251, 0.9),
+    rgba(255, 248, 236, 0.95)
   );
   --bg-inset: rgba(139, 101, 52, 0.055); /* recessed block inside a panel */
   --bg-inset-2: rgba(255, 253, 248, 0.88); /* raised sheet inside an inset */
@@ -252,8 +268,8 @@
 
   --bg-panel: linear-gradient(
     165deg,
-    rgba(255, 255, 255, 0.7),
-    rgba(255, 248, 236, 0.93)
+    rgba(255, 254, 251, 0.9),
+    rgba(255, 248, 236, 0.95)
   );
   --bg-inset: rgba(139, 101, 52, 0.055);
   --bg-inset-2: rgba(255, 253, 248, 0.88);

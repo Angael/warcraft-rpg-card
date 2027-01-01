@@ -1,5 +1,30 @@
-/** How saves before v12 (and not v9) kept the inventory. Types only, for the save readers and migrations. */
-import type { Currency, Item } from "@/types/schemas";
+/** How older saves kept the inventory: before v12 (and not v9) in many places, before v21 with alchemy beside it. For the save readers and migrations. */
+import {
+  type CharacterAlchemyState,
+  createDefaultCharacterAlchemyState,
+} from "@/types/alchemy";
+import type { Currency, Equipment } from "@/types/schemas";
+
+/** Copy of one alchemy stock entry. */
+export interface Item {
+  name: string;
+  quantity: number;
+  weight: number;
+  description: string;
+}
+
+export type EquipmentWithMirror = Equipment & { items: Item[] };
+
+export type AlchemyWithStock = CharacterAlchemyState & {
+  ingredientStockById: Record<string, number>;
+  brewedPotionStockByRecipeId: Record<string, number>;
+};
+
+export const createAlchemyWithStock = (): AlchemyWithStock => ({
+  ...createDefaultCharacterAlchemyState(),
+  ingredientStockById: {},
+  brewedPotionStockByRecipeId: {},
+});
 
 export interface LegacyWeapon {
   name: string;

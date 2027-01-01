@@ -80,10 +80,13 @@ A change of order is listed as `<list>.order`.
 - **Lists and ID maps replace the entire collection.** Read first and preserve
   unrelated entries. Remove entries by omission, use `[]` or `{}` to clear.
   This applies to gear, notes, companions, abilities, permanent bonuses,
-  modifiers, skills, quests, stock and decisions. Give new items, companions,
+  modifiers, skills, quests and decisions. Give new items, companions,
   custom pools and notes distinct stable IDs. Include an ISO date in
   `notes[].createdAt`. Reorder gear by changing its order in the array.
 - Shields use `blockChance` for their base percentage. Mark held weapons and magical accessories with `inUse`, enchanted weapons with `enchanted` and `magical`. Use `weaponKind` and `twoHanded` for melee weapons and `armorKind` for armour.
+- Handbook plants and potions are gear items with `alchemyId` (`ingredient:…` or
+  `recipe:…`). Their name, type and weight always come from the handbook; set
+  `count`, `notes` and `carriedBy`. Brewing counts only those with this ID.
 - Set `gear[].stowed` for unworn armor and `enabledBonuses` to the starting
   offsets of bonuses in the item text. Use `move_gear` with `ids` and `to`
   (companion ID or null) to move full stacks. To split a stack, supply the
@@ -108,8 +111,7 @@ A change of order is listed as `<list>.order`.
   review retained purchases and equipment. The browser wizard stays unchanged.
 - Totals, built-in maxima, catalog definitions and save metadata are protected.
   Use modifiers for manual bonuses, including targets of kind `resourceMax`.
-  Use alchemy stock to change its inventory mirror. The server reports invalid
-  edits by action index and rejects the whole batch.
+  The server reports invalid edits by action index and rejects the whole batch.
 
 For example, preview a manual change to the sheet with these actions.
 

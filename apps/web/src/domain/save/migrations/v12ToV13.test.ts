@@ -1,6 +1,7 @@
 import { legacySaveOf } from "@/domain/save/__fixtures__/legacySave";
 import { createDefaultCharacter } from "@/types/character";
 import { describe, expect, it } from "vitest";
+import { createAlchemyWithStock } from "../legacyInventory";
 import { parseStoredCharacterAsync } from "../persist";
 import {
   SAVE_V12_VERSION,
@@ -17,7 +18,12 @@ const {
   extraPu: _extraPu,
   ...shared
 } = toSave(rider);
-const v12: SaveV12 = { ...shared, schemaVersion: SAVE_V12_VERSION };
+const v12: SaveV12 = {
+  ...shared,
+  schemaVersion: SAVE_V12_VERSION,
+  alchemy: { ...createAlchemyWithStock(), ...shared.alchemy },
+  equipment: { ...shared.equipment, items: [] },
+};
 
 describe("v12 to v13", () => {
   it("adds an empty companion list and changes nothing else", () => {

@@ -304,7 +304,10 @@ export const CLASS_STARTER_KITS: Partial<Record<ClassId, ClassStarterKit>> = {
     choices: [],
     items: [
       staff,
-      item("Mniejsza Mikstura Energii", 1, "", 0.25),
+      {
+        ...item("Mniejsza Mikstura Energii", 1, "", 0.25),
+        alchemyId: "recipe:mniejsza_mikstura_energii",
+      },
       armor("Szata", "Tułów", "tkanina"),
       rations(4),
     ],

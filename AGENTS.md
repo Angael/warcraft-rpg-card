@@ -39,7 +39,7 @@ These files are rules, not background. Put new detail there and keep this file s
 - Creation options (races/origins/classes/paths): `src/domain/character/creationOptions.ts`; starter kits (app data, the handbook only has prose): `src/data/starterKits.ts`.
 - Save versions and pure migration steps: `src/domain/save/saveV2.ts`, `src/domain/save/migrations/*`.
 - v1 saves: `src/domain/save/migrateV1.ts` + frozen tables in `src/domain/save/v1/`. Migrator-only; never import them from sheet code, never regenerate them.
-- How well the app supports each race, origin, class and path: `src/data/support` (one file per playtest, written only by `/agent-playtest`), turned into a level by `src/domain/support/support.ts` and shown by `components/support/SupportMark.tsx`. Never mark anything as working without a playtest.
+- How well the app supports each race, origin, class and path: `src/data/support` (one file per playtest, written only by `/agent-playtest`), turned into a level by `src/domain/support/support.ts` and shown by `components/support/SupportMark.tsx`. Never mark anything as working without a playtest. Each playtest has a test of the same name in `src/test/playtests`: when one fails, check the app and correct the report with the test, never the expected value alone.
 
 ## ID-first rules (strict)
 - Use ID types from `src/types/enums.ts` (`RaceId`, `OriginId`, `ClassId`) and `HandbookSchoolId` from `src/domain/engine/derive.ts`; they are handbook entry ids (`race:…`, `class:…`, `abilitySchool:…`).

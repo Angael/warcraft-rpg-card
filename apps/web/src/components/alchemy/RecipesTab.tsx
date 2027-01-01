@@ -1,6 +1,7 @@
 import { AlchemyBrewDialog } from "@/components/alchemy/AlchemyBrewDialog";
 import { RecipeCard } from "@/components/alchemy/RecipeCard";
 import { ALCHEMY_RECIPES_BY_CIRCLE } from "@/domain/alchemy/handbookAlchemy";
+import { isOwned } from "@/domain/character/alchemyStock";
 import { getAlchemyFreeRecipeSlots } from "@/lib/alchemy/freeRecipes";
 import { fuzzySearch } from "@/lib/fuzzy";
 import { useCharacterStore } from "@/store/characterStore";
@@ -22,7 +23,8 @@ const RECIPES = CIRCLE_GROUPS.flatMap(
 
 export function RecipesTab() {
   const character = useCharacterStore((state) => state.character);
-  const { knownRecipeIds, brewedPotionStockByRecipeId } = character.alchemy;
+  const { gear } = character;
+  const { knownRecipeIds } = character.alchemy;
   const [recipeInput, setRecipeInput] = useState("");
   const [recipeQuery, setRecipeQuery] = useState("");
   const [recipeVisibility, setRecipeVisibility] = useState<
@@ -36,21 +38,16 @@ export function RecipesTab() {
   const filteredRecipes = useMemo(() => {
     const visible = RECIPES.filter((recipe) => {
       const isKnown = knownRecipeIds.includes(recipe.id);
-      const isOwned = (brewedPotionStockByRecipeId[recipe.id] ?? 0) > 0;
       if (recipeVisibility === "known" && !isKnown) return false;
-      if (recipeVisibility === "owned" && !isOwned) return false;
+      if (recipeVisibility === "owned" && !isOwned(gear, recipe.id))
+        return false;
       return true;
     });
     return fuzzySearch(visible, recipeQuery, (recipe) => [
       recipe.name,
       recipe.effect,
     ]);
-  }, [
-    brewedPotionStockByRecipeId,
-    knownRecipeIds,
-    recipeQuery,
-    recipeVisibility,
-  ]);
+  }, [gear, knownRecipeIds, recipeQuery, recipeVisibility]);
 
   const groupedRecipes = useMemo(() => {
     return CIRCLE_GROUPS.map((group) => ({

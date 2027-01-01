@@ -2,6 +2,7 @@ import { sheetRenewalOf } from "@/campaign/renewal/ownRenewal";
 import { withResourceValues } from "@/campaign/resourceValues";
 import { afterEvent, afterSpending } from "@/domain/abilities/charges/charges";
 import { ALCHEMY_RECIPES_BY_ID } from "@/domain/alchemy/handbookAlchemy";
+import { addAlchemy, takeAlchemy } from "@/domain/character/alchemyStock";
 import {
   characterArmor,
   characterSpeed,
@@ -31,9 +32,7 @@ import {
   setAbilityFavorite as setAbilityFavoriteMutation,
   setAbilityNote as setAbilityNoteMutation,
   setAbilityTakenAt as setAbilityTakenAtMutation,
-  setAlchemyBrewedPotionStock as setAlchemyBrewedPotionStockMutation,
   setAlchemyHerbalismPrepSpentTotal as setAlchemyHerbalismPrepSpentTotalMutation,
-  setAlchemyIngredientStock as setAlchemyIngredientStockMutation,
   setAlchemyRecipeKnown as setAlchemyRecipeKnownMutation,
   setGearBonus as setGearBonusMutation,
   setSkillRank as setSkillRankMutation,
@@ -198,8 +197,9 @@ interface CharacterState {
   updateScratchNotes: (notes: string) => void;
 
   // Alchemy
-  setAlchemyIngredientStock: (ingredientId: string, quantity: number) => void;
-  setAlchemyBrewedPotionStock: (recipeId: string, quantity: number) => void;
+  /** Puts a handbook plant or potion in the inventory; returns the id of its row. */
+  addAlchemy: (alchemyId: string, count: number, notes?: string) => string;
+  takeAlchemy: (alchemyId: string, count: number) => void;
   brewAlchemyRecipe: (
     recipeId: string,
     quantity: number,
@@ -476,19 +476,21 @@ export const useCharacterStore = create<CharacterState>()(
             scratchNotes: notes,
           })),
 
-        setAlchemyIngredientStock: (ingredientId: string, quantity: number) =>
-          updateCharacter((character) =>
-            setAlchemyIngredientStockMutation(
-              character,
-              ingredientId,
-              quantity,
-            ),
-          ),
+        addAlchemy: (alchemyId: string, count: number, notes = "") => {
+          const { gear, rowId } = addAlchemy(get().character.gear, {
+            alchemyId,
+            count,
+            notes,
+          });
+          updateCharacter((character) => ({ ...character, gear }));
+          return rowId;
+        },
 
-        setAlchemyBrewedPotionStock: (recipeId: string, quantity: number) =>
-          updateCharacter((character) =>
-            setAlchemyBrewedPotionStockMutation(character, recipeId, quantity),
-          ),
+        takeAlchemy: (alchemyId: string, count: number) =>
+          updateCharacter((character) => ({
+            ...character,
+            gear: takeAlchemy(character.gear, alchemyId, count),
+          })),
 
         brewAlchemyRecipe: (recipeId: string, quantity: number) => {
           const recipe = ALCHEMY_RECIPES_BY_ID[recipeId];
@@ -497,7 +499,7 @@ export const useCharacterStore = create<CharacterState>()(
 
           const normalizedQuantity = Math.max(1, Math.floor(quantity));
           const validation = validateBrewIngredients(
-            get().character.alchemy,
+            get().character.gear,
             recipeId,
             normalizedQuantity,
           );
