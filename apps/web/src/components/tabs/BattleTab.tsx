@@ -102,32 +102,37 @@ export function BattleTab() {
         </Stack>
 
         <Stack gap="md">
-          <MagicSkillStat />
-
           <UiTile
+            className={classes.abilitiesTile}
             title="Zdolności"
             titleIcon={<WandSparkles size={18} />}
             collapsible={false}
             rightSection={
-              <TextInput
-                className={classes.abilitySearch}
-                placeholder="Szukaj zdolności..."
-                autoComplete="one-time-code"
-                name="battle-ability-search"
-                value={abilityQuery}
-                onChange={(event) => setAbilityQuery(event.currentTarget.value)}
-                rightSection={
-                  abilityQuery ? (
-                    <IconButton
-                      tooltip="Wyczyść wyszukiwanie"
-                      size="sm"
-                      onClick={() => setAbilityQuery("")}
-                    >
-                      <X size={14} />
-                    </IconButton>
-                  ) : null
-                }
-              />
+              <div className={classes.abilityTools}>
+                <MagicSkillStat />
+                <TextInput
+                  className={classes.abilitySearch}
+                  placeholder="Szukaj…"
+                  aria-label="Szukaj zdolności"
+                  autoComplete="one-time-code"
+                  name="battle-ability-search"
+                  value={abilityQuery}
+                  onChange={(event) =>
+                    setAbilityQuery(event.currentTarget.value)
+                  }
+                  rightSection={
+                    abilityQuery ? (
+                      <IconButton
+                        tooltip="Wyczyść wyszukiwanie"
+                        size="sm"
+                        onClick={() => setAbilityQuery("")}
+                      >
+                        <X size={14} />
+                      </IconButton>
+                    ) : null
+                  }
+                />
+              </div>
             }
           >
             <Stack gap="md">

@@ -1,8 +1,9 @@
 /**
- * Why: Umiejętności Magiczne (UM), the number most spells are rolled against, as one line to read: name, what it
- * is made of, percentage. Like a characteristic or a skill on the stats tab, clicking it opens how it adds up,
- * including bonuses from the backpack and weapons.
- * Use in: AbilitiesTab, BattleTab.
+ * Why: Umiejętności Magiczne (UM), the number most spells are rolled against, as a counter in the header of the
+ * abilities it belongs to: label and percentage only. Clicking it opens how it adds up, including bonuses from
+ * the backpack and weapons.
+ * A narrow tile (the parent sets `container: tile / inline-size`) gets one line, "UM 22%", in the display face.
+ * Use in: the "Zdolności" tile header on AbilitiesTab and BattleTab.
  * Keep out: the UM maths (lib/calculations).
  */
 import { sourceLabel } from "@/domain/engine/characterDerived";
@@ -12,9 +13,8 @@ import { GAME_TOOLTIPS } from "@/lib/gameTooltips";
 import { useCharacterStore } from "@/store/characterStore";
 import { useDerivedCharacter } from "@/store/useDerivedCharacter";
 import { isClassId } from "@/types/enums";
-import { IconMark, PlainButton, Popover, Tooltip } from "@/ui";
-import { ChevronDown, WandSparkles } from "lucide-react";
-import { Info } from "lucide-react";
+import { PlainButton, Popover, Readout, Tooltip } from "@/ui";
+import { ChevronDown, Info } from "lucide-react";
 import { EquipmentSources } from "./EquipmentSources";
 import s from "./MagicSkillStat.module.css";
 import ed from "./statEditor.module.css";
@@ -22,7 +22,7 @@ import ed from "./statEditor.module.css";
 export function MagicSkillStat() {
   const classId = useCharacterStore((state) => state.character.classId);
   const { magicSkill, derivedStats, modifierLabels } = useDerivedCharacter();
-  const { base, rank, equipment, total } = magicSkill;
+  const { base, rank, total } = magicSkill;
   const { bonus } = derivedStats.magicSkills;
   const knownClassId = isClassId(classId) ? classId : null;
   return (
@@ -45,25 +45,23 @@ export function MagicSkillStat() {
           className={s.stat}
           aria-label={`Umiejętności Magiczne: ${total}%`}
         >
-          <IconMark tone="accent">
-            <WandSparkles size={18} />
-          </IconMark>
-          <span className={s.main}>
-            <span className={s.name}>Umiejętności Magiczne</span>
-            <span className={s.parts}>
-              <span>Baza {base}</span>
-              {rank > 0 ? <span> + Sztuka Magiczna {rank * 10}</span> : null}
-              {bonus.total ? <span> + zdolności {bonus.total}</span> : null}
-              {equipment !== 0 ? (
-                <span>
-                  {" "}
-                  {equipment < 0 ? "−" : "+"} ekwipunek {Math.abs(equipment)}
-                </span>
-              ) : null}
-            </span>
-          </span>
-          <span className={s.total}>{total}%</span>
-          <ChevronDown size={16} className={s.chevron} aria-hidden />
+          <Readout
+            className={s.readout}
+            label={
+              <>
+                <span className={s.full}>Umiejętności Magiczne</span>
+                <span className={s.short}>UM</span>
+              </>
+            }
+            tone="accent"
+            align="end"
+            value={
+              <span className={s.value}>
+                {total}%
+                <ChevronDown size={14} className={s.chevron} aria-hidden />
+              </span>
+            }
+          />
         </PlainButton>
       }
     >

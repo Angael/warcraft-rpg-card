@@ -62,7 +62,7 @@ export function Readout({
     </span>
   );
   return (
-    <div
+    <span
       className={cx(
         s.readout,
         s[`size-${size}`],
@@ -96,7 +96,7 @@ export function Readout({
           <span style={{ width: `${ratio * 100}%` }} />
         </span>
       ) : null}
-    </div>
+    </span>
   );
 }
 
