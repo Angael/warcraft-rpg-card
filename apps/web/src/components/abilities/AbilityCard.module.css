@@ -2,6 +2,7 @@
    column: a magic-tone rule on the left marks "always on". `data-layout="strip"` (battle, phones) lays the
    stats in a strip above the text, so the rule text keeps the card's full width. */
 .card {
+  position: relative;
   display: flex;
   min-width: 0;
   border-radius: 14px;
@@ -13,6 +14,7 @@
 
 /* Passive without stats: frameless, a leaf in the magic tone, a dashed rule under it. */
 .inscription {
+  position: relative;
   display: flex;
   gap: 10px;
   min-width: 0;
@@ -241,6 +243,21 @@
   color: var(--text-muted);
 }
 
+/* From which level the advances count: beside the type, in its own voice. */
+.level {
+  margin-left: 8px;
+  font-style: normal;
+  vertical-align: middle;
+}
+
+/* In the card's empty margin, below the end of the last line: it takes no room from the text. */
+.addNote {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: var(--text-faint);
+}
+
 .legacy {
   color: var(--tone-warning);
   cursor: help;
@@ -324,10 +341,6 @@
 
 [data-layout="strip"] .side:has([data-count="2"]) {
   padding-right: 70px;
-}
-
-[data-layout="strip"] .side:has([data-count="3"]) {
-  padding-right: 100px;
 }
 
 [data-layout="strip"] .chance {

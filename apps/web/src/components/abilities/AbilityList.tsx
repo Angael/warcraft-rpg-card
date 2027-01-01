@@ -84,7 +84,6 @@ function AbilityGroupItems({
       readOnly={battle || item.index < 0}
       noteEditable={notesEditable && !item.isPicked}
       isCustom={item.isCustom}
-      grantedOnly={item.grantedOnly}
       onEdit={onEdit}
       variant={battle ? "battle" : "default"}
       values={values}

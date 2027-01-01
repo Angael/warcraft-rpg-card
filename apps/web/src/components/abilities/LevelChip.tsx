@@ -1,16 +1,18 @@
 /**
  * Why: an ability with "Awanse" grows with the levels gained since it was bought, which only the player knows for an
- * old purchase. This line says from which level they count and lets the player correct it.
- * Use in: AbilityCard, AbilityDetail. Keep out: what the advances give (grants with `when.advances`).
+ * old purchase. This chip says from which level they count and changes it with one click.
+ * Use in: AbilityCard (beside the type), AbilityDetail (among the badges). Keep out: what the advances give (grants
+ * with `when.advances`).
  */
 import type { DerivedAbilityView } from "@/components/abilities/derivedAbilityView";
 import { plural } from "@/lib/plural";
 import { useCharacterStore } from "@/store/characterStore";
-import { Select, Text } from "@/ui";
+import { Select, Tooltip } from "@/ui";
 import { ALL_ADVANCES } from "@wrpg/handbook";
-import s from "./AdvancesLine.module.css";
 
-export function AdvancesLine({
+const fromLevel = (level: number | string) => `Od ${level} lvl`;
+
+export function LevelChip({
   derived: { gainedAt, advances = 0, isBought },
   index,
   canEdit,
@@ -22,43 +24,43 @@ export function AdvancesLine({
 }) {
   const level = useCharacterStore((state) => state.character.experience.level);
   const setTakenAt = useCharacterStore((state) => state.setAbilityTakenAt);
-  if (gainedAt === ALL_ADVANCES)
-    return (
-      <Text size="sm" color="muted">
-        Masz wszystkie awanse tej zdolności.
-      </Text>
-    );
+  if (gainedAt === ALL_ADVANCES) return <span>wszystkie awanse</span>;
   const count = `${advances} ${plural(advances, "awans", "awanse", "awansów")}`;
   if (!isBought || !canEdit || index < 0)
     return gainedAt === undefined ? null : (
-      <Text size="sm" color="muted">
-        Od {gainedAt}. poziomu: {count}
-      </Text>
+      <Tooltip label={count}>
+        <span>{fromLevel(gainedAt)}</span>
+      </Tooltip>
     );
+  // A level above the character's own (a level taken back) still has to show.
+  const levels = Math.max(level, gainedAt ?? 0);
   return (
-    <div className={s.line} data-missing={gainedAt === undefined || undefined}>
-      <span>Wykupiona na poziomie</span>
+    <Tooltip
+      wrap
+      label={
+        gainedAt === undefined
+          ? "Na którym poziomie wykupiona?"
+          : `Wykupiona na ${gainedAt}. poziomie: ${count}`
+      }
+    >
       <Select
         aria-label="Poziom wykupienia"
-        size="sm"
-        className={s.level}
+        variant="chip"
+        tone={gainedAt === undefined ? "warning" : undefined}
         value={gainedAt ? String(gainedAt) : ""}
         onChange={(value) => {
           if (value) setTakenAt(index, Number(value));
         }}
         options={[
-          ...(gainedAt === undefined ? [{ value: "", label: "?" }] : []),
-          ...Array.from({ length: level }, (_, i) => ({
+          ...(gainedAt === undefined
+            ? [{ value: "", label: fromLevel("?") }]
+            : []),
+          ...Array.from({ length: levels }, (_, i) => ({
             value: String(i + 1),
-            label: String(i + 1),
+            label: fromLevel(i + 1),
           })),
         ]}
       />
-      <span>
-        {gainedAt === undefined
-          ? "Wybierz go, żeby działały awanse."
-          : `· ${count}`}
-      </span>
-    </div>
+    </Tooltip>
   );
 }

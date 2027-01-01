@@ -3,8 +3,9 @@
  * (a side column; a strip above the text in battle and on phones, where the column would squeeze the text) with the success chance (orange percentage, its calculation on hover) and the core stats
  * in a fixed order (one row per cost resource, cast time, cooldown, range); then the rule text (a
  * transformation's own text when a path replaced it), the other stats, one line per changing
- * source and the player's note. A passive without stats is a frameless inscription.
- * A catalog ability is never edited, only annotated; a custom one has an editor.
+ * source and the player's note, added from the card's bottom right corner. A passive without stats is a frameless
+ * inscription.
+ * A catalog ability is never edited, only annotated; a custom one has an editor. Removing is the editor's job.
  * Use in: AbilityList (manage and battle views).
  */
 import { AbilityModifications } from "@/components/abilities/AbilityModifications";
@@ -15,11 +16,11 @@ import {
   placeActions,
 } from "@/components/abilities/AbilityProse";
 import { AbilityQuest } from "@/components/abilities/AbilityQuest";
-import { AdvancesLine } from "@/components/abilities/AdvancesLine";
 import {
   AbilityTypeTags,
   renderRuleText,
 } from "@/components/abilities/KeywordText";
+import { LevelChip } from "@/components/abilities/LevelChip";
 import {
   ClosedCircleNotice,
   LostNotice,
@@ -89,7 +90,6 @@ import {
   RotateCcw,
   Star,
   StickyNote,
-  Trash2,
 } from "lucide-react";
 import {
   Fragment,
@@ -111,11 +111,9 @@ interface AbilityCardProps {
   quest?: QuestState;
   /** A custom ability (no catalog entry): marked, and editable via `onEdit`. */
   isCustom?: boolean;
-  /** Granted and not bought: the engine restores it, so no remove action. */
-  grantedOnly?: boolean;
   onEdit?: (index: number) => void;
   variant?: "default" | "battle";
-  /** No delete/edit (battle view, abilities the save doesn't list yet). */
+  /** No edit (battle view, abilities the save doesn't list yet). */
   readOnly?: boolean;
   /** The note can be written (counters, GM changes), the ability starred and a quest marked: on in every view of the player's own sheet. */
   noteEditable?: boolean;
@@ -481,7 +479,6 @@ export function AbilityCard({
   derived,
   quest,
   isCustom = false,
-  grantedOnly = false,
   onEdit,
   variant = "default",
   readOnly = false,
@@ -493,7 +490,6 @@ export function AbilityCard({
   const setAbilityFavorite = useCharacterStore(
     (state) => state.setAbilityFavorite,
   );
-  const removeAbility = useCharacterStore((state) => state.removeAbility);
   const characterValues = useFormulaValues();
   const values =
     valuesOverride === undefined ? characterValues : valuesOverride;
@@ -514,55 +510,34 @@ export function AbilityCard({
   const handleEdit = useCallback(() => {
     onEdit?.(abilityIndex);
   }, [abilityIndex, onEdit]);
-  const handleDelete = useCallback(() => {
-    const name = ability.name || "tę zdolność";
-    if (window.confirm(`Czy na pewno chcesz usunąć "${name}"?`)) {
-      removeAbility(abilityIndex);
-    }
-  }, [ability.name, abilityIndex, removeAbility]);
   const handleNoteSave = useCallback(
     (value: string) => setAbilityNote(abilityIndex, ability.abilityId, value),
     [abilityIndex, ability.abilityId, setAbilityNote],
   );
 
-  const actions: ReactNode[] = [];
-  if (noteEditable && !note && !editingNote)
-    actions.push(
+  const addNote =
+    noteEditable && !note && !editingNote ? (
       <IconButton
-        key="note"
         variant="subtle"
         size="sm"
+        className={s.addNote}
         tooltip="Dodaj notatkę"
         onClick={() => setEditingNote(true)}
       >
-        <StickyNote size={15} />
-      </IconButton>,
-    );
-  if (!readOnly && isCustom && onEdit)
-    actions.push(
+        <StickyNote size={13} />
+      </IconButton>
+    ) : null;
+  const edit =
+    !readOnly && isCustom && onEdit ? (
       <IconButton
-        key="edit"
         variant="subtle"
         size="sm"
         tooltip="Edytuj zdolność"
         onClick={handleEdit}
       >
         <Edit3 size={15} />
-      </IconButton>,
-    );
-  if (!readOnly && !grantedOnly)
-    actions.push(
-      <IconButton
-        key="delete"
-        variant="subtle"
-        size="sm"
-        tone="danger"
-        tooltip="Usuń zdolność"
-        onClick={handleDelete}
-      >
-        <Trash2 size={15} />
-      </IconButton>,
-    );
+      </IconButton>
+    ) : null;
   // With the stats there is room for the card's own actions; beside the name they would wrap it.
   const isStrip = isSpell && (isBattle || isPhone);
   const star = noteEditable ? (
@@ -615,9 +590,9 @@ export function AbilityCard({
   const body = (
     <>
       <header className={s.head}>
-        {(actions.length && !isSpell) || named.length ? (
+        {(edit && !isSpell) || named.length ? (
           <div className={s.headEnd}>
-            {isSpell ? null : actions}
+            {isSpell ? null : edit}
             {named.map(({ button }) => button)}
           </div>
         ) : null}
@@ -658,6 +633,15 @@ export function AbilityCard({
                 </Fragment>
               ) : null,
             )}
+            {derived && grows ? (
+              <span className={s.level}>
+                <LevelChip
+                  derived={derived}
+                  index={abilityIndex}
+                  canEdit={noteEditable}
+                />
+              </span>
+            ) : null}
           </span>
         </div>
       </header>
@@ -666,13 +650,6 @@ export function AbilityCard({
         <ClosedCircleNotice circle={derived.closedCircle} />
       ) : null}
 
-      {derived && grows ? (
-        <AdvancesLine
-          derived={derived}
-          index={abilityIndex}
-          canEdit={noteEditable}
-        />
-      ) : null}
       {prose || tables ? (
         <AbilityProse
           advances={grows ? advancesOfView(derived) : undefined}
@@ -741,6 +718,7 @@ export function AbilityCard({
     return (
       <article className={cx(s.inscription, isBattle && s.battle)}>
         <div className={s.main}>{body}</div>
+        {addNote}
       </article>
     );
 
@@ -762,17 +740,18 @@ export function AbilityCard({
           otherwise={derived?.otherwise}
           values={values}
         />
-        {(isStrip && star) || actions.length ? (
+        {(isStrip && star) || edit ? (
           <div
             className={s.corner}
-            data-count={actions.length + (isStrip && star ? 1 : 0)}
+            data-count={isStrip && star && edit ? 2 : 1}
           >
             {isStrip ? star : null}
-            {actions}
+            {edit}
           </div>
         ) : null}
       </aside>
       <div className={s.main}>{body}</div>
+      {addNote}
     </article>
   );
 }
