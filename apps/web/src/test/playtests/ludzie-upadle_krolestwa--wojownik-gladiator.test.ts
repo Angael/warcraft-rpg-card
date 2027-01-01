@@ -115,6 +115,20 @@ describe("books and cards", () => {
     expect(cardOf(at(25), "ability:orez:egzekucja")?.chance).toBe("68");
   });
 
+  it("counts Krzykacz in the value Triumf prints, as on its bar", () => {
+    // 24/5 - 2 + 1/10 poziomu, and 1 more from level 5 on.
+    for (const [level, value] of [
+      [4, 2],
+      [5, 3],
+      [25, 6],
+    ] as const) {
+      expect(sheetOf(at(level)).triumph).toBe(value);
+      expect(cardOf(at(level), "ability:orez:triumf")?.prose).toContain(
+        `Jego wartość to ${value}.`,
+      );
+    }
+  });
+
   it("gives both prices of Wielocios", () => {
     const build = { ...dalinar.levels[1], buy: ["ability:furia:wielocios"] };
     const character = played({ ...dalinar, levels: { 1: build } })(1);
@@ -138,10 +152,6 @@ describe("known issues", () => {
   const shouted = using(ten, "ability:protekcja:okrzyk_obronny");
   it.fails("known: stan: a shout raises the next reaction by 15", () => {
     expect(sheetOf(shouted).parry).toBe(58);
-  });
-  const triumph = cardOf(last, "ability:orez:triumf")!.prose;
-  it.fails("known: triumf: the card counts Krzykacz in the value", () => {
-    expect(triumph).toContain("Jego wartość to 6.");
   });
   it.fails("known: determinacja: charges come without the player", () => {
     expect(MANUAL_ENTRIES["ability:ludzie:determinacja"]).toBeUndefined();

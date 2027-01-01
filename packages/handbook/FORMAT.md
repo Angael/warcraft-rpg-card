@@ -327,7 +327,7 @@ Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifi
   success-chance bonus because Mentalista explicitly gives that bonus for the same book.
 - `alchemyFreeRecipes` `{ circle, count }`: "2 wybrane mikstury 1-wszego Kręgu". Counts add up.
   Cooking recipes ("przepisy" of Księga Kucharska) are not alchemy and stay text.
-- `modifyAbility` `{ abilityId, ops?, rename?, text?, note? }`: a standing change to one ability.
+- `modifyAbility` `{ abilityId, ops?, rename?, text?, note?, words?, summons? }`: a standing change to one ability.
   `ops`: `setCost`/`addCost` (per resource; `setCost` 0 removes it), `convertCost`
   `{ from, to }` (moves the amount to another resource, adding it to any existing cost there),
   `setCooldown`/`addCooldown`
@@ -343,6 +343,11 @@ Kinds (types and semantics: `src/grants.ts`, section "Unlocks and ability modifi
   prose, curated (the base text rewritten with the source's sentences), so the sheet shows the new
   ability instead of the old text with a note. No stat lines in it (cost, cast time… stay the base
   ability's, changed by `ops`) and no `note` beside it.
+  `words` `[{ was, now }]` replaces words the ability prints that the change makes untrue and no op covers ("1d4
+  prawdziwych obrażeń" once „Gruczoły Jadowe” make it 1d6; "Typ: wzmocnienie" once it is a "stan"). Every number of
+  `now` must be in the source text. With `words` the target may be a path option or a talent, and the source need not
+  name it. `summons` replaces whom the ability calls (`src/creatureVariants.ts` for a creature "o tych samych
+  statystykach" as another).
 - `modifySchool` `{ schoolId, ops?, note? }`: standing mechanics ops and/or a verbatim note for
   every owned ability of the book. `books: "all"` (every book) or `books: "class"` (the class's own) stands in place of
   `schoolId`; `ofType` narrows it to one kind ("pocisk", "totem"). An op that has nothing to change in an ability (cheaper Energia where none is paid) skips it. Book and individual ability modifications share source order.

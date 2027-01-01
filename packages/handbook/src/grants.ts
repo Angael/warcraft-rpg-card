@@ -38,6 +38,7 @@ import type { SituationId } from "./situations.ts";
  */
 import type {
   AbilityMechanics,
+  AbilitySummon,
   CastTime,
   Cooldown,
   EntryKind,
@@ -259,6 +260,8 @@ export interface AbilityOrPointsGrant {
 //   ("X zmienia się w Y") is a `rename` plus the new ability's whole `text` (curated prose), so the
 //   sheet shows the new ability, not the old text with a note. Only standing changes are data;
 //   effects such as "po użyciu…" and "w tej turze…" stay text.
+//   `words` changes what the ability's text prints where no op has a field for it, so the card never contradicts the
+//   note; here `abilityId` may also be a path option or a talent, and the text need not name it.
 // - `modifySchool`: the same mechanics ops and/or verbatim note for every owned ability of a book (or, with
 //   `books`, of all books or the class's own).
 //   Op order: all `set*` ops first, in source order, so on a conflict (two sets of one field) the
@@ -413,6 +416,18 @@ export interface ModifyAbilityGrant {
   text?: string;
   /** Verbatim excerpt of the source text, shown under the ability. */
   note?: string;
+  /**
+   * Words printed in the ability (prose, a stat line, a transformation's text) that this entry makes untrue: "1d4
+   * prawdziwych obrażeń" of Jad Węża once the glands make it 1d6. `ops` change what has a field of its own.
+   */
+  words?: readonly WordChange[];
+  /** Whom the ability calls now, in place of its own `summons`; the phrases are those after `words`. */
+  summons?: readonly AbilitySummon[];
+}
+
+export interface WordChange {
+  was: string;
+  now: string;
 }
 
 /**

@@ -4,13 +4,14 @@
  * text ("Koszt: 3 Gniewu", "raz na 5 tur"), apart from the app's own reading, so the two check each other.
  * Use in: `pnpm test:abilities`.
  */
+import { isTransformation } from "@/domain/abilities/abilityTypes";
 import {
   applyUse,
   fullPrice,
   priceAfter,
   undoUse,
 } from "@/domain/abilities/use/applyUse";
-import { statusOf } from "@/domain/abilities/use/useStatus";
+import { abilitiesOn, statusOf } from "@/domain/abilities/use/useStatus";
 import {
   type OwnUse,
   inPool,
@@ -21,7 +22,7 @@ import { characterFromSave, toSave } from "@/domain/save/saveV2";
 import type { Character } from "@/types/character";
 import { HANDBOOK_ENTRIES } from "@wrpg/handbook";
 import { describe, expect, it } from "vitest";
-import { ENTRY_IDS, NOW, later, nameOf, rich } from "./owner";
+import { ENTRY_IDS, NOW, later, loaded, nameOf, ownerOf, rich } from "./owner";
 
 const fieldsOf = new Map(
   HANDBOOK_ENTRIES.map((entry) => [
@@ -253,5 +254,46 @@ describe("a limited action is ready again on time", () => {
     }[unit];
     if (every > 1) expect(status(wait(every - 1))).toBe("rest");
     expect(status(wait(every))).toBe("ready");
+  });
+});
+
+describe("one transformation at a time", () => {
+  const forms = ENTRY_IDS.filter(isTransformation);
+  it("is every shape of the handbook", () => {
+    expect(forms.map((id) => id.split(":").at(-1)).sort()).toEqual([
+      "duch_wilka",
+      "forma_diablozaura",
+      "forma_drzewca",
+      "forma_jelenia",
+      "forma_kota",
+      "forma_krokoliszka",
+      "forma_morsa",
+      "forma_niedzwiedzia",
+      "forma_ognistej_wiwerny",
+      "forma_wilka",
+      "forma_wrony",
+      "forma_zaby",
+    ]);
+  });
+  it.each(forms.map((id) => [nameOf(id), id] as const))("%s", (_name, id) => {
+    const owner = loaded(ownerOf(id));
+    const use = usesOf(owner, id).find(({ stays }) => stays);
+    if (!use) throw new Error("no button");
+    const at = { at: NOW, paid: NOW };
+    const shield = { on: at };
+    const before = {
+      ...owner,
+      uses: Object.fromEntries([
+        ...forms.filter((it) => it !== id).map((it) => [it, { on: at }]),
+        ["ability:dzikosc:tarcza_zywej_kory", shield],
+      ]),
+    };
+    const on = applyUse(before, use, "success", [], NOW);
+    expect(Object.keys(on.character.uses ?? {}).sort()).toEqual(
+      [use.key, "ability:dzikosc:tarcza_zywej_kory"].sort(),
+    );
+    expect(undoUse(on.character, on.undo).uses).toEqual(before.uses);
+    const failed = applyUse(before, use, "failure", [], NOW).character;
+    expect(abilitiesOn(failed.uses)).toHaveLength(forms.length);
   });
 });

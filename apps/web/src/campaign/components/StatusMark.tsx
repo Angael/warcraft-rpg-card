@@ -5,7 +5,10 @@
  * Use in: ParticipantRow, FightPanel and the sidebar. `editor` (GM) wraps the mark's button in its editor
  * (StatusPopover). `StatusName` is the bare name in its colour, for lists of statuses to pick from.
  */
+import { changedWords, reword } from "@/domain/abilities/changedText";
+import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { signed } from "@/lib/signed";
+import type { Character } from "@/types/character";
 import { PlainButton, type Tone, Tooltip, cx, toneVar } from "@/ui";
 import type { CampaignStatus } from "@wrpg/campaign";
 import { ABILITY_TEXT_INDEX, stripLinks } from "@wrpg/handbook";
@@ -49,10 +52,19 @@ function RuleMark({
   );
 }
 
-export function StanceMark({ id }: { id?: string }) {
+/** The stance a character is in, in the words of their own card. */
+export function StanceMark({ character }: { character?: Character }) {
+  const id = character?.activeStanceId;
   const ability = id && ABILITY_TEXT_INDEX.abilities[id];
   return ability ? (
-    <RuleMark name={ability.name} text={stripLinks(ability.text)} tone="info" />
+    <RuleMark
+      name={ability.name}
+      text={reword(
+        stripLinks(ability.text),
+        changedWords(deriveCharacter(character), id),
+      )}
+      tone="info"
+    />
   ) : null;
 }
 

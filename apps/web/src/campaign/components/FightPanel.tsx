@@ -35,8 +35,9 @@ export function FightPanelView({
   onSend: (action: CampaignAction) => Promise<boolean>;
 }) {
   const [failed, setFailed] = useState(false);
-  const stance = useCharacterStore((state) => state.character.activeStanceId);
-  const hasStatuses = !!stance || me.statuses.length > 0 || me.ended.length > 0;
+  const character = useCharacterStore((state) => state.character);
+  const hasStatuses =
+    !!character.activeStanceId || me.statuses.length > 0 || me.ended.length > 0;
 
   const { rolling } = view.state;
   if (!rolling && !hasStatuses) return null;
@@ -80,7 +81,7 @@ export function FightPanelView({
 
       {hasStatuses ? (
         <div className={s.mine}>
-          <StanceMark id={stance} />
+          <StanceMark character={character} />
           {me.statuses.map((status) => (
             <StatusMark key={status.id} status={status} />
           ))}

@@ -2595,7 +2595,19 @@ export const ABILITY_USES: Readonly<Record<string, UseEntry>> = {
     limits: [{ times: 1, every: 5, unit: "turn" }],
   },
   "ability:dzikosc:tarcza_zywej_kory": { stays: { turns: 2 } },
-  "ability:dzikosc:dzika_regeneracja": { stays: { single: true, turns: 3 } },
+  "ability:dzikosc:dzika_regeneracja": {
+    stays: {
+      single: true,
+      turns: 3,
+      improved: [
+        {
+          by: "talent:druid:25:dzikie_odnowienie",
+          stance: true,
+          withForm: true,
+        },
+      ],
+    },
+  },
   "ability:odnowienie:zielone_usta": {
     limits: [{ times: 1, every: 1, unit: "hour" }],
     stays: { minutes: 10 },

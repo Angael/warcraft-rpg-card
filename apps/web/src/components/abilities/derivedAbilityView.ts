@@ -25,9 +25,11 @@ import {
   ABILITY_VALUE_LABELS,
   type AbilityMechanics,
   type AbilityMechanicsOp,
+  type AbilitySummon,
   type ResourceId,
   SITUATIONS,
   type TimeUnit,
+  type WordChange,
   stripLinks,
 } from "@wrpg/handbook";
 
@@ -205,6 +207,10 @@ export interface DerivedAbilityView {
   rename?: string;
   /** The ability's prose when a transformation replaced it. */
   text?: string;
+  /** Words of the text and the stat lines that are different for this character (domain/abilities/changedText.ts). */
+  words?: readonly WordChange[];
+  /** Whom it calls in place of the printed creatures. */
+  summons?: readonly AbilitySummon[];
   /** Every mechanic the engine knows (handbook or modification), changed ones marked. */
   stats: MechanicStat[];
   modifications: AbilityModificationLine[];

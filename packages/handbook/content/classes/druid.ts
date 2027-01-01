@@ -443,6 +443,21 @@ const data: ClassFile = {
           classId: "class:druid",
           level: 25,
           activation: "pasywna",
+          grants: [
+            {
+              kind: "modifyAbility",
+              abilityId: "ability:dzikosc:dzika_regeneracja",
+              ops: [{ op: "setCost", resource: "energy", amount: 0 }],
+              words: [
+                { was: "Typ: wzmocnienie", now: "Typ: stan" },
+                {
+                  was: "na początku 3 kolejnych tur",
+                  now: "na początku każdej tury, do utraty przytomności lub wyjścia z formy zwierzęcej",
+                },
+              ],
+              note: "„Dzika Regeneracja” staje się typem „stan”, trwającym do momentu utraty przytomności lub wyjścia z formy zwierzęcej. Usuwa koszt Energii zdolności.",
+            },
+          ],
         },
       ],
     },

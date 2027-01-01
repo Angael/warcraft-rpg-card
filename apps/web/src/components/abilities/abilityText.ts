@@ -4,6 +4,7 @@ import {
   type MechanicField,
   type MechanicStat,
 } from "@/components/abilities/derivedAbilityView";
+import { reword } from "@/domain/abilities/changedText";
 /**
  * Why: an ability's text on the sheet is prose plus stats. v1 catalog descriptions print the stats
  * as lines inside the prose ("Koszt: 1 Energii", "Można użyć raz na 4 tury."), which go stale as
@@ -103,8 +104,8 @@ export const abilityTextView = (
   description: string,
   derived?: DerivedAbilityView,
 ): AbilityTextView => {
-  const split = splitAbilityText(description);
-  let prose = derived?.text ?? split.prose;
+  const split = splitAbilityText(reword(description, derived?.words));
+  let prose = derived?.text ? reword(derived.text, derived.words) : split.prose;
   const engine = new Map(
     (derived?.stats ?? []).flatMap((stat) =>
       stat.field === "value" ? [] : [[stat.field, stat] as const],

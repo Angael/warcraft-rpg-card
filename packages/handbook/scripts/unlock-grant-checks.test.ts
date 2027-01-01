@@ -286,6 +286,52 @@ test("a school chance bonus must name the book and state the amount next to the 
   );
 });
 
+test("changed words: printed on the card, with numbers the entry states, and creatures that exist", () => {
+  const kota = "ability:dzikosc:forma_kota";
+  const glands = option("zwiększa obrażenia Jadu Węża do 1d6.");
+  const kobra = E({
+    id: "pathOption:kobra",
+    kind: "pathOption",
+    text: "„Forma Kota” zmienia się w Formę Kobry.",
+  });
+  const issues = (change: Record<string, unknown>) =>
+    grantIssues(
+      {
+        grants: {
+          [kobra.id]: [
+            {
+              kind: "modifyAbility",
+              abilityId: kota,
+              rename: "Forma Kobry",
+              text: "Zadaje 1d4 prawdziwych obrażeń.",
+            },
+          ],
+          [glands.id]: [{ kind: "modifyAbility", abilityId: kota, ...change }],
+        },
+        notGrants: {},
+        unlockNotGrants: {},
+      },
+      new Map([...BOOKS, kobra, glands].map((e) => [e.id, e])),
+    );
+  const words = [{ was: "1d4 prawdziwych", now: "1d6 prawdziwych" }];
+  assert.deepEqual(issues({ words }), []);
+  assert.match(
+    issues({ words: [{ was: "1d8", now: "1d6" }] }).join(),
+    /"1d8" is not printed/,
+  );
+  assert.match(
+    issues({ words: [{ was: "1d4", now: "2d6" }] }).join(),
+    /never states 2d6/,
+  );
+  assert.match(
+    issues({
+      words,
+      summons: [{ text: "3 Węże", creatures: ["creature:nikt"], count: 3 }],
+    }).join(),
+    /not in the changed text.*creature:nikt is not a creature/,
+  );
+});
+
 test("a modification may be a note only (a duration the mechanics have no field for)", () => {
   const lasting = option(
     "trucizny wyprodukowane przez „Orzeźwienie” utrzymują się przez godzinę.",
