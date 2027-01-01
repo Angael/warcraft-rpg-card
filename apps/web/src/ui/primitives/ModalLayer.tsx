@@ -14,6 +14,7 @@ import {
 } from "@floating-ui/react";
 import { type ReactNode, type RefObject, useLayoutEffect, useRef } from "react";
 import s from "./ModalLayer.module.css";
+import { OutsidePressMark } from "./OutsidePressMark";
 import { cx } from "./styleProps";
 
 export type ModalLayerProps = {
@@ -59,6 +60,7 @@ export function ModalLayer({
 
   return (
     <FloatingPortal>
+      <OutsidePressMark />
       <FloatingOverlay
         lockScroll
         className={cx(s.overlay, overlayClassName)}

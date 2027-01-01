@@ -17,6 +17,7 @@ import {
 import { ChevronLeft, ChevronRight, Maximize, Minimize, X } from "lucide-react";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../primitives";
+import { OutsidePressMark } from "../primitives/OutsidePressMark";
 import s from "./Lightbox.module.css";
 import { ZoomButton, ZoomControls, ZoomStage } from "./ZoomStage";
 import { type Zoom, useZoom } from "./useZoom";
@@ -156,6 +157,7 @@ function Viewer({
 
   return (
     <FloatingPortal>
+      <OutsidePressMark />
       <FloatingOverlay lockScroll className={s.overlay}>
         <FloatingFocusManager context={context} modal={false}>
           <div
