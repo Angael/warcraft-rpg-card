@@ -1,43 +1,151 @@
 /**
- * Why: the eyes of the map-maker skill. Fetches the game's chart of a zone, puts a pixel grid on it to read points
- * from, draws our data over it, and photographs the map at every step of detail, next to the chart.
- * Use in: drawing a region (SKILL.md says when to run what). Needs the dev server for everything but `chart`.
- * Keep out: anything the app or its tests need. Output goes to tmp/map-maker/<region>, which git ignores.
+ * Why: the hands and eyes of the map-maker skill. Starts a region's file from what is known, puts a pixel grid on the
+ * game's chart to read points from, checks the joints with the neighbours, photographs the map next to the chart and
+ * makes the pictures of a PR. Starts its own dev server, so there is none to start or to kill.
+ * Use in: drawing a region (SKILL.md says when to run what).
+ * Keep out: anything the app or its tests need. What the map knows is in land.mjs, GitHub in board.mjs. Output goes to
+ * tmp/map-maker/<region>, which git ignores.
  *
- *   node .claude/skills/map-maker/scripts/map.mjs chart <region> "<English zone name>"
- *   node .claude/skills/map-maker/scripts/map.mjs grid <region> [x,y,w,h]
- *   node .claude/skills/map-maker/scripts/map.mjs lines <region> [x,y,w,h] [--generated]
- *   node .claude/skills/map-maker/scripts/map.mjs shots <region> [x,y,w,h]
- *   node .claude/skills/map-maker/scripts/map.mjs compare <region> [x,y,w,h]
+ *   map.mjs start <region> "<English zone name>"   chart, guessed lines, neighbours, surveys/<region>.ts, pictures from before
+ *   map.mjs before <region>                        the pictures `review` compares with, taken anew
+ *   map.mjs chart <region> "<English zone name>"   only the chart (also of a city)
+ *   map.mjs grid <region> [x,y,w,h …]              the chart under a pixel grid: the whole, or parts close up
+ *   map.mjs lines <region> [x,y,w,h …] [--generated]
+ *   map.mjs check <region>                         joints, names and tests; no pictures
+ *   map.mjs review <region>                        one sheet with every step of detail, and what changed next door
+ *   map.mjs compare <region> [x,y,w,h …]           chart and map side by side
+ *   map.mjs shots <region> [x,y,w,h …]             single full-size pictures
+ *   map.mjs zooms <place> [k …] [--phone]          one place at several closenesses, in and out again
+ *   map.mjs media <region> [x,y,w,h]               WebP and WebM for the PR
+ *   map.mjs status                                 who else works on the map
+ *   map.mjs issue <region> start|pr|merged [link] [--write]
  *
- * Boxes are in pixels of the chart, like everything in a survey. --url=http://localhost:5173 picks the server.
+ * Boxes are in pixels of the chart, like everything in a survey. --url=http://localhost:5173 uses a server that runs.
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
+import { homedir } from "node:os";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { othersAtWork, updateIssue } from "./board.mjs";
+import {
+  guessedIn,
+  linesOn,
+  neighboursOf,
+  originOf,
+  readLand,
+  scaffold,
+  troublesOf,
+} from "./land.mjs";
 
 const ROOT = fileURLToPath(new URL("../../../../", import.meta.url));
+const WEB = `${ROOT}apps/web/`;
 const flags = process.argv.filter((arg) => arg.startsWith("--"));
-const [command, region, extra] = process.argv
+const [command, region, ...extras] = process.argv
   .slice(2)
   .filter((arg) => !arg.startsWith("--"));
-const url =
-  flags.find((flag) => flag.startsWith("--url="))?.slice(6) ??
-  "http://localhost:5173";
-const COMMANDS = { chart, grid, lines, shots, compare };
-if (!COMMANDS[command] || !region) {
-  console.error("map.mjs chart|grid|lines|shots|compare <region> …");
+const extra = extras[0];
+const given = flags.find((flag) => flag.startsWith("--url="))?.slice(6);
+const COMMANDS = {
+  start,
+  before: again,
+  chart,
+  grid,
+  lines,
+  check,
+  review,
+  compare,
+  shots,
+  zooms,
+  media,
+  status,
+  issue,
+};
+if (!COMMANDS[command] || (!region && command !== "status")) {
+  console.error(
+    `map.mjs ${Object.keys(COMMANDS).join("|")} <region> …  (see the top of the file)`,
+  );
   process.exit(1);
 }
-const OUT = `${ROOT}tmp/map-maker/${region}/`;
-mkdirSync(OUT, { recursive: true });
+const outOf = (id) => `${ROOT}tmp/map-maker/${id}/`;
+const OUT = outOf(region);
+if (region) mkdirSync(OUT, { recursive: true });
+/** Downloads are the same in every worktree. */
+const CACHE = `${process.env.XDG_CACHE_HOME ?? `${homedir()}/.cache`}/wrpg-map-maker/`;
+const DAY = 86_400_000;
+async function cached(name, url, days) {
+  const path = CACHE + name;
+  if (existsSync(path) && Date.now() - statSync(path).mtimeMs < days * DAY)
+    return readFileSync(path);
+  const reply = await fetch(url);
+  if (!reply.ok) throw new Error(`${url}: ${reply.status}`);
+  const bytes = Buffer.from(await reply.arrayBuffer());
+  mkdirSync(CACHE, { recursive: true });
+  writeFileSync(path, bytes);
+  return bytes;
+}
+
+// ---------- The app, from its own sources ----------
+let serving;
+/** One Vite for everything: it hands modules to this script and pages to the browser, and ends with it. */
+function app() {
+  serving ??= (async () => {
+    const require = createRequire(`${WEB}package.json`);
+    const { createServer } = await import(
+      pathToFileURL(
+        require
+          .resolve("vite/package.json")
+          .replace("package.json", "dist/node/index.js"),
+      )
+    );
+    const server = await createServer({
+      root: WEB,
+      configFile: `${WEB}vite.config.ts`,
+      // Silent: without the API every page would log a failed proxy.
+      logLevel: "silent",
+      // Any free port: other worktrees have servers too. No reloads while pictures are taken.
+      server: { port: 20_000 + (process.pid % 20_000), hmr: false },
+    });
+    return server;
+  })();
+  return serving;
+}
+let served;
+/** Where the pages are. */
+function site() {
+  served ??= (async () => {
+    if (given) return given;
+    const server = await app();
+    await server.listen();
+    return server.resolvedUrls.local[0].replace(/\/$/, "");
+  })();
+  return served;
+}
+let read;
+function land() {
+  read ??= app().then((server) =>
+    readLand((name) => server.ssrLoadModule(`/src/wiki/map/${name}.ts`)),
+  );
+  return read;
+}
 
 // ---------- The source ----------
 async function chart() {
   const table = async (name) => {
-    const reply = await fetch(`https://wago.tools/db2/${name}/csv`);
-    if (!reply.ok) throw new Error(`${name}: ${reply.status}`);
-    const [head, ...rows] = (await reply.text()).trim().split("\n").map(cells);
+    const table = await cached(
+      `${name}.csv`,
+      `https://wago.tools/db2/${name}/csv`,
+      30,
+    );
+    const [head, ...rows] = table.toString().trim().split("\n").map(cells);
     return rows.map((row) =>
       Object.fromEntries(head.map((key, i) => [key, row[i]])),
     );
@@ -47,10 +155,26 @@ async function chart() {
     table("UiMapAssignment"),
   ]);
   // Type 3 is a zone, system 0 the ordinary world map. Phases and other versions have the same name: the first is it.
+  const plain = (text) => text.replaceAll("’", "'").toLowerCase();
+  if (!extra) throw new Error("Give the game's English name of the zone too.");
   const map = maps.find(
-    (row) => row.Name_lang === extra && row.Type === "3" && row.System === "0",
+    (row) =>
+      plain(row.Name_lang) === plain(extra) &&
+      row.Type === "3" &&
+      row.System === "0",
   );
-  if (!map) throw new Error(`No zone is called "${extra}".`);
+  if (!map) {
+    const close = maps.filter(
+      (row) =>
+        row.Type === "3" &&
+        plain(extra)
+          .split(" ")
+          .some((word) => plain(row.Name_lang).includes(word)),
+    );
+    throw new Error(
+      `No zone is called "${extra}". Close: ${[...new Set(close.map((row) => row.Name_lang))].slice(0, 12).join(", ")}`,
+    );
+  }
   const corners = assignments.find(
     (row) =>
       row.UiMapID === map.ID &&
@@ -62,9 +186,7 @@ async function chart() {
   );
   if (!corners) throw new Error(`No chart corners for UiMap ${map.ID}.`);
   const source = `https://wow.zamimg.com/images/wow/maps/enus/original/${corners.AreaID}.jpg`;
-  const picture = await fetch(source);
-  if (!picture.ok) throw new Error(`${source}: ${picture.status}`);
-  const bytes = Buffer.from(await picture.arrayBuffer());
+  const bytes = await cached(`${corners.AreaID}.jpg`, source, 365);
   writeFileSync(`${OUT}chart.jpg`, bytes);
   const edge = (key) => Math.round(+corners[key] * 100) / 100;
   const data = {
@@ -77,6 +199,29 @@ async function chart() {
   };
   writeFileSync(`${OUT}chart.json`, JSON.stringify(data, null, 2));
   console.log(data, `\n${OUT}chart.jpg`);
+}
+/** Of a region or city that has a file already, the chart needs no name: its file says where it comes from. */
+async function chartOfSurvey() {
+  if (existsSync(`${OUT}chart.json`) && existsSync(`${OUT}chart.jpg`)) return;
+  const name = ["surveys", "surveys/cities"]
+    .map((folder) => `${folder}/${region}`)
+    .find((path) => existsSync(`${WEB}src/wiki/map/${path}.ts`));
+  if (!name) return;
+  const source = /https:\S+?\/(\d+)\.jpg/.exec(
+    readFileSync(`${WEB}src/wiki/map/${name}.ts`, "utf8"),
+  );
+  if (!source) return;
+  const server = await app();
+  const { chart } = (await server.ssrLoadModule(`/src/wiki/map/${name}.ts`))
+    .default;
+  writeFileSync(
+    `${OUT}chart.jpg`,
+    await cached(`${source[1]}.jpg`, source[0], 365),
+  );
+  writeFileSync(
+    `${OUT}chart.json`,
+    JSON.stringify({ source: source[0], ...chart }, null, 2),
+  );
 }
 /** One line of CSV, with quoted cells. */
 function cells(line) {
@@ -137,12 +282,16 @@ const save = (name, dataUrl) => {
 const known = () => JSON.parse(readFileSync(`${OUT}chart.json`, "utf8"));
 const picture = () =>
   `data:image/jpeg;base64,${readFileSync(`${OUT}chart.jpg`).toString("base64")}`;
-/** What was asked for, or the whole chart in six overlapping parts. */
+/** What was asked for, or the whole chart. Six overlapping close-ups with --parts. */
 function parts({ width, height }) {
-  if (extra) {
-    const [x, y, w, h] = extra.split(",").map(Number);
-    return [{ name: extra.replaceAll(",", "-"), x, y, w, h }];
-  }
+  if (extras.length)
+    return extras.map((box) => {
+      const [x, y, w, h] = box.split(",").map(Number);
+      if (!(w > 0 && h > 0)) throw new Error(`Not a box x,y,w,h: ${box}`);
+      return { name: box.replaceAll(",", "-"), x, y, w, h };
+    });
+  if (!flags.includes("--parts"))
+    return [{ name: "whole", x: 0, y: 0, w: width, h: height }];
   const [w, h] = [Math.round(width * 0.38), Math.round(height * 0.55)];
   return ["n", "s"].flatMap((row) =>
     ["w", "", "e"].map((column, i) => ({
@@ -162,7 +311,7 @@ function sheet(page, part, { lines = [], isGridded }) {
       image.src = picture;
       await image.decode();
       const { x, y, w, h } = part;
-      const scale = Math.min(6, 1300 / w, 1300 / h);
+      const scale = Math.min(6, 1400 / w, 1100 / h);
       const canvas = document.createElement("canvas");
       canvas.width = w * scale;
       canvas.height = h * scale;
@@ -180,7 +329,8 @@ function sheet(page, part, { lines = [], isGridded }) {
         c.fillText(text, tx, ty);
       };
       if (isGridded) {
-        const step = w > 250 ? 20 : 10;
+        // Charts are 1000 to 3840 pixels wide: lines about 45 px apart on the picture either way.
+        const step = [5, 10, 20, 50, 100, 200].find((n) => n * scale > 30);
         for (const axis of [0, 1]) {
           const [from, size] = axis ? [y, h] : [x, w];
           for (
@@ -188,7 +338,7 @@ function sheet(page, part, { lines = [], isGridded }) {
             at < from + size;
             at += step
           ) {
-            c.globalAlpha = at % 100 ? 0.3 : 0.75;
+            c.globalAlpha = at % (step * 5) ? 0.3 : 0.75;
             c.strokeStyle = "#fff";
             c.lineWidth = 1 / scale;
             c.beginPath();
@@ -237,115 +387,136 @@ async function grid() {
   });
 }
 
-/** How map units and pixels of the chart relate, and the lines of the map in those pixels. */
-function readMap(page, isGenerated) {
-  return page.evaluate(
-    async ({ region, chart, isGenerated }) => {
-      const load = (name) => import(`/src/wiki/map/${name}.ts`);
-      const [map, shapes, { SURVEYS, surveyedRoads, keptRivers, keptLakes }] =
-        await Promise.all(["worldMap", "worldMapShapes", "survey"].map(load));
-      const inside = map.MAP_PLACES.find(
-        (place) => place.region?.id === region,
-      );
-      if (!inside)
-        throw new Error(
-          `No place lies in "${region}": check its id in worldMapData.`,
-        );
-      const frameId = inside.at[0];
-      const frame = shapes.FRAMES[frameId];
-      const origin = {
-        x: frame.left - chart.west * frame.scale,
-        y: frame.top - chart.north * frame.scale,
-        sx: ((chart.west - chart.east) * frame.scale) / chart.width,
-        sy: ((chart.north - chart.south) * frame.scale) / chart.height,
-      };
-      const lines = [];
-      const add = (color, kind, line, note = "") => {
-        const points = Array.from(line, (v, i) =>
-          i % 2 ? (v - origin.y) / origin.sy : (v - origin.x) / origin.sx,
-        );
-        const isHere = points.some(
-          (v, i) =>
-            i % 2 === 0 &&
-            v > -60 &&
-            v < chart.width + 60 &&
-            points[i + 1] > -60 &&
-            points[i + 1] < chart.height + 60,
-        );
-        if (!isHere) return;
-        const end = (i) =>
-          `${(+line.at(i)).toFixed(1)}, ${(+line.at(i + 1)).toFixed(1)}`;
-        lines.push({
-          color,
-          points,
-          name: kind,
-          note: `${kind} ${note} [${end(0)}] … [${end(-2)}]`,
-        });
-      };
-      const ids = Object.keys(shapes.REGION_SHAPES);
-      const read = (packed) => packed.map(map.readLine);
-      if (isGenerated)
-        shapes.LINES.forEach(([a, b, line], i) =>
-          add(
-            "#f44",
-            `b${i}`,
-            map.readLine(line),
-            `${ids[a] ?? "sea"}|${ids[b]}`,
-          ),
-        );
-      else {
-        for (const [i, line] of map.BORDERS.entries())
-          add("#f44", `b${i}`, line);
-        for (const [i, line] of map.COAST.entries()) add("#f8f", `c${i}`, line);
-      }
-      const rivers = read(shapes.RIVERS);
-      const roads = read(shapes.ROADS);
-      (isGenerated ? rivers : keptRivers(rivers)).forEach((line, i) =>
-        add("#4bf", `r${i}`, line),
-      );
-      (isGenerated ? roads : surveyedRoads(roads)).forEach((line, i) =>
-        add("#fff", `d${i}`, line),
-      );
-      const lakes = read(shapes.LAKES);
-      (isGenerated ? lakes : keptLakes(lakes)).forEach((line, i) =>
-        add("#0ff", `l${i}`, line),
-      );
-      if (!isGenerated)
-        for (const survey of SURVEYS) {
-          for (const { line } of survey.rivers) add("#4bf", "", line);
-          for (const { rings } of survey.lakes)
-            for (const line of rings) add("#0ff", "", line);
-          for (const line of survey.trails) add("#fc6", "", line);
-          for (const line of survey.banks) add("#6f6", "", line);
-          for (const line of survey.crests)
-            add(
-              "#fa0",
-              "",
-              line.filter((_, i) => i % 3 < 2),
-            );
-        }
-      const { box } = map.MAP_REGIONS.find(({ id }) => id === region);
-      return { frameId, origin, lines, box };
-    },
-    { region, chart: known(), isGenerated },
-  );
-}
-
 async function lines() {
   const isGenerated = flags.includes("--generated");
+  const map = await land();
+  const { frameId, origin } = originOf(map, region, known());
+  const all = linesOn(map, known(), origin, isGenerated);
+  // Long, and wanted only for odd cases: `start` has filled in `replaces`.
+  const notes = all.filter(({ name }) => name).map(({ note }) => note);
+  writeFileSync(`${OUT}lines.txt`, notes.join("\n"));
+  console.log(`frame: "${frameId}". Ends in map units: ${OUT}lines.txt`);
   await withPage(async (page) => {
-    await page.goto(`${url}/wiki/mapa`);
-    const { frameId, lines } = await readMap(page, isGenerated);
-    console.log(
-      `frame: "${frameId}". Ends in map units, as \`replaces\` wants them:`,
-    );
-    for (const { name, note } of lines) if (name) console.log(note);
     for (const part of parts(known()))
       save(
         `lines-${isGenerated ? "generated-" : ""}${part.name}.png`,
-        await sheet(page, part, { lines, isGridded: true }),
+        await sheet(page, part, { lines: all, isGridded: true }),
       );
   });
+}
+
+// ---------- Before drawing ----------
+async function start() {
+  await chart();
+  const map = await land();
+  const file = `${WEB}src/wiki/map/surveys/${region}.ts`;
+  if (existsSync(file)) console.log(`\n${file} is there already: left alone.`);
+  const neighbours = neighboursOf(map, region);
+  const busy = atWork();
+  console.log("\nNeighbours, and whose the shared border is:");
+  for (const { id, owner, isSurveyed } of neighbours)
+    console.log(
+      `  ${id}: ${owner ? `${owner} has it, keep that line` : "free, draw it"}${isSurveyed ? "; surveyed, join its roads" : "; generated"}`,
+    );
+  for (const { who, regions } of busy) {
+    const near = regions.filter(
+      (id) => id === region || neighbours.some((other) => other.id === id),
+    );
+    if (near.length)
+      console.log(`  STOP: ${who} works on ${near.join(", ")}. Ask first.`);
+  }
+  // Pictures from before go first: the new file changes the map.
+  await before([
+    region,
+    ...neighbours.filter((n) => n.isSurveyed).map(({ id }) => id),
+  ]);
+  const { origin } = originOf(map, region, known());
+  const guessed = linesOn(map, known(), origin, true);
+  await withPage(async (page) => {
+    const [part] = [
+      { name: "whole", x: 0, y: 0, w: known().width, h: known().height },
+    ];
+    save(
+      "lines-generated-whole.png",
+      await sheet(page, part, { lines: guessed, isGridded: true }),
+    );
+  });
+  if (!existsSync(file)) {
+    writeFileSync(file, scaffold(map, region, known(), extra));
+    spawnSync("pnpm", ["exec", "biome", "format", "--write", file], {
+      cwd: ROOT,
+    });
+    const { roads, rivers, lakes } = guessedIn(map, region);
+    console.log(
+      `\n${file}\n  corners, frame and replaces filled in: ${roads.length} roads, ${rivers.length} rivers, ${lakes.length} lakes.`,
+    );
+  }
+}
+function atWork() {
+  try {
+    return othersAtWork(ROOT);
+  } catch (error) {
+    console.warn(
+      `Cannot tell who else is at work: ${error.message.split("\n")[0]}`,
+    );
+    return [];
+  }
+}
+function status() {
+  const all = atWork();
+  for (const { who, branch, regions, shared } of all)
+    console.log(
+      `${who} (${branch}): ${[...regions, ...(shared ? [`${shared} shared files`] : [])].join(", ")}`,
+    );
+  if (!all.length) console.log("Nobody else has the map open.");
+}
+function issue() {
+  const [step, link] = extras;
+  if (!["start", "pr", "merged"].includes(step))
+    throw new Error(
+      "issue <region> start|pr|merged [link to the PR] [--write]",
+    );
+  updateIssue(ROOT, region, step, link, flags.includes("--write"));
+}
+
+/** Without a picture: seconds, and nothing to look at. */
+async function check() {
+  const map = await land();
+  const found = troublesOf(map, region, known());
+  console.log(
+    found.length
+      ? `Look at these, in chart pixels:\n${found.map((line) => `  ${line}`).join("\n")}`
+      : "No loose ends, no names on things.",
+  );
+  const report = `${OUT}tests.json`;
+  rmSync(report, { force: true });
+  const tests = spawnSync(
+    "pnpm",
+    [
+      "exec",
+      "vitest",
+      "run",
+      "src/wiki/map",
+      "--reporter=json",
+      `--outputFile=${report}`,
+    ],
+    { cwd: WEB, encoding: "utf8", maxBuffer: 1e8 },
+  );
+  if (!existsSync(report))
+    throw new Error(`The tests did not run:\n${tests.stderr}`);
+  const result = JSON.parse(readFileSync(report, "utf8"));
+  console.log(
+    `Tests: ${result.numPassedTests} passed, ${result.numFailedTests} failed.`,
+  );
+  for (const { message, assertionResults } of result.testResults) {
+    if (message) console.log(message.split("\n").slice(0, 12).join("\n"));
+    for (const { status, title, failureMessages } of assertionResults)
+      if (status === "failed")
+        console.log(
+          `  ${title}\n${failureMessages.join("\n").split("\n").slice(0, 24).join("\n")}`,
+        );
+  }
+  if (!result.success) process.exitCode = 1;
 }
 
 // ---------- What it looks like ----------
@@ -360,10 +531,7 @@ async function rest(page) {
 }
 /** With the wheel over the spot, like a person: the page needs no hook for this. */
 async function zoomTo(page, { x, y, k: wanted }) {
-  const { CLOSEST } = await page.evaluate(() =>
-    import("/src/wiki/map/camera.ts").then(({ CLOSEST }) => ({ CLOSEST })),
-  );
-  const k = Math.min(CLOSEST, wanted);
+  const k = Math.min(24, wanted);
   const frame = await page.locator("section > canvas").first().boundingBox();
   let before;
   for (let turn = 0; turn < 60; turn++) {
@@ -412,65 +580,359 @@ async function zoomTo(page, { x, y, k: wanted }) {
   return view;
 }
 
+/** Name, screen, and how much closer than the whole region; none is the whole world. */
+const VIEWS = [
+  ["1-world", 1400, 900],
+  ["2-continent", 1400, 900, 0.14],
+  ["3-neighbours", 1400, 900, 0.4],
+  ["4-region", 1400, 900, 1],
+  ["5-close", 1400, 900, 1.8],
+  ["gm", 1920, 950, 1],
+  ["phone", 400, 850, 1],
+];
+const shoot =
+  ([name, width, height, closer], id = region, folder = OUT) =>
+  async (page) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(
+      `${await site()}/wiki/mapa${closer ? `?miejsce=${id}` : ""}`,
+    );
+    let view = await rest(page);
+    if (closer && closer !== 1)
+      view = await zoomTo(page, { ...view, k: view.k * closer });
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: `${folder}shot-${name}.png` });
+  };
 async function shots() {
   if (extra) return closeUp();
-  /** Name, screen, and how much closer than the whole region; none is the whole world. */
-  const views = [
-    ["1-world", 1400, 900],
-    ["2-continent", 1400, 900, 0.14],
-    ["3-neighbours", 1400, 900, 0.4],
-    ["4-region", 1400, 900, 1],
-    ["5-close", 1400, 900, 1.8],
-    ["gm", 1920, 950, 1],
-    ["phone", 400, 850, 1],
-  ];
+  await withPages(VIEWS.map((view) => shoot(view)));
+  for (const [name] of VIEWS) console.log(`${OUT}shot-${name}.png`);
+}
+async function again() {
+  rmSync(`${OUT}before/`, { recursive: true, force: true });
+  const next = neighboursOf(await land(), region);
+  await before([
+    region,
+    ...next.filter(({ isSurveyed }) => isSurveyed).map(({ id }) => id),
+  ]);
+}
+/** How the region and its surveyed neighbours look now, for `review` to compare with. Kept once taken. */
+async function before(ids) {
+  mkdirSync(`${OUT}before/`, { recursive: true });
+  const missing = ids.filter(
+    (id) => !existsSync(`${OUT}before/shot-${id}.png`),
+  );
   await withPages(
-    views.map(([name, width, height, closer]) => async (page) => {
-      await page.setViewportSize({ width, height });
-      await page.goto(`${url}/wiki/mapa${closer ? `?miejsce=${region}` : ""}`);
-      let view = await rest(page);
-      if (closer && closer !== 1)
-        view = await zoomTo(page, { ...view, k: view.k * closer });
-      await page.waitForTimeout(500);
-      await page.screenshot({ path: `${OUT}shot-${name}.png` });
-      console.log(`${OUT}shot-${name}.png`, `k ${view.k.toFixed(2)}`);
+    missing.map((id) => shoot([id, 1400, 900, 1], id, `${OUT}before/`)),
+  );
+  console.log(
+    `\nFrom before, for \`review\`: ${ids.join(", ")} in ${OUT}before/`,
+  );
+}
+
+const dataUrl = (path) =>
+  `data:image/png;base64,${readFileSync(path).toString("base64")}`;
+/** Pictures side by side in one, each with its name: one look instead of ten. */
+function contact(page, pictures, columns, cell) {
+  return page.evaluate(
+    async ({ pictures, columns, cell }) => {
+      const images = await Promise.all(
+        pictures.map(async ({ src }) => {
+          const image = new Image();
+          image.src = src;
+          await image.decode();
+          return image;
+        }),
+      );
+      const canvas = document.createElement("canvas");
+      const rows = Math.ceil(images.length / columns);
+      const height = Math.round(cell * 0.64);
+      canvas.width = columns * (cell + 6);
+      canvas.height = rows * (height + 6);
+      const c = canvas.getContext("2d");
+      c.imageSmoothingQuality = "high";
+      images.forEach((image, i) => {
+        const [x, y] = [
+          (i % columns) * (cell + 6),
+          Math.floor(i / columns) * (height + 6),
+        ];
+        const scale = Math.min(cell / image.width, height / image.height);
+        c.drawImage(image, x, y, image.width * scale, image.height * scale);
+        c.font = "bold 15px sans-serif";
+        c.lineWidth = 4;
+        c.strokeStyle = "#000";
+        c.strokeText(pictures[i].name, x + 6, y + height - 8);
+        c.fillStyle = "#ff0";
+        c.fillText(pictures[i].name, x + 6, y + height - 8);
+      });
+      return canvas.toDataURL("image/jpeg", 0.88);
+    },
+    { pictures, columns, cell },
+  );
+}
+/** Share of pixels that differ clearly, and the box around them in shares of the picture. */
+function difference(page, a, b) {
+  return page.evaluate(
+    async (sources) => {
+      const [one, two] = await Promise.all(
+        sources.map(async (src) => {
+          const image = new Image();
+          image.src = src;
+          await image.decode();
+          const canvas = new OffscreenCanvas(700, 450);
+          const c = canvas.getContext("2d");
+          c.drawImage(image, 0, 0, 700, 450);
+          return c.getImageData(0, 0, 700, 450).data;
+        }),
+      );
+      let count = 0;
+      const box = [700, 450, 0, 0];
+      for (let i = 0; i < one.length; i += 4) {
+        const by =
+          Math.abs(one[i] - two[i]) +
+          Math.abs(one[i + 1] - two[i + 1]) +
+          Math.abs(one[i + 2] - two[i + 2]);
+        if (by < 60) continue;
+        count++;
+        const [x, y] = [(i / 4) % 700, Math.floor(i / 4 / 700)];
+        box[0] = Math.min(box[0], x);
+        box[1] = Math.min(box[1], y);
+        box[2] = Math.max(box[2], x);
+        box[3] = Math.max(box[3], y);
+      }
+      return { share: (count * 4) / one.length, box: box.map((v) => v * 2) };
+    },
+    [a, b],
+  );
+}
+
+/** One round of looking: every step of detail in one sheet, and only the neighbours that changed in another. */
+async function review() {
+  const map = await land();
+  const rounds = readdirSync(OUT).filter((name) => /^review-\d+/.test(name));
+  const round = rounds.length + 1;
+  const next = neighboursOf(map, region)
+    .filter(({ isSurveyed }) => isSurveyed)
+    .map(({ id }) => id)
+    .filter((id) => existsSync(`${OUT}before/shot-${id}.png`));
+  const now = `${OUT}now/`;
+  mkdirSync(now, { recursive: true });
+  const jobs = VIEWS.map((view) => shoot(view));
+  jobs.push(...next.map((id) => shoot([id, 1400, 900, 1], id, now)));
+  await withPages(jobs);
+  await withPage(async (page) => {
+    const views = VIEWS.map(([name]) => ({
+      name,
+      src: dataUrl(`${OUT}shot-${name}.png`),
+    }));
+    save(`review-${round}.jpg`, await contact(page, views, 4, 480));
+    const changed = [];
+    for (const id of next) {
+      const [was, is] = [`${OUT}before/`, now].map((folder) =>
+        dataUrl(`${folder}shot-${id}.png`),
+      );
+      const { share, box } = await difference(page, was, is);
+      const isChanged = share > 0.002;
+      console.log(
+        `${id}: ${(share * 100).toFixed(1)}% of its picture changed${isChanged ? `, within ${box.join(", ")}` : ""}`,
+      );
+      if (isChanged)
+        changed.push(
+          { name: `${id} before`, src: was },
+          { name: `${id} now`, src: is },
+        );
+    }
+    if (changed.length)
+      save(`neighbours-${round}.jpg`, await contact(page, changed, 2, 800));
+    else if (next.length)
+      console.log("No neighbour changed: nothing to look at.");
+    else console.log("No pictures from before: the neighbours are unchecked.");
+  });
+  const left = `Round ${round}.`;
+  console.log(round < 3 ? `${left} At least ${3 - round} more to go.` : left);
+}
+
+/** One place on the way in and out again: what changes with closeness has to change back. */
+async function zooms() {
+  const isPhone = flags.includes("--phone");
+  const steps = extras.length
+    ? extras.map(Number)
+    : [2, 4, 6.5, 7.5, 10, 16, 24];
+  const way = [...steps, ...steps.slice(0, -1).reverse()];
+  await withPage(async (page) => {
+    await page.setViewportSize(
+      isPhone ? { width: 400, height: 850 } : { width: 1400, height: 900 },
+    );
+    await page.goto(`${await site()}/wiki/mapa?miejsce=${region}`);
+    const at = await rest(page);
+    const pictures = [];
+    for (const [i, k] of way.entries()) {
+      await zoomTo(page, { ...at, k });
+      const png = await page.screenshot();
+      const cities = await page
+        .locator("section > canvas")
+        .first()
+        .getAttribute("data-cities");
+      pictures.push({
+        name: `${i < steps.length ? "in" : "out"} ${k} ${cities}`,
+        src: `data:image/png;base64,${png.toString("base64")}`,
+      });
+    }
+    const name = `zooms-${region}${isPhone ? "-phone" : ""}.jpg`;
+    save(
+      name,
+      await contact(page, pictures, isPhone ? 7 : 4, isPhone ? 330 : 480),
+    );
+  });
+}
+
+/** For the PR: pictures as WebP and a flight in and back as WebM. */
+async function media() {
+  const pr = `${OUT}pr/`;
+  rmSync(pr, { recursive: true, force: true });
+  mkdirSync(pr, { recursive: true });
+  const map = await land();
+  const name = (map.getSpot(region) ?? { name: region }).name;
+  const isPlace = map.getSpot(region)?.type === "place";
+  const webp = async (page, file, png) => {
+    const url = await page.evaluate(
+      async (src) => {
+        const image = new Image();
+        image.src = src;
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = image.width;
+        canvas.height = image.height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        return canvas.toDataURL("image/webp", 0.88);
+      },
+      `data:image/png;base64,${png.toString("base64")}`,
+    );
+    writeFileSync(pr + file, Buffer.from(url.split(",")[1], "base64"));
+  };
+  const views = [
+    ["region", 1400, 900, 1],
+    ["neighbours", 1400, 900, 0.4],
+    ["phone", 400, 850, 1],
+  ].map(([file, width, height, closer]) => async (page) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(`${await site()}/wiki/mapa?miejsce=${region}`);
+    const view = await rest(page);
+    if (closer !== 1) await zoomTo(page, { ...view, k: view.k * closer });
+    await webp(page, `${file}.webp`, await page.screenshot());
+  });
+  const target = extra && !isPlace ? spotOf(map, parts(known())[0]) : undefined;
+  if (target)
+    views.push(async (page) => {
+      await page.goto(`${await site()}/wiki/mapa?miejsce=${region}`);
+      await rest(page);
+      await zoomTo(page, target);
+      await webp(page, "close.webp", await page.screenshot());
+    });
+  await withPages(views);
+  await withPage((page) => film(page, `${pr}flight.webm`, name, target));
+  const files = readdirSync(pr);
+  const shown = files
+    .map((file) =>
+      file.endsWith(".webm")
+        ? `[Przelot: ${name}](${file})`
+        : `![${name}: ${file.replace(".webp", "")}](${file})`,
+    )
+    .join("\n\n");
+  writeFileSync(`${pr}body.md`, `${shown}\n`);
+  console.log(
+    `${files.map((file) => pr + file).join("\n")}\n\nPut ${pr}body.md under your description, then from ${pr}:\n  gh pr edit <PR> --body-file body.md ${files.map((file) => `--attach ${file}`).join(" ")}`,
+  );
+}
+async function film(page, file, name, target) {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`${await site()}/wiki/mapa`);
+  await rest(page);
+  const frames = `${OUT}frames/`;
+  rmSync(frames, { recursive: true, force: true });
+  mkdirSync(frames);
+  const session = await page.context().newCDPSession(page);
+  const taken = [];
+  session.on("Page.screencastFrame", ({ data, metadata, sessionId }) => {
+    const path = `${frames}${taken.length}.jpg`;
+    writeFileSync(path, Buffer.from(data, "base64"));
+    taken.push({ path, at: metadata.timestamp });
+    session.send("Page.screencastFrameAck", { sessionId }).catch(() => {});
+  });
+  await session.send("Page.startScreencast", { format: "jpeg", quality: 92 });
+  const search = page.getByRole("combobox", { name: "Szukaj na mapie" });
+  await search.fill(name);
+  await search.press("Enter");
+  await page.waitForTimeout(600);
+  const there = await rest(page);
+  await page.waitForTimeout(700);
+  const glide = async (k, turns) => {
+    const { width, height } = page.viewportSize();
+    await page.mouse.move(width / 2, height / 2);
+    const from = (await rest(page)).k;
+    for (let i = 0; i < turns; i++) {
+      await page.mouse.wheel(0, (-Math.log(k / from) / 0.0021 / turns) | 0);
+      await page.waitForTimeout(70);
+    }
+    await rest(page);
+    await page.waitForTimeout(700);
+  };
+  if (target) await zoomTo(page, target);
+  await glide(target ? target.k : Math.min(24, there.k * 2), 24);
+  await glide(3, 36);
+  await session.send("Page.stopScreencast");
+  const list = taken
+    .map(({ path, at }, i) => {
+      const length = Math.min(1, (taken[i + 1]?.at ?? at + 0.6) - at);
+      return `file '${path}'\nduration ${length.toFixed(4)}`;
+    })
+    .join("\n");
+  writeFileSync(`${frames}list.txt`, list);
+  execFileSync(
+    "ffmpeg",
+    `-y -loglevel error -f concat -safe 0 -i ${frames}list.txt -vf fps=30 -c:v libvpx-vp9 -crf 32 -b:v 0 -row-mt 1 -deadline good -cpu-used 4 -pix_fmt yuv420p`
+      .split(" ")
+      .concat(file),
+  );
+  rmSync(frames, { recursive: true });
+}
+/** A box of the chart, as the middle and closeness that show it. */
+function spotOf(map, part, share = 1) {
+  const { origin } = originOf(map, region, known());
+  return {
+    x: origin.x + (part.x + part.w / 2) * origin.sx,
+    y: origin.y + (part.y + part.h / 2) * origin.sy,
+    k: Math.min(
+      24,
+      share * Math.min(1400 / (part.w * origin.sx), 900 / (part.h * origin.sy)),
+    ),
+  };
+}
+
+/** Parts of the region, as large as the screen shows them. */
+async function closeUp() {
+  const map = await land();
+  await withPages(
+    parts(known()).map((part) => async (page) => {
+      await page.goto(`${await site()}/wiki/mapa?miejsce=${region}`);
+      await rest(page);
+      const view = await zoomTo(page, spotOf(map, part));
+      await page.waitForTimeout(400);
+      await page.screenshot({ path: `${OUT}shot-${part.name}.png` });
+      console.log(`${OUT}shot-${part.name}.png`, `k ${view.k.toFixed(2)}`);
     }),
   );
 }
 
-/** One part of the region, as large as the screen shows it. */
-async function closeUp() {
-  const [part] = parts(known());
-  await withPage(async (page) => {
-    await page.goto(`${url}/wiki/mapa?miejsce=${region}`);
-    await rest(page);
-    const { origin } = await readMap(page, false);
-    const view = await zoomTo(page, {
-      x: origin.x + (part.x + part.w / 2) * origin.sx,
-      y: origin.y + (part.y + part.h / 2) * origin.sy,
-      k: Math.min(1400 / (part.w * origin.sx), 900 / (part.h * origin.sy)),
-    });
-    await page.waitForTimeout(500);
-    await page.screenshot({ path: `${OUT}shot-${part.name}.png` });
-    console.log(`${OUT}shot-${part.name}.png`, `k ${view.k.toFixed(2)}`);
-  });
-}
-
 /** The chart on the left, the same land on our map on the right. */
 async function compare() {
+  const map = await land();
+  const { origin } = originOf(map, region, known());
   await withPages(
     parts(known()).map((part) => async (page) => {
-      await page.goto(`${url}/wiki/mapa?miejsce=${region}`);
+      await page.goto(`${await site()}/wiki/mapa?miejsce=${region}`);
       await rest(page);
-      const { origin } = await readMap(page, false);
-      const k =
-        Math.min(1400 / (part.w * origin.sx), 900 / (part.h * origin.sy)) *
-        0.94;
-      const view = await zoomTo(page, {
-        x: origin.x + (part.x + part.w / 2) * origin.sx,
-        y: origin.y + (part.y + part.h / 2) * origin.sy,
-        k,
-      });
+      const view = await zoomTo(page, spotOf(map, part, 0.94));
       await page.waitForTimeout(500);
       const left = await sheet(page, part, {});
       const both = await page.evaluate(
@@ -515,4 +977,14 @@ async function compare() {
   );
 }
 
-await COMMANDS[command]();
+try {
+  const needsChart = ["grid", "lines", "check", "review", "compare", "shots"];
+  if (needsChart.includes(command) || (command === "media" && extra))
+    await chartOfSurvey();
+  await COMMANDS[command]();
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
+} finally {
+  await (await serving)?.close();
+}

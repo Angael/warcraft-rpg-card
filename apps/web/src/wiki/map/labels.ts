@@ -50,10 +50,8 @@ export type Label = {
   sign?: Growth;
   /** Of the sign; without one the name lies on `at`. */
   side?: Side;
-  /** With a sign: the name is printed here, away from it. */
-  name?: Point;
-  /** The sign stands on land drawn for it. */
-  stands?: boolean;
+  /** Of a city with a plan: its painted picture stands until the plan shows, then only its name is left. */
+  plan?: "before" | "after";
   spot?: Spot;
 };
 export type Side = "below" | "above" | "right" | "left";
@@ -93,11 +91,14 @@ export function steps(frame: Size) {
   /** Where a region as large as Duskwood just fits. */
   const fit = Math.min(frame.width / 107, frame.height / 74);
   const towns = Math.max(2, fit * 0.2);
+  const near = Math.max(towns * 1.15, fit * 0.68);
   return {
     regions,
     capitals: regions * 1.45,
     towns,
-    near: Math.max(towns * 1.15, fit * 0.68),
+    near,
+    /** Plans of cities in place of their painted pictures: never before walls and streets can be told apart. */
+    cities: Math.max(near, 7),
   };
 }
 
@@ -136,7 +137,6 @@ export function boxesOf(label: Label, k: number, measure: Measure) {
         bottom: y + side / 2,
       }
     : undefined;
-  if (label.name) [x, y] = [label.name.x * k, label.name.y * k];
   if (label.side === "below") y += side / 2 + height / 2;
   if (label.side === "above") y -= side / 2 + height / 2;
   if (label.side === "right") x += side / 2 + width / 2 + 2;
@@ -153,8 +153,8 @@ const cityOf = (place: MapPlace) =>
   surveyed
     .get(place.region?.id ?? "")
     ?.cities.find((city) => city.place === place.id);
-/** The painted picture of a city drawn on the land: it grows with the land it stands on. */
-const STANDING: Growth = { at: 13.5, grow: 1, least: 40, most: 324 };
+/** The painted picture of a city with a plan grows with the land, to be about as large as the plan that follows it. */
+const BEFORE_PLAN: Growth = { at: 24, grow: 1, least: 46, most: 190 };
 
 /** Where in its region a name may go, the middle first: shares of the region's width and height. */
 const REGION_SPOTS = Array.from({ length: 7 * 17 }, (_, i) => [
@@ -239,10 +239,8 @@ export function layOut(frame: Size, measure: Measure): Label[] {
           const k = Math.max(other.from, from);
           // Most are far apart: no need to measure them.
           if (
-            !label.name &&
-            !other.name &&
-            (Math.abs(label.at.x - other.at.x) * k > 420 ||
-              Math.abs(label.at.y - other.at.y) * k > 300)
+            Math.abs(label.at.x - other.at.x) * k > 420 ||
+            Math.abs(label.at.y - other.at.y) * k > 300
           )
             return false;
           // Names grow with the land, signs do not: two may meet only later.
@@ -332,15 +330,25 @@ export function layOut(frame: Size, measure: Measure): Label[] {
   for (const place of places) {
     if (place.kind !== "capital") continue;
     const city = cityOf(place);
-    settle(signed(place, step.capitals, city && step.near));
-    if (!city) continue;
-    const [near] = signed(place, step.near);
+    if (!city) {
+      settle(signed(place, step.capitals));
+      continue;
+    }
+    const { left, top, right, bottom } = city.box;
+    settle(
+      signed(place, step.capitals, step.cities).map((label) => ({
+        ...label,
+        at: { x: (left + right) / 2, y: (top + bottom) / 2 },
+        sign: BEFORE_PLAN,
+        plan: "before",
+      })),
+    );
     placed.push({
-      ...near!,
-      sign: STANDING,
+      ...signed(place, step.cities)[0]!,
+      at: city.label,
+      sign: undefined,
       side: undefined,
-      name: city.label,
-      stands: true,
+      plan: "after",
     });
   }
 
@@ -403,7 +411,7 @@ export function layOut(frame: Size, measure: Measure): Label[] {
         style: "small",
         font: PRINTED,
         at: surveyed.get(place.region!.id)!.labels.get(place.id)!,
-        from: step.near,
+        from: place.kind === "district" ? step.cities : step.near,
         to: Number.POSITIVE_INFINITY,
         spot: place,
       },
@@ -421,7 +429,7 @@ export function layOut(frame: Size, measure: Measure): Label[] {
           font: { ...PRINTED, at: 1.05 },
           at: { x: place.x, y: place.y + dy },
           // The parts of a city have to let one see the city first.
-          from: step.near * (place.kind === "district" ? 1.7 : 1.3),
+          from: place.kind === "district" ? step.cities * 1.7 : step.near * 1.3,
           to: Number.POSITIVE_INFINITY,
           spot: place,
         })),

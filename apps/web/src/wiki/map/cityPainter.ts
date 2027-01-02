@@ -1,13 +1,15 @@
 /**
- * Why: a surveyed city on the land: paved quarters packed with houses, white walls with towers, quays over the water.
- * The painted picture of the city stands in the middle of it (MapEngine).
+ * Why: the plan of a surveyed city: cobbled ground with lawns, quarters packed with houses, white walls with towers,
+ * quays over the water. It takes the place of the city's painted picture (cityPlans), so it has to look like a town on
+ * its own.
  * Use in: surveyPainter. Keep out: where houses stand (cities).
  */
-import { type CityHouse, housesOf } from "./cities";
-import { stampAt } from "./glyphs";
+import { type CityHouse, housesOf, plantsOf } from "./cities";
+import { putTree, stampAt } from "./glyphs";
+import { chance } from "./ground";
 import type { Ink } from "./mapSprites";
 import type { City, Roof, Survey } from "./survey";
-import { type Line, MAP_PLACES } from "./worldMap";
+import type { Line } from "./worldMap";
 
 type Pen = OffscreenCanvasRenderingContext2D;
 
@@ -27,8 +29,87 @@ function houses(city: City, survey: Survey) {
   return all;
 }
 
-export function paintPaving(c: Pen, ink: Ink, { cities, rivers }: Survey) {
+type Edges = readonly [number, number, number, number];
+/** Courses of cobbles all over the city, most of them worn away: enough to tell a town from a meadow. */
+function cobbles(
+  c: Pen,
+  ink: Ink,
+  ground: Path2D,
+  box: City["box"],
+  view: Edges,
+) {
   c.save();
+  c.clip(ground);
+  const [wide, high] = [0.62, 0.34];
+  const stones = new Path2D();
+  const slabs = new Path2D();
+  const first = Math.floor(Math.max(box.left, view[0]) / wide) - 1;
+  const last = Math.min(box.right, view[2]) / wide;
+  const end = Math.min(box.bottom, view[3]) / high;
+  for (
+    let row = Math.floor(Math.max(box.top, view[1]) / high);
+    row < end;
+    row++
+  )
+    for (let column = first; column < last; column++) {
+      const luck = chance(column, row, 61);
+      const x = (column + (row % 2) / 2) * wide;
+      const y = row * high;
+      if (luck > 0.52) stones.roundRect(x, y, wide * 0.86, high * 0.8, 0.09);
+      if (luck < 0.16) slabs.rect(x, y, wide, high);
+    }
+  c.globalAlpha = 0.1;
+  c.fillStyle = ink.ink;
+  c.fill(slabs);
+  c.globalAlpha = 0.26;
+  c.strokeStyle = ink.ink;
+  c.lineWidth = 0.05;
+  c.stroke(stones);
+  c.restore();
+}
+
+/** `view` is the part of the map on this sheet. */
+export function paintPaving(
+  c: Pen,
+  ink: Ink,
+  { cities, rivers }: Survey,
+  view: Edges,
+) {
+  c.save();
+  c.lineJoin = "round";
+  for (const { ground, gardens, box } of cities) {
+    const all = ringOf(ground);
+    // Trodden earth around it, then the city's own floor, opaque: no meadow shows through.
+    c.strokeStyle = ink.umber;
+    for (const [width, alpha] of [
+      [2.4, 0.1],
+      [1.3, 0.16],
+    ] as const) {
+      c.globalAlpha = alpha;
+      c.lineWidth = width;
+      c.stroke(all);
+    }
+    c.globalAlpha = 1;
+    c.fillStyle = ink.sand;
+    c.fill(all);
+    c.globalAlpha = 0.34;
+    c.fillStyle = ink.rock;
+    c.fill(all);
+    cobbles(c, ink, all, box, view);
+    for (const garden of gardens) {
+      const lawn = ringOf(garden);
+      c.globalAlpha = 1;
+      c.fillStyle = ink.fresh;
+      c.fill(lawn);
+      c.globalAlpha = 0.3;
+      c.fillStyle = ink.leaf;
+      c.fill(lawn);
+      c.globalAlpha = 0.8;
+      c.strokeStyle = ink.ink;
+      c.lineWidth = 0.1;
+      c.stroke(lawn);
+    }
+  }
   // Canals run between stone banks.
   c.lineCap = c.lineJoin = "round";
   for (const [by, color] of [
@@ -41,9 +122,7 @@ export function paintPaving(c: Pen, ink: Ink, { cities, rivers }: Survey) {
       c.lineWidth = width + by;
       c.stroke(ringOf(line));
     }
-  for (const { place, quarters } of cities) {
-    const at = MAP_PLACES.find(({ id }) => id === place)!;
-    forecourt(c, ink, at.x, at.y + STANDING_FOOT);
+  for (const { quarters } of cities) {
     for (const { ring, squares } of quarters) {
       const ground = ringOf(ring);
       c.globalAlpha = 0.2;
@@ -67,81 +146,6 @@ export function paintPaving(c: Pen, ink: Ink, { cities, rivers }: Survey) {
   c.restore();
 }
 
-/** From further off: only where the quarters and the walls lie, for the painted city to stand on. */
-export function paintFootprint(c: Pen, ink: Ink, survey: Survey) {
-  c.save();
-  c.lineJoin = c.lineCap = "round";
-  for (const city of survey.cities) {
-    const { quarters, walls } = city;
-    const ground = new Path2D();
-    for (const { ring } of quarters) ground.addPath(ringOf(ring));
-    const lines = new Path2D();
-    for (const line of walls) lines.addPath(ringOf(line));
-    for (const [path, width, color, alpha] of [
-      [ground, 1.1, ink.ink, 0.3],
-      [ground, 0.8, ink.straw, 0.9],
-      [lines, 0.75, ink.ink, 0.75],
-      [lines, 0.4, ink.paper, 1],
-    ] as const) {
-      c.globalAlpha = alpha;
-      c.strokeStyle = c.fillStyle = color;
-      c.lineWidth = width;
-      if (path === ground) c.fill(path);
-      c.stroke(path);
-      if (color !== ink.straw) continue;
-      // Of a house there is but the roof to see from here.
-      c.globalAlpha = 1;
-      c.lineWidth = 0.14;
-      c.strokeStyle = ink.ink;
-      for (const { x, y, width, roof } of houses(city, survey)) {
-        c.beginPath();
-        c.rect(x - width / 2, y - width * 0.6, width, width * 0.6);
-        c.fillStyle = ROOFS[roof](ink);
-        c.fill();
-        c.stroke();
-      }
-    }
-  }
-  c.restore();
-}
-
-/** How far under the middle of the painted city its foot lies. */
-const STANDING_FOOT = 5.5;
-/** Rock and paving for the painted city to stand on, with its shadow. */
-function forecourt(c: Pen, ink: Ink, x: number, y: number) {
-  c.save();
-  c.translate(x, y);
-  const ground = new Path2D(
-    "M-7-1.6Q-7.9-.2-6.9.6Q-6.2 1.5-4.6 1.4Q-3 2.2-1.2 1.9H1.5Q3.4 2.3 4.7 1.5Q6.6 1.5 7 .5Q7.9-.4 6.9-1.7Q4-4.6 0-4.6T-7-1.6Z",
-  );
-  c.globalAlpha = 1;
-  c.fillStyle = ink.straw;
-  c.fill(ground);
-  c.strokeStyle = ink.ink;
-  c.lineWidth = 0.13;
-  c.stroke(ground);
-  c.globalAlpha = 0.6;
-  c.lineWidth = 0.07;
-  c.beginPath();
-  // Steps of stone under the edge, as at a scarp.
-  for (let i = 0; i < 34; i++) {
-    const a = 0.12 + (i / 33) * (Math.PI - 0.24);
-    const [ux, uy] = [Math.cos(a) * 7.1, 0.25 + Math.sin(a) * 1.75];
-    c.moveTo(ux, uy);
-    c.lineTo(ux * 1.03, uy + 0.42 + (i % 3) * 0.14);
-  }
-  c.stroke();
-  const shadow = c.createRadialGradient(0, 0, 1, 0, 0, 7);
-  shadow.addColorStop(0, ink.ink);
-  shadow.addColorStop(0.6, ink.ink);
-  shadow.addColorStop(1, "transparent");
-  c.scale(1, 0.24);
-  c.globalAlpha = 0.42;
-  c.fillStyle = shadow;
-  c.fillRect(-7.5, -8, 15, 16);
-  c.restore();
-}
-
 /** A wall is its foot line, raised: stroked from the ground up, so that it looks right whichever way it runs. */
 function wall(c: Pen, ink: Ink, line: Line) {
   const path = ringOf(line);
@@ -159,19 +163,21 @@ function wall(c: Pen, ink: Ink, line: Line) {
   c.globalAlpha = 0.2;
   c.save();
   c.translate(0.18, 0.12);
-  raise(0, 0, 0.62, ink.ink);
+  raise(0, 0, 0.95, ink.ink);
   c.restore();
   c.globalAlpha = 1;
-  raise(0, 0.64, 0.46, ink.ink);
-  raise(0, 0.4, 0.3, ink.straw);
-  raise(0.48, 0.64, 0.3, ink.paper);
-  c.setLineDash([0.16, 0.22]);
+  raise(0, 0.9, 0.66, ink.ink);
+  raise(0, 0.56, 0.46, ink.straw);
+  raise(0.66, 0.9, 0.46, ink.paper);
+  c.setLineDash([0.22, 0.28]);
   c.lineCap = "butt";
-  raise(0.64, 0.64, 0.12, ink.ink);
+  raise(0.9, 0.9, 0.2, ink.ink);
   c.setLineDash([]);
   c.lineCap = "round";
 }
 
+/** How much larger than drawn: towers have to stand out over the roofs. */
+const TOWER = 1.35;
 function wallTower(c: Pen, ink: Ink) {
   c.lineWidth = 0.085;
   c.strokeStyle = ink.ink;
@@ -252,11 +258,17 @@ export function cityStamps(c: Pen, ink: Ink, survey: Survey, pixels: number) {
         draw: () => {
           c.save();
           c.translate(line[i * 2]!, line[i * 2 + 1]! + 0.14);
+          c.scale(TOWER, TOWER);
           wallTower(c, ink);
           c.restore();
         },
       })),
     ),
+    ...plantsOf(city, survey).map(({ x, y, width, luck }) => ({
+      x,
+      y,
+      draw: () => putTree(c, ink, "linden", x, y, width, pixels, luck),
+    })),
     ...houses(city, survey).map(({ x, y, width, roof, luck }) => ({
       x,
       y,
