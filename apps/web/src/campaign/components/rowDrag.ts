@@ -4,7 +4,7 @@
  * order. The copy takes the width of the list it is over; its colours never change.
  * Over the screen (from its top edge down) a creature goes behind it. A folded screen opens a little while something is
  * held (`data-peek`) and takes it at its end. The side it would change to lights up (GmScreen: `data-peek`, `data-reveal`,
- * `data-target`), the same as for a material (TableBoard).
+ * `data-target`).
  * Use in: GmBoard, which makes one with `createRowDrag` and gives its handles `onPointerDown` and `onKeyDown`.
  * Keep out: what a drop sends (`onDrop`), and how rows slide after a change (rowMotion).
  */
@@ -23,8 +23,6 @@ export interface Lane {
   list: HTMLElement;
   /** The mark of the place where the row lands. */
   slot: HTMLElement;
-  /** What lies under the list and moves with its end. */
-  tail: HTMLElement | null;
 }
 
 export interface DragBoard {
@@ -92,16 +90,15 @@ export function createRowDrag(readBoard: () => DragBoard | null) {
   const arrange = (now: Held) => {
     const { place, from, others, height, gap, board } = now;
     for (const list of LISTS) {
-      const { slot, tail } = board.lanes[list];
+      const { slot } = board.lanes[list];
       const isHere = place.to === list;
       const shift = (index: number) =>
         (isHere && index >= place.index ? height[list] + gap : 0) -
         (from.to === list && index >= from.index ? height[list] + gap : 0);
-      const move = (element: HTMLElement | null, by: number) => {
-        if (element) element.style.transform = by ? `translateY(${by}px)` : "";
-      };
-      others[list].forEach((row, index) => move(row, shift(index)));
-      move(tail, shift(others[list].length));
+      others[list].forEach((row, index) => {
+        const by = shift(index);
+        row.style.transform = by ? `translateY(${by}px)` : "";
+      });
       const isShown = isHere && (list === "table" || board.isOpen);
       if (isShown) {
         slot.style.height = `${height[list]}px`;
@@ -164,7 +161,6 @@ export function createRowDrag(readBoard: () => DragBoard | null) {
     row.dataset.held = "";
     handle.setAttribute("aria-pressed", "true");
     for (const list of LISTS) board.lanes[list].list.dataset.sorting = "";
-    board.lanes.table.tail?.setAttribute("data-sorting", "");
 
     held = {
       id,
@@ -200,18 +196,14 @@ export function createRowDrag(readBoard: () => DragBoard | null) {
     board.screen.removeAttribute("data-reveal");
     tellHeldMark(mark, null);
     for (const list of LISTS) {
-      const { slot, tail } = board.lanes[list];
-      slot.removeAttribute("data-shown");
-      for (const moved of [...others[list], tail])
-        if (moved) moved.style.transform = "";
+      board.lanes[list].slot.removeAttribute("data-shown");
+      for (const moved of others[list]) moved.style.transform = "";
     }
   };
   /** From now on a row that changes its place does it at once. */
   const stopSorting = ({ board }: Held) => {
-    for (const list of LISTS) {
+    for (const list of LISTS)
       board.lanes[list].list.removeAttribute("data-sorting");
-      board.lanes[list].tail?.removeAttribute("data-sorting");
-    }
   };
 
   const drop = () => {

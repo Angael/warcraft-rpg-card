@@ -7,7 +7,9 @@
  * - fight: the light stands on the one on turn, breathing in the colour of their side, and the rest wait behind them.
  * Everybody is one element for the whole fight, with both their looks (small in the queue, big on turn), so a turn only
  * moves them and nothing is drawn anew (tokenMotion). Along the bottom the round fills up, one beat for each.
- * The big button never moves: it calls for initiative, starts the fight, then ends the turns, and says who is next. A click on a waiting
+ * The big button never moves: it calls for initiative, starts the fight, then ends the turns. Its name is always the one step it
+ * does now ("walka" only when it really starts one), and under it is what comes next; it stays quiet while rolls are missing, but
+ * never blocks the table. A click on a waiting
  * picture gives them the turn. A new round takes the whole page for a moment (RoundCurtain).
  * Players see the same bar for the rolls and the fight, with the button on their own turn only; it opens and closes with the fight.
  * Use in: CampaignPage. Keep out: turn rules (packages/campaign), the order to edit (GmBoard) and the player's dock on
@@ -23,7 +25,7 @@ import {
   type Participant,
   byInitiative,
 } from "@wrpg/campaign";
-import { ChevronRight, Square, Swords, X } from "lucide-react";
+import { ChevronRight, ListOrdered, Square, Swords, X } from "lucide-react";
 import {
   type CSSProperties,
   type ReactNode,
@@ -52,8 +54,8 @@ const BREAK = "break";
 const ART = "/wiki/images/race/trolle_zandalari_02.avif";
 
 const MAIN = {
-  peace: "Zacznij walkę",
-  rolls: "Do walki!",
+  peace: "Ustal inicjatywę",
+  rolls: "Rozpocznij walkę",
   fight: "Zakończ turę",
 };
 
@@ -88,7 +90,7 @@ function Token({
   slot,
   late,
   isFight,
-  showInitiative,
+  isRolling,
   onGive,
 }: {
   participant: Participant;
@@ -101,7 +103,8 @@ function Token({
   slot: number;
   late: boolean;
   isFight: boolean;
-  showInitiative: boolean;
+  /** Initiative is being collected: shows the roll, or that it is missing. */
+  isRolling: boolean;
   /** GM only: gives it the turn. */
   onGive?: () => void;
 }) {
@@ -129,10 +132,11 @@ function Token({
       </span>
       <span
         className={s.initiative}
-        data-shown={showInitiative || undefined}
+        data-shown={isRolling || undefined}
+        data-missing={(isRolling && initiative === null) || undefined}
         aria-hidden
       >
-        {initiative}
+        {initiative ?? (isRolling ? "?" : null)}
       </span>
     </>
   );
@@ -203,8 +207,21 @@ function Bar({
   /** Who opens the fight, as the rolls stand. */
   const leads = mood === "rolls" ? queue[0]?.participant : undefined;
   const first = leads?.initiative === null ? undefined : leads;
-  const second = next ?? first;
   const rolled = playing.filter((p) => p.initiative !== null).length;
+  const missing = mood === "rolls" ? playing.length - rolled : 0;
+  /** The button's second line: what comes after the press, or what is still missing before it. */
+  const after =
+    mood === "peace"
+      ? playing.length
+        ? { id: "peace", text: "potem walka" }
+        : null
+      : missing
+        ? { id: "missing", text: `brakuje rzutów: ${missing}` }
+        : next
+          ? { id: next.id, text: `dalej: ${nameOf(next)}` }
+          : first
+            ? { id: first.id, text: `zacznie: ${nameOf(first)}` }
+            : null;
   const isFight = combat !== null;
 
   const order = `${queue.map(({ participant }) => participant.id).join(" ")}|${breakAt}`;
@@ -263,7 +280,7 @@ function Bar({
             slot={slot}
             late={breakAt > 0 && slot >= breakAt}
             isFight={isFight}
-            showInitiative={mood === "rolls" && participant.initiative !== null}
+            isRolling={mood === "rolls"}
             onGive={
               isGm
                 ? () =>
@@ -325,7 +342,7 @@ function Bar({
             </span>
             <span className={s.hint}>
               {mood === "rolls"
-                ? `Rzuty: ${rolled} z ${playing.length}`
+                ? `Wpisano ${rolled} z ${playing.length}`
                 : lasted !== null
                   ? `Walka trwała ${rounds(lasted)}`
                   : playing.length
@@ -374,25 +391,24 @@ function Bar({
           {/* One button for the whole fight: it keeps its place, and the focus. */}
           <Button
             className={s.main}
+            data-quiet={mood === "peace" || missing > 0 || undefined}
             aria-label={MAIN[mood]}
             disabled={!playing.length}
             onClick={press}
           >
             <span className={s.mainText}>
               <Swap id={mood}>{MAIN[mood]}</Swap>
-              <span className={s.nextPlace} data-shown={!!second || undefined}>
-                <Swap id={second?.id ?? "nobody"}>
-                  <span className={s.next}>
-                    {second
-                      ? `${next ? "dalej" : "zacznie"}: ${nameOf(second)}`
-                      : null}
-                  </span>
+              <span className={s.nextPlace} data-shown={!!after || undefined}>
+                <Swap id={after?.id ?? "nobody"}>
+                  <span className={s.next}>{after?.text}</span>
                 </Swap>
               </span>
             </span>
-            <Swap id={isFight ? "turn" : "start"}>
+            <Swap id={mood}>
               {isFight ? (
                 <ChevronRight size={22} className={s.arrow} />
+              ) : mood === "peace" ? (
+                <ListOrdered size={20} className={s.swords} />
               ) : (
                 <Swords size={20} className={s.swords} />
               )}

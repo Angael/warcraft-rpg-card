@@ -1,0 +1,126 @@
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.box {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-solid);
+}
+.turn {
+  width: 40px;
+  height: 40px;
+}
+.value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding-inline: 12px;
+  border-radius: var(--r-md);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+/* As wide as the longest name: the arrows stay under the pointer. */
+.month {
+  width: 148px;
+  padding-inline: 4px;
+}
+.value:hover,
+.value[data-open] {
+  background: var(--bg-hover);
+}
+.value:focus-visible,
+.cell:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.cells {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.cell {
+  position: relative;
+  height: 44px;
+  border-radius: var(--r-md);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.cell:hover {
+  background: var(--bg-hover);
+}
+.cell[aria-current] {
+  font-weight: 700;
+  color: var(--text-link);
+}
+.cell[aria-pressed="true"] {
+  background: var(--accent-9);
+  color: var(--text-on-tone);
+}
+/* Something is planned there. */
+.cell[data-marked]::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone-accent);
+}
+.cell[data-marked][aria-pressed="true"]::after {
+  background: currentColor;
+}
+/* Out to the edges of the panel: its scrollbar and shades belong there. */
+.years {
+  height: min(312px, 45dvh);
+  margin: -12px -14px -14px;
+}
+.allYears {
+  position: relative;
+}
+/* A row is 48px (ROW in MonthNav.tsx): the cell and the gap under it. */
+.yearRows {
+  position: absolute;
+  inset-inline: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 2px 14px;
+}
+.typed {
+  display: flex;
+  gap: 8px;
+}
+.typedYear {
+  flex: 1;
+  min-width: 0;
+}
+/* One row on a phone, also beside a player's way back. */
+@media (max-width: 480px) {
+  .nav {
+    gap: 6px;
+  }
+  .turn {
+    width: 30px;
+  }
+  .value {
+    gap: 3px;
+    padding-inline: 6px;
+    font-size: 1.1rem;
+  }
+  .month {
+    width: 112px;
+    padding-inline: 0;
+  }
+}

@@ -22,3 +22,10 @@
   height: auto;
   width: 34px;
 }
+/* One frame with a line between the parts. */
+.quiet {
+  gap: 0;
+}
+.quiet .part:not(:first-child) {
+  margin-inline-start: -1px;
+}

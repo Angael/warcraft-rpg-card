@@ -467,32 +467,41 @@ export function parseTimePassed(body: unknown): Elapsed | null {
 }
 
 /**
- * What time gives back. `clock` is how many minutes had passed before, so eight separate hours heal as much as one
- * night: Zdrowie comes every 8 hours and Triumf every 30 minutes of the campaign's time.
+ * What so much time gives by the rules, whoever rests; Infinity fills the pool. `clock` is how many minutes had passed
+ * before, so eight separate hours heal as much as one night: Zdrowie comes every 8 hours and Triumf every 30 minutes of
+ * the campaign's time.
  */
+export function timeRenewal(
+  { minutes, newDay, newSession }: Elapsed,
+  clock = 0,
+) {
+  const every = (step: number) => Math.floor(((clock % step) + minutes) / step);
+  return {
+    health: every(MINUTES_PER_HEALTH),
+    energy: minutes * TURNS_PER_MINUTE,
+    stamina: minutes,
+    triumph: every(MINUTES_PER_TRIUMPH),
+    preparationPoints: newDay ? Number.POSITIVE_INFINITY : 0,
+    destinyPoints: newSession ? Number.POSITIVE_INFINITY : 0,
+  } satisfies Partial<Record<PoolField, number>>;
+}
+export type TimePool = keyof ReturnType<typeof timeRenewal>;
+
+/** The character's pools after that time: never above the maximum, and Gniew goes out. */
 export function timePassedValues(
   facts: RenewalFacts,
-  { minutes, newDay, newSession }: Elapsed,
+  elapsed: Elapsed,
   clock = 0,
 ): ResourceValues {
   const values: ResourceValues = fightEndValues(facts);
   if (!facts.limits) return values;
-  const { current } = facts;
-  const every = (step: number) => Math.floor(((clock % step) + minutes) / step);
-
-  const restore = (field: PoolField, amount: number) => {
-    const from = current[field];
-    if (from === undefined) return;
+  for (const [key, amount] of Object.entries(timeRenewal(elapsed, clock))) {
+    const field = key as TimePool;
+    const from = facts.current[field];
+    if (from === undefined) continue;
     const next = Math.min(from + amount, maxOf(facts, field));
     if (next > from && Number.isFinite(next)) values[field] = next;
-  };
-  restore("energy", minutes * TURNS_PER_MINUTE);
-  restore("stamina", minutes);
-  restore("health", every(MINUTES_PER_HEALTH));
-  restore("triumph", every(MINUTES_PER_TRIUMPH));
-  if (newDay) restore("preparationPoints", facts.limits.preparationPoints);
-  if (newSession && facts.limits.destinyPoints !== undefined)
-    restore("destinyPoints", facts.limits.destinyPoints);
+  }
   return values;
 }
 

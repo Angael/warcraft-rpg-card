@@ -10,11 +10,13 @@
  */
 import { useCampaignList } from "@/campaign/campaignStore";
 import { TurnDock } from "@/campaign/components/TurnDock";
+import { UploadDock } from "@/campaign/notes/components/UploadDock";
 import { useOwnPlace } from "@/campaign/ownCampaign";
 import {
   readPendingInvite,
   useLeaveWithNewCharacter,
 } from "@/campaign/pendingInvite";
+import { WeatherDock } from "@/campaign/world/components/WeatherDock";
 import { SummoningRitual } from "@/components/companions/summoning/SummoningRitual";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AppTopBar } from "@/components/shell/AppTopBar";
@@ -53,6 +55,7 @@ import { CharacterCreationWizard } from "@/components/CharacterCreationWizard";
 import { SheetView } from "@/components/shell/SheetView";
 import { IntegrationsPage } from "@/pages/IntegrationsPage";
 import { AdminPage } from "@/pages/admin/AdminPage";
+import { CampaignCalendarPage } from "@/pages/campaigns/CampaignCalendarPage";
 import { CampaignPage } from "@/pages/campaigns/CampaignPage";
 import { CampaignSettingsPage } from "@/pages/campaigns/CampaignSettingsPage";
 import { CampaignStartPage } from "@/pages/campaigns/CampaignStartPage";
@@ -151,6 +154,7 @@ function AppFrame() {
               path: "/campaigns/:id/notes/:noteId?",
               page: <OldNotesRedirect />,
             },
+            { path: "/campaigns/:id/calendar", page: <CampaignCalendarPage /> },
             { path: "/campaigns/:id/start", page: <CampaignStartPage /> },
             {
               path: "/campaigns/:id/settings",
@@ -170,6 +174,8 @@ function AppFrame() {
           {summary?.role === "player" ? (
             <NewHandout key={summary.id} campaignId={summary.id} />
           ) : null}
+          <UploadDock />
+          <WeatherDock />
           <TurnDock />
         </div>
         <UpdateBanner />

@@ -1,7 +1,8 @@
 .page {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
-  gap: 28px;
+  /* `--side`: as wide as the GM pulled it (SideResizer). */
+  grid-template-columns: min(var(--side, 360px), 45vw) minmax(0, 1fr);
+  gap: 16px;
   align-items: start;
   width: min(100%, 1680px);
   margin: 0 auto;
@@ -23,11 +24,16 @@
   gap: 10px;
   max-height: calc(100dvh - var(--app-sticky-top, 80px) - 16px);
   padding: 10px;
-  overflow-y: auto;
   border: 1px solid var(--border);
   border-radius: var(--r-card);
   background: var(--bg-panel);
-  scrollbar-width: thin;
+}
+/* The tree scrolls between what adds to it and how much space is left. */
+.side > * {
+  flex: none;
+}
+.side > :has([role="tree"]) {
+  flex: 0 1 auto;
 }
 .new {
   display: flex;
@@ -49,7 +55,7 @@
   padding: 32px;
   border: 2px dashed var(--border-strong);
   border-radius: var(--r-card);
-  background: none;
+  background: var(--bg-panel);
   color: var(--text-muted);
   font: inherit;
   cursor: pointer;
@@ -105,7 +111,6 @@
   }
 }
 .storage {
-  margin-top: auto;
-  padding: 6px 6px 0;
+  padding: 0 6px;
   font-variant-numeric: tabular-nums;
 }

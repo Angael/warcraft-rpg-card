@@ -1,0 +1,59 @@
+@layer ui {
+  /* As wide as "00:00" in the type around it. Margins take back the frame, so the text stands where plain text would. */
+  .clock {
+    position: relative;
+    display: inline-block;
+    margin: -3px -11px;
+    padding: 2px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-md);
+    color: inherit;
+    font-variant-numeric: lining-nums tabular-nums;
+    background: var(--bg-field);
+    cursor: text;
+    transition: border-color var(--dur-fast) var(--ease-out), box-shadow
+      var(--dur-fast) var(--ease-out);
+  }
+  .clock:hover {
+    border-color: var(--focus-ring);
+  }
+  .clock:focus-within {
+    border-color: var(--focus-ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 22%, transparent);
+  }
+  /* Gives the width and shows what is still to be typed; the typed part only holds its place. */
+  .ghost {
+    display: block;
+    color: var(--text-muted);
+    text-align: left;
+    white-space: pre;
+  }
+  .ghost > span {
+    visibility: hidden;
+  }
+  /* A dash exactly as wide as a digit, so the field keeps its width. */
+  .missing {
+    font-style: normal;
+    color: transparent;
+    background: linear-gradient(var(--border-strong), var(--border-strong))
+      center / 65% 2px no-repeat;
+  }
+  .input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: inherit;
+    border: 0;
+    font: inherit;
+    font-variant-numeric: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    color: inherit;
+    background: none;
+  }
+  .input:focus {
+    outline: none;
+  }
+}

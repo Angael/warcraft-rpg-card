@@ -83,7 +83,7 @@ test("a GM runs a fight for two players @phone", async ({
   await expectOrder(table(player), [sali, zhaara, "Ork"]);
   // Between fights there is no initiative.
   await expect(gm.getByLabel("Inicjatywa: Ork")).toHaveCount(0);
-  await button(gm, "Zacznij walkę").click();
+  await button(gm, "Ustal inicjatywę").click();
   await gm.getByLabel("Inicjatywa: Ork").fill("12");
   await gm.getByLabel("Inicjatywa: Ork").press("Enter");
   await gm.getByLabel(`Inicjatywa: ${zhaara}`).fill("4");
@@ -389,7 +389,7 @@ test("the app counts a character's renewal and asks what it cannot know", async 
   };
 
   // The day's question comes with the call for initiative.
-  await button(gm, "Zacznij walkę").click();
+  await button(gm, "Ustal inicjatywę").click();
   await answer(
     "Czy twoja postać jest najedzona?",
     "Tak Energia +1 przez 4 tury",
@@ -600,6 +600,23 @@ test("the GM pulls the screen up, down and shut", async ({
   await expect.poll(top).toBeCloseTo(before - 72, 0);
 });
 
+test("the buttons on a turned leaf of the screen take a press", async ({
+  campaign: { gm },
+}) => {
+  // Held as long as a hand holds it: a pressed button moves, and must still be under the pointer.
+  const press = { delay: 150 };
+  await button(gm, "Szukaj w podręczniku").click(press);
+  await gm
+    .getByRole("combobox", { name: "Szukaj w podręczniku" })
+    .fill("dosiadanie");
+  await gm.getByRole("option").first().click(press);
+  const opened = gm.waitForEvent("popup");
+  await gm.getByRole("link", { name: "Otwórz w nowej karcie" }).click(press);
+  await (await opened).close();
+  await button(gm, "Wróć").click(press);
+  await expect(gm.getByRole("option").first()).toBeVisible();
+});
+
 test("the GM pulls out a creature's maximum health, or types it", async ({
   campaign: { gm },
 }) => {
@@ -639,7 +656,7 @@ test("the fight bar starts, passes and ends a fight", async ({
     page.getByRole("region", { name: "Przebieg walki" });
   await expect(bar(player)).toHaveCount(0);
   // Called off: back to peace.
-  await button(bar(gm), "Zacznij walkę").click();
+  await button(bar(gm), "Ustal inicjatywę").click();
   await expect(bar(player)).toContainText("Inicjatywa");
   await gm.waitForTimeout(400);
   await button(bar(gm), "Jednak bez walki").click();

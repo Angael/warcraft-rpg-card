@@ -93,19 +93,22 @@ export function HoverPreviewLayer() {
         CLOSE_DELAY_MS,
       );
     };
-    const onScroll = () => {
+    const close = () => {
       window.clearTimeout(openTimer.current);
       setAnchor(null);
     };
     document.addEventListener("pointerover", onOver);
     document.addEventListener("pointerout", onOut);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("scroll", close, { passive: true });
+    window.addEventListener("resize", close);
+    // A followed link may be taken off the page by its own click, and then the pointer never leaves it.
+    document.addEventListener("click", close, true);
     return () => {
       document.removeEventListener("pointerover", onOver);
       document.removeEventListener("pointerout", onOut);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("scroll", close);
+      window.removeEventListener("resize", close);
+      document.removeEventListener("click", close, true);
       window.clearTimeout(openTimer.current);
       window.clearTimeout(closeTimer.current);
     };

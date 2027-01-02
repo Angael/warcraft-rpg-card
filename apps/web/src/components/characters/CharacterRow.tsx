@@ -32,4 +32,6 @@ export interface CharacterRowProps {
   disabled?: boolean;
   onSelect?: () => void;
   onDelete?: () => void;
+  /** Download this character's save as a JSON file. */
+  onExport?: () => void;
 }

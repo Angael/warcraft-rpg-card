@@ -15,6 +15,9 @@ export interface TreeRow {
   depth: number;
   hasChildren: boolean;
   isOpen: boolean;
+  /** Which of its siblings it is, from 1, and how many there are: not all rows are on the page for a reader to count. */
+  position: number;
+  siblings: number;
 }
 
 export interface TreePlace {
@@ -34,10 +37,18 @@ export const treeRows = (
   }
   const rows: TreeRow[] = [];
   const visit = (parentId: string | null, depth: number) => {
-    for (const note of byParent.get(parentId) ?? []) {
+    const siblings = byParent.get(parentId) ?? [];
+    for (const [index, note] of siblings.entries()) {
       const hasChildren = byParent.has(note.id);
       const isOpen = hasChildren && !closed.has(note.id);
-      rows.push({ note, depth, hasChildren, isOpen });
+      rows.push({
+        note,
+        depth,
+        hasChildren,
+        isOpen,
+        position: index + 1,
+        siblings: siblings.length,
+      });
       if (isOpen) visit(note.id, depth + 1);
     }
   };
@@ -78,6 +89,19 @@ export const pathOf = (
 ): CampaignNote[] => {
   const parent = notes.find(({ id }) => id === note.parentId);
   return parent ? [...pathOf(notes, parent), parent] : [];
+};
+
+/** "Nowy folder", or "Nowy folder (2)" beside one: a folder is made first and named after. */
+export const newFolderTitle = (
+  notes: readonly CampaignNote[],
+  parentId: string | null,
+): string => {
+  const taken = new Set(childrenOf(notes, parentId).map(({ title }) => title));
+  const base = "Nowy folder";
+  for (let n = 1; ; n++) {
+    const title = n === 1 ? base : `${base} (${n})`;
+    if (!taken.has(title)) return title;
+  }
 };
 
 export type DropPart = "before" | "inside" | "after";

@@ -1,20 +1,19 @@
 /* Over the page and its buttons, under dialogs: an open one is finished first. */
 .card {
-  display: flex;
+  position: relative;
   width: min(360px, 100%);
   overflow: hidden;
+  border: 1px solid var(--border-strong);
   border-radius: var(--r-card);
-  background: var(--bg-art);
+  background: var(--bg-solid);
   box-shadow: var(--shadow-float);
-  color: var(--text-on-art);
+  color: var(--text);
   animation: deal 420ms var(--ease-out);
 }
 .open {
-  flex: 1;
   display: flex;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
+  flex-direction: column;
+  width: 100%;
   text-align: left;
 }
 .open:focus-visible,
@@ -22,44 +21,64 @@
   outline: 2px solid var(--focus-ring);
   outline-offset: -3px;
 }
-.face {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 112px;
-  height: 104px;
-  background: color-mix(in srgb, var(--accent-9) 30%, var(--bg-art));
-}
 .words {
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  padding-block: 12px;
-  color: var(--text-on-art-muted);
+  padding: 12px 46px 12px 16px;
+  color: var(--text-muted);
   font-size: var(--fs-sm);
 }
 .words strong {
   display: -webkit-box;
   overflow: hidden;
-  color: var(--text-on-art);
+  color: var(--text);
   font-family: var(--font-display);
-  font-size: var(--fs-lg);
+  font-size: var(--fs-xl);
   line-height: 1.25;
   overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
-.close {
-  flex: none;
+.face {
   display: grid;
   place-items: center;
-  align-self: flex-start;
+  height: 190px;
+  background: var(--bg-art);
+}
+.face:not([data-kind="image"]) {
+  height: 84px;
+  background: var(--bg-inset);
+  color: var(--text-muted);
+}
+.excerpt {
+  max-height: 120px;
+  padding: 0 16px 14px;
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  mask-image: linear-gradient(black calc(100% - 36px), transparent);
+}
+.close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
   width: 42px;
   height: 42px;
-  color: var(--text-on-art-muted);
+  color: var(--text-muted);
 }
 .close:hover {
-  color: var(--text-on-art);
+  color: var(--text);
+}
+
+@media (max-width: 560px) {
+  .face[data-kind="image"] {
+    height: 130px;
+  }
+  .excerpt {
+    max-height: 72px;
+  }
 }
 
 @keyframes deal {

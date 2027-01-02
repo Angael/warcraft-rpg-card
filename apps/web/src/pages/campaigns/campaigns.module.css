@@ -19,18 +19,6 @@
   gap: 8px;
 }
 
-.title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  color: var(--text);
-  overflow-wrap: anywhere;
-}
-
-.head .title {
-  flex: 1 1 0;
-}
-
 .srOnly {
   position: absolute;
   width: 1px;
@@ -83,9 +71,18 @@
 .table[data-materials-first] > .order {
   order: 1;
 }
+.timeline {
+  order: 2;
+  min-width: 0;
+}
 @media (min-width: 1280px) {
   .table {
-    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-columns: minmax(0, 1fr) clamp(340px, 28vw, 430px);
+    grid-template-rows: auto 1fr;
+  }
+  /* The second column is the materials and, under them, the line of time. */
+  .table > .order {
+    grid-row: 1 / span 2;
   }
   .table[data-materials-first] > .order {
     order: 0;
@@ -107,44 +104,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-/* What the GM has shown lies under the party. */
-.settings {
-  width: min(100%, 760px);
-  gap: 24px;
-}
-
-.back {
-  margin-left: -11px;
-}
-
-.members {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.member {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 20px;
-  padding-block: 10px;
-  border-top: 1px solid var(--border);
-}
-.member:first-child {
-  border-top: 0;
-}
-.memberIdentity {
-  flex: 1 1 260px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.grow {
-  flex: 1 1 200px;
 }
 
 .onArtError {

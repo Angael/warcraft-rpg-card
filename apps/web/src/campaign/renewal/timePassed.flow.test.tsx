@@ -34,6 +34,19 @@ it("an hour refills spent stamina and energy, and says why", async () => {
   expect(currentOf(pool("Kondycja"))).toBe(1);
   expect(currentOf(pool("Energia"))).toBe(0);
 
+  await user.click(
+    screen.getByRole("button", { name: "Upływ czasu: odnów zasoby" }),
+  );
+  // What the time gives by the rules, not how much is missing.
+  const gains = await screen.findByRole("list", { name: "Odnowi się" });
+  expect(gains.textContent).toContain("Energiamaks.");
+  const panel = within(screen.getByRole("dialog", { name: "Upływ czasu" }));
+  expect(gains.textContent).toContain("Zdrowie0");
+  // Nobody is hurt, and eight hours still say their point of health.
+  await user.click(panel.getByRole("radio", { name: "Noc" }));
+  expect(gains.textContent).toContain("Zdrowie+1");
+  await user.keyboard("{Escape}");
+
   await passAnHour(user);
 
   await waitFor(() =>

@@ -1,8 +1,8 @@
 /**
  * Why: the GM's screen ("Zasłona Mistrza Gry"), the folding card that stands on a real table: three leaves of painted
- * board at the bottom of the page, with what the players do not see yet lying on it as paper cards. Left leaf: stacks of
- * blank creatures pinned to its top, one click takes one off, and under them a crib of the rules (RuleCrib). Middle leaf:
- * the hidden creatures. Right leaf: the GM's materials (`side`).
+ * board at the bottom of the page, with what the players do not see yet lying on it as paper cards. Left leaf: the rules
+ * and the search (RuleCrib). Middle leaf: stacks of blank creatures pinned to its top, one click takes one off and lays
+ * it on the list under them, the hidden creatures. Right leaf: the GM's tools (`side`: GmHelpers).
  * The side leaves are each half of the middle one, so folded they meet and show the picture on the players' side. The tab
  * cut out of the top edge folds the screen; pulled, it and the whole top edge set
  * how much of the page the screen covers (screenResize). Both are remembered in this browser.
@@ -154,13 +154,13 @@ export function GmScreen({
   onOpenChange: (open: boolean) => void;
   /** What it keeps room under. */
   board: RefObject<HTMLDivElement | null>;
-  /** The whole screen. While something is held (rowDrag, TableBoard): `data-peek`, it can go behind the screen, and a
+  /** The whole screen. While something is held (rowDrag): `data-peek`, it can go behind the screen, and a
    * folded one opens a crack; `data-reveal`, it can go onto the table; `data-target`, "screen" or "table", it would now.
    * The side it can go to lights up, all of it: no labels. */
   screenRef: RefObject<HTMLDivElement | null>;
   /** Adds one creature. Absent = no room for another. */
   onAdd?: (kind: CreatureKind) => void;
-  /** The right leaf: what else lies behind the screen (the GM's materials). */
+  /** The right leaf: the GM's tools. It fills the leaf and scrolls when the leaf is too low for it. */
   side?: ReactNode;
   children: ReactNode;
 }) {
@@ -224,31 +224,31 @@ export function GmScreen({
             <ChevronDown size={18} className={s.chevron} aria-hidden />
           </PlainButton>
         </h2>
-        {/* Rendered also when folded: TableBoard keeps its portal in it. */}
+        {/* Rendered also when folded: what is typed in it stays. */}
         <div className={s.leaves} data-leaves inert={!open}>
           <ScrollShade className={s.whole} scrollerClassName={s.wholeScroller}>
             <div className={s.fold}>
               <div className={cx(s.leaf, s.left)} data-turn="1">
                 <div className={s.face}>
-                  <section
-                    className={s.stacks}
-                    aria-label="Dodaj istoty"
-                    data-surface="day"
-                  >
-                    {KINDS.map((kind) => (
-                      <Stack
-                        key={kind}
-                        kind={kind}
-                        onAdd={onAdd && (() => onAdd(kind))}
-                      />
-                    ))}
-                  </section>
                   <RuleCrib scrollerClassName={s.part} />
                 </div>
                 <span className={s.cover} aria-hidden />
                 {edge}
               </div>
               <div className={cx(s.leaf, s.middle)}>
+                <section
+                  className={s.stacks}
+                  aria-label="Dodaj istoty"
+                  data-surface="day"
+                >
+                  {KINDS.map((kind) => (
+                    <Stack
+                      key={kind}
+                      kind={kind}
+                      onAdd={onAdd && (() => onAdd(kind))}
+                    />
+                  ))}
+                </section>
                 <ScrollShade className={s.list} scrollerClassName={s.part}>
                   <div className={s.order}>{children}</div>
                 </ScrollShade>
@@ -256,7 +256,10 @@ export function GmScreen({
               </div>
               <div className={cx(s.leaf, s.right)} data-turn="-1">
                 <div className={s.face}>
-                  <ScrollShade className={s.list} scrollerClassName={s.part}>
+                  <ScrollShade
+                    className={s.list}
+                    scrollerClassName={cx(s.part, s.filled)}
+                  >
                     <div className={s.side}>{side}</div>
                   </ScrollShade>
                 </div>

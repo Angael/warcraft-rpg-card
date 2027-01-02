@@ -16,17 +16,24 @@
   font-weight: 700;
   line-height: 1.25;
 }
-.text h1 {
+.text:not(.excerpt) h1 {
   font-size: 1.5em;
 }
-.text h2 {
+.text:not(.excerpt) h2 {
   font-size: 1.3em;
 }
-.text h3 {
+.text:not(.excerpt) h3 {
   font-size: 1.12em;
 }
 .text :where(h4, h5, h6) {
   font-size: 1em;
+}
+.excerpt :where(h1, h2, h3, h4, h5, h6) {
+  margin: 0.4em 0 0.3em;
+  font-size: 1.15em;
+}
+.excerpt :where(p, ul, ol, blockquote, table, hr) {
+  margin-bottom: 0.45em;
 }
 .text a {
   color: var(--text-link);

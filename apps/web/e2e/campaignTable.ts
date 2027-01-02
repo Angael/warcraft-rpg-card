@@ -132,12 +132,12 @@ export const test = base.extend<{
  * click and ignores it, and a test types the rolls faster than that. */
 export async function startRolled(gm: Page) {
   await gm.waitForTimeout(400);
-  await button(gm, "Do walki!").click();
+  await button(gm, "Rozpocznij walkę").click();
 }
 
 /** Calls for initiative and starts at once, whoever has rolled. */
 export async function startFight(gm: Page) {
-  await button(gm, "Zacznij walkę").click();
+  await button(gm, "Ustal inicjatywę").click();
   await expect(button(gm, "Jednak bez walki")).toBeVisible();
   await startRolled(gm);
 }

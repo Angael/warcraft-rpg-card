@@ -91,14 +91,11 @@ interface Seen {
   list: number;
   box: DOMRect;
 }
-/** By participant id, with what lies under a list by its place. */
+/** By participant id. */
 export type SeenRows = Map<string, Seen>;
 
-/** Where every row is seen now, moves in progress included. `tail`: what lies under the first list. */
-export const seeRows = (
-  lists: readonly HTMLElement[],
-  tail: HTMLElement | null,
-): SeenRows => {
+/** Where every row is seen now, moves in progress included. */
+export const seeRows = (lists: readonly HTMLElement[]): SeenRows => {
   const seen: SeenRows = new Map();
   lists.forEach((element, list) => {
     for (const row of rowsOf(element))
@@ -108,8 +105,6 @@ export const seeRows = (
         box: row.getBoundingClientRect(),
       });
   });
-  if (tail)
-    seen.set("tail", { row: tail, list: 0, box: tail.getBoundingClientRect() });
   return seen;
 };
 

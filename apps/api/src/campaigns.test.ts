@@ -445,6 +445,49 @@ test("the GM passes time to renew resources with limits, reset rage and refill d
   expect(await (await ala.request("characters/old")).json()).toEqual(legacy);
 });
 
+test("the GM turns on the calendar; players plan in it, never see secrets, and time moves the date", async () => {
+  const { gm, ala, olek, id } = await table();
+  const act = (who: typeof gm, action: object) =>
+    who.request(`campaigns/${id}/actions`, "POST", action);
+  const sali = (await ala.campaign(id)).characters.find((c) => c.isMine)
+    ?.participantId as string;
+  const on = { type: "setFeature", feature: "calendar", on: true };
+  const event = {
+    id: "event-001",
+    day: 12_060,
+    icon: "music",
+    color: "rose",
+    title: "Bal",
+  } as const;
+  const put = (participantId: string | null, change = {}) => ({
+    type: "putEvent",
+    participantId,
+    event: { ...event, ...change },
+  });
+  expect((await ala.campaign(id)).state.world).toBeUndefined();
+  expect((await act(ala, on)).status).toBe(403);
+  expect((await act(gm, on)).status).toBe(200);
+  expect(
+    (await act(gm, put(null, { id: "event-gm1", secret: true }))).status,
+  ).toBe(200);
+
+  expect((await act(ala, put(sali))).status).toBe(200);
+  // Nobody speaks for the GM or for somebody else's character.
+  expect((await act(olek, put(null))).status).toBe(403);
+  expect((await act(olek, put(sali))).status).toBe(403);
+  expect((await olek.campaign(id)).state.world?.events).toEqual([
+    { ...event, byId: sali },
+  ]);
+  expect((await gm.campaign(id)).state.world?.events).toHaveLength(2);
+
+  const today = (await gm.campaign(id)).state.world?.day as number;
+  await gm.request(`campaigns/${id}/time`, "POST", {
+    minutes: 480,
+    newDay: true,
+  });
+  expect((await olek.campaign(id)).state.world?.day).toBe(today + 1);
+});
+
 test("the GM edits a stored resource and only the owner receives its revisions", async () => {
   const { db, gm, ala, olek, id, sali } = await table();
   const slot = "characters/sali";

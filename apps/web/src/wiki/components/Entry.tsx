@@ -1079,10 +1079,11 @@ const PREVIEW_CHILDREN = 8;
 /** Compact preview (hover card, quick-find pane). Entries without text fall back to children / refs. */
 export function EntryPreview({
   entry,
-  links = false,
+  whole = false,
 }: {
   entry: HandbookEntry;
-  links?: boolean;
+  /** To read in place of the entry's page: the text is not cut and its names are links. */
+  whole?: boolean;
 }) {
   const hb = wikiIndex;
   const title = entryTitle(hb, entry);
@@ -1133,9 +1134,9 @@ export function EntryPreview({
         <EntryContent
           entry={entry}
           compact
-          previews={false}
-          links={links}
-          maxChars={900}
+          previews={whole}
+          links={whole}
+          maxChars={whole ? undefined : 900}
         />
       </div>
       {list.length ? (
@@ -1144,6 +1145,7 @@ export function EntryPreview({
           list={list}
           title={title}
           detailed={detailed}
+          whole={whole}
         />
       ) : null}
     </div>
@@ -1155,13 +1157,15 @@ function PreviewChildren({
   list,
   title,
   detailed,
+  whole,
 }: {
   hb: WikiIndex;
   list: WikiSummary[];
   title: string;
   detailed: boolean;
+  whole: boolean;
 }) {
-  const shown = list.slice(0, PREVIEW_CHILDREN);
+  const shown = whole ? list : list.slice(0, PREVIEW_CHILDREN);
   const ids = shown
     .filter((c) => detailed || c.kind === "pathLevel")
     .map((c) => c.id);
@@ -1184,7 +1188,9 @@ function PreviewChildren({
         const choose = loaded?.kind === "pathLevel" ? loaded.choose : undefined;
         return (
           <li key={c.id} className={grand.length ? s.previewRow : undefined}>
-            <strong>{label}</strong>
+            <strong>
+              {whole ? <EntryLink id={c.id}>{label}</EntryLink> : label}
+            </strong>
             {grand.length ? (
               <span>
                 {choose ? (
@@ -1200,9 +1206,9 @@ function PreviewChildren({
           </li>
         );
       })}
-      {list.length > PREVIEW_CHILDREN ? (
+      {list.length > shown.length ? (
         <li className={s.previewMore}>
-          … i {list.length - PREVIEW_CHILDREN} więcej
+          … i {list.length - shown.length} więcej
         </li>
       ) : null}
     </ul>

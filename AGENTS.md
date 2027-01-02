@@ -4,7 +4,7 @@
 | Task | Read |
 |---|---|
 | Any UI: components, styles, tooltips, stories | [docs/agents/ui.md](docs/agents/ui.md) |
-| Campaigns, turns, fights, the GM's screen, notes, regeneration | [docs/agents/campaigns.md](docs/agents/campaigns.md) |
+| Campaigns, turns, fights, the GM's screen, notes, calendar, weather, regeneration | [docs/agents/campaigns.md](docs/agents/campaigns.md) |
 | Energia/Gniew and other resources, items, ability cards, quests, grants | [docs/agents/character.md](docs/agents/character.md) |
 | Companions, mounts, summons | [docs/agents/companions.md](docs/agents/companions.md) |
 | MCP | [docs/mcp.md](docs/mcp.md) |

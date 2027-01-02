@@ -1,0 +1,67 @@
+.line {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.day {
+  --dot: calc(var(--wait) + 10px);
+  position: relative;
+  padding: var(--wait) 0 8px 26px;
+}
+/* The wait before this day, then the line on to the next one. */
+.day::before,
+.day:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  border-left: 2px solid var(--border-strong);
+}
+.day::before {
+  top: 0;
+  height: var(--dot);
+}
+.day:first-child::before {
+  display: none;
+}
+.day[data-far]::before {
+  border-left-style: dashed;
+}
+.day::after {
+  top: var(--dot);
+  bottom: 0;
+}
+.when {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 20px;
+  font-size: var(--fs-xs);
+  line-height: 20px;
+  color: var(--text-muted);
+}
+.when::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  left: -25px;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--text-muted);
+  border-radius: 50%;
+  background: var(--bg-solid);
+}
+.day[data-today] > .when {
+  color: var(--text-link);
+}
+.day[data-today] > .when::before {
+  border-color: var(--accent-9);
+  background: var(--accent-9);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-9) 25%, var(--bg-solid));
+}
+.day[data-past] > :not(:hover, :focus-visible, .when) {
+  opacity: 0.7;
+}

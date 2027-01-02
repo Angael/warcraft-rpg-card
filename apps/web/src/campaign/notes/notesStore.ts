@@ -2,9 +2,9 @@
  * Why: the notes of the campaigns on screen. The GM's edits show at once and go to the API one by one in the order they
  * were made; typing is sent when it pauses. Without a connection edits wait and are tried again, so no text is lost
  * while the page is open, and closing it with something unsent asks first. A player's copy is read only.
- * Files are sent one at a time, each with its progress or the reason it did not go.
+ * Files are sent one at a time; how far they are is in `uploads`.
  * Use in: the notes page, the campaign page and the cards about shared things.
- * Keep out: HTTP (notesApi), the rules of the tree (packages/campaign), the live connection (campaignStore).
+ * Keep out: HTTP (notesApi), the list of files being sent (uploads), the rules of the tree (packages/campaign), the live connection (campaignStore).
  */
 import {
   type CampaignNote,
@@ -22,20 +22,18 @@ import { CampaignApiError } from "../campaignApi";
 import type { DroppedItem } from "./droppedItems";
 import { type NoteUpload, notesApi } from "./notesApi";
 import { prepareFile, titleFromFileName } from "./prepareFile";
+import {
+  type Upload,
+  addUploads,
+  getUploads,
+  isUnfinished,
+  removeUploads,
+  requeueUploads,
+  updateUpload,
+} from "./uploads";
 
 const TYPING_PAUSE_MS = 600;
 const RETRY_MS = 3_000;
-
-export interface PendingUpload {
-  id: string;
-  parentId: string | null;
-  title: string;
-  /** 0 to 1. */
-  progress: number;
-  error: string | null;
-  /** Can be tried again with the same file. */
-  canRetry: boolean;
-}
 
 export interface NotesState {
   server: CampaignNotes | null;
@@ -46,7 +44,6 @@ export interface NotesState {
   offline: boolean;
   /** The API refused the last edit. */
   refused: boolean;
-  uploads: PendingUpload[];
 }
 
 const EMPTY: NotesState = {
@@ -55,7 +52,6 @@ const EMPTY: NotesState = {
   pending: [],
   offline: false,
   refused: false,
-  uploads: [],
 };
 
 /** By `notesKey`. */
@@ -74,8 +70,20 @@ const update = (
   useNotesStore.setState((all) => {
     const current = all[key] ?? EMPTY;
     const next = { ...current, ...change(current) };
-    if (next.server !== current.server || next.pending !== current.pending) {
-      const now = new Date().toISOString();
+    const now = new Date().toISOString();
+    const added = next.pending.at(-1);
+    if (
+      added &&
+      current.notes &&
+      next.server === current.server &&
+      next.pending.length === current.pending.length + 1
+    )
+      // One more edit on top: a folder of a few hundred texts would otherwise apply them all again for each of them.
+      next.notes = applyNoteEdit(current.notes, added, now);
+    else if (
+      next.server !== current.server ||
+      next.pending !== current.pending
+    ) {
       next.notes =
         next.server &&
         next.pending.reduce(
@@ -189,6 +197,13 @@ const withNotes = (version: number, notes: CampaignNote[]): CampaignNotes => ({
 const isTyping = (edit: NoteEdit) =>
   edit.type === "update" || edit.type === "draw";
 
+/** Who waits for the API's answer to an edit: null = saved, otherwise why it was refused. */
+const answers = new Map<NoteEdit, (refusal: unknown) => void>();
+const answer = (edit: NoteEdit, refusal: unknown) => {
+  answers.get(edit)?.(refusal);
+  return answers.delete(edit);
+};
+
 const sendAll = async (campaignId: string, sender: Sender) => {
   const key = gmKey(campaignId);
   for (;;) {
@@ -214,6 +229,7 @@ const sendAll = async (campaignId: string, sender: Sender) => {
               )
             : server,
       }));
+      answer(edit, null);
       // Somebody else (another tab) changed something in between.
       if ((stateOf(key).server?.version ?? -1) < version)
         await load(campaignId, key, version);
@@ -221,9 +237,11 @@ const sendAll = async (campaignId: string, sender: Sender) => {
       const status = error instanceof CampaignApiError ? error.status : 0;
       // Signed out (401) is not a refusal: the text waits for the sign-in.
       if (status >= 400 && status < 500 && ![401, 429].includes(status)) {
-        update(key, ({ pending }) => ({
-          pending: pending.slice(1),
-          refused: true,
+        // Whoever waits for the answer says it in their own place.
+        const isHeard = answer(edit, error);
+        update(key, (current) => ({
+          pending: current.pending.slice(1),
+          refused: isHeard ? current.refused : true,
         }));
       } else {
         update(key, () => ({ offline: true }));
@@ -285,17 +303,6 @@ export const shareNote = (
 let queue: Promise<unknown> = Promise.resolve();
 const waitingFiles = new Map<string, { campaignId: string; file: File }>();
 
-const updateUpload = (
-  key: string,
-  id: string,
-  change: Partial<PendingUpload> | null,
-) =>
-  update(key, ({ uploads }) => ({
-    uploads: uploads.flatMap((upload) =>
-      upload.id !== id ? [upload] : change ? [{ ...upload, ...change }] : [],
-    ),
-  }));
-
 const uploadProblem = (error: unknown) => {
   const status = error instanceof CampaignApiError ? error.status : 0;
   if (status === 507)
@@ -310,16 +317,21 @@ const uploadProblem = (error: unknown) => {
 
 const sendFile = async (id: string): Promise<boolean> => {
   const waiting = waitingFiles.get(id);
-  if (!waiting) return false;
+  const upload = getUploads().find((other) => other.id === id);
+  if (!waiting || !upload) return false;
   const { campaignId, file } = waiting;
-  const key = gmKey(campaignId);
-  const upload = stateOf(key).uploads.find((other) => other.id === id);
-  if (!upload) return false;
   const { parentId, title } = upload;
   const refuse = (problem: { error: string; canRetry: boolean }) => {
-    updateUpload(key, id, problem);
+    if (!problem.canRetry) waitingFiles.delete(id);
+    updateUpload(id, { status: "failed", ...problem });
     return false;
   };
+  const finish = () => {
+    waitingFiles.delete(id);
+    updateUpload(id, { status: "done", progress: 1, doneAt: Date.now() });
+    return true;
+  };
+  updateUpload(id, { status: "sending" });
   // Moved or removed from the disk in the meantime, or not a file at all.
   const prepared = await prepareFile(file).catch(() => null);
   if (!prepared)
@@ -327,17 +339,20 @@ const sendFile = async (id: string): Promise<boolean> => {
   if (prepared.kind === "refused")
     return refuse({ error: prepared.reason, canRetry: false });
   if (prepared.kind === "text") {
-    waitingFiles.delete(id);
-    updateUpload(key, id, null);
-    editNotes(campaignId, {
+    const edit: NoteEdit = {
       type: "add",
       id,
       title,
       text: prepared.text,
       parentId,
       beforeId: null,
+    };
+    // It is in the tree at once, but sent only when the API has it.
+    const refusal = await new Promise((resolve) => {
+      answers.set(edit, resolve);
+      editNotes(campaignId, edit);
     });
-    return true;
+    return refusal ? refuse(uploadProblem(refusal)) : finish();
   }
   let version: number;
   try {
@@ -345,15 +360,13 @@ const sendFile = async (id: string): Promise<boolean> => {
     await send(campaignId);
     const request: NoteUpload = { id, parentId, title, ...prepared };
     version = await notesApi.upload(campaignId, request, (progress) =>
-      updateUpload(key, id, { progress }),
+      updateUpload(id, { progress }),
     );
   } catch (error) {
     return refuse(uploadProblem(error));
   }
-  await load(campaignId, key, version);
-  waitingFiles.delete(id);
-  updateUpload(key, id, null);
-  return true;
+  await load(campaignId, gmKey(campaignId), version);
+  return finish();
 };
 
 const enqueueFile = (id: string) => {
@@ -368,21 +381,21 @@ const addFiles = async (
   files: readonly File[],
   parentId: string | null,
 ): Promise<string[]> => {
-  const uploads = files.map((file): PendingUpload => {
+  const uploads = files.map((file): Upload => {
     const id = newNoteId();
     waitingFiles.set(id, { campaignId, file });
     return {
       id,
+      campaignId,
       parentId,
       title: titleFromFileName(file.name),
+      fileName: file.name,
+      size: file.size,
+      status: "waiting",
       progress: 0,
-      error: null,
-      canRetry: false,
     };
   });
-  update(gmKey(campaignId), (current) => ({
-    uploads: [...current.uploads, ...uploads],
-  }));
+  if (uploads.length) addUploads(uploads);
   const done = await Promise.all(uploads.map(({ id }) => enqueueFile(id)));
   return uploads.filter((_, i) => done[i]).map(({ id }) => id);
 };
@@ -414,26 +427,23 @@ export const addItems = (
   return addFiles(campaignId, files, parentId);
 };
 
-export const retryUpload = (campaignId: string, id: string) => {
-  updateUpload(gmKey(campaignId), id, {
-    error: null,
-    canRetry: false,
-    progress: 0,
-  });
-  void enqueueFile(id);
+export const retryUploads = (ids: readonly string[]) => {
+  requeueUploads(new Set(ids));
+  for (const id of ids) void enqueueFile(id);
 };
 
-export const dismissUpload = (campaignId: string, id: string) => {
-  waitingFiles.delete(id);
-  updateUpload(gmKey(campaignId), id, null);
+/** Takes files off the list; one that is waiting is not sent any more. */
+export const dismissUploads = (ids: readonly string[]) => {
+  for (const id of ids) waitingFiles.delete(id);
+  removeUploads(new Set(ids));
 };
 
 /* ---------- leaving the page ---------- */
 
 const hasUnsent = () =>
+  getUploads().some(isUnfinished) ||
   Object.values(useNotesStore.getState()).some(
-    ({ pending, uploads }) =>
-      pending.length > 0 || uploads.some((upload) => !upload.error),
+    ({ pending }) => pending.length > 0,
   );
 
 if (typeof window !== "undefined") {

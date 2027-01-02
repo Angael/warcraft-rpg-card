@@ -1,0 +1,35 @@
+/* As wide as the table (campaigns.module.css): the players' header stays in place between the two views. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  padding-bottom: 32px;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  align-items: start;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+@media (max-width: 992px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Under the month a tapped day answers first, before the line of time. */
+  .side > :last-child {
+    order: -1;
+  }
+}
