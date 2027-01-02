@@ -406,3 +406,63 @@ test("new handouts stay above the independent turn queue @phone", async ({
   await button(player, "Zamknij").click();
   await expect(queue.getByRole("list", { name: "Kolejka" })).toBeVisible();
 });
+
+test("the format bar writes what the players then see @phone", async ({
+  campaign: { gm, player },
+}) => {
+  await openNotes(gm);
+  await addNote(gm, "Młyn", "latarnia");
+  const bar = gm.getByRole("toolbar", { name: "Formatowanie" });
+  const pick = async (menu: string, name: string) => {
+    await button(bar, menu).click();
+    await gm.getByRole("menuitemradio", { name }).click();
+  };
+  // The selection outlives the press of a button, and an open menu.
+  await gm.keyboard.press("Shift+Home");
+  await button(bar, "Pogrubienie").click();
+  await expect(button(bar, "Pogrubienie")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await pick("Ramka", "Uwaga");
+  await expect(textOf(gm)).toBeFocused();
+  await gm.keyboard.press("ControlOrMeta+End");
+  await gm.keyboard.press("Enter");
+  await gm.keyboard.press("Enter");
+
+  await button(bar, "Tabela").click();
+  await button(gm, "Kolumny: 2, wiersze: 1").click();
+  await gm.keyboard.type("Kto");
+  await gm.keyboard.press("Tab");
+  await gm.keyboard.type("Cena");
+  await gm.keyboard.press("Tab");
+  await gm.keyboard.type("Jan");
+  await gm.keyboard.press("Tab");
+  await gm.keyboard.type("5 sz");
+  await pick("Tabela", "Wyrównaj do prawej");
+  await gm.keyboard.press("End");
+  await gm.keyboard.press("Enter");
+  await gm.keyboard.press("Enter");
+  // In the editor Ctrl+K is a link, not the search.
+  await gm.keyboard.press("ControlOrMeta+k");
+  await gm.keyboard.type("Wiki");
+  await gm.keyboard.press("ControlOrMeta+k");
+  await gm.keyboard.type("example.com");
+
+  await button(gm, "Pokaż graczom").click();
+  await player.getByRole("button", { name: /Marek pokazuje/ }).click();
+  const note = player.getByRole("dialog", { name: "Młyn" });
+  await expect(note.locator("[data-callout=warning] strong")).toHaveText(
+    "latarnia",
+  );
+  await expect(note.getByRole("columnheader")).toHaveText(["Kto", "Cena"]);
+  await expect(note.getByRole("cell")).toHaveText(["Jan", "5 sz"]);
+  await expect(note.getByRole("cell", { name: "5 sz" })).toHaveCSS(
+    "text-align",
+    "right",
+  );
+  await expect(note.getByRole("link", { name: "Wiki" })).toHaveAttribute(
+    "href",
+    "https://example.com",
+  );
+});

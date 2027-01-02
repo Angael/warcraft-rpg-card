@@ -329,6 +329,7 @@ export function NotePane({
         <NoteBody
           key={note.id}
           className={s.text}
+          hasBar={note.kind === "note"}
           text={note.text}
           label={note.kind === "note" ? "Treść" : "Podpis"}
           placeholder={

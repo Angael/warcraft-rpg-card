@@ -1,9 +1,7 @@
 // @vitest-environment happy-dom
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
 import { EditorSelection, EditorState } from "@codemirror/state";
-import { EditorView } from "@codemirror/view";
 import { describe, expect, it } from "vitest";
-import { toggleStars } from "./format";
 import { decorate } from "./liveMarkdown";
 
 const stateOf = (doc: string, from = 0, to = from) =>
@@ -78,16 +76,4 @@ describe("live Markdown", () => {
     for (const caret of [null, 0, doc.length])
       expect(() => shown(doc, caret)).not.toThrow();
   });
-});
-
-it("Ctrl+B and Ctrl+I put the stars on and off, together too", () => {
-  const view = new EditorView({ state: stateOf("zły pies", 5) });
-  const press = (stars: "*" | "**") => {
-    toggleStars(stars)(view);
-    return view.state.doc.toString();
-  };
-  expect(press("**")).toBe("zły **pies**");
-  expect(press("*")).toBe("zły ***pies***");
-  expect(press("**")).toBe("zły *pies*");
-  expect(press("*")).toBe("zły pies");
 });

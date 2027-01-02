@@ -46,6 +46,8 @@ export function QuickFindHost() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      // A note's editor takes Ctrl+K for a link.
+      if (event.defaultPrevented) return;
       if (
         (event.key === "k" || event.key === "K") &&
         (event.metaKey || event.ctrlKey)

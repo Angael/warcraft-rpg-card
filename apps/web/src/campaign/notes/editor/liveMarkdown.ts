@@ -15,7 +15,7 @@ import {
 import { Decoration, type DecorationSet, EditorView } from "@codemirror/view";
 import type { SyntaxNode } from "@lezer/common";
 import { calloutOf } from "../markdown/callouts";
-import { isSafeLink } from "../markdown/links";
+import { linkTo } from "../markdown/links";
 import s from "./liveMarkdown.module.css";
 import {
   MarkerWidget,
@@ -40,16 +40,6 @@ const line = (name: string | undefined, attributes?: Record<string, string>) =>
   Decoration.line({ class: name, attributes });
 
 const CALLOUT = /^>\s*\[!(\w+)\][+-]?[ \t]*/;
-
-/** The address of a link as NoteText would follow it; null when it would not. */
-const hrefOf = (address: string) => {
-  const href = /^(https?:|mailto:|\/)/i.test(address)
-    ? address
-    : address.includes("@")
-      ? `mailto:${address}`
-      : `https://${address}`;
-  return isSafeLink(href) ? href : null;
-};
 
 const depthOf = (node: SyntaxNode) => {
   let depth = 0;
@@ -143,7 +133,7 @@ export function decorate(state: EditorState, hasFocus: boolean): DecorationSet {
           const end = label[1];
           // Without an address it is only text in brackets.
           if (!url || !end) return;
-          const href = hrefOf(doc.sliceString(url.from, url.to));
+          const href = linkTo(doc.sliceString(url.from, url.to));
           const open = isOpen(from, to);
           mark(from, from + 1);
           if (href && end.from > from + 1)
@@ -161,7 +151,7 @@ export function decorate(state: EditorState, hasFocus: boolean): DecorationSet {
         }
         case "URL": {
           if (ref.node.parent?.name === "Link") return;
-          const href = hrefOf(doc.sliceString(from, to));
+          const href = linkTo(doc.sliceString(from, to));
           if (href)
             found.push(
               Decoration.mark({
@@ -208,7 +198,9 @@ export function decorate(state: EditorState, hasFocus: boolean): DecorationSet {
           let start = from;
           while (
             start > at.from &&
-            /\s/.test(doc.sliceString(start - 1, start))
+            /\s/.test(doc.sliceString(start - 1, start)) &&
+            // The space of a quote's ">" is the quote's.
+            doc.sliceString(start - 2, start - 1) !== ">"
           )
             start--;
           found.push(
@@ -258,19 +250,34 @@ export function decorate(state: EditorState, hasFocus: boolean): DecorationSet {
 }
 
 const setFocus = StateEffect.define<boolean>();
+/** A menu of the format bar is open: it has the focus, but the line being written must not fold under it. */
+export const setHeld = StateEffect.define<boolean>();
 
-const live = StateField.define<{ hasFocus: boolean; drawn: DecorationSet }>({
-  create: (state) => ({ hasFocus: false, drawn: decorate(state, false) }),
+const live = StateField.define<{
+  hasFocus: boolean;
+  isHeld: boolean;
+  drawn: DecorationSet;
+}>({
+  create: (state) => ({
+    hasFocus: false,
+    isHeld: false,
+    drawn: decorate(state, false),
+  }),
   update: (value, tr) => {
-    let { hasFocus } = value;
-    for (const effect of tr.effects)
+    let { hasFocus, isHeld } = value;
+    for (const effect of tr.effects) {
       if (effect.is(setFocus)) hasFocus = effect.value;
+      if (effect.is(setHeld)) isHeld = effect.value;
+    }
+    const isOpen = hasFocus || isHeld;
     return tr.docChanged ||
       tr.selection ||
-      hasFocus !== value.hasFocus ||
+      isOpen !== (value.hasFocus || value.isHeld) ||
       syntaxTree(tr.startState) !== syntaxTree(tr.state)
-      ? { hasFocus, drawn: decorate(tr.state, hasFocus) }
-      : value;
+      ? { hasFocus, isHeld, drawn: decorate(tr.state, isOpen) }
+      : hasFocus !== value.hasFocus || isHeld !== value.isHeld
+        ? { ...value, hasFocus, isHeld }
+        : value;
   },
   provide: (field) =>
     EditorView.decorations.from(field, (value) => value.drawn),

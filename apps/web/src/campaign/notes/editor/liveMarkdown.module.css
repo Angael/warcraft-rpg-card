@@ -95,6 +95,11 @@
 .callout[data-callout="neutral"] {
   --callout: var(--tone-neutral);
 }
+/* A list in a box: its marks stand in from the box's edge. */
+.quote.item,
+.callout.item {
+  --line-start: calc(var(--depth) * 1.5em + 0.9em);
+}
 .calloutTitle {
   --line-top: 0.5em;
   border-radius: 0 var(--r-md) 0 0;

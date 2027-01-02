@@ -12,7 +12,7 @@ import ReactMarkdown, {
 import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
 import { remarkCallouts } from "../markdown/callouts";
-import { isSafeLink } from "../markdown/links";
+import { linkTo } from "../markdown/links";
 import s from "./NoteText.module.css";
 
 const components: Components = {
@@ -58,10 +58,7 @@ export function NoteText({
         skipHtml
         disallowedElements={["img"]}
         unwrapDisallowed
-        urlTransform={(url) => {
-          const safe = defaultUrlTransform(url);
-          return isSafeLink(safe) ? safe : "";
-        }}
+        urlTransform={(url) => linkTo(defaultUrlTransform(url)) ?? ""}
       >
         {text}
       </ReactMarkdown>

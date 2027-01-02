@@ -14,7 +14,7 @@ import {
 } from "@codemirror/commands";
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
 import { syntaxTree } from "@codemirror/language";
-import { Annotation, EditorState, Transaction } from "@codemirror/state";
+import { Annotation, EditorState, Prec, Transaction } from "@codemirror/state";
 import {
   type Command,
   EditorView,
@@ -22,9 +22,12 @@ import {
   placeholder as placeholderText,
 } from "@codemirror/view";
 import { MAX_NOTE_TEXT } from "@wrpg/campaign";
-import { useEffect, useRef } from "react";
-import { toggleStars } from "../editor/format";
+import { useEffect, useRef, useState } from "react";
+import { formatKeys } from "../editor/actions";
+import { type Format, formatOf, leaveBlock } from "../editor/format";
 import { liveMarkdown } from "../editor/liveMarkdown";
+import { moveCell, nextRow } from "../editor/table";
+import { FormatBar } from "./FormatBar";
 import s from "./NoteBody.module.css";
 
 /** A change that came from outside: not to be sent back. */
@@ -72,9 +75,16 @@ const extensionsOf = (label: string, placeholder: string) => [
     spellcheck: "true",
     autocapitalize: "sentences",
   }),
+  // Before the Markdown's own Enter.
+  Prec.highest(
+    keymap.of([
+      { key: "Tab", run: moveCell(1), shift: moveCell(-1) },
+      { key: "Enter", run: nextRow, shift: nextRow },
+      { key: "Enter", run: leaveBlock },
+      ...formatKeys,
+    ]),
+  ),
   keymap.of([
-    { key: "Mod-b", run: toggleStars("**") },
-    { key: "Mod-i", run: toggleStars("*") },
     { key: "Tab", run: inList(indentMore), shift: inList(indentLess) },
     ...historyKeymap,
     ...defaultKeymap,
@@ -99,17 +109,22 @@ export function NoteBody({
   label,
   placeholder,
   className,
+  hasBar = false,
   onChange,
 }: {
   text: string;
   /** Accessible name of the field. */
   label: string;
   placeholder: string;
+  /** Of the text, without the bar. */
   className?: string;
+  /** With the format bar over the text; the shortcuts work without it too. */
+  hasBar?: boolean;
   onChange: (text: string) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const editor = useRef<EditorView>(null);
+  const [format, setFormat] = useState<Format | null>(null);
   const latest = useRef({ text, onChange });
   latest.current = { text, onChange };
 
@@ -120,7 +135,13 @@ export function NoteBody({
       doc: latest.current.text,
       extensions: [
         extensionsOf(label, placeholder),
-        EditorView.updateListener.of(({ docChanged, state, transactions }) => {
+        EditorView.updateListener.of((update) => {
+          const { docChanged, state, transactions } = update;
+          if (hasBar && (docChanged || update.selectionSet))
+            setFormat((was) => {
+              const now = formatOf(state);
+              return JSON.stringify(was) === JSON.stringify(now) ? was : now;
+            });
           if (
             docChanged &&
             !transactions.some((tr) => tr.annotation(isIncoming))
@@ -130,11 +151,12 @@ export function NoteBody({
       ],
     });
     editor.current = view;
+    if (hasBar) setFormat(formatOf(view.state));
     return () => {
       editor.current = null;
       view.destroy();
     };
-  }, [label, placeholder]);
+  }, [label, placeholder, hasBar]);
 
   useEffect(() => {
     const view = editor.current;
@@ -162,7 +184,7 @@ export function NoteBody({
     });
   }, [text]);
 
-  return (
+  const field = (
     // biome-ignore lint/a11y/useKeyWithClickEvents: the field inside has the keyboard; this is the empty paper under it
     <div
       ref={host}
@@ -174,5 +196,13 @@ export function NoteBody({
         view.focus();
       }}
     />
+  );
+  if (!hasBar) return field;
+  return (
+    <div className={s.withBar}>
+      {field}
+      {/* After the text, so Tab goes from the title straight into it; drawn above. */}
+      {format ? <FormatBar format={format} editor={editor} /> : null}
+    </div>
   );
 }

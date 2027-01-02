@@ -18,7 +18,7 @@ Strażnicy biorą **łapówki**, ale ~~nie wszyscy~~ tylko nocna zmiana.
 ---
 Więcej: https://example.com`;
 
-function Demo({ initial }: { initial: string }) {
+function Demo({ initial, hasBar }: { initial: string; hasBar?: boolean }) {
   const [text, setText] = useState(initial);
   return (
     <div style={{ maxWidth: "76ch" }}>
@@ -26,6 +26,7 @@ function Demo({ initial }: { initial: string }) {
         text={text}
         label="Treść"
         placeholder="Pisz tutaj…"
+        hasBar={hasBar}
         onChange={setText}
       />
     </div>
@@ -48,3 +49,5 @@ export const Writing: Story = {
     await userEvent.click(canvas.getByText("Port w Kul Tiras"));
   },
 };
+/** With the format bar; what is on at the caret is pressed in. */
+export const WithBar: Story = { args: { initial: SAMPLE, hasBar: true } };
