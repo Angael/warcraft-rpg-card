@@ -6,6 +6,7 @@
  */
 import { type Rock, type Tree, putPlot, putRock, putTree } from "./glyphs";
 import { Ground, chance } from "./ground";
+import { clearOfWays, plotAt, plotCell } from "./growth";
 import { type DrawingName, type Ink, drawingOf } from "./mapSprites";
 import { SURVEYS, keptRivers, surveyedRoads } from "./survey";
 import { paintScarps, paintSettlements } from "./surveyPainter";
@@ -160,6 +161,10 @@ export class MapPainter {
       c.fill(path);
       c.stroke(path);
     }
+    for (const { path, width } of this.broadRivers) {
+      c.lineWidth = width;
+      c.stroke(path);
+    }
     return c.getImageData(0, 0, c.canvas.width, c.canvas.height).data;
   }
   /** Whether a road or water runs here, so that nothing grows on it. */
@@ -182,7 +187,9 @@ export class MapPainter {
     const [left, top] = [column * side, row * side];
     const edge = Math.round(TILE * this.density);
     const canvas = new OffscreenCanvas(edge, edge);
-    const c = canvas.getContext("2d", { alpha: false })!;
+    const c = canvas.getContext("2d", {
+      alpha: false,
+    })!;
     c.scale(canvas.width / side, canvas.width / side);
     c.translate(-left, -top);
     c.lineJoin = c.lineCap = "round";
@@ -208,6 +215,34 @@ export class MapPainter {
 
     c.fillStyle = palette.sea;
     c.fillRect(left, top, side, side);
+    // Current lines share world coordinates, including where they cross a tile edge.
+    c.save();
+    c.scale(1 / k, 1 / k);
+    c.strokeStyle = palette.paper;
+    c.globalAlpha = 0.16;
+    c.lineWidth = 1.25;
+    for (
+      let row = Math.floor((top * k) / 52) - 1;
+      row <= Math.floor((top * k) / 52) + 1 + TILE / 52;
+      row++
+    ) {
+      for (
+        let col = Math.floor((left * k) / 156) - 1;
+        col <= Math.floor((left * k) / 156) + 1 + TILE / 156;
+        col++
+      ) {
+        const x = col * 156 + chance(col, row, 3) * 88;
+        const y = row * 52 + chance(col, row, 4) * 32;
+        const bend = chance(col, row, 5) * 24 - 12;
+        c.beginPath();
+        c.moveTo(x, y);
+        c.bezierCurveTo(x + 32, y - bend, x + 56, y + bend, x + 98, y);
+        c.moveTo(x + 18, y + 5);
+        c.quadraticCurveTo(x + 28, y + 3 - bend / 2, x + 48, y + 5);
+        c.stroke();
+      }
+    }
+    c.restore();
     this.paintRose(c, k);
     const shore = near(this.shore, px(44));
     // Shallows, with the lines engravers put around a shore, fainter the further out. Each line is the edge that is
@@ -257,12 +292,15 @@ export class MapPainter {
       this.paintRoads(c, level, isNear, near, stroke, px);
       for (const survey of here) paintSettlements(c, palette, survey);
       this.paintGrowth(c, level, left, top, side, isNear);
+      c.globalCompositeOperation = "overlay";
+      c.globalAlpha = 0.37;
+      c.drawImage(this.grain, left, top, side, side);
       c.restore();
       stroke(shore, px(level < 2 ? 1.5 : 2), palette.ink);
     }
     c.save();
     c.globalCompositeOperation = "overlay";
-    c.globalAlpha = 0.43;
+    c.globalAlpha = 0.06;
     c.drawImage(this.grain, left, top, side, side);
     c.restore();
     return canvas;
@@ -433,6 +471,7 @@ export class MapPainter {
         const kind = kinds[Math.floor(luck(4) * kinds.length)]!;
         const size = plant * (0.72 + luck(5) * 0.5);
         if (TREES.has(kind)) {
+          if (!clearOfWays(this.ways, MAP_SIZE.width / 2, x, y, size)) return;
           const shape = luck(6);
           stamps.push({
             y,
@@ -441,16 +480,7 @@ export class MapPainter {
           });
           return;
         }
-        if (kind === "field") {
-          // Fields belong to the close look.
-          if (!isNear || luck(7) > 0.34) return;
-          const shape = luck(6);
-          stamps.push({
-            y,
-            draw: () => putPlot(c, palette, x, y, size * 2, pixels, shape),
-          });
-          return;
-        }
+        if (kind === "field") return;
         // Dunes and the like are wider than a tree and stand apart.
         const isWide = kind === "hill" || kind === "mesa" || kind === "dune";
         if (isWide && luck(7) > 0.3) return;
@@ -466,6 +496,39 @@ export class MapPainter {
             c.drawImage(picture, x - width / 2, y - width * 0.87, width, width),
         });
       });
+    }
+    if (isNear) {
+      for (
+        let row = Math.floor(top / plotCell);
+        row <= Math.floor((top + side) / plotCell);
+        row++
+      )
+        for (
+          let col = Math.floor(left / plotCell);
+          col <= Math.floor((left + side) / plotCell);
+          col++
+        ) {
+          const { x, y, width, shape, roll } = plotAt(col, row);
+          if (
+            ground.regionAt(x, y)?.terrain !== "fields" ||
+            roll > ground.woods(x, y, GROWTH.fields[0], 1) * 3 ||
+            ground.mountain(x, y) > 0.32 ||
+            ground.open(x, y) > 0.35 ||
+            !clearOfWays(
+              this.ways,
+              MAP_SIZE.width / 2,
+              x,
+              y + width * 0.3,
+              width,
+            )
+          )
+            continue;
+          stamps.push({
+            y,
+            draw: () =>
+              putPlot(c, palette, x, y + width * 0.3, width, pixels, shape),
+          });
+        }
     }
     stamps.sort((a, b) => a.y - b.y);
     for (const { draw } of stamps) draw();

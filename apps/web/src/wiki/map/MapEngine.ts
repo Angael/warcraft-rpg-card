@@ -616,7 +616,13 @@ export class MapEngine {
     this.drawnAt = now;
     const { c, density } = this;
     c.setTransform(density, 0, 0, density, 0, 0);
+    // On large canvases filtering millions of terrain pixels costs frames during wheel zoom.
+    // Keep labels filtered and return to smooth terrain as soon as the gesture settles.
+    c.imageSmoothingEnabled =
+      this.move?.kind !== "zoom" ||
+      this.canvas.width * this.canvas.height < 3000000;
     this.drawLand(now);
+    c.imageSmoothingEnabled = true;
     if (!this.pressed?.hasMoved && this.move?.kind !== "fly")
       this.point(this.cursor && this.spotAt(this.cursor));
     this.hasLand ||= this.isComplete;

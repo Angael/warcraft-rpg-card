@@ -252,7 +252,14 @@ function rock(c: Pen, ink: Ink, kind: Rock, variant: number) {
     c.quadraticCurveTo(x + length * 0.5, y * 0.2, x + length, y);
     c.stroke();
   }
+  // Fade the whole stamp, including ink and hatching, into the underlying relief.
   c.globalAlpha = 1;
+  c.globalCompositeOperation = "destination-in";
+  const fade = c.createLinearGradient(0, -0.14, 0, 0.07);
+  fade.addColorStop(0, ink.ink);
+  fade.addColorStop(1, "transparent");
+  c.fillStyle = fade;
+  c.fillRect(-1, -1.5, 2, 2);
 }
 
 const LEAVES: Record<Tree, keyof Ink> = {

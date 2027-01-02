@@ -94,6 +94,11 @@ export function steps(frame: Size) {
   };
 }
 
+// Keep the names in the clearings south of the lake and the ring of mountains.
+const clearings = new Map([
+  ["elwynn", { x: 2518, y: 1320 }],
+  ["duskwood", { x: 2515, y: 1379 }],
+]);
 const surveyed = new Map(SURVEYS.map((survey) => [survey.region, survey]));
 export const isPrinted = ({ id, region }: MapPlace) =>
   Boolean(region && surveyed.get(region.id)?.labels.has(id));
@@ -259,7 +264,8 @@ export function layOut(frame: Size, measure: Measure): Label[] {
     if (place.kind === "capital") settle(signed(place, step.capitals));
 
   for (const region of [...MAP_REGIONS].sort((a, b) => b.room - a.room)) {
-    const { id, name, label, room, box } = region;
+    const { id, name, room, box } = region;
+    const label = clearings.get(id) ?? region.label;
     const width = measure(name, "region");
     // As wide as the land allows, and no wider than reads well.
     const font = {
