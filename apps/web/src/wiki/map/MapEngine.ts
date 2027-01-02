@@ -134,6 +134,8 @@ export class MapEngine {
   private lastTime = 0;
   private isChanging = false;
   private isComplete = false;
+  /** Names wait for the first picture, or they would float over an empty sea. */
+  private hasLand = false;
   /** Tiles worth painting, the most needed first. */
   private wanted: TileSpot[] = [];
   /** Since the last frame, for fading. */
@@ -594,8 +596,11 @@ export class MapEngine {
     this.drawLand(now);
     if (!this.pressed?.hasMoved && this.move?.kind !== "fly")
       this.point(this.cursor && this.spotAt(this.cursor, 2));
-    this.drawLit();
-    this.drawNames();
+    this.hasLand ||= this.isComplete;
+    if (this.hasLand) {
+      this.drawLit();
+      this.drawNames();
+    }
     if (this.move || this.isChanging)
       this.frameId = requestAnimationFrame(this.run);
     // For tests: where the map came to rest.

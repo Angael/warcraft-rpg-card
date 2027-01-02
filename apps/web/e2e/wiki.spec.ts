@@ -16,7 +16,10 @@ test("a path-level URL preserves its anchor after loading", async ({
 
 test("hovering a home link opens its preview", async ({ page }) => {
   await page.goto("/wiki");
-  await page.getByRole("link", { name: "Gnomy", exact: true }).hover();
+  const link = page.getByRole("link", { name: "Gnomy", exact: true });
+  // Scrolling closes previews, so it has to be over before the pointer comes.
+  await link.scrollIntoViewIfNeeded();
+  await link.hover();
   await expect(
     page.getByRole("heading", { name: "Gnomy", exact: true }),
   ).toBeVisible();
