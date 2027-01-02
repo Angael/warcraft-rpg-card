@@ -4,6 +4,7 @@
  * Use in: mapPainter.worker (away from the page's thread). Keep out: names and signs of places (they keep their size on the screen: MapEngine draws them) and
  * anything that moves.
  */
+import { Illustrations, TERRAIN_ART } from "./illustrations";
 import { type DrawingName, type Ink, drawingOf } from "./mapSprites";
 import {
   BORDERS,
@@ -104,13 +105,13 @@ const GROWTH: Record<Terrain, [density: number, ...DrawingName[]]> = {
   jungle: [0.72, "palm", "tree", "palm", "tree"],
   swamp: [0.45, "reeds", "deadTree", "reeds", "tree"],
   plains: [0.22, "tuft", "tuft", "tree", "tuft"],
-  fields: [0.34, "field", "tuft", "field", "tree"],
-  savanna: [0.24, "tuft", "tuft", "tree", "tuft"],
-  hills: [0.42, "hill", "pine", "hill", "tuft"],
-  mesa: [0.3, "mesa", "tuft", "cactus", "mesa"],
+  fields: [0.32, "field", "field", "tree"],
+  savanna: [0.24, "tuft"],
+  hills: [0.36, "hill", "pine", "hill"],
+  mesa: [0.3, "mesa", "cactus", "mesa"],
   desert: [0.3, "dune", "dune", "cactus", "dune"],
-  snow: [0.34, "snowPine", "snowPine", "hill", "snowPine"],
-  ash: [0.3, "cracked", "deadTree", "cracked", "deadTree"],
+  snow: [0.27, "snowPine"],
+  ash: [0.2, "deadTree"],
   blight: [0.45, "deadTree", "deadTree", "pine", "deadTree"],
   autumn: [0.62, "gold", "gold", "tree", "gold"],
   magic: [0.6, "violet", "violet", "tree", "violet"],
@@ -119,12 +120,12 @@ const PEAKS: Partial<Record<Terrain, DrawingName[]>> = {
   snow: ["snowPeak"],
   ash: ["ashPeak"],
   mesa: ["redPeak"],
-  desert: ["redPeak", "peak"],
-  savanna: ["redPeak", "peak"],
+  desert: ["redPeak"],
+  savanna: ["redPeak"],
 };
 /** Sizes on the screen, by level. */
-const PLANT = [9, 11, 13, 16, 20, 24];
-const PEAK = [18, 23, 28, 36, 46, 56];
+const PLANT = [7, 11, 20, 30, 42, 54];
+const PEAK = [12, 19, 34, 52, 70, 88];
 
 type Found = { x: number; y: number; cell: number } | null;
 
@@ -142,7 +143,10 @@ export class MapPainter {
   private readonly palette: Palette;
   private readonly density: number;
 
-  constructor(palette: Palette, density: number) {
+  private readonly art?: Illustrations;
+  private readonly grain = paperGrain();
+  constructor(palette: Palette, density: number, sheet?: ImageBitmap) {
+    if (sheet) this.art = new Illustrations(sheet);
     this.palette = palette;
     this.density = density;
     this.wash = this.paintWash();
@@ -244,11 +248,16 @@ export class MapPainter {
       c.globalAlpha = 0.1;
       for (const width of [22, 13, 6]) stroke(shore, px(width), palette.ink);
       c.globalAlpha = 1;
+      this.paintGrowth(c, level, left, top, side);
       this.paintInland(c, level, near, stroke, px);
       c.restore();
       stroke(shore, px(level < 2 ? 1.5 : 2), palette.ink);
     }
-    this.paintGrowth(c, level, left, top, side);
+    c.save();
+    c.globalCompositeOperation = "overlay";
+    c.globalAlpha = 0.27;
+    c.drawImage(this.grain, left, top, side, side);
+    c.restore();
     return canvas;
   }
 
@@ -282,11 +291,11 @@ export class MapPainter {
     c.globalAlpha = 1;
     if (level < 2) return;
     const roads = near(this.roads, 4);
-    const width = [0, 0, 2.6, 3.6, 5, 7][level]!;
-    c.globalAlpha = 0.6;
+    const width = [0, 0, 3.6, 5, 6.5, 8][level]!;
+    c.globalAlpha = 0.72;
     stroke(roads, px(width), palette.ink);
     c.globalAlpha = 1;
-    stroke(roads, px(width - 1.5), palette.road);
+    stroke(roads, px(width - 1.9), palette.road);
   }
 
   // ---------- What grows ----------
@@ -309,7 +318,7 @@ export class MapPainter {
     const key = `${isPeak ? "p" : ""}${level},${column},${row}`;
     const known = this.spots.get(key);
     if (known !== undefined) return known;
-    const size = (isPeak ? 26 : 15) / levelScale(level);
+    const size = (isPeak ? 39 : 28) / levelScale(level);
     let found: Found = null;
     if (level > 0) {
       const from = this.spotIn(isPeak, level - 1, column >> 1, row >> 1);
@@ -343,8 +352,8 @@ export class MapPainter {
     const stamps: { x: number; y: number; size: number; name: DrawingName }[] =
       [];
     for (const isPeak of [false, true]) {
-      const cell = (isPeak ? 26 : 15) / k;
-      const reach = PEAK[level]! / k;
+      const cell = (isPeak ? 39 : 28) / k;
+      const reach = (PEAK[level]! * 1.6) / k;
       const [fromColumn, toColumn, fromRow, toRow] = [
         left - reach,
         left + side + reach,
@@ -361,7 +370,7 @@ export class MapPainter {
           const [luck, pick, grow] = [7, 8, 9].map((salt) =>
             chance(x * 16, y * 16, salt),
           ) as [number, number, number];
-          const size = (isPeak ? PEAK : PLANT)[level]! * (0.8 + grow * 0.4);
+          const size = (isPeak ? PEAK : PLANT)[level]! * (0.66 + grow * 0.61);
           const [density, ...plants] = GROWTH[terrain];
           if (!isPeak && luck > density) continue;
           const names = isPeak
@@ -376,15 +385,25 @@ export class MapPainter {
     for (const { x, y, size, name } of stamps) {
       // A few sizes of each picture are enough.
       const drawn = Math.round((size * this.density) / 2) * 2;
-      const width = size * 1.2;
+      const cell = TERRAIN_ART[name];
+      const art =
+        cell !== undefined && this.art
+          ? this.art.stamp(cell, drawn)
+          : undefined;
+      const width = art ? size : size * 1.2;
+      const flip = art && chance(x * 16, y * 16, 11) < 0.5;
+      if (flip) c.scale(-1, 1);
+      c.globalAlpha = level < 2 ? 0.46 : art ? 0.78 : 0.48;
       c.drawImage(
-        drawingOf(name, drawn, this.palette),
-        x - width / 2 / k,
-        y - (size * 1.1) / k,
+        art ?? drawingOf(name, drawn, this.palette),
+        (flip ? -x : x) - width / 2 / k,
+        y - (size * 0.87) / k,
         width / k,
         width / k,
       );
+      if (flip) c.scale(-1, 1);
     }
+    c.globalAlpha = 1;
   }
 
   // ---------- The open sea ----------
@@ -406,6 +425,8 @@ export class MapPainter {
       c.stroke();
     }
     c.translate(ROSE.x - MAELSTROM.x, ROSE.y - MAELSTROM.y);
+    const compassScale = Math.max(1, Math.min(1.65, 0.75 / k));
+    c.scale(compassScale, compassScale);
     c.lineWidth = Math.max(0.8 / k, 0.6);
     c.globalAlpha = 0.1;
     for (let wind = 0; wind < 32; wind++) {
@@ -419,6 +440,14 @@ export class MapPainter {
     for (const r of [34, 50, 54]) {
       c.beginPath();
       c.arc(0, 0, r, 0, 7);
+      c.stroke();
+    }
+    for (let i = 0; i < 64; i++) {
+      const a = (i * Math.PI) / 32;
+      const r = i % 4 === 0 ? 43 : 47;
+      c.beginPath();
+      c.moveTo(r * Math.cos(a), r * Math.sin(a));
+      c.lineTo(50 * Math.cos(a), 50 * Math.sin(a));
       c.stroke();
     }
     for (const [turn, count, length, half] of [
@@ -452,3 +481,36 @@ export class MapPainter {
 /** Open water the decorations lie on; the whirlpool is also a place on the map. */
 const MAELSTROM = { x: 1380, y: 1060 };
 const ROSE = { x: 980, y: 1330 };
+
+/** A repeatable paper texture in tile space, from broad washes down to fibres.
+ * The samples wrap at the edges so neighbouring tiles share the same shade. */
+function paperGrain() {
+  const tile = new OffscreenCanvas(TILE, TILE);
+  const c = tile.getContext("2d")!;
+  const pixels = c.createImageData(TILE, TILE);
+  const layers = [8, 32, 128, 512].map((n) => {
+    const samples = Float32Array.from(
+      { length: n * n },
+      (_, i) => chance(i, n, 17) - 0.5,
+    );
+    return (x: number, y: number) => {
+      const u = (x * n) / TILE;
+      const v = (y * n) / TILE;
+      const i = Math.floor(u);
+      const j = Math.floor(v);
+      const row = (r: number) =>
+        samples[r * n + i]! * (1 - u + i) +
+        samples[r * n + ((i + 1) % n)]! * (u - i);
+      return row(j) * (1 - v + j) + row((j + 1) % n) * (v - j);
+    };
+  });
+  for (let i = 0; i < TILE * TILE; i++) {
+    let grey = 128;
+    for (const sample of layers)
+      grey += sample(i % TILE, Math.floor(i / TILE)) * 54;
+    pixels.data[i * 4] = pixels.data[i * 4 + 1] = pixels.data[i * 4 + 2] = grey;
+    pixels.data[i * 4 + 3] = 255;
+  }
+  c.putImageData(pixels, 0, 0);
+  return tile;
+}

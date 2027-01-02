@@ -2,6 +2,7 @@
 import { HANDBOOK_ENTRIES } from "@wrpg/handbook";
 import { expect, it } from "vitest";
 import { flight, keepInside, viewOf } from "./camera";
+import { LANDMARKS } from "./illustrations";
 import {
   COAST,
   MAP_PLACES,
@@ -85,4 +86,13 @@ it("flies from view to view and never looks past the edge of the world", () => {
   expect(path.at(0.5).k).toBeLessThan(from.k / 2);
   const corner = keepInside({ x: -500, y: 9999, k: 2 }, frame, MAP_SIZE);
   expect(corner).toEqual({ x: 300, y: MAP_SIZE.height - 175, k: 2 });
+});
+
+it("assigns distinct illustrations to all capitals and only to known landmarks", () => {
+  for (const id of LANDMARKS.keys())
+    expect(getSpot(id)?.type, id).toBe("place");
+  const capitals = MAP_PLACES.filter((place) => place.kind === "capital");
+  const cells = capitals.map((place) => LANDMARKS.get(place.id));
+  expect(cells).not.toContain(undefined);
+  expect(new Set(cells).size).toBe(capitals.length);
 });

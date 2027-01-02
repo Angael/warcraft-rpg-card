@@ -3,7 +3,7 @@
  * picture is for the eye; the search field holds the same places for the keyboard and screen readers.
  * Use in: WikiMapPage. Keep out: what is picked (the page's address) and drawing (MapEngine).
  */
-import { IconButton, TooltipBody, TooltipSurface, cx } from "@/ui";
+import { IconButton, PlainButton, TooltipBody, TooltipSurface, cx } from "@/ui";
 import { Expand, Minus, Plus } from "lucide-react";
 import {
   type Ref,
@@ -31,6 +31,7 @@ export function WorldMap({
   ref?: Ref<Pick<MapEngine, "show">>;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const overviewRef = useRef<HTMLCanvasElement>(null);
   const engine = useRef<MapEngine>(undefined);
   const first = useRef(selected);
   const pick = useRef(onSelect);
@@ -42,7 +43,7 @@ export function WorldMap({
     const canvas = canvasRef.current;
     // No canvas in the tests' browser.
     if (!canvas?.getContext("2d")) return;
-    const map = new MapEngine(canvas);
+    const map = new MapEngine(canvas, overviewRef.current!);
     engine.current = map;
     map.onPick = (spot) => pick.current(spot);
     // The card follows the pointer without a render; it renders when it is about something else.
@@ -51,8 +52,8 @@ export function WorldMap({
       const card = cardRef.current;
       if (!card) return;
       const isLeft = x + CARD_WIDTH + 20 > canvas.clientWidth;
-      const isAbove = y + 150 > canvas.clientHeight;
-      card.style.transform = `translate(${x + (isLeft ? -18 : 18)}px, ${y + (isAbove ? -18 : 18)}px) translate(${isLeft ? -100 : 0}%, ${isAbove ? -100 : 0}%)`;
+      const isAbove = y + 100 > canvas.clientHeight;
+      card.style.transform = `translate(${x + (isLeft ? -18 : 18)}px, ${y + (isAbove ? -36 : 36)}px) translate(${isLeft ? -100 : 0}%, ${isAbove ? -100 : 0}%)`;
     };
     if (first.current) map.show(first.current, true);
     return () => map.destroy();
@@ -79,14 +80,25 @@ export function WorldMap({
       <div ref={cardRef} className={s.card} data-shown={!!pointed || undefined}>
         {pointed ? (
           <TooltipSurface className={s.cardBody}>
-            <TooltipBody
-              kicker={spotKicker(pointed)}
-              title={pointed.name}
-              label={pointed.text}
-            />
+            <TooltipBody kicker={spotKicker(pointed)} title={pointed.name} />
           </TooltipSurface>
         ) : null}
       </div>
+      <PlainButton
+        className={s.overview}
+        hidden
+        aria-label="Minimapa. Wskaż miejsce, aby tam przejść, lub naciśnij Enter, aby zobaczyć cały świat."
+        onClick={(event) => {
+          if (!event.detail) return engine.current?.showWhole();
+          const box = overviewRef.current!.getBoundingClientRect();
+          engine.current?.locate(
+            (event.clientX - box.left) / box.width,
+            (event.clientY - box.top) / box.height,
+          );
+        }}
+      >
+        <canvas ref={overviewRef} width={360} height={240} />
+      </PlainButton>
       <div className={s.controls}>
         <IconButton
           tooltip="Przybliż"

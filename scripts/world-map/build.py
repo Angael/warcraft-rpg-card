@@ -457,7 +457,30 @@ def routes(listing, cost, reuse, clean):
             for j, i in path: drawn[j, i] = True
     lines = [simplify(smooth(np.array(c, float) * C + C / 2, clean), .3) for c in out]
     return lines, drawn
+def join_roads(lines):
+    """Smoothing moves a trunk road away from the original grid junction.
+    Reconnect branch ends to the earlier road, within one grid cell only.
+    Work at output precision so rebuilding from the packed lines gives the same result.
+    """
+    joined = []
+    for line in lines:
+        road = np.round(line, 1)
+        if joined:
+            starts = np.concatenate([r[:-1] for r in joined])
+            steps = np.concatenate([np.diff(r, axis=0) for r in joined])
+            length2 = (steps * steps).sum(axis=1)
+            for end in (0, -1):
+                along = ((road[end] - starts) * steps).sum(axis=1) / np.maximum(length2, .01)
+                points = starts + steps * np.clip(along, 0, 1)[:, None]
+                distance2 = ((points - road[end]) ** 2).sum(axis=1)
+                i = distance2.argmin()
+                if distance2[i] < C ** 2:
+                    road[end] = np.round(points[i], 1)
+        joined.append(road)
+    return joined
+
 roads, road_cells = routes(ROADS, cost, .25, 1.6)
+roads = join_roads(roads)
 offshore = nd.distance_transform_edt(~land)
 sea_cost = 1 + 60 * coarse(land.astype(float), np.mean) + 5 * np.exp(-coarse(offshore, np.mean) / 14)
 ships, _ = routes(SHIPS, sea_cost, .6, 7)

@@ -26,3 +26,7 @@ export const LinkedPlace: Story = {
 };
 
 export const Teaser: Story = { render: () => <WorldMapTeaser /> };
+
+export const FrozenNorth: Story = {
+  parameters: { address: "/wiki/mapa?miejsce=dalaran" },
+};

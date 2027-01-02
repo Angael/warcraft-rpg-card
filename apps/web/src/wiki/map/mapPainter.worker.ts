@@ -5,7 +5,7 @@
 import { MapPainter, type Palette } from "./mapPainter";
 
 export type PaintOrder =
-  | { palette: Palette; density: number }
+  | { palette: Palette; density: number; sheet?: ImageBitmap }
   | { level: number; column: number; row: number };
 export type PaintedTile = {
   level: number;
@@ -17,7 +17,7 @@ export type PaintedTile = {
 let painter: MapPainter | undefined;
 self.onmessage = ({ data }: MessageEvent<PaintOrder>) => {
   if ("palette" in data) {
-    painter = new MapPainter(data.palette, data.density);
+    painter = new MapPainter(data.palette, data.density, data.sheet);
     return;
   }
   const picture = painter!

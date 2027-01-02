@@ -10,7 +10,7 @@ test("the world map zooms, pans, flies and picks what is pointed at", async ({
   await expect(card("Stormwind")).toBeVisible();
 
   const map = page.getByRole("region", { name: /^Mapa\./ });
-  const canvas = map.locator("canvas");
+  const canvas = map.locator(":scope > canvas");
   /** Where the map came to rest: the middle and the scale. */
   const view = async () => {
     await expect(canvas).toHaveAttribute("data-view", /./);
@@ -20,6 +20,8 @@ test("the world map zooms, pans, flies and picks what is pointed at", async ({
     return { x: x!, y: y!, k: k! };
   };
   const start = await view();
+  const inset = map.getByRole("button", { name: /^Minimapa/ });
+  await expect(inset).toBeVisible();
   const box = (await map.boundingBox())!;
   const middle = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 
@@ -51,4 +53,35 @@ test("the world map zooms, pans, flies and picks what is pointed at", async ({
   await search.press("Enter");
   await expect(card("Darnassus")).toBeVisible();
   await expect.poll(async () => (await view()).x).toBeLessThan(700);
+  await inset.click();
+  await expect(card("Darnassus")).toHaveCount(0);
+  await expect(search).toHaveValue("");
+  await expect.poll(async () => (await view()).x).toBeCloseTo(1500, -1);
+  await expect.poll(async () => (await view()).k).toBeCloseTo(start.k);
+  await inset.press("Enter");
+  await expect(inset).toBeHidden();
+});
+
+test("the small overview stays below search and accepts taps @phone-only", async ({
+  page,
+}) => {
+  await page.goto("/wiki/mapa?miejsce=silvermoon");
+  const inset = page.getByRole("button", { name: /^Minimapa/ });
+  await expect(inset).toBeVisible();
+  const search = (await page
+    .getByRole("combobox", { name: "Szukaj na mapie" })
+    .boundingBox())!;
+  expect((await inset.boundingBox())!.y).toBeGreaterThan(
+    search.y + search.height,
+  );
+  const canvas = page.locator("canvas[data-view]");
+  await expect(canvas).toBeVisible();
+  await inset.tap();
+  // A single CSS pixel on this inset spans about 33 world units.
+  await expect
+    .poll(async () => {
+      const view = await canvas.getAttribute("data-view");
+      return Math.abs(Number(view?.split(" ")[0]) - 1500);
+    })
+    .toBeLessThan(35);
 });

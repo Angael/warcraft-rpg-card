@@ -24,7 +24,7 @@ export function MapSearch({
   const isListed = isOpen && query.trim() !== "";
 
   const pick = (spot: Spot) => {
-    setQuery(spot.name);
+    setQuery("");
     setOpen(false);
     onPick(spot);
   };

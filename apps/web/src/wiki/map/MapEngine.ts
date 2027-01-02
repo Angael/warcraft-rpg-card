@@ -4,6 +4,7 @@
  * the map renders nothing. When nothing moves, no frame runs.
  * Use in: WorldMap. Keep out: what is picked (the page's address), the card and the buttons (React).
  */
+import sheetUrl from "@/assets/world-atlas.webp";
 import {
   CLOSEST,
   type Size,
@@ -13,9 +14,11 @@ import {
   viewOf,
   wholeScale,
 } from "./camera";
+import { Illustrations, LANDMARKS, illustrationFor } from "./illustrations";
 import { LEVELS, type Palette, TILE, levelScale, pathOf } from "./mapPainter";
 import type { PaintOrder, PaintedTile } from "./mapPainter.worker";
 import { forgetStamps, signOf } from "./mapSprites";
+import { overview } from "./overview";
 import {
   MAP_PLACES,
   MAP_REGIONS,
@@ -115,6 +118,7 @@ export class MapEngine {
     color: Record<NameStyle, string>;
     halo: Record<NameStyle, string>;
     accent: string;
+    fade: string;
   };
   private readonly painters: Worker[] = [];
   /** What each painter is at work on. */
@@ -151,7 +155,9 @@ export class MapEngine {
   private signs: { place: MapPlace; rect: Rect }[] = [];
   private waiting?: { spot: Spot; isJump: boolean };
 
-  constructor(canvas: HTMLCanvasElement) {
+  private art?: Illustrations;
+  private readonly drawOverview: ReturnType<typeof overview>;
+  constructor(canvas: HTMLCanvasElement, inset: HTMLCanvasElement) {
     this.canvas = canvas;
     const c = canvas.getContext("2d", { alpha: false });
     if (!c) throw new Error("no 2d canvas");
@@ -211,12 +217,12 @@ export class MapEngine {
       font: {
         continent: `800 30px ${display}`,
         farContinent: `800 15px ${display}`,
-        region: `italic 600 17px ${display}`,
+        region: `italic 700 20px ${display}`,
         ocean: `italic 500 25px ${display}`,
         bay: `italic 500 18px ${display}`,
-        capital: `800 16px ${display}`,
-        town: `700 14px ${display}`,
-        small: `600 12px ${sans}`,
+        capital: `800 20px ${display}`,
+        town: `700 16px ${display}`,
+        small: `600 13px ${sans}`,
       },
       color: {
         continent: text,
@@ -239,10 +245,25 @@ export class MapEngine {
         small: paper,
       },
       accent: color("accent"),
+      fade: color("fade"),
     };
+    this.drawOverview = overview(inset, this.palette);
     forgetStamps();
-    const hands = (navigator.hardwareConcurrency || 2) > 4 ? 2 : 1;
-    for (let i = 0; i < hands; i++) this.painters.push(this.hire());
+    // Decode once. The existing ink symbols also work offline if the sheet fails.
+    const start = (sheet?: ImageBitmap) => {
+      if (this.stop.signal.aborted) {
+        sheet?.close();
+        return;
+      }
+      if (sheet) this.art = new Illustrations(sheet);
+      const hands = (navigator.hardwareConcurrency || 2) > 4 ? 2 : 1;
+      for (let i = 0; i < hands; i++) this.painters.push(this.hire(sheet));
+      this.order();
+    };
+    fetch(sheetUrl, { signal: this.stop.signal })
+      .then((response) => response.blob())
+      .then((blob) => createImageBitmap(blob))
+      .then(start, () => start());
     this.listen();
     this.resizing = new ResizeObserver(() => this.resize());
     this.resizing.observe(canvas);
@@ -260,19 +281,20 @@ export class MapEngine {
     this.canvas.replaceChildren();
     cancelAnimationFrame(this.frameId);
     this.stop.abort();
+    this.art?.close();
     this.resizing.disconnect();
     for (const painter of this.painters) painter.terminate();
     for (const { picture } of this.tiles.values()) picture.close();
     this.tiles.clear();
   }
 
-  private hire(): Worker {
+  private hire(sheet?: ImageBitmap): Worker {
     const painter = new Worker(
       new URL("./mapPainter.worker.ts", import.meta.url),
       { type: "module" },
     );
     const { palette, density } = this;
-    painter.postMessage({ palette, density } satisfies PaintOrder);
+    painter.postMessage({ palette, density, sheet } satisfies PaintOrder);
     painter.onmessage = ({ data }: MessageEvent<PaintedTile>) => {
       const now = performance.now();
       const key = keyOf(data);
@@ -315,7 +337,16 @@ export class MapEngine {
     // A large region fits only from afar; a tiny one or a place is not stared at from a hand's breadth.
     this.travel({ ...to, k: Math.min(to.k, 4) }, isJump);
   }
+  locate(u: number, v: number) {
+    if (this.picked) this.onPick?.(undefined);
+    this.travel({
+      x: u * MAP_SIZE.width,
+      y: v * MAP_SIZE.height,
+      k: this.view.k,
+    });
+  }
   showWhole() {
+    if (this.picked) this.onPick?.(undefined);
     this.travel({ ...this.view, k: 0 });
   }
   zoomBy(factor: number, at: Point = { x: 0, y: 0 }) {
@@ -577,7 +608,7 @@ export class MapEngine {
 
   // ---------- A frame ----------
   private wake() {
-    if (this.frameId || !this.frame.width) return;
+    if (this.stop.signal.aborted || this.frameId || !this.frame.width) return;
     this.lastTime = performance.now();
     this.frameId = requestAnimationFrame(this.run);
   }
@@ -600,6 +631,7 @@ export class MapEngine {
     if (this.hasLand) {
       this.drawLit();
       this.drawNames();
+      this.drawOverview(this.view, this.frame);
     }
     if (this.move || this.isChanging)
       this.frameId = requestAnimationFrame(this.run);
@@ -625,7 +657,7 @@ export class MapEngine {
     // On the way somewhere, the destination is painted first: it is what one is about to look at.
     const ahead =
       this.move?.kind === "fly" ? tilesIn(this.move.path.at(1), frame) : [];
-    this.wanted = [...WHOLE_WORLD, ...ahead, ...seen];
+    this.wanted = [...ahead, ...seen, ...WHOLE_WORLD];
     this.order();
     for (const spot of seen) {
       const tile = this.tiles.get(keyOf(spot));
@@ -774,7 +806,7 @@ export class MapEngine {
     const font = this.names.font[style];
     p.font = font;
     const size = Number(font.match(/(\d+)px/)![1]);
-    const edge = size > 20 ? 5 : 3;
+    const edge = size >= 20 ? 5 : 4;
     picture.width = Math.ceil(
       (p.measureText(text).width + edge * 2) * this.density,
     );
@@ -854,6 +886,22 @@ export class MapEngine {
       put(picture, rect, this.fade(id, isShown) * weight);
     };
 
+    // Decorative ships belong to the ocean chart only. At local scale a
+    // ship denotes an actual port, so fade these out before ports appear.
+    if (this.art && k < 0.9) {
+      const size = Math.min(64, k * 140);
+      const ship = this.art.stamp(10, size * density);
+      c.globalAlpha = Math.min(0.82, (0.9 - k) * 3);
+      for (const [x, y] of [
+        [772, 665],
+        [2280, 1430],
+      ] as const) {
+        const at = this.toScreen(x, y);
+        c.drawImage(ship, at.x - size / 2, at.y - size / 2, size, size);
+      }
+      c.globalAlpha = 1;
+    }
+
     /** The whole world on a phone. */
     const isTiny = k < 0.25;
     const showContinents = k < 0.95;
@@ -862,6 +910,13 @@ export class MapEngine {
       const at = this.toScreen(x, y);
       if (isTiny) {
         const half = sizeOf(this.writtenName(name, style)).width / 2;
+        // Stagger the island chain between the two larger continents.
+        if (id === "strzaskane") at.y -= 7;
+        if (id === "wschodnie") at.y += 8;
+        if (id === "zandalar") {
+          at.x -= 24;
+          at.y += 6;
+        }
         at.x = Math.min(frame.width - half, Math.max(half, at.x));
       }
       write(`continent:${id}`, name, style, at, showContinents, 0.95);
@@ -887,7 +942,11 @@ export class MapEngine {
       const isWanted = lit || (k >= from && !isTiny);
       if (!isWanted && !this.shown.has(id)) continue;
       const at = this.toScreen(place.x, place.y);
-      const side = size * small * (lit ? 1.2 : 1);
+      const landmark = LANDMARKS.has(place.id);
+      const scale = landmark
+        ? Math.min(2.35, 0.62 + k * 0.53)
+        : Math.min(1.58, small + k * 0.13);
+      const side = size * scale * (lit ? 1.18 : 1);
       const rect = around(at, { width: side, height: side });
       if (!isInView(rect)) {
         this.shown.delete(id);
@@ -903,32 +962,34 @@ export class MapEngine {
     }
 
     for (const { place, rect, alpha, style, isLit: lit } of signs) {
-      if (lit) {
-        c.globalAlpha = alpha;
-        c.strokeStyle = this.names.accent;
-        c.fillStyle = this.palette.paper;
-        c.lineWidth = 2.5;
-        c.beginPath();
-        c.arc(
-          (rect.left + rect.right) / 2,
-          (rect.top + rect.bottom) / 2,
-          (rect.right - rect.left) * 0.78,
-          0,
-          7,
-        );
-        c.fill();
-        c.stroke();
-        c.globalAlpha = 1;
-      }
       const side = rect.right - rect.left;
-      const sign = signOf(place.kind, Math.round(side * density), this.palette);
+      const cell = illustrationFor(place);
+      const painted =
+        cell !== undefined && this.art && side >= 22
+          ? this.art.stamp(cell, side * density)
+          : undefined;
+      const sign =
+        painted ?? signOf(place.kind, Math.round(side * density), this.palette);
+      const pad = painted ? 0 : side * 0.1;
       c.globalAlpha = alpha;
+      if (lit || painted) {
+        c.globalAlpha = lit ? alpha : alpha * 0.68;
+        const x = rect.left + side / 2;
+        const y = rect.top + side / 2;
+        const glow = c.createRadialGradient(x, y, 0, x, y, side * 0.88);
+        glow.addColorStop(0, this.palette.paper);
+        glow.addColorStop(0.42, this.palette.paper);
+        glow.addColorStop(1, this.names.fade);
+        c.fillStyle = glow;
+        c.fillRect(x - side, y - side, side * 2, side * 2);
+        c.globalAlpha = alpha;
+      }
       c.drawImage(
         sign,
-        rect.left - side * 0.1,
-        rect.top - side * 0.1,
-        side * 1.2,
-        side * 1.2,
+        rect.left - pad,
+        rect.top - pad,
+        side + pad * 2,
+        side + pad * 2,
       );
       c.globalAlpha = 1;
       if (k > 0.5 || lit)
