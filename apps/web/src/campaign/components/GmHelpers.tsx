@@ -1,17 +1,14 @@
 /**
  * Why: what a GM counts and jots down in play, always in sight on the right leaf of their screen: the degrees of a test on
- * a ruler of a hundred, a quick sum, and a sheet for short notes that fills the rest of the leaf.
+ * a ruler of a hundred (DegreeRuler), a quick sum, and a sheet for short notes that fills the rest of the leaf.
  * The notes stay in this browser, for each campaign apart: nobody else gets them.
  * Use in: GmScreen (`side`). Keep out: the players' tools (components/helpers) and the counting (helperMath).
  */
-import {
-  BAD_LUCK_FROM,
-  sumOf,
-  testOutcome,
-} from "@/components/helpers/helperMath";
+import { sumOf, testOutcome } from "@/components/helpers/helperMath";
 import { plural } from "@/lib/plural";
 import { NumberInput, TextInput, Textarea } from "@/ui";
-import { type CSSProperties, useState } from "react";
+import { useState } from "react";
+import { DegreeRuler } from "./DegreeRuler";
 import s from "./GmHelpers.module.css";
 
 function SuccessDegrees() {
@@ -50,24 +47,12 @@ function SuccessDegrees() {
           {isBadLuck ? ", Pech" : null}
         </span>
       </output>
-      {/* Every mark is one more degree, counted from the chance. */}
-      <div
-        className={s.ruler}
-        style={
-          {
-            "--roll": roll,
-            "--chance": Math.min(target, BAD_LUCK_FROM - 1),
-            "--first": target % 10,
-            "--luck": BAD_LUCK_FROM - 1,
-          } as CSSProperties
-        }
-        aria-hidden
-      >
-        <span className={s.chance} />
-        <span className={s.luck} />
-        <span className={s.marks} />
-        <span className={s.needle} />
-      </div>
+      <DegreeRuler
+        roll={roll}
+        chance={target}
+        onRoll={setRoll}
+        onChance={setTarget}
+      />
     </section>
   );
 }

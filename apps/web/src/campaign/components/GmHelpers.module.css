@@ -57,64 +57,6 @@
   color: var(--tone);
 }
 
-.ruler {
-  --at: calc(var(--roll) * 1%);
-  grid-column: 1 / -1;
-  position: relative;
-  height: 12px;
-  margin-bottom: 4px;
-  border-radius: 3px;
-  background: var(--bg-field);
-  box-shadow: inset 0 0 0 1px var(--border);
-}
-.chance,
-.luck,
-.marks {
-  position: absolute;
-  inset-block: 1px;
-}
-.chance {
-  left: 1px;
-  width: calc(var(--chance) * 1%);
-  border-radius: 2px 0 0 2px;
-  background: color-mix(in srgb, var(--tone-success) 42%, transparent);
-  transition: width 200ms var(--ease-out);
-}
-.luck {
-  left: calc(var(--luck) * 1%);
-  right: 1px;
-  border-radius: 0 2px 2px 0;
-  background: color-mix(in srgb, var(--tone-danger) 55%, transparent);
-}
-/* Wider than the ruler by one step, so the marks can start anywhere. */
-.marks {
-  inset-inline: 0;
-  overflow: hidden;
-}
-.marks::before {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  left: calc((var(--first) - 10) * 1%);
-  width: 120%;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--border-strong) 0 1px,
-    transparent 1px calc(100% / 12)
-  );
-}
-.needle {
-  position: absolute;
-  inset-block: -4px;
-  left: var(--at);
-  width: 4px;
-  margin-left: -4px;
-  border-radius: 2px;
-  background: var(--text);
-  box-shadow: 0 0 0 2px var(--bg-board);
-  transition: left 200ms var(--ease-out);
-}
-
 /* ---------- A sum ---------- */
 .sum {
   flex: none;
@@ -175,11 +117,4 @@
     )
     0 4px local;
   scrollbar-width: thin;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .chance,
-  .needle {
-    transition: none;
-  }
 }

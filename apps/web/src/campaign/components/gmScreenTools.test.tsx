@@ -62,3 +62,50 @@ it("counts for the GM and keeps the notes of each campaign apart", () => {
   rerender(<GmHelpers campaignId="a" />);
   expect(notes().value).toBe("Ork ma klucz");
 });
+
+it("sets the roll and the chance by dragging them on the ruler", () => {
+  const { container } = render(<GmHelpers campaignId="a" />);
+  const ruler = container.querySelector<HTMLElement>("[aria-hidden][style]");
+  if (!ruler) throw new Error("no ruler");
+  Object.defineProperty(ruler, "offsetWidth", { value: 500 });
+  ruler.setPointerCapture = () => {};
+  const at = (type: string, point: number) => {
+    const event = new PointerEvent(type, { bubbles: true, button: 0 });
+    Object.defineProperty(event, "offsetX", { value: point * 5 });
+    fireEvent(ruler, event);
+  };
+  const values = () =>
+    ["Rzut", "Szansa"].map((name) =>
+      Number(screen.getByLabelText<HTMLInputElement>(name).value),
+    );
+  const set = (name: string, value: string) =>
+    fireEvent.change(screen.getByLabelText(name), { target: { value } });
+
+  at("pointermove", 80);
+  expect(values()).toEqual([40, 55]);
+  // Held a little off its place, the mark does not jump; it stops at the ends.
+  at("pointerdown", 41);
+  expect(values()).toEqual([40, 55]);
+  at("pointermove", 71);
+  expect(values()).toEqual([70, 55]);
+  at("pointermove", -20);
+  expect(values()).toEqual([1, 55]);
+  at("pointerup", -20);
+
+  at("pointerdown", 60);
+  expect(values()).toEqual([1, 60]);
+  at("pointerup", 60);
+
+  // One on the other: each from its own side.
+  set("Rzut", "60");
+  at("pointerdown", 61);
+  at("pointermove", 31);
+  at("pointerup", 31);
+  expect(values()).toEqual([60, 30]);
+
+  // A chance above the ruler is not lost by only touching its edge.
+  set("Szansa", "150");
+  at("pointerdown", 91);
+  at("pointerup", 91);
+  expect(values()).toEqual([60, 150]);
+});

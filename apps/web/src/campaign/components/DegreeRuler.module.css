@@ -1,0 +1,99 @@
+.ruler {
+  --at: calc(var(--roll) * 1%);
+  grid-column: 1 / -1;
+  position: relative;
+  height: 12px;
+  margin-bottom: 4px;
+  border-radius: 3px;
+  background: var(--bg-field);
+  box-shadow: inset 0 0 0 1px var(--border);
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+/* Pointer places are measured on the ruler, so nothing on it may be the target. */
+.ruler > * {
+  pointer-events: none;
+}
+/* Room for a finger above and below the thin bar. */
+.ruler::after {
+  content: "";
+  position: absolute;
+  inset: -9px -6px;
+}
+.chance,
+.luck,
+.marks {
+  position: absolute;
+  inset-block: 1px;
+}
+.chance {
+  left: 1px;
+  width: calc(var(--chance) * 1%);
+  border-radius: 2px 0 0 2px;
+  background: color-mix(in srgb, var(--tone-success) 42%, transparent);
+  transition: width 200ms var(--ease-out);
+}
+.luck {
+  left: calc(var(--luck) * 1%);
+  right: 1px;
+  border-radius: 0 2px 2px 0;
+  background: color-mix(in srgb, var(--tone-danger) 55%, transparent);
+}
+/* Wider than the ruler by one step, so the marks can start anywhere. */
+.marks {
+  inset-inline: 0;
+  overflow: hidden;
+}
+.marks::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: calc((var(--first) - 10) * 1%);
+  width: 120%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--border-strong) 0 1px,
+    transparent 1px calc(100% / 12)
+  );
+}
+/* The end of the chance, to take hold of. The needle stands left of its place and this one right of it: both show when
+   the roll equals the chance. */
+.edge {
+  position: absolute;
+  inset-block: -3px;
+  left: calc(var(--chance) * 1%);
+  width: 4px;
+  border-radius: 2px;
+  background: var(--tone-success);
+  box-shadow: 0 0 0 2px var(--bg-board);
+  transition: left 200ms var(--ease-out);
+}
+.needle {
+  position: absolute;
+  inset-block: -4px;
+  left: var(--at);
+  width: 4px;
+  margin-left: -4px;
+  border-radius: 2px;
+  background: var(--text);
+  box-shadow: 0 0 0 2px var(--bg-board);
+  transition: left 200ms var(--ease-out);
+}
+
+/* Under the hand the marks follow at once, and the held one stands out. */
+.ruler[data-held] > * {
+  transition: none;
+}
+.ruler[data-held="roll"] .needle,
+.ruler[data-held="chance"] .edge {
+  inset-block: -7px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chance,
+  .edge,
+  .needle {
+    transition: none;
+  }
+}
