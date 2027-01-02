@@ -97,8 +97,10 @@ export function steps(frame: Size) {
     capitals: regions * 1.45,
     towns,
     near,
-    /** Plans of cities in place of their painted pictures: never before walls and streets can be told apart. */
-    cities: Math.max(near, 7),
+    /** A city's own plan, as a sketch, in place of its painted picture: that one is for views from afar only. */
+    cities: 2.1,
+    /** The sketch fills up to the full plan and quarters get their names, long before the region opens on a large screen. */
+    plans: 5.2,
   };
 }
 
@@ -153,8 +155,11 @@ const cityOf = (place: MapPlace) =>
   surveyed
     .get(place.region?.id ?? "")
     ?.cities.find((city) => city.place === place.id);
-/** The painted picture of a city with a plan grows with the land, to be about as large as the plan that follows it. */
-const BEFORE_PLAN: Growth = { at: 24, grow: 1, least: 46, most: 190 };
+/** The painted picture of a city with a plan lies over all of the city and grows with the land, like the plan after it. */
+const beforePlan = ({ left, right }: Box, until: number): Growth => {
+  const at = (right - left) * 1.2;
+  return { at, grow: 1, least: 46, most: Math.ceil(at * until) };
+};
 
 /** Where in its region a name may go, the middle first: shares of the region's width and height. */
 const REGION_SPOTS = Array.from({ length: 7 * 17 }, (_, i) => [
@@ -336,12 +341,19 @@ export function layOut(frame: Size, measure: Measure): Label[] {
     }
     const { left, top, right, bottom } = city.box;
     settle(
-      signed(place, step.capitals, step.cities).map((label) => ({
-        ...label,
-        at: { x: (left + right) / 2, y: (top + bottom) / 2 },
-        sign: BEFORE_PLAN,
-        plan: "before",
-      })),
+      signed(place, step.capitals, step.cities)
+        .map(
+          (label): Label => ({
+            ...label,
+            at: { x: (left + right) / 2, y: (top + bottom) / 2 },
+            sign: beforePlan(city.box, step.cities),
+            plan: "before",
+          }),
+        )
+        // Above it, where the name stands on the plan too.
+        .sort(
+          (a, b) => Number(b.side === "above") - Number(a.side === "above"),
+        ),
     );
     placed.push({
       ...signed(place, step.cities)[0]!,
@@ -411,13 +423,18 @@ export function layOut(frame: Size, measure: Measure): Label[] {
         style: "small",
         font: PRINTED,
         at: surveyed.get(place.region!.id)!.labels.get(place.id)!,
-        from: place.kind === "district" ? step.cities : step.near,
+        from: place.kind === "district" ? step.plans : step.near,
         to: Number.POSITIVE_INFINITY,
         spot: place,
       },
     ]);
   }
-  for (const place of places) {
+  // Quarters first: they are named from further away than what lies around the city.
+  const isQuarter = ({ kind }: MapPlace) => kind === "district";
+  for (const place of [
+    ...places.filter(isQuarter),
+    ...places.filter((place) => !isQuarter(place)),
+  ]) {
     if (isMajor(place) || isPrinted(place)) continue;
     if (place.region && surveyed.has(place.region.id))
       // Drawn on the land already; its name can wait until there is plenty of room.
@@ -426,10 +443,11 @@ export function layOut(frame: Size, measure: Measure): Label[] {
           id: `place:${place.id}:`,
           text: place.name,
           style: "small",
-          font: { ...PRINTED, at: 1.05 },
+          font: isQuarter(place)
+            ? { ...PRINTED, least: 12 }
+            : { ...PRINTED, at: 1.05 },
           at: { x: place.x, y: place.y + dy },
-          // The parts of a city have to let one see the city first.
-          from: place.kind === "district" ? step.cities * 1.7 : step.near * 1.3,
+          from: isQuarter(place) ? step.plans : step.near * 1.3,
           to: Number.POSITIVE_INFINITY,
           spot: place,
         })),

@@ -145,6 +145,6 @@ test("a city's picture gives way to its plan and comes back @phone", async ({
     return canvas.getAttribute("data-cities");
   };
   const seen: (string | null)[] = [];
-  for (const k of [4, 20, 4]) seen.push(await shown(k));
-  expect(seen).toEqual(["pictures", "plans", "pictures"]);
+  for (const k of [1.7, 4, 20, 4, 1.7]) seen.push(await shown(k));
+  expect(seen).toEqual(["pictures", "plans", "plans", "plans", "pictures"]);
 });

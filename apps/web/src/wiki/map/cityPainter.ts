@@ -1,13 +1,14 @@
 /**
  * Why: the plan of a surveyed city: cobbled ground with lawns, quarters packed with houses, white walls with towers,
- * quays over the water. It takes the place of the city's painted picture (cityPlans), so it has to look like a town on
- * its own.
+ * quays over the water. It takes the place of the city's painted picture (cityPlans), first as a sketch, so it has to
+ * look like a town on its own.
  * Use in: surveyPainter. Keep out: where houses stand (cities).
  */
-import { type CityHouse, housesOf, plantsOf } from "./cities";
+import { type CityHouse, housesOf, plantsOf, sketchOf } from "./cities";
 import { putTree, stampAt } from "./glyphs";
 import { chance } from "./ground";
 import type { Ink } from "./mapSprites";
+import { MARKS } from "./marks";
 import type { City, Roof, Survey } from "./survey";
 import type { Line } from "./worldMap";
 
@@ -74,6 +75,7 @@ export function paintPaving(
   ink: Ink,
   { cities, rivers }: Survey,
   view: Edges,
+  isSketch = false,
 ) {
   c.save();
   c.lineJoin = "round";
@@ -95,7 +97,7 @@ export function paintPaving(
     c.globalAlpha = 0.34;
     c.fillStyle = ink.rock;
     c.fill(all);
-    cobbles(c, ink, all, box, view);
+    if (!isSketch) cobbles(c, ink, all, box, view);
     for (const garden of gardens) {
       const lawn = ringOf(garden);
       c.globalAlpha = 1;
@@ -280,6 +282,69 @@ export function cityStamps(c: Pen, ink: Ink, survey: Survey, pixels: number) {
       },
     })),
   ]);
+}
+
+type Sketch = ReturnType<typeof sketchOf>;
+const sketched = {
+  fine: new WeakMap<City, Sketch>(),
+  coarse: new WeakMap<City, Sketch>(),
+};
+/**
+ * The same city from further away, as map makers generalise: everything keeps its place, but there is less of it and
+ * what is left is drawn larger. So coming closer adds detail to the city and never swaps it for another.
+ */
+export function paintCitySketch(
+  c: Pen,
+  ink: Ink,
+  survey: Survey,
+  pixels: number,
+  isCoarse: boolean,
+) {
+  const known = sketched[isCoarse ? "coarse" : "fine"];
+  if (!survey.cities.length) return;
+  paintQuays(c, ink, survey);
+  paintCityWalls(c, ink, survey);
+  const stamps = survey.cities.flatMap((city) => {
+    const sketch = known.get(city) ?? sketchOf(city, survey, isCoarse);
+    known.set(city, sketch);
+    const { houses, towers, great } = sketch;
+    return [
+      ...towers.map(({ x, y }) => ({
+        y: y + 0.25,
+        draw: () => {
+          c.translate(x, y + 0.2);
+          c.scale(isCoarse ? 2.6 : 2, isCoarse ? 2.6 : 2);
+          wallTower(c, ink);
+        },
+      })),
+      ...great.map(({ kind, x, y }) => ({
+        y,
+        draw: () => {
+          c.translate(x, y + 0.5);
+          const size = (kind === "gate" ? 1.25 : 1.7) * (isCoarse ? 1.25 : 1);
+          c.scale(size, size);
+          c.strokeStyle = ink.ink;
+          c.lineWidth = 0.1;
+          MARKS[kind](c, ink);
+        },
+      })),
+      ...houses.map(({ x, y, width, roof, luck }) => ({
+        y,
+        draw: () => {
+          const variant = Math.floor(luck * SHAPES);
+          stampAt(c, `town-${roof}${variant}`, x, y, width, pixels, (pen) =>
+            townHouse(pen, ink, ROOFS[roof](ink), variant),
+          );
+        },
+      })),
+    ];
+  });
+  for (const { draw } of stamps.sort((a, b) => a.y - b.y)) {
+    c.save();
+    c.lineJoin = c.lineCap = "round";
+    draw();
+    c.restore();
+  }
 }
 
 /** Planks over the water, past the edge of the land. */

@@ -17,6 +17,8 @@ import { type Mark, SURVEYS, type Survey } from "./survey";
 import type { Line } from "./worldMap";
 
 type Pen = OffscreenCanvasRenderingContext2D;
+/** What a region has up close, and the full plans of its cities: these show from further away. */
+type Shown = { land: boolean; city: boolean };
 
 const wobble = (seed: number) => {
   const v = Math.sin(seed * 127.1) * 43758.5;
@@ -209,12 +211,7 @@ export function bridgesOf({ roads, trails, cities, box }: Survey) {
     ),
   );
 }
-export function paintBridges(
-  c: Pen,
-  ink: Ink,
-  survey: Survey,
-  hasPlan: boolean,
-) {
+export function paintBridges(c: Pen, ink: Ink, survey: Survey, shown: Shown) {
   let bridges = spans.get(survey);
   if (!bridges) {
     bridges = [
@@ -224,7 +221,7 @@ export function paintBridges(
     spans.set(survey, bridges);
   }
   for (const { x, y, angle, width, length, isCity } of bridges) {
-    if (isCity && !hasPlan) continue;
+    if (!(isCity ? shown.city : shown.land)) continue;
     c.save();
     c.translate(x, y);
     c.rotate(angle);
@@ -257,21 +254,18 @@ export function paintBridges(
 
 /** Under the water and the roads. */
 export const paintGrounds = paintPaving;
+export { paintCitySketch } from "./cityPainter";
 
 /** Ships lie on the sea, past the edge of the land: they are drawn with the quays. */
 const AFLOAT = new Set<Mark>(["ship"]);
-export function paintAfloat(
-  c: Pen,
-  ink: Ink,
-  survey: Survey,
-  hasPlan: boolean,
-) {
-  if (hasPlan) paintQuays(c, ink, survey);
+export function paintAfloat(c: Pen, ink: Ink, survey: Survey, shown: Shown) {
+  if (shown.city) paintQuays(c, ink, survey);
   paintMarks(
     c,
     ink,
     survey.marks.filter(
-      ({ kind, isCity }) => AFLOAT.has(kind) && (hasPlan || !isCity),
+      ({ kind, isCity }) =>
+        AFLOAT.has(kind) && (isCity ? shown.city : shown.land),
     ),
   );
 }
@@ -300,11 +294,11 @@ export function paintSettlements(
   survey: Survey,
   box: readonly [number, number, number, number],
   pixels: number,
-  hasPlan: boolean,
+  shown: Shown,
 ) {
   c.save();
   c.strokeStyle = ink.ink;
-  for (const field of survey.fields) {
+  for (const field of shown.land ? survey.fields : []) {
     const { x, y, w, h, turn } = field;
     c.save();
     c.translate(x, y);
@@ -327,7 +321,7 @@ export function paintSettlements(
   ] as const) {
     c.lineWidth = width;
     c.strokeStyle = color;
-    for (const fence of survey.fences) {
+    for (const fence of shown.land ? survey.fences : []) {
       c.beginPath();
       for (let i = 0; i < fence.length; i += 2)
         c.lineTo(fence[i]!, fence[i + 1]!);
@@ -336,16 +330,17 @@ export function paintSettlements(
   }
   c.restore();
   c.save();
-  if (hasPlan) paintCityWalls(c, ink, survey);
+  if (shown.city) paintCityWalls(c, ink, survey);
   const standing = [
     ...stampsOf(
       c,
       ink,
       survey.marks.filter(
-        ({ kind, isCity }) => !AFLOAT.has(kind) && (hasPlan || !isCity),
+        ({ kind, isCity }) =>
+          !AFLOAT.has(kind) && (isCity ? shown.city : shown.land),
       ),
     ),
-    ...(hasPlan ? cityStamps(c, ink, survey, pixels) : []),
+    ...(shown.city ? cityStamps(c, ink, survey, pixels) : []),
   ]
     .filter(
       ({ x, y }) =>

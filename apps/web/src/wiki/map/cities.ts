@@ -114,3 +114,57 @@ export function housesOf(city: City, survey: Survey): CityHouse[] {
   }
   return houses;
 }
+
+/** What is left of a city seen from further away: every thing on a spot of the full plan, far enough from the next. */
+export function sketchOf(city: City, survey: Survey, isCoarse = false) {
+  /** From furthest away even less, and that larger still. */
+  const by = isCoarse ? 1.45 : 1;
+  const { box } = city;
+  const great = survey.marks.filter(
+    ({ kind, x, y }) =>
+      GREAT.has(kind) &&
+      x > box.left - 2 &&
+      x < box.right + 2 &&
+      y > box.top - 2 &&
+      y < box.bottom + 2,
+  );
+  const apart = <T extends { x: number; y: number }>(
+    all: readonly T[],
+    gapX: number,
+    gapY: number,
+  ) => {
+    const kept: T[] = [];
+    for (const one of all)
+      if (
+        kept.every(
+          ({ x, y }) => Math.hypot((x - one.x) / gapX, (y - one.y) / gapY) >= 1,
+        )
+      )
+        kept.push(one);
+    return kept;
+  };
+  const isClear = ({ x, y }: { x: number; y: number }) =>
+    great.every(
+      (mark) => Math.abs(mark.x - x) > 2.7 || y < mark.y - 3 || y > mark.y + 2,
+    );
+  return {
+    great,
+    houses: apart(
+      housesOf(city, survey).filter(isClear),
+      1.5 * by,
+      1.05 * by,
+    ).map((house) => ({ ...house, width: house.width * 1.75 * by })),
+    towers: apart(
+      city.walls
+        .flatMap((line) =>
+          Array.from({ length: line.length / 2 }, (_, i) => ({
+            x: line[i * 2]!,
+            y: line[i * 2 + 1]!,
+          })),
+        )
+        .filter(isClear),
+      3.2 * by,
+      3.2 * by,
+    ),
+  };
+}

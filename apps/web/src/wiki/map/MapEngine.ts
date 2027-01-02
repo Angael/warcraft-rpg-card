@@ -49,8 +49,8 @@ type Move =
 const FADE_MS = 170;
 const TILE_FADE_MS = 200;
 const TAP_TRAVEL = 6;
-const keyOf = ({ level, column, row, isNear, hasPlan }: TileSpot) =>
-  `${level}/${column}/${row}${hasPlan ? "/plan" : isNear ? "/near" : ""}`;
+const keyOf = ({ level, column, row, isNear, hasPlan, isSketch }: TileSpot) =>
+  `${level}/${column}/${row}${isNear ? "/near" : ""}${hasPlan ? (isSketch ? "/sketch" : "/plan") : ""}`;
 const sideOf = (level: number) => TILE / levelScale(level);
 const isCityTile = (tile: TileAt) => hasCity(tile, sideOf);
 /** Always at hand, to stand in for what is not painted yet. */
@@ -61,6 +61,7 @@ const WHOLE_WORLD: TileSpot[] = [0, 1, 2].flatMap((column) =>
     row,
     isNear: false,
     hasPlan: false,
+    isSketch: false,
   })),
 );
 
@@ -70,7 +71,8 @@ function tilesIn(view: View, frame: Size): TileSpot[] {
   const limit = view.k <= wholeScale(frame, MAP_SIZE) * 1.4 ? 2 : LEVELS - 1;
   const level = Math.max(0, Math.min(limit, Math.ceil(closeness)));
   const isNear = level >= 4 && view.k >= steps(frame).near;
-  const wantsPlan = isNear && view.k >= steps(frame).cities;
+  const wantsPlan = level >= 3 && view.k >= steps(frame).cities;
+  const isFull = view.k >= steps(frame).plans;
   const side = sideOf(level);
   const [halfWidth, halfHeight] = [
     frame.width / 2 / view.k,
@@ -85,7 +87,14 @@ function tilesIn(view: View, frame: Size): TileSpot[] {
       column++
     ) {
       const hasPlan = wantsPlan && isCityTile({ level, column, row });
-      spots.push({ level, column, row, isNear, hasPlan });
+      spots.push({
+        level,
+        column,
+        row,
+        isNear,
+        hasPlan,
+        isSketch: hasPlan && !isFull,
+      });
     }
   const far = ({ column, row }: TileSpot) =>
     Math.hypot((column + 0.5) * side - view.x, (row + 0.5) * side - view.y);
@@ -687,13 +696,18 @@ export class MapEngine {
         : [...ahead, ...seen, ...WHOLE_WORLD];
     this.order();
     this.switchPlans(seen);
+    const isSketched = view.k < steps(frame).plans;
     for (const spot of seen) {
       if (!isCityTile(spot)) this.drawTile(spot, now, 1);
       else {
-        const far = { ...spot, hasPlan: false };
+        const far = { ...spot, hasPlan: false, isSketch: false };
         if (this.planShare < 1) this.drawTile(far, now, 1);
         if (this.planShare > 0)
-          this.drawTile({ ...spot, hasPlan: true }, now, this.planShare);
+          this.drawTile(
+            { ...spot, hasPlan: true, isSketch: isSketched },
+            now,
+            this.planShare,
+          );
       }
     }
     this.isComplete = seen.every((spot) => this.tiles.has(keyOf(spot)));
@@ -711,8 +725,7 @@ export class MapEngine {
     };
     const cityTiles = seen.filter((spot) => hasCity(spot, sideOf, box));
     const wasPlan = this.isPlan;
-    const isPainted = (at: TileAt) =>
-      this.tiles.has(keyOf({ ...at, isNear: true, hasPlan: true }));
+    const isPainted = (at: TileAt) => Boolean(this.planTile(at));
     const isCovered = (at: TileAt) => isPlanned(at, isPainted, isCityTile);
     this.isPlan = plansShown(
       wasPlan,
@@ -781,15 +794,35 @@ export class MapEngine {
       bottom - top,
     );
   }
+  /** The plan of a city in whichever form there is, the one like `wanted` first. */
+  private planTile(at: TileAt, wanted?: TileSpot) {
+    const forms = [
+      { isNear: true, isSketch: false },
+      { isNear: false, isSketch: false },
+      { isNear: true, isSketch: true },
+      { isNear: false, isSketch: true },
+    ];
+    for (const form of wanted ? [wanted, ...forms] : forms) {
+      const { isNear, isSketch } = form;
+      const tile = this.tiles.get(
+        keyOf({ ...at, isNear, isSketch, hasPlan: true }),
+      );
+      if (tile) return tile;
+    }
+  }
   /** Until a tile is painted: the same land from further away, and over it from closer, as far as there is any. */
   private drawStandIn(spot: TileSpot) {
     const { level, column, row, isNear, hasPlan } = spot;
     // With a plan only what has it too: its picture is gone already. Otherwise near or not does not matter much.
     const find = (at: TileAt) =>
       hasPlan && isCityTile(at)
-        ? this.tiles.get(keyOf({ ...at, isNear: true, hasPlan: true }))
-        : (this.tiles.get(keyOf({ ...at, isNear, hasPlan: false })) ??
-          this.tiles.get(keyOf({ ...at, isNear: !isNear, hasPlan: false })));
+        ? this.planTile(at, spot)
+        : (this.tiles.get(
+            keyOf({ ...at, isNear, hasPlan: false, isSketch: false }),
+          ) ??
+          this.tiles.get(
+            keyOf({ ...at, isNear: !isNear, hasPlan: false, isSketch: false }),
+          ));
     // The same land with other detail is the closest there is.
     const twin = find({ level, column, row });
     if (twin) return this.putTile(twin.picture, spot);
@@ -818,7 +851,7 @@ export class MapEngine {
       const [x, y] = [column * 2 + dx, row * 2 + dy];
       const child = { level: level + 1, column: x, row: y };
       const tile = find(child);
-      if (tile) this.putTile(tile.picture, { ...child, isNear, hasPlan });
+      if (tile) this.putTile(tile.picture, { ...spot, ...child });
     }
   }
   private forgetTiles(inView: number) {
