@@ -6,24 +6,12 @@ import type { TimeGain } from "./TimeGains";
 import { TimePassedForm } from "./TimePassed";
 
 const gainsOf = ({ minutes, newDay, newSession }: Elapsed): TimeGain[] => [
-  {
-    pool: "health",
-    of: [
-      { name: "Sali", by: Math.floor(minutes / 480) },
-      { name: "Dalinar", by: 0 },
-    ],
-  },
-  { pool: "energy", of: [{ name: "Sali", by: minutes ? 9 : 0 }] },
-  { pool: "rage", of: [{ name: "Dalinar", by: -4 }] },
-  {
-    pool: "stamina",
-    of: [
-      { name: "Sali", by: Math.min(5, minutes) },
-      { name: "Dalinar", by: Math.min(2, minutes) },
-    ],
-  },
-  { pool: "preparationPoints", of: [{ name: "Sali", by: newDay ? 3 : 0 }] },
-  { pool: "destinyPoints", of: [{ name: "Sali", by: newSession ? 1 : 0 }] },
+  { pool: "health", by: Math.floor(minutes / 480) },
+  { pool: "energy", by: minutes ? "max" : 0 },
+  { pool: "stamina", by: minutes < 12 ? minutes : "max" },
+  { pool: "triumph", by: Math.min(9, Math.floor(minutes / 30)) },
+  { pool: "preparationPoints", by: newDay ? "max" : 0 },
+  { pool: "destinyPoints", by: newSession ? "max" : 0 },
 ];
 const meta = {
   title: "App shell/Sidebar/TimePassedForm",

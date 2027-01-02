@@ -13,8 +13,14 @@ import { maxAlchemyPreparation } from "@/domain/character/mutations/alchemy";
 import { deriveCharacter } from "@/domain/engine/characterDerived";
 import { useCharacterStore } from "@/store/characterStore";
 import type { Character } from "@/types/character";
-import { type Elapsed, applyAction, timePassedValues } from "@wrpg/campaign";
-import { TIME_POOLS, type TimeGain } from "./TimeGains";
+import {
+  type Elapsed,
+  type TimePool,
+  applyAction,
+  timePassedValues,
+  timeRenewal,
+} from "@wrpg/campaign";
+import type { TimeGain } from "./TimeGains";
 import { sheetRenewalOf } from "./ownRenewal";
 import { type ResourceSnapshot, renewalOf } from "./renewal";
 import { announceRenewal } from "./renewalStore";
@@ -81,24 +87,31 @@ export const withTimePassed = (
     : rested;
 };
 
-/** What so much time gives each of them, by pool: only the pools somebody has and time can change. */
+/** The pools time renews, in the order of the row. */
+const TIME_POOLS: readonly TimePool[] = [
+  "health",
+  "energy",
+  "stamina",
+  "triumph",
+  "preparationPoints",
+  "destinyPoints",
+];
+
+/**
+ * What so much time gives by the rules, however much anybody has now. The heroes only say which pools there are, and
+ * from how much on the number means nothing but "full".
+ */
 export const timeGains = (
   heroes: readonly Character[],
   elapsed: Elapsed,
   clock?: number,
 ): TimeGain[] => {
-  const sides = heroes.map((hero) => ({
-    name: hero.name,
-    before: resourceSnapshotOf(hero),
-    after: resourceSnapshotOf(withTimePassed(hero, elapsed, clock)),
-  }));
+  const pools = heroes.map(resourceSnapshotOf);
+  const renewal = timeRenewal(elapsed, clock);
   return TIME_POOLS.flatMap((pool) => {
-    const of = sides.flatMap(({ name, before, after }) => {
-      const from = before[pool];
-      const to = after[pool];
-      return from && to ? [{ name, by: to.current - from.current }] : [];
-    });
-    return of.length ? [{ pool, of }] : [];
+    const max = Math.max(0, ...pools.map((own) => own[pool]?.max ?? 0));
+    const by = renewal[pool];
+    return max ? [{ pool, by: by >= max ? "max" : by }] : [];
   });
 };
 

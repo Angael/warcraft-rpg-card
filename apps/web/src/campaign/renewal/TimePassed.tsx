@@ -142,7 +142,7 @@ export function TimePassedForm({
   onPass: (elapsed: Elapsed) => void;
   /** Sets the campaign's moment and renews nothing; absent: it cannot be chosen. */
   onMove?: (to: Moment) => void;
-  /** What so much time gives back. */
+  /** What so much time gives back by the rules. */
   gainsOf?: (elapsed: Elapsed) => readonly TimeGain[];
   sending?: boolean;
   error?: string | null;
