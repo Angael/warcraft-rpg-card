@@ -6,6 +6,7 @@
  */
 import duskwood from "./surveys/duskwood";
 import elwynn from "./surveys/elwynn";
+import westfall from "./surveys/westfall";
 import type { Line } from "./worldMap";
 import type { Place, PlaceKind } from "./worldMapData";
 import { FRAMES } from "./worldMapShapes";
@@ -175,7 +176,7 @@ export type Survey = {
   replaces: SurveyChart["replaces"];
 };
 
-const CHARTS: readonly SurveyChart[] = [duskwood, elwynn];
+const CHARTS: readonly SurveyChart[] = [duskwood, elwynn, westfall];
 
 /** A smooth line through all the points (Catmull-Rom). A ring, whose last point is its first, is smooth there too. */
 function rounded(
