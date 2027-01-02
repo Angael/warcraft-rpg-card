@@ -5,7 +5,7 @@ description: Draw or improve a region of the world map (`/wiki/mapa`) to the sta
 
 # Map maker
 
-Duskwood (`/wiki/mapa?miejsce=duskwood`) is the standard: the owner calls it impeccable and wants every region like it. Las Elwynn (`miejsce=elwynn`) is the example for a coast, lakes and a large city. Look at both, and at their charts, before you draw anything. The list of regions left is in [issue #199](https://github.com/Angael/warcraft-rpg-card/issues/199).
+Duskwood (`/wiki/mapa?miejsce=duskwood`) is the standard: the owner calls it impeccable and wants every region like it. Las Elwynn (`miejsce=elwynn`) is the example for a coast, lakes and a large city. Look at both, and at their charts, before you draw anything.
 
 A region is **data read off the game's chart** in `apps/web/src/wiki/map/surveys/<region>.ts`, drawn by an engine all regions share. Your time goes into reading the chart well and looking at the result, not into code for one region.
 
@@ -25,40 +25,67 @@ When two of these pull apart, the higher one wins.
 
 **Shift left:** when something looks wrong, ask whether the next region would have it too. If so, fix the engine for every region, and where it can be checked, add a test to `worldMap.test.ts`. Nudge points by hand only when the reading was wrong.
 
+## Who does what: issue #199
+
+[Issue #199](https://github.com/Angael/warcraft-rpg-card/issues/199) is the one list of what is done, in hand and next. **The thread that draws a region keeps its line there up to date itself**, three times:
+
+| When | Command (`M` is below) |
+|---|---|
+| Before you read the chart | `M issue voldun start --write` |
+| The PR is open | `M issue voldun pr <link> --write` |
+| The PR is on `main` | `M issue voldun merged <link> --write` |
+
+- Without `--write` it only shows the change. It reads the issue anew, changes the one line (and the count in the TLDR), and looks whether that held. Never paste back a whole description you read earlier: another thread has written since. Leave other lines, the order and the user's words alone.
+- If you don't see the merge yourself, say in your report that the last step is still to be done, and by whom.
+- Take the first free region from the top. **Vol’dun goes first**, the user asked for it.
+- `M status` shows open PRs and worktrees that change the map. Don't take a region that shares a border with one in hand. Never change, rebase or merge somebody else's branch or PR, and don't touch their worktree.
+
 ## How to draw a region
 
-`M` is `node .claude/skills/map-maker/scripts/map.mjs`. It writes to `tmp/map-maker/<region>/`, which git ignores. Everything but `chart` and `grid` needs the dev server: `pnpm --filter @wrpg/web exec vite --port 5372 --strictPort --bypass-lock`, then `--url=http://localhost:5372` (another port when that one is taken). Kill the server when you are done. Boxes are `x,y,w,h` in chart pixels.
+`M` is `node .claude/skills/map-maker/scripts/map.mjs`. It starts and stops its own server; several worktrees can use it at once. Pictures go to `tmp/map-maker/<region>/`, which git ignores, downloads to `~/.cache/wrpg-map-maker`. Boxes are `x,y,w,h` in chart pixels, and you can give several.
 
-### 1. Get the chart and look
+**Spend little.** The pictures are what costs. Open one sheet instead of ten files, and a full-size picture only of the spot you are working on. Read `duskwood.ts` or the survey nearest in kind as the example, `survey.ts` for the format, and no other engine file until you change it. Don't read old threads or PRs: what they taught is here.
+
+### 1. Start
 
 ```sh
-M chart elwynn "Elwynn Forest"     # our region id, the game's English zone name
-M grid elwynn                      # the chart in six parts under a pixel grid
-M grid elwynn 430,200,160,160      # any part, closer
-M lines elwynn --generated         # what the generator guessed, over the chart
+M issue voldun start --write
+M start voldun "Vol'dun"           # our region id, the game's English zone name
 ```
 
-`chart` prints the source and the corners for the `chart` field; `lines` prints the `frame`. Look at the whole chart first and write down for yourself what this region is known for and what its neighbours share with it. A city or a dungeon may have a chart of its own, with its own corners: use it to get shapes right. `chart` takes any zone name, but writes over the picture of the same id: give a city its own, `M chart stormwind "Stormwind City"`.
+`start` gets the chart, says who owns each shared border and who is at work next door, photographs the region and its surveyed neighbours for later, and writes `surveys/voldun.ts` with the corners, the frame and `replaces` filled in. The file is found by itself: there is no list to add it to. In it are also the pixels of places that are on the map already, and where the generator's roads leave the region.
 
-The chart is Blizzard's. Read it, link to it, and never commit it or attach it to a PR, `grid` and `compare` pictures included.
+Open `lines-generated-whole.png`: the whole chart with what the generator guessed. Write down for yourself what this region is known for and what its neighbours share with it. Then read points from close up:
+
+```sh
+M grid voldun 1900,900,700,500 1200,700,700,500
+```
+
+A city or a dungeon may have a chart of its own, with its own corners: `M chart orgrimmar "Orgrimmar"`, under its own id.
+
+The chart is Blizzard's. Read it, link to it, and never commit it or attach it to a PR, `grid`, `lines` and `compare` pictures included.
 
 ### 2. Read it, from large to small
 
-Write `surveys/<region>.ts` in the format of `SurveyChart` (`survey.ts`) and add it to `CHARTS`. Read every point off the grid, at 3x or closer; a guess from the whole chart is visibly off. In this order, checking with `M lines` after the second and the fourth step:
+Fill in `surveys/<region>.ts`. Read every point off the grid, at 3x or closer; a guess from the whole chart is visibly off. In this order, with `M lines <region>` after the second and the fourth step and `M check <region>` after each:
 
 1. **Coast, lakes, borders and rivers.**
    - A coast is a border with `"sea"` as the first of the two; list all of it, islands too. Where the chart ends before the region does, keep the generator's line and say so.
    - A lake is a shore with `islands`. Drop the generated one in `replaces.lakes`.
    - A border follows the river or the ridge it follows in the game. The same point list for both, where they run together.
-   - A line shared with a surveyed neighbour belongs to one survey. Keep the neighbour's line and junctions and leave it out of yours; when your chart shows more of it, move the whole line, never draw it twice.
+   - A line shared with a surveyed neighbour belongs to one survey, and a test says so. Keep the neighbour's line and junctions and leave it out of yours; when your chart shows more of it, move the whole line, never draw it twice.
    - A river has one width all along. Where it widens, put a lake on it.
-2. **Roads, then paths.** Every road on the chart, with its forks. Branches start on a point of the road they leave. Roads that leave the region end on a road of the neighbour. Bridges draw themselves where a road or path crosses water. End a path at a house, not in a field.
+2. **Roads, then paths.** Every road on the chart, with its forks. Branches start on a point of the road they leave. Roads that leave the region end on a road of the neighbour: take its end from `check`, which gives it in your pixels. When an old road of the neighbour runs on into your region, cut it at the border in its file, and change nothing else there. Bridges draw themselves where a road or path crosses a river, a neighbour's too; over a lake it takes a deck (`decks`). End a path at a house, not in a field.
 3. **Crests and banks.** A crest is the middle of a range, with half its width at each point; vary the width, or it looks like a wall. Leave passes open where roads go through. A bank falls to the **right** of the way it is listed: check each one, a flipped bank turns a valley into a hill.
 4. **Woods.** Several overlapping patches of different sizes, with clearings. Dense where the chart is dark.
 5. **Places, fields, fences, marks.** Every name on the chart. Then compose the ones with a soul from `marks`: lanes, graves, houses around a square. A farm has its house beside the field, not on it. A field may name its crop (`Crop`). All marks are in `Mark`.
-6. **`replaces`.** Remove what the generator guessed here. `M lines --generated` prints the ends of its lines the way `replaces` wants them.
-7. **A city**, if there is one with a chart of its own: `surveys/<city>.ts`, in the pixels of that chart (`CityChart`), listed in the region's `cities`. Quarters, walls, canals, streets and quays; houses are packed into the quarters by `cities.ts`. The painted picture stands at the place's `at` and grows with the land.
-8. **Names.** Set where a name goes when it would cover something worth seeing.
+6. **`replaces`.** `start` lists all roads, rivers and lakes that lie within the region. Add the ones that cross the border and that you draw anew; `M lines <region> --generated` writes the ends of all of them to `lines.txt`.
+7. **A city**, if there is one with a chart of its own: `surveys/cities/<city>.ts`, in the pixels of that chart (`CityChart`), listed in the region's `cities`.
+   - `ground` is all the city covers, out to its walls: it is paved and nothing wild grows there. Then quarters, `gardens`, walls, canals, streets and quays; houses and garden trees are packed in by `cities.ts`.
+   - Close the walls wherever the chart has them. They are what tells a city from a wood at first sight.
+   - Mark the seat of power (`keep`) and two or three great buildings.
+   - The painted picture and the plan never show together: the picture stands for the city until its walls and streets can be told apart (`steps().cities`), then the plan takes its place, and back again. A capital without a plan keeps its picture at every closeness. A lake that a river of the land runs into is `isOutside`, or the river would end in a meadow. Look with `M zooms <city>` and `M zooms <city> --phone`.
+8. **Names.** Set where a name goes when it would cover something worth seeing: `check` lists names that lie on buildings.
 
 Names are the game's English proper names unless the map or the handbook already has a Polish one. New ids are English snake_case and never change later: they are in shared links.
 
@@ -68,33 +95,37 @@ A region that needs something new gets it as a **new field of `SurveyChart`** or
 
 - Rivers don't change width along the way.
 - What a generated neighbour does next to a surveyed border is the generator's guess: a road or a river may stop or turn there until that region has its own survey.
-- Names of places may lie on the water or the crest beside them. Tests catch only names on names and regions on lakes.
+- Names of places may lie on water. `check` catches names on buildings, the tests names on names and regions on lakes.
 
 New drawings go to `marks.ts` (single buildings and signs), `surveyPainter.ts` (fields, fences, scarps), `cityPainter.ts` (cities) or `glyphs.ts` (what grows), in the same ink, a few lines each, recognisable at 20 px.
 
 ### 4. Look, name what is wrong, fix, look again
 
 ```sh
-M compare elwynn                   # chart on the left, our map on the right, the same land
-M compare elwynn 30,180,400,260
-M shots elwynn                     # every step of detail, the GM's screen, a phone
-M shots elwynn 120,0,260,170       # one corner up close: what `shots` misses
+M check voldun                     # seconds, no pictures: loose ends, names on things, all map tests
+M review voldun                    # one sheet: every step of detail, the GM's screen, a phone
+M compare voldun                   # chart on the left, our map on the right; with boxes, closer
+M shots voldun 1900,900,700,500    # one corner up close, full size
 ```
 
-Open the pictures. Go through the nine points above and write down the **three worst things you see**, then fix them. Do at least three rounds, and stop only when a round finds nothing you would mention to the owner. The first picture that "works" is the start, not the end. In every round look at:
+Run `check` first: don't pay for a picture of something it would have told you. Then open the sheet `review` names. It also compares the surveyed neighbours with how they looked at `start`, and makes a second sheet only of those that changed: nothing there may get worse, and the seam must not show. Before you change the engine, run `M before <region>`, so that the pictures are from just before.
+
+Go through the nine points above and write down the **three worst things you see**, then fix them. Do at least three rounds, and stop only when a round finds nothing you would mention to the owner. The first picture that "works" is the start, not the end. In every round look at:
 
 - `compare`: is each road, ridge, river and place where it should be? Is one missing?
-- `shot-5-close` and `shot-4-region`: would you print it and put it on the table? Does it have more or less soul than the chart?
-- `shot-3-neighbours`, `2-continent`, `1-world`: is it calm? Does the new region stand out from the others, or has it a visible edge?
-- `shot-gm` and `shot-phone`: do names fit?
-- The neighbours that already have a survey, Duskwood first: run `M shots duskwood` before and after. Nothing there may get worse. Copy the pictures from before elsewhere first: the next run writes over them. Look along the shared border for a seam.
+- `5-close`, `4-region` and one corner at full size: would you print it and put it on the table? Does it have more or less soul than the chart?
+- `3-neighbours`, `2-continent`, `1-world`: is it calm? No houses, no specks of colour. Does the new region stand out from the others, or has it a visible edge?
+- `gm` and `phone`: do names fit, and is none cut off or on a roof?
+
+These came back in every region so far, so look for them: a gap in a road just before a bridge, buildings on each other around a mine or a fort, a tower in front of a roof, an islet that touches the shore, a path through a fence without a gate.
 
 Judge as a stranger would. Saying "the mountains are still too regular" in the report is worth more than a list of what was added.
 
 ### 5. Finish
 
-- The tests of `worldMap.test.ts` go through every survey: nothing may stand or grow on a road, water, a field or a sign. When one fails, move the thing in the survey, don't loosen the test.
-- `pnpm lint:fix`, `pnpm --filter @wrpg/web test src/wiki/map`, and the map's browser tests (`e2e/worldMap.spec.ts`).
-- When the engine changed, drag and zoom over the region at 1920 x 950 and compare frame times with `main`. Don't ship a slower map.
-- Tick the region in issue #199 when its PR is merged.
-- PR: the region at full view, its best corner up close, several regions together, a phone, and a short film of a flight into it. Say what is still not good.
+- The tests go through every survey: nothing may stand or grow on a road, water, a field or a sign. When one fails, move the thing in the survey, don't loosen the test.
+- `pnpm lint:fix`, `M check <region>`, and the map's browser tests: `E2E_PORT=5297 PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium pnpm --filter @wrpg/web exec playwright test e2e/worldMap.spec.ts`.
+- When the engine changed, drag and zoom over the region at 1920 x 950 and compare frame times with `main`, with nothing else running. Don't ship a slower map.
+- Merge `origin/main` in before the PR and run `check` again: a neighbour may have landed, and its roads have to meet yours.
+- `M media voldun 1900,900,700,500` makes the pictures (the region, several regions, a phone, your best corner) and a film of the flight in and out, and prints the command that attaches them. Look at them before you attach them.
+- PR: say what is still not good. Then `M issue <region> pr <link> --write`, and `merged` once it is on `main`.
