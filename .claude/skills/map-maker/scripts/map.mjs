@@ -885,7 +885,8 @@ async function film(page, file, name, target) {
   };
   if (target) await zoomTo(page, target);
   await glide(target ? target.k : Math.min(24, there.k * 2), 24);
-  await glide(3, 36);
+  // Far enough out to see a city give way to its picture.
+  await glide(1.5, 44);
   await session.send("Page.stopScreencast");
   const list = taken
     .map(({ path, at }, i) => {
