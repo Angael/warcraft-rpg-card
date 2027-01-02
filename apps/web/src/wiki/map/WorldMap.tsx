@@ -33,7 +33,7 @@ export function WorldMap({
   useEffect(() => {
     const canvas = canvasRef.current;
     // No canvas in the tests' browser.
-    if (!canvas?.getContext("2d")) return;
+    if (!canvas?.getContext("2d", { alpha: false })) return;
     const map = new MapEngine(canvas, overviewRef.current!);
     engine.current = map;
     map.onPick = (spot) => pick.current(spot);

@@ -5,6 +5,7 @@ import { flight, keepInside, project, unproject, viewOf } from "./camera";
 import { housesOf } from "./cities";
 import { isInside, reach } from "./geometry";
 import { EDGE, lieOf } from "./ground";
+import { clearOfWays, plotAt, plotCell } from "./growth";
 import { LANDMARKS } from "./illustrations";
 import { boxesOf, layOut, steps, wetness } from "./labels";
 import { type Mark, SURVEYS, type Survey, surveyedRoads } from "./survey";
@@ -377,3 +378,33 @@ it.each(SURVEYS.map((survey) => [survey.region, survey] as const))(
     expect(grown).toEqual([]);
   },
 );
+it("keeps rotated plots inside separate cells across tile boundaries", () => {
+  for (let row = 180; row < 210; row++)
+    for (let col = 340; col < 380; col++) {
+      const { x, y, width } = plotAt(col, row);
+      const radius = Math.hypot(0.46 + 0.0225, 0.36 + 0.0225) * width;
+      expect(
+        Math.min(
+          x - col * plotCell,
+          (col + 1) * plotCell - x,
+          y - row * plotCell,
+          (row + 1) * plotCell - y,
+        ),
+      ).toBeGreaterThan(radius);
+    }
+});
+
+it("rejects a tree whose crown or foot touches a river or lake", () => {
+  const mask = new Uint8Array(32 * 32);
+  const clear = () => clearOfWays(mask, 32, 16, 20, 8);
+  expect(clear()).toBe(true);
+  for (const [x, y] of [
+    [8, 10],
+    [6, 6],
+    [10, 7],
+  ] as const) {
+    mask.fill(0);
+    mask[2 * y * 32 + 2 * x] = 255;
+    expect(clear()).toBe(false);
+  }
+});
