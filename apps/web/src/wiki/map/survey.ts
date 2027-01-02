@@ -6,6 +6,7 @@
  */
 import duskwood from "./surveys/duskwood";
 import elwynn from "./surveys/elwynn";
+import redridge from "./surveys/redridge";
 import type { Line } from "./worldMap";
 import type { Place, PlaceKind } from "./worldMapData";
 import { FRAMES } from "./worldMapShapes";
@@ -108,6 +109,8 @@ export type SurveyChart = {
   ])[];
   rivers: readonly { width: number; points: readonly number[] }[];
   lakes?: readonly LakeChart[];
+  /** Wooden decks and piers over lakes: endpoints and width in chart pixels. */
+  decks?: readonly (readonly [number, number, number, number, number])[];
   roads: readonly (readonly number[])[];
   trails: readonly (readonly number[])[];
   /** Mountains: x, y and half the width of the range, along its middle. */
@@ -156,6 +159,13 @@ export type Survey = {
   labels: Map<string, { x: number; y: number }>;
   borders: { between: readonly [string, string]; line: Line }[];
   rivers: River[];
+  decks: {
+    x: number;
+    y: number;
+    angle: number;
+    width: number;
+    length: number;
+  }[];
   roads: Line[];
   trails: Line[];
   /** x, y, half width… */
@@ -175,7 +185,7 @@ export type Survey = {
   replaces: SurveyChart["replaces"];
 };
 
-const CHARTS: readonly SurveyChart[] = [duskwood, elwynn];
+const CHARTS: readonly SurveyChart[] = [duskwood, elwynn, redridge];
 
 /** A smooth line through all the points (Catmull-Rom). A ring, whose last point is its first, is smooth there too. */
 function rounded(
@@ -337,6 +347,13 @@ function read(chart: SurveyChart): Survey {
       ),
       ...cities.flatMap(({ canals }) => canals),
     ],
+    decks: (chart.decks ?? []).map(([a, b, c, d, width]) => ({
+      x: X((a + c) / 2),
+      y: Y((b + d) / 2),
+      angle: Math.atan2((d - b) * sy, (c - a) * sx),
+      width: width * sx,
+      length: Math.hypot((d - b) * sy, (c - a) * sx),
+    })),
     roads: chart.roads.map((points) => rounded(line(points))),
     trails: [
       ...chart.trails.map((points) => rounded(line(points))),
