@@ -142,6 +142,18 @@ describe("turns", () => {
     expect(chargeNow(chargesAt(full, PEACE), "napiecie")).toBe(0);
   });
 
+  it("the start of a fight takes what was added between fights", () => {
+    const peace = with_(chargesAt(mage, PEACE), "napiecie", 3);
+    expect(chargeNow(chargesAt(peace, turn(1)), "napiecie")).toBe(0);
+    const unseen = with_(mage, "napiecie", 3);
+    expect(chargeNow(chargesAt(unseen, turn(1)), "napiecie")).toBe(0);
+  });
+
+  it("the start of a fight leaves charges that last longer", () => {
+    const peace = with_(chargesAt(owning(SOPLE), PEACE), "lodowe-sople", 3);
+    expect(chargeNow(chargesAt(peace, turn(1)), "lodowe-sople")).toBe(3);
+  });
+
   it("nothing changes when the moment has not", () => {
     const start = chargesAt(mage, turn(1));
     expect(chargesAt(start, turn(1))).toBe(start);
