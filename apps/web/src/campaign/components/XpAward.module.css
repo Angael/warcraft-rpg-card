@@ -53,15 +53,6 @@
   text-align: center;
 }
 
-.eyebrow {
-  margin: 0 0 clamp(28px, 6vh, 56px);
-  font-family: var(--font-display);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--ink-soft);
-  animation: rise 700ms 150ms var(--ease-out) both;
-}
-
 /* The canvas draws the ring around this box. */
 .ring {
   display: flex;
@@ -105,10 +96,7 @@
   font-size: clamp(1.6rem, 5.4vmin, 2.4rem);
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--ink);
-  animation: rise 700ms 350ms var(--ease-out) both;
-}
-[data-leveled] .title {
+  visibility: hidden;
   background: linear-gradient(
     180deg,
     var(--ink) 30%,
@@ -117,6 +105,10 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+.title[data-shown] {
+  visibility: visible;
+  animation: rise 700ms var(--ease-out) both;
 }
 
 .gain {
@@ -184,8 +176,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .moment,
-  .eyebrow,
-  .title,
+  .title[data-shown],
   .gain,
   .detail,
   .level[data-up] {

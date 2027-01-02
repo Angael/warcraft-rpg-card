@@ -6,8 +6,6 @@ const meta = {
   component: XpAwardMoment,
   parameters: { layout: "fullscreen" },
   args: {
-    name: "Grommash",
-    giver: "Krzysztof",
     onAccept: () => {},
     gain: {
       raw: 40,
