@@ -57,6 +57,10 @@
     display: inline-flex;
     align-items: center;
   }
+  .check {
+    flex: none;
+    color: var(--tone-accent);
+  }
   .itemLabel {
     flex: 1;
     min-width: 0;

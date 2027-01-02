@@ -30,7 +30,7 @@ import {
   useRole,
   useTypeahead,
 } from "@floating-ui/react";
-import { ChevronRight, MoreHorizontal } from "lucide-react";
+import { Check, ChevronRight, MoreHorizontal } from "lucide-react";
 import {
   type ReactElement,
   type ReactNode,
@@ -197,6 +197,10 @@ function MenuLayer({
 export type MenuItemProps = {
   onSelect: () => void;
   leftSection?: ReactNode;
+  /** At the far end: a keyboard shortcut. */
+  rightSection?: ReactNode;
+  /** One of several states to pick from: the one that is on gets a tick. */
+  checked?: boolean;
   tone?: "default" | "danger";
   disabled?: boolean;
   /** Leave the menu open after the click (the action closes it itself when it is done). */
@@ -207,6 +211,8 @@ export type MenuItemProps = {
 export function MenuItem({
   onSelect,
   leftSection,
+  rightSection,
+  checked,
   tone = "default",
   disabled,
   keepOpen,
@@ -219,7 +225,8 @@ export function MenuItem({
     <button
       ref={ref}
       type="button"
-      role="menuitem"
+      role={checked === undefined ? "menuitem" : "menuitemradio"}
+      aria-checked={checked}
       // Not `disabled`: a focused item that turns disabled would drop focus out of the menu.
       aria-disabled={disabled || undefined}
       tabIndex={menu.activeIndex === index ? 0 : -1}
@@ -234,6 +241,12 @@ export function MenuItem({
     >
       {leftSection ? <span className={s.section}>{leftSection}</span> : null}
       <span className={s.itemLabel}>{children}</span>
+      {checked ? <Check size={15} className={s.check} aria-hidden /> : null}
+      {rightSection ? (
+        <span className={s.section} aria-hidden>
+          {rightSection}
+        </span>
+      ) : null}
     </button>
   );
 }

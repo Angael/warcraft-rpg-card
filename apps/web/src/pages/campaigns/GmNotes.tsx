@@ -1,9 +1,9 @@
 /**
  * Why: the GM's materials ("Materiały") at `/campaigns/:id/materials/:noteId?`: the tree of folders, notes, pictures, PDFs and videos on the left,
- * the open one beside it. With nothing open, everything lies on the table or under it, as on the board. Files and folders can be dropped
+ * the open one beside it. With nothing open it is the one worked on last, on this device. Files and folders can be dropped
  * or pasted anywhere on the page; they go into the open folder or note, and "Dodaj" adds into the open folder. Under the tree: how much space files take.
  * On a phone the tree is the page and a note opens over it.
- * Use in: CampaignPage, for the GM. Keep out: saving and uploading (campaign/notes/notesStore).
+ * Use in: CampaignPage, for the GM, loaded only then (the editor is big). Keep out: saving and uploading (campaign/notes/notesStore).
  */
 import { ConfirmDialog } from "@/campaign/components/ConfirmDialog";
 import {
@@ -15,7 +15,6 @@ import { FolderName } from "@/campaign/notes/components/FolderName";
 import { MoveDialog } from "@/campaign/notes/components/MoveDialog";
 import { NotePane } from "@/campaign/notes/components/NotePane";
 import { NotesTree } from "@/campaign/notes/components/NotesTree";
-import { TableBoard } from "@/campaign/notes/components/TableBoard";
 import { type DroppedItem, countItems } from "@/campaign/notes/droppedItems";
 import { materialsPath, notePath } from "@/campaign/notes/noteActions";
 import { formatBytes } from "@/campaign/notes/noteTree";
@@ -28,6 +27,7 @@ import {
   useCampaignNotes,
 } from "@/campaign/notes/notesStore";
 import { useFileIntake } from "@/campaign/notes/useFileIntake";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import { EmberwakeLoader, Text } from "@/ui";
 import {
   type CampaignNote,
@@ -43,7 +43,7 @@ import {
   usedBytesOf,
 } from "@wrpg/campaign";
 import { ImagePlus } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useNavigate } from "react-router";
 import s from "./GmNotes.module.css";
@@ -63,6 +63,15 @@ const readClosed = (campaignId: string): Set<string> => {
     );
   } catch {
     return new Set();
+  }
+};
+
+const lastKey = (campaignId: string) => `wrpg-notes-last:${campaignId}`;
+const readLast = (campaignId: string) => {
+  try {
+    return localStorage.getItem(lastKey(campaignId));
+  } catch {
+    return null;
   }
 };
 
@@ -96,7 +105,14 @@ export function GmNotes({
   const [newId, setNewId] = useState<string | null>(null);
   const [isArriving, setIsArriving] = useState(false);
   if (isArriving && addressId === newId) setIsArriving(false);
-  const noteId = isArriving ? newId : addressId;
+  // On a phone the tree without a note is a page of its own.
+  const isWide = useMediaQuery("(min-width: 993px)");
+  const fallback = () => {
+    if (!isWide || !notes) return null;
+    const last = readLast(campaignId);
+    return (notes.find(({ id }) => id === last) ?? notes[0])?.id ?? null;
+  };
+  const noteId = isArriving ? newId : (addressId ?? fallback());
   const [closed, setClosed] = useClosed(campaignId);
   const [removing, setRemoving] = useState<CampaignNote | null>(null);
   const [moving, setMoving] = useState<CampaignNote | null>(null);
@@ -105,6 +121,15 @@ export function GmNotes({
   /** Where the files being picked go. */
   const pickInto = useRef<string | null | undefined>(undefined);
   const selected = notes?.find(({ id }) => id === noteId) ?? null;
+  const selectedId = selected?.id;
+  useEffect(() => {
+    if (!selectedId) return;
+    try {
+      localStorage.setItem(lastKey(campaignId), selectedId);
+    } catch {
+      // Then the first one opens.
+    }
+  }, [campaignId, selectedId]);
 
   const open = (id: string | null) =>
     navigate(id ? notePath(campaignId, id) : materialsPath(campaignId));
@@ -329,14 +354,7 @@ export function GmNotes({
               editNotes(campaignId, { type: "pin", id: selected.id, day })
             }
           />
-        ) : notes.length ? (
-          <TableBoard
-            campaignId={campaignId}
-            notes={notes}
-            onOpen={({ id }) => open(id)}
-            onShare={share}
-          />
-        ) : (
+        ) : notes.length ? null : (
           <button type="button" className={s.empty} onClick={() => pickFiles()}>
             <ImagePlus size={44} strokeWidth={1.4} />
             <strong>Upuść tu mapy i portrety</strong>

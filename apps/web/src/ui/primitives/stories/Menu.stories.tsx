@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   Avatar,
   Button,
+  Kbd,
   Menu,
   MenuDivider,
   MenuItem,
@@ -27,6 +28,9 @@ function Demo({ loading }: { loading?: boolean }) {
     >
       <MenuItem leftSection={<Download size={15} />} onSelect={() => {}}>
         Eksportuj
+      </MenuItem>
+      <MenuItem checked rightSection={<Kbd>Ctrl+1</Kbd>} onSelect={() => {}}>
+        Wybrane, ze skrótem
       </MenuItem>
       <MenuRow>
         <MenuItem onSelect={() => {}}>Thrall</MenuItem>

@@ -1,0 +1,132 @@
+/* The same shapes as in NoteText. Lines take padding, never margins (the editor measures them), and
+ * give it as `--line-*` (NoteBody's theme). */
+.strong {
+  font-weight: 700;
+}
+.em {
+  font-style: italic;
+}
+.del {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+.code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--r-sm);
+  background: var(--bg-inset);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+.mark,
+.mark * {
+  color: var(--text-faint);
+  font-weight: 400;
+}
+.link {
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.link[data-open] {
+  cursor: text;
+}
+
+.heading {
+  --line-top: 0.35em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.heading[data-level="1"] {
+  font-size: 1.5em;
+}
+.heading[data-level="2"] {
+  font-size: 1.3em;
+}
+.heading[data-level="3"] {
+  font-size: 1.12em;
+}
+
+/* A hanging mark: wrapped words stay under the first ones. */
+.item {
+  --line-start: calc(var(--depth) * 1.5em);
+  text-indent: -1.5em;
+}
+.item > * {
+  text-indent: 0;
+}
+.marker {
+  display: inline-block;
+  min-width: 1.5em;
+  text-indent: 0;
+}
+.marker input {
+  margin: 0;
+  vertical-align: -0.1em;
+  accent-color: var(--tone-accent);
+  cursor: pointer;
+}
+
+.quote {
+  --line-start: 0.9em;
+  border-left: 3px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+.callout {
+  --callout: var(--tone-info);
+  --line-start: 0.9em;
+  --line-end: 0.9em;
+  border-left: 3px solid var(--callout);
+  background: color-mix(in srgb, var(--callout) 9%, transparent);
+}
+.callout[data-callout="success"] {
+  --callout: var(--tone-success);
+}
+.callout[data-callout="warning"] {
+  --callout: var(--tone-warning);
+}
+.callout[data-callout="danger"] {
+  --callout: var(--tone-danger);
+}
+.callout[data-callout="magic"] {
+  --callout: var(--tone-magic);
+}
+.callout[data-callout="neutral"] {
+  --callout: var(--tone-neutral);
+}
+/* A list in a box: its marks stand in from the box's edge. */
+.quote.item,
+.callout.item {
+  --line-start: calc(var(--depth) * 1.5em + 0.9em);
+}
+.calloutTitle {
+  --line-top: 0.5em;
+  border-radius: 0 var(--r-md) 0 0;
+  color: var(--callout);
+  font-weight: 700;
+}
+.calloutEnd {
+  --line-bottom: 0.5em;
+  border-bottom-right-radius: var(--r-md);
+}
+
+.block,
+.raw {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+.block {
+  --line-start: 0.9em;
+  --line-end: 0.9em;
+  background: var(--bg-inset);
+}
+.rule {
+  display: inline-block;
+  width: 100%;
+  border-top: 1px solid var(--border-strong);
+  vertical-align: middle;
+}
+.table {
+  cursor: text;
+}

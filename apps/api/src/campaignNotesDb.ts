@@ -5,7 +5,12 @@
  * file contents (noteFiles.ts).
  */
 import type { Database } from "bun:sqlite";
-import type { CampaignNote, NoteFileType } from "@wrpg/campaign";
+import {
+  type CampaignNote,
+  MAX_NOTE_TEXT,
+  type NoteFileType,
+} from "@wrpg/campaign";
+import { LINK_MARKUP, stripLinks } from "@wrpg/handbook";
 
 interface NoteRow {
   id: string;
@@ -77,6 +82,35 @@ export interface NotesChange {
   forPlayers: boolean;
 }
 
+/** Notes once had their own link, `[[Kula ognia|ability:…]]`; now it is an ordinary Markdown link to the wiki. */
+function relinkOldNotes(db: Database) {
+  const rows = db
+    .query<{ campaign_id: string; id: string; text: string }, []>(
+      "SELECT campaign_id, id, text FROM campaign_notes WHERE text LIKE '%[[%|%:%]]%'",
+    )
+    .all();
+  const write = db.query<unknown, [string, string, string]>(
+    "UPDATE campaign_notes SET text = ? WHERE campaign_id = ? AND id = ?",
+  );
+  for (const row of rows) {
+    const text = row.text.replace(
+      LINK_MARKUP,
+      (_, label: string, id: string) => {
+        // A path's level is a place on the path's page.
+        const level = /^pathLevel:(.+):(\d+)$/.exec(id);
+        const page = level ? `classPath:${level[1]}` : id;
+        return `[${label}](/wiki/wpis/${encodeURIComponent(page)}${level ? `#poziom-${level[2]}` : ""})`;
+      },
+    );
+    // The names alone when the addresses would not fit.
+    write.run(
+      text.length > MAX_NOTE_TEXT ? stripLinks(row.text) : text,
+      row.campaign_id,
+      row.id,
+    );
+  }
+}
+
 export function campaignNotesQueries(db: Database) {
   // No foreign key on the parent: the whole list is checked by applyNoteEdit and written in one transaction.
   db.run(`CREATE TABLE IF NOT EXISTS campaign_notes (
@@ -100,6 +134,7 @@ export function campaignNotesQueries(db: Database) {
     .all();
   if (!columns.some(({ name }) => name === "extra"))
     db.run("ALTER TABLE campaign_notes ADD COLUMN extra TEXT");
+  relinkOldNotes(db);
   db.run(`CREATE TABLE IF NOT EXISTS campaign_notes_versions (
     campaign_id TEXT PRIMARY KEY REFERENCES campaigns(id) ON DELETE CASCADE,
     version INTEGER NOT NULL,

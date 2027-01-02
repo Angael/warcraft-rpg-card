@@ -1,42 +1,12 @@
-.board {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-.compact {
-  gap: 14px;
-}
-
 .zone {
   min-width: 0;
 }
-/* Without the GM's screen: the zone the held tile can go to is lit, brighter under it. */
-.zone:not(.onBoard, .inPanel) {
-  border-radius: var(--r-card);
-  box-shadow: 0 0 0 10px transparent;
-  transition: background 200ms ease, box-shadow 200ms ease;
-}
-.zone.target {
-  background: color-mix(in srgb, var(--accent-5) 7%, transparent);
-  box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent-5) 7%, transparent);
-}
-.zone.over {
-  background: color-mix(in srgb, var(--accent-5) 20%, transparent);
-  box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent-5) 20%, transparent);
-}
-
 .head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 10px;
-  margin-bottom: 12px;
-}
-.compact .head {
   margin-bottom: 8px;
-}
-.compact .title {
-  font-size: var(--fs-lg);
 }
 /* On the GM's board. */
 .onBoard .title {
