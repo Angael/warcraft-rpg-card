@@ -1,22 +1,14 @@
 /**
- * Why: puts the map (MapEngine) on the page with what belongs to React: the card at the pointer and the buttons. The
+ * Why: puts the map (MapEngine) on the page with what belongs to React: navigation controls. The
  * picture is for the eye; the search field holds the same places for the keyboard and screen readers.
  * Use in: WikiMapPage. Keep out: what is picked (the page's address) and drawing (MapEngine).
  */
-import { IconButton, PlainButton, TooltipBody, TooltipSurface, cx } from "@/ui";
+import { IconButton, PlainButton, cx } from "@/ui";
 import { Expand, Minus, Plus } from "lucide-react";
-import {
-  type Ref,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState,
-} from "react";
+import { type Ref, useEffect, useImperativeHandle, useRef } from "react";
 import { MapEngine, type MapOverlay } from "./MapEngine";
 import s from "./WorldMap.module.css";
-import { type Spot, spotKicker } from "./worldMap";
-
-const CARD_WIDTH = 270;
+import { type Spot } from "./worldMap";
 
 export function WorldMap({
   selected,
@@ -38,9 +30,6 @@ export function WorldMap({
   const first = useRef(selected);
   const pick = useRef(onSelect);
   pick.current = onSelect;
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [pointed, setPointed] = useState<Spot>();
-
   useEffect(() => {
     const canvas = canvasRef.current;
     // No canvas in the tests' browser.
@@ -48,15 +37,6 @@ export function WorldMap({
     const map = new MapEngine(canvas, overviewRef.current!);
     engine.current = map;
     map.onPick = (spot) => pick.current(spot);
-    // The card follows the pointer without a render; it renders when it is about something else.
-    map.onPoint = (spot, { x, y }) => {
-      setPointed(spot);
-      const card = cardRef.current;
-      if (!card) return;
-      const isLeft = x + CARD_WIDTH + 20 > canvas.clientWidth;
-      const isAbove = y + 100 > canvas.clientHeight;
-      card.style.transform = `translate(${x + (isLeft ? -18 : 18)}px, ${y + (isAbove ? -36 : 36)}px) translate(${isLeft ? -100 : 0}%, ${isAbove ? -100 : 0}%)`;
-    };
     if (first.current) map.show(first.current, true);
     return () => map.destroy();
   }, []);
@@ -80,13 +60,6 @@ export function WorldMap({
       }}
     >
       <canvas ref={canvasRef} className={s.canvas} />
-      <div ref={cardRef} className={s.card} data-shown={!!pointed || undefined}>
-        {pointed ? (
-          <TooltipSurface className={s.cardBody}>
-            <TooltipBody kicker={spotKicker(pointed)} title={pointed.name} />
-          </TooltipSurface>
-        ) : null}
-      </div>
       <PlainButton
         className={s.overview}
         hidden

@@ -5,9 +5,10 @@
  * anything that moves.
  */
 import { surveyedRoads, trails } from "./duskwood";
+import { paintHamlets, paintValley } from "./duskwoodRelief";
 import { Illustrations, TERRAIN_ART } from "./illustrations";
 import { type DrawingName, type Ink, drawingOf } from "./mapSprites";
-import { ridge, twilightRim } from "./relief";
+import { ridge } from "./relief";
 import {
   BORDERS,
   COAST,
@@ -140,6 +141,10 @@ export class MapPainter {
   private readonly roads = surveyedRoads(ROADS.map(readLine)).map(pieceOf());
   private readonly paths = trails.map(pieceOf());
   private readonly ships = SHIPS.map(readLine).map(pieceOf());
+  private readonly valley = pathOf(
+    MAP_REGIONS.find((r) => r.id === "duskwood")!.rings,
+    true,
+  );
   private readonly ground = readGround();
   private readonly spots = new Map<string, Found>();
   private readonly wash: OffscreenCanvas;
@@ -232,7 +237,7 @@ export class MapPainter {
       c.globalAlpha = 1;
       stroke(shore, px(reach * 2 - 1), inside);
     }
-    if (level > 0) {
+    if (level >= 3) {
       c.setLineDash([px(7), px(7)]);
       c.globalAlpha = 0.38;
       stroke(near(this.ships, 1), px(1.3), palette.ink);
@@ -252,15 +257,23 @@ export class MapPainter {
       for (const width of [22, 13, 6]) stroke(shore, px(width), palette.ink);
       c.globalAlpha = 1;
       this.paintGrowth(c, level, left, top, side);
-      if (
+      const local =
         level >= 2 &&
-        left < 2549 &&
-        left + side > 2511 &&
-        top < 1379 &&
-        top + side > 1341
-      )
-        twilightRim(c, palette);
+        left < 2585 &&
+        left + side > 2480 &&
+        top < 1400 &&
+        top + side > 1340;
+      if (local) {
+        c.save();
+        c.clip(this.valley, "evenodd");
+        c.globalAlpha = 0.46;
+        c.fillStyle = palette.leaf;
+        c.fillRect(left, top, side, side);
+        paintValley(c, palette, k);
+        c.restore();
+      }
       this.paintInland(c, level, near, stroke, px);
+      if (local && level >= 4) paintHamlets(c, palette);
       c.restore();
       stroke(shore, px(level < 2 ? 1.5 : 2), palette.ink);
     }
@@ -297,18 +310,14 @@ export class MapPainter {
       c.stroke(path);
     }
     const borders = near(this.borders, 4);
-    c.globalAlpha = 0.13;
+    c.globalAlpha = 0.24;
     stroke(borders, px([3, 5, 7, 9, 11, 13, 15][level]!), palette.border);
-    c.globalAlpha = 0.56;
+    c.globalAlpha = 0.95;
     c.setLineDash(level < 2 ? [px(2.5), px(3)] : [px(7), px(4), px(1), px(4)]);
-    stroke(
-      borders,
-      px([0.8, 1, 1.4, 1.7, 2, 2.2, 2.4][level]!),
-      palette.border,
-    );
+    stroke(borders, px([1, 1.4, 2, 2.5, 3, 3.4, 3.8][level]!), palette.border);
     c.setLineDash([]);
     c.globalAlpha = 1;
-    if (level < 2) return;
+    if (level < 3) return;
     const roads = near(this.roads, 4);
     const width = [0, 0, 3.2, 4.4, 5.2, 6.8, 9][level]!;
     if (level >= 4) {
@@ -396,11 +405,7 @@ export class MapPainter {
           if (!spot) continue;
           const { x, y } = spot;
           const { terrain, id } = MAP_REGIONS[Math.floor(spot.cell / 3) - 1]!;
-          if (
-            id === "duskwood" &&
-            (isPeak || Math.hypot(x - 2530, y - 1360) < 16)
-          )
-            continue;
+          if (id === "duskwood" && level >= 2) continue;
           const [luck, pick, grow] = [7, 8, 9].map((salt) =>
             chance(x * 16, y * 16, salt),
           ) as [number, number, number];
@@ -423,10 +428,19 @@ export class MapPainter {
         name === "peak" ||
         name === "peakLeft" ||
         name === "redPeak" ||
+        name === "snowPeak" ||
         name === "ashPeak"
       ) {
-        c.globalAlpha = level < 2 ? 0.36 : 0.68;
-        ridge(c, this.palette, x, y, size / k, chance(x * 16, y * 16, 22));
+        c.globalAlpha = 1;
+        ridge(
+          c,
+          this.palette,
+          x,
+          y,
+          size / k,
+          chance(x * 16, y * 16, 22),
+          name === "snowPeak",
+        );
         continue;
       }
       const cell = TERRAIN_ART[name];
@@ -437,7 +451,7 @@ export class MapPainter {
       const width = art ? size : size * 1.2;
       const flip = art && chance(x * 16, y * 16, 11) < 0.5;
       if (flip) c.scale(-1, 1);
-      c.globalAlpha = level < 2 ? 0.32 : art ? 0.48 : 0.4;
+      c.globalAlpha = 1;
       c.drawImage(
         art ?? drawingOf(name, drawn, this.palette),
         (flip ? -x : x) - width / 2 / k,

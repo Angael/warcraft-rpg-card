@@ -80,7 +80,7 @@
   --map-halo: var(--map-paper);
   --map-fade: color-mix(in srgb, var(--map-paper) 1%, transparent);
   --map-halo-sea: var(--atlas-river);
-  --map-accent: var(--atlas-road);
+  --map-accent: var(--atlas-vellum);
 
   display: block;
   width: 100%;
@@ -95,24 +95,6 @@
 }
 .canvas[data-dragging] {
   cursor: grabbing;
-}
-
-.card {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 0;
-  width: max-content;
-  max-width: 270px;
-  pointer-events: none;
-  visibility: hidden;
-  will-change: transform;
-}
-.card[data-shown] {
-  visibility: visible;
-}
-.cardBody {
-  padding: 10px 14px 12px;
 }
 
 .controls {

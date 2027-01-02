@@ -86,15 +86,15 @@ export class Illustrations {
       size,
       size,
     );
-    // On the worker, print foliage as a thin wash. Fade the foot of each
+    // On the worker, keep crowns opaque. Fade the foot of each
     // group into the paper once, before the tile painter reuses the stamp.
     if (terrainCells.has(cell)) {
       c.filter = "none";
       c.globalCompositeOperation = "destination-in";
       const fade = c.createLinearGradient(0, 0, 0, size);
       fade.addColorStop(0, "black");
-      fade.addColorStop(0.52, "black");
-      fade.addColorStop(0.96, "transparent");
+      fade.addColorStop(0.78, "black");
+      fade.addColorStop(1, "transparent");
       c.fillStyle = fade;
       c.fillRect(0, 0, size, size);
     }

@@ -1,6 +1,6 @@
 /**
  * Why: runs the world map on one canvas, outside React: gestures move the camera, a frame puts painted tiles
- * (mapPainter, in its own thread) in place and writes names and signs over them. React hears only what is pointed at and picked, so moving
+ * (mapPainter, in its own thread) in place and writes names and signs over them. React hears only what is picked, so moving
  * the map renders nothing. When nothing moves, no frame runs.
  * Use in: WorldMap. Keep out: what is picked (the page's address), the card and the buttons (React).
  */
@@ -59,7 +59,7 @@ const PLACE_LOOK: Record<
   { from: number; size: number; style: NameStyle }
 > = {
   portal: { from: 2.5, size: 23, style: "town" },
-  cemetery: { from: 3.3, size: 19, style: "small" },
+  cemetery: { from: 5, size: 19, style: "small" },
   grove: { from: 5, size: 16, style: "small" },
   farm: { from: 5, size: 17, style: "small" },
   capital: { from: 0, size: 32, style: "capital" },
@@ -96,7 +96,8 @@ const WHOLE_WORLD: TileSpot[] = [0, 1, 2].flatMap((column) =>
 /** The tiles a view looks at, from the middle out. */
 function tilesIn(view: View, frame: Size): TileSpot[] {
   const closeness = Math.log2(view.k / levelScale(0)) - 0.35;
-  const level = Math.max(0, Math.min(LEVELS - 1, Math.ceil(closeness)));
+  const limit = view.k <= wholeScale(frame, MAP_SIZE) * 1.4 ? 2 : LEVELS - 1;
+  const level = Math.max(0, Math.min(limit, Math.ceil(closeness)));
   const side = TILE / levelScale(level);
   const [halfWidth, halfHeight] = [
     frame.width / 2 / view.k,
@@ -128,7 +129,6 @@ export class MapEngine {
     this.wake();
   }
 
-  onPoint?: (spot: Spot | undefined, at: Point) => void;
   onPick?: (spot: Spot | undefined) => void;
 
   private readonly canvas: HTMLCanvasElement;
@@ -177,7 +177,7 @@ export class MapEngine {
   private cursor?: Point;
   private pointed?: Spot;
   private picked?: Spot;
-  private signs: { place: MapPlace; rect: Rect }[] = [];
+
   private waiting?: { spot: Spot; isJump: boolean };
 
   private art?: Illustrations;
@@ -247,7 +247,7 @@ export class MapEngine {
         bay: `italic 500 18px ${display}`,
         capital: `800 20px ${display}`,
         town: `700 16px ${display}`,
-        small: `700 15px ${display}`,
+        small: `600 16px ${display}`,
       },
       color: {
         continent: text,
@@ -374,6 +374,7 @@ export class MapEngine {
     this.travel({ ...this.view, k: 0 });
   }
   zoomBy(factor: number, at: Point = { x: 0, y: 0 }) {
+    if (this.picked) this.onPick?.(undefined);
     const from = this.move?.kind === "zoom" ? this.move.k : this.view.k;
     const least = wholeScale(this.frame, MAP_SIZE);
     const k = Math.min(CLOSEST, Math.max(least, from * factor));
@@ -392,6 +393,7 @@ export class MapEngine {
       ArrowDown: [0, 1],
     }[key];
     if (step) {
+      if (this.picked) this.onPick?.(undefined);
       const { x, y, k } = this.view;
       const reach = 180 / k;
       this.travel({ x: x + step[0]! * reach, y: y + step[1]! * reach, k });
@@ -515,9 +517,7 @@ export class MapEngine {
       const isFirst = this.pointers.size === 1;
       this.pressed = {
         at,
-        spot: isFirst
-          ? this.spotAt(at, event.pointerType === "touch" ? 10 : 2)
-          : undefined,
+        spot: isFirst ? this.spotAt(at) : undefined,
         hasMoved: !isFirst,
       };
     });
@@ -536,6 +536,7 @@ export class MapEngine {
       if (!pressed) return;
       const travelled = Math.hypot(at.x - pressed.at.x, at.y - pressed.at.y);
       if (!pressed.hasMoved && travelled < TAP_TRAVEL) return;
+      if (this.picked) this.onPick?.(undefined);
       pressed.hasMoved = true;
       canvas.dataset.dragging = "";
       const other = [...this.pointers].find(([id]) => id !== event.pointerId);
@@ -581,8 +582,9 @@ export class MapEngine {
       if (event.type === "pointercancel" || !pressed) return;
       if (event.pointerType !== "touch") this.cursor = pointOf(event);
       if (!pressed.hasMoved) {
-        this.onPick?.(pressed.spot);
-        if (pressed.spot?.type === "region") this.show(pressed.spot);
+        const region = pressed.spot === this.picked ? undefined : pressed.spot;
+        this.onPick?.(region);
+        if (region) this.show(region);
       } else if (
         !this.isCalm &&
         event.timeStamp - speed.time < 60 &&
@@ -601,28 +603,17 @@ export class MapEngine {
     on("dblclick", (event) => this.zoomBy(2, pointOf(event)));
   }
 
-  private spotAt(at: Point, reach: number): Spot | undefined {
-    const { width, height } = this.frame;
-    const [x, y] = [at.x + width / 2, at.y + height / 2];
-    const sign = this.signs.find(
-      ({ rect }) =>
-        x > rect.left - reach &&
-        x < rect.right + reach &&
-        y > rect.top - reach &&
-        y < rect.bottom + reach,
+  private spotAt(at: Point) {
+    return regionAt(
+      unproject(
+        this.view,
+        this.frame,
+        at.x + this.frame.width / 2,
+        at.y + this.frame.height / 2,
+      ),
     );
-    const { view } = this;
-    return sign?.place ?? regionAt(unproject(view, this.frame, x, y));
   }
   private point(spot: Spot | undefined) {
-    const at = this.cursor ?? { x: 0, y: 0 };
-    const { width, height } = this.frame;
-    if (spot || this.pointed)
-      // What is picked has a card of its own already.
-      this.onPoint?.(spot === this.picked ? undefined : spot, {
-        x: at.x + width / 2,
-        y: at.y + height / 2,
-      });
     if (spot === this.pointed) return;
     this.pointed = spot;
     if (spot) this.canvas.dataset.pointing = "";
@@ -649,15 +640,15 @@ export class MapEngine {
     c.setTransform(density, 0, 0, density, 0, 0);
     this.drawLand(now);
     if (!this.pressed?.hasMoved && this.move?.kind !== "fly")
-      this.point(this.cursor && this.spotAt(this.cursor, 2));
+      this.point(this.cursor && this.spotAt(this.cursor));
     this.hasLand ||= this.isComplete;
     if (this.hasLand) {
-      this.drawLit();
       if (this.overlay) {
         this.beginWorldLayer();
         this.overlay(c, this.view.k);
         c.restore();
       }
+      this.drawLit();
       this.drawNames();
       this.drawOverview(this.view, this.frame);
     }
@@ -792,7 +783,7 @@ export class MapEngine {
     const { c, view } = this;
     const lit = [
       [this.picked, "picked"],
-      [this.pointed, "pointed"],
+      [this.picked?.type === "region" ? undefined : this.pointed, "pointed"],
     ] as const;
     const regions = new Set(
       [...this.shown.keys()]
@@ -802,7 +793,10 @@ export class MapEngine {
     for (const [spot] of lit) if (spot?.type === "region") regions.add(spot.id);
     for (const id of regions) {
       const isPicked = this.picked?.id === id;
-      const alpha = this.fade(`lit:${id}`, isPicked || this.pointed?.id === id);
+      const alpha = this.fade(
+        `lit:${id}`,
+        isPicked || (this.picked?.type !== "region" && this.pointed?.id === id),
+      );
       if (!alpha) continue;
       let path = this.shapes.get(id);
       if (!path) {
@@ -814,13 +808,21 @@ export class MapEngine {
       }
       this.beginWorldLayer();
       c.lineJoin = "round";
-      c.fillStyle = c.strokeStyle = this.names.accent;
-      c.globalAlpha = 0.035 * alpha;
-      c.fill(path, "evenodd");
+      if (isPicked) {
+        const mask = new Path2D(path);
+        const w = this.frame.width / view.k;
+        const h = this.frame.height / view.k;
+        mask.rect(view.x - w / 2, view.y - h / 2, w, h);
+        c.globalAlpha = alpha * 0.62;
+        c.fillStyle = this.names.color.town;
+        c.fill(mask, "evenodd");
+      }
       c.globalAlpha = alpha;
-      if (view.k >= 3)
-        c.setLineDash([9 / view.k, 5 / view.k, 2 / view.k, 5 / view.k]);
-      c.lineWidth = (isPicked ? 2 : 1.5) / view.k;
+      c.strokeStyle = this.palette.ink;
+      c.lineWidth = (isPicked ? 5 : 3) / view.k;
+      c.stroke(path);
+      c.strokeStyle = this.names.accent;
+      c.lineWidth = (isPicked ? 3 : 1.5) / view.k;
       c.stroke(path);
       c.restore();
     }
@@ -836,22 +838,32 @@ export class MapEngine {
     const font = this.names.font[style];
     p.font = font;
     const size = Number(font.match(/(\d+)px/)![1]);
-    const edge = size >= 20 ? 5 : 4;
-    picture.width = Math.ceil(
-      (p.measureText(text).width + edge * 2) * this.density,
+    const edge = size >= 20 ? 4 : 2.5;
+    const rows = text.split("\n");
+    const width = Math.max(...rows.map((row) => p.measureText(row).width));
+    picture.width = Math.ceil((width + edge * 2) * this.density);
+    picture.height = Math.ceil(
+      (size * (rows.length + 0.3) + edge) * this.density,
     );
-    picture.height = Math.ceil((size * 1.3 + edge) * this.density);
     p.scale(this.density, this.density);
     p.font = font;
+    p.textAlign = "center";
     p.textBaseline = "middle";
     p.lineJoin = "round";
     p.lineWidth = edge;
-    p.strokeStyle = this.names.halo[style];
-    p.globalAlpha = 0.85;
-    p.strokeText(text, edge, picture.height / this.density / 2);
-    p.globalAlpha = 1;
+    p.strokeStyle = p.shadowColor = this.names.halo[style];
     p.fillStyle = this.names.color[style];
-    p.fillText(text, edge, picture.height / this.density / 2);
+    const x = picture.width / this.density / 2;
+    rows.forEach((row, i) => {
+      const y =
+        picture.height / this.density / 2 + (i - (rows.length - 1) / 2) * size;
+      p.shadowBlur = 4 * this.density;
+      p.globalAlpha = 0.74;
+      p.strokeText(row, x, y);
+      p.shadowBlur = 0;
+      p.globalAlpha = 1;
+      p.fillText(row, x, y);
+    });
     this.written.set(key, picture);
     return picture;
   }
@@ -934,7 +946,9 @@ export class MapEngine {
 
     /** The whole world on a phone. */
     const isTiny = k < 0.25;
-    const showContinents = k < 0.95;
+    const overview = k <= wholeScale(frame, MAP_SIZE) * 1.4;
+    const focus = this.picked?.type === "region" ? this.picked : undefined;
+    const showContinents = k < 0.95 || overview;
     for (const { id, name, x, y } of CONTINENTS) {
       const style = isTiny ? "farContinent" : "continent";
       const at = this.toScreen(x, y);
@@ -959,24 +973,34 @@ export class MapEngine {
       alpha: number;
       style: NameStyle;
       isLit: boolean;
+      engraved: boolean;
     }[] = [];
-    this.signs = [];
-    const isLit = (spot: Spot) => spot === this.picked || spot === this.pointed;
+
     const small = Math.min(1, 0.45 + k * 0.5);
     for (const { place, from, size, style } of [
       ...PLACES_BY_RANK.filter(({ place }) => place === this.picked),
       ...PLACES_BY_RANK.filter(({ place }) => place !== this.picked),
     ]) {
       const id = `sign:${place.id}`;
-      const lit = isLit(place);
-      const isWanted = place === this.picked || (k >= from && !isTiny);
+      const lit = place === this.picked;
+      const isWanted =
+        place === this.picked ||
+        (k >= from &&
+          !isTiny &&
+          !overview &&
+          (!focus || place.region === focus));
       if (!isWanted && !this.shown.has(id)) continue;
       const at = this.toScreen(place.x, place.y);
       const landmark = LANDMARKS.has(place.id);
       const scale = landmark
         ? Math.min(2.35, 0.62 + k * 0.53)
         : Math.min(1.58, small + k * 0.13);
-      const side = size * scale;
+      const engraved =
+        k >= 3.3 &&
+        place.region?.id === "duskwood" &&
+        ["village", "town", "farm", "cemetery"].includes(place.kind);
+      const side = engraved ? k * 3.9 : size * scale;
+      if (engraved && place.id === "raven_hill_cemetery") at.y += k * 5;
       const rect = around(at, { width: side, height: side });
       if (!isInView(rect)) {
         this.shown.delete(id);
@@ -985,43 +1009,46 @@ export class MapEngine {
       const isShown = isWanted && isFree(rect);
       if (isShown) {
         taken.push(rect);
-        this.signs.push({ place, rect });
       }
       const alpha = this.fade(id, isShown);
-      if (alpha) signs.push({ place, rect, alpha, style, isLit: lit });
+      if (alpha)
+        signs.push({ place, rect, alpha, style, isLit: lit, engraved });
     }
 
-    for (const { place, rect, alpha, style, isLit: lit } of signs) {
+    for (const { place, rect, alpha, style, isLit: lit, engraved } of signs) {
       const side = rect.right - rect.left;
-      const cell = illustrationFor(place);
-      const painted =
-        cell !== undefined && this.art && side >= 22
-          ? this.art.stamp(cell, side * density)
-          : undefined;
-      const sign =
-        painted ?? signOf(place.kind, Math.round(side * density), this.palette);
-      const pad = painted ? 0 : side * 0.1;
-      c.globalAlpha = alpha;
-      if (lit || painted) {
-        c.globalAlpha = lit ? alpha * 0.64 : alpha * 0.38;
-        const x = rect.left + side / 2;
-        const y = rect.top + side / 2;
-        const glow = c.createRadialGradient(x, y, 0, x, y, side * 0.88);
-        glow.addColorStop(0, this.palette.paper);
-        glow.addColorStop(0.28, this.palette.paper);
-        glow.addColorStop(1, this.names.fade);
-        c.fillStyle = glow;
-        c.fillRect(x - side, y - side, side * 2, side * 2);
+      if (!engraved) {
+        const cell = illustrationFor(place);
+        const painted =
+          cell !== undefined && this.art && side >= 22
+            ? this.art.stamp(cell, side * density)
+            : undefined;
+        const sign =
+          painted ??
+          signOf(place.kind, Math.round(side * density), this.palette);
+        const pad = painted ? 0 : side * 0.1;
         c.globalAlpha = alpha;
+        if (lit || painted) {
+          c.globalAlpha = lit ? alpha * 0.64 : alpha * 0.38;
+          const x = rect.left + side / 2;
+          const y = rect.top + side / 2;
+          const glow = c.createRadialGradient(x, y, 0, x, y, side * 0.88);
+          glow.addColorStop(0, this.palette.paper);
+          glow.addColorStop(0.28, this.palette.paper);
+          glow.addColorStop(1, this.names.fade);
+          c.fillStyle = glow;
+          c.fillRect(x - side, y - side, side * 2, side * 2);
+          c.globalAlpha = alpha;
+        }
+        c.drawImage(
+          sign,
+          rect.left - pad,
+          rect.top - pad,
+          side + pad * 2,
+          side + pad * 2,
+        );
+        c.globalAlpha = 1;
       }
-      c.drawImage(
-        sign,
-        rect.left - pad,
-        rect.top - pad,
-        side + pad * 2,
-        side + pad * 2,
-      );
-      c.globalAlpha = 1;
       if (k > 0.5 || place === this.picked)
         this.writeBeside(place, rect, style, place === this.picked, alpha, {
           isFree,
@@ -1045,7 +1072,9 @@ export class MapEngine {
         name,
         "region",
         at,
-        k > 0.62 &&
+        !overview &&
+          !focus &&
+          k > 0.62 &&
           room * k > width * 0.8 &&
           room * k < frame.width * 0.68 &&
           at.x >= width / 2 &&
@@ -1058,7 +1087,7 @@ export class MapEngine {
         name,
         size === 1 ? "ocean" : "bay",
         this.toScreen(x, y),
-        k > (size === 3 ? 0.9 : 0.25),
+        !focus && k > (size === 3 ? 0.9 : 0.25),
         0.8,
       );
   }
@@ -1083,7 +1112,8 @@ export class MapEngine {
     },
   ) {
     const id = `name:${place.id}`;
-    const picture = this.writtenName(place.name, style);
+    const name = place.name.replace(/ (Cemetery|Catacombs|Farmstead)$/, "\n$1");
+    const picture = this.writtenName(name, style);
     const { width, height } = sizeOf(picture);
     const [x, y] = [(sign.left + sign.right) / 2, (sign.top + sign.bottom) / 2];
     const gap = 1;
@@ -1096,7 +1126,9 @@ export class MapEngine {
       ][side]! as [number, number];
       return { left, top, right: left + width, bottom: top + height };
     };
-    const kept = this.sides.get(place.id) ?? 0;
+    const kept =
+      this.sides.get(place.id) ??
+      (place.kind === "farm" || place.kind === "village" ? 3 : 0);
     const side = [kept, 0, 1, 2, 3].find((option) => {
       const rect = at(option);
       return (

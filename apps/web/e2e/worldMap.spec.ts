@@ -1,7 +1,7 @@
 // The world map's gestures need a real browser: canvas, wheel, drag, hover and the flight to a place.
 import { expect, test } from "./fixtures";
 
-test("the world map zooms, pans, flies and picks what is pointed at", async ({
+test("cities stay passive, regions focus and navigation clears focus", async ({
   page,
 }) => {
   await page.goto("/wiki/mapa?miejsce=stormwind");
@@ -25,15 +25,16 @@ test("the world map zooms, pans, flies and picks what is pointed at", async ({
   const box = (await map.boundingBox())!;
   const middle = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 
-  // The linked place is in the middle; the card at the pointer says what lies beside it.
+  // No floating tooltip over the map.
   await page.mouse.move(middle.x + 90, middle.y + 50);
-  await expect(map.getByText("Kraina · Wschodnie Królestwa")).toBeVisible();
+  await expect(map.getByText("Kraina · Wschodnie Królestwa")).toHaveCount(0);
 
-  // A click beside the city picks its region.
-  await page.mouse.click(middle.x + 90, middle.y + 50);
+  // A click on a city passes through to its region.
+  await page.mouse.click(middle.x, middle.y);
   await expect(page).toHaveURL(/miejsce=elwynn$/);
   await expect(card("Las Elwynn")).toBeVisible();
 
+  await view();
   await page.mouse.wheel(0, -300);
   await expect.poll(async () => (await view()).k).toBeGreaterThan(start.k);
 
@@ -45,7 +46,7 @@ test("the world map zooms, pans, flies and picks what is pointed at", async ({
   await expect
     .poll(async () => (await view()).x)
     .toBeLessThan(before.x - 190 / before.k);
-  await expect(page).toHaveURL(/miejsce=elwynn$/);
+  await expect(page).toHaveURL(/wiki\/mapa$/);
 
   // The search travels to the other end of the world.
   const search = page.getByRole("combobox", { name: "Szukaj na mapie" });
@@ -105,7 +106,12 @@ test("the entire viewport is a map and clicking Duskwood fits the zone @phone", 
       Number((await canvas.getAttribute("data-view"))?.split(" ")[2]),
     )
     .toBeCloseTo(Math.min(width / 105, height / 77), 2);
+  await page.mouse.click(width / 2, height / 2);
+  await expect(page).toHaveURL(/wiki\/mapa$/);
+  await page.mouse.click(width / 2, height / 2);
+  await expect(page).toHaveURL(/miejsce=duskwood$/);
   await page.getByRole("button", { name: "Przybliż", exact: true }).click();
+  await expect(page).toHaveURL(/wiki\/mapa$/);
   await expect
     .poll(async () =>
       Number((await canvas.getAttribute("data-view"))?.split(" ")[2]),
