@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
-/** The admin page downloads every player's stored saves as one JSON file. */
+/** The admin page downloads every player's stored saves as one JSON file, or a single character's save. */
 import { mockApi, openApp } from "@/test/renderApp";
 import { screen, waitFor } from "@testing-library/react";
-import { expect, it, vi } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 
 const exported = {
   exportedAt: "2026-01-02T00:00:00Z",
@@ -38,9 +38,13 @@ const answers: Record<string, unknown> = {
     },
   ],
   "/api/admin/export": exported,
+  "/api/admin/users/2/characters/thrall": exported.characters[0].save,
 };
 
-it("an admin exports all characters", async () => {
+afterEach(() => vi.restoreAllMocks());
+
+/** Answers the API and records what the page downloads. */
+const watchDownloads = () => {
   mockApi((path) =>
     path in answers ? Response.json(answers[path]) : undefined,
   );
@@ -53,6 +57,11 @@ it("an admin exports all characters", async () => {
   ) {
     downloads.push({ href: this.href, name: this.download });
   });
+  return { createUrl, downloads };
+};
+
+it("an admin exports all characters", async () => {
+  const { createUrl, downloads } = watchDownloads();
 
   const user = await openApp("/admin");
   const button = await screen.findByRole<HTMLButtonElement>("button", {
@@ -69,4 +78,18 @@ it("an admin exports all characters", async () => {
   expect(createUrl).toHaveBeenCalledTimes(1);
   const blob = createUrl.mock.calls[0][0] as Blob;
   expect(JSON.parse(await blob.text())).toEqual(exported);
+});
+
+it("an admin exports one character from its card", async () => {
+  const { createUrl, downloads } = watchDownloads();
+
+  const user = await openApp("/admin");
+  await user.click(
+    await screen.findByRole("button", { name: "Eksportuj Thrall (JSON)" }),
+  );
+
+  await waitFor(() => expect(downloads).toHaveLength(1));
+  expect(downloads[0].name).toBe("Thrall-character.json");
+  const blob = createUrl.mock.calls[0][0] as Blob;
+  expect(JSON.parse(await blob.text())).toEqual(exported.characters[0].save);
 });
