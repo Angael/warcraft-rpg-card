@@ -1,16 +1,25 @@
 /**
  * Why: the GM lets chance pick the weather. They say where the heroes are (LandPicker) and get that land's chances: a bar under every
  * weather's picture, pulled to change it; a click on the picture turns the weather off and on. The sky on top is painted from the
- * same shares. Drawing sends away what has no chance, then the light runs over the lamps, slows down and stops on the drawn one,
- * whose sky takes the whole picture. Nothing is saved until "OK"; it can be drawn again.
+ * same shares. Drawing sends away what has no chance and turns the reel (WeatherReel) in place of the sky, the same one the players watch in
+ * their corner (WeatherDock); the picture under its pointer lights up. Drawn quietly ("Po cichu"), they see nothing but
+ * the new weather. Nothing is saved until "OK"; it can be drawn again.
  * Use in: WorldStrip, opened from the editor of the weather. Keep out: the draw and the remembered chances (weatherOdds.ts),
- * sending (callers pass `onSet`), sliding of the lamps (lampMotion.ts).
+ * sending (callers pass `onSend`), sliding of the lamps (lampMotion.ts).
  */
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import { lessMotion } from "@/lib/lessMotion";
-import { Button, PlainButton } from "@/ui";
-import { WEATHER_KINDS, type Weather, type WeatherKind } from "@wrpg/campaign";
-import { Ban, Dices, Plus, RotateCcw } from "lucide-react";
+import { useMediaQuery } from "@/lib/useMediaQuery";
+import { Button, PlainButton, SplitButton } from "@/ui";
+import {
+  type CampaignAction,
+  MAX_SPIN_SEED,
+  WEATHER_KINDS,
+  type WeatherKind,
+  type WeatherSpin,
+  newEventId,
+} from "@wrpg/campaign";
+import { Ban, Dices, EyeOff, Plus, RotateCcw } from "lucide-react";
 import {
   type CSSProperties,
   useEffect,
@@ -24,7 +33,6 @@ import {
   changeOdds,
   currentOdds,
   drawWeather,
-  lampPath,
   landOdds,
   landOf,
   percentsOf,
@@ -32,9 +40,10 @@ import {
   rememberBook,
   resetLand,
 } from "../weatherOdds";
-import { WEATHER_NAMES, WEATHER_QUIPS } from "../worldText";
+import { WEATHER_NAMES } from "../worldText";
 import { LandPicker } from "./LandPicker";
 import s from "./WeatherDraw.module.css";
+import { SkyWords, WeatherReel } from "./WeatherReel";
 import { WeatherScene } from "./WeatherScene";
 import {
   LEAVE_MS,
@@ -46,30 +55,31 @@ import {
 
 /** A weather turned on that the land does not have and the GM never set. */
 const NEW_ODDS = MAX_ODDS / 4;
-const FAST_MS = 65;
-const SLOW_MS = 430;
-/** How often the light seems to stop one lamp too early, and for how long. */
-const FALSE_STOP_CHANCE = 0.35;
-const FALSE_STOP_MS = 1100;
-const BEFORE_RESULT_MS = 450;
+/** What has no chance leaves before the reel starts. */
+const REEL_DELAY_MS = LEAVE_MS + SLIDE_MS;
 
-type Phase = "ready" | "running" | "falseStop" | "drawn";
+type Phase = "ready" | "running" | "drawn";
 
 export function WeatherDraw({
   campaignId,
   isNight = false,
-  onSet,
+  onSend,
   onClose,
 }: {
   campaignId: string;
   isNight?: boolean;
-  onSet: (weather: Weather) => void;
+  /** A draw that is not quiet is shown to the players too; the weather changes with "OK". */
+  onSend: (action: CampaignAction) => void;
   onClose: () => void;
 }) {
   const [book, setBook] = useState(() => readBook(campaignId));
   const [phase, setPhase] = useState<Phase>("ready");
+  const [spin, setSpin] = useState<WeatherSpin>();
+  /** The players are watching this draw. */
+  const [isShown, setIsShown] = useState(false);
+  const isPhone = useMediaQuery("(max-width: 640px)");
   const [lit, setLit] = useState<WeatherKind>();
-  /** What has no chance is out of the way while the light runs. */
+  /** What has no chance is out of the way while the reel turns. */
   const [onlyPossible, setOnlyPossible] = useState(false);
   const lamps = useRef<HTMLDivElement>(null);
   const seen = useRef<ReturnType<typeof seeLamps>>(undefined);
@@ -90,11 +100,22 @@ export function WeatherDraw({
 
   const odds = currentOdds(book);
   const percents = percentsOf(odds);
-  const isRunning = phase === "running" || phase === "falseStop";
-  const drawn = phase === "drawn" ? lit : undefined;
+  const isRunning = phase === "running";
+  const drawn = phase === "drawn" ? spin?.kind : undefined;
   const canDraw = WEATHER_KINDS.some((kind) => odds[kind] > 0);
 
+  /** The players' reel goes away with the GM's. */
+  const giveUp = () => {
+    if (isShown) onSend({ type: "stopWeatherSpin" });
+    setIsShown(false);
+    setSpin(undefined);
+  };
+  const close = () => {
+    giveUp();
+    onClose();
+  };
   const change = (next: OddsBook) => {
+    giveUp();
     setBook(next);
     rememberBook(campaignId, next);
     // The sky shows the chances again.
@@ -111,87 +132,73 @@ export function WeatherDraw({
         : before.current[kind] || landOdds(landOf(book.land))[kind] || NEW_ODDS,
     );
   };
-  const draw = () => {
-    const winner = drawWeather(odds);
-    if (!winner || isRunning) return;
-    if (lessMotion()) {
-      setLit(winner);
-      setPhase("drawn");
-      return;
-    }
-    const path = lampPath(odds, winner);
-    const last = path.length - 1;
-    const stopsEarly = last > 0 && Math.random() < FALSE_STOP_CHANCE;
-    const light = (at: number) => {
-      setLit(path[at]);
-      const isFalseStop = stopsEarly && at === last - 1;
-      setPhase(isFalseStop ? "falseStop" : "running");
-      if (at === last)
-        timer.current = setTimeout(() => {
-          setPhase("drawn");
-          showOnlyPossible(false);
-        }, BEFORE_RESULT_MS);
-      else
-        timer.current = setTimeout(
-          () => light(at + 1),
-          isFalseStop
-            ? FALSE_STOP_MS
-            : FAST_MS + (SLOW_MS - FAST_MS) * (at / last) ** 3,
-        );
+  const draw = (isQuiet: boolean) => {
+    const kind = drawWeather(odds);
+    if (!kind || isRunning) return;
+    const shares: WeatherSpin["shares"] = {};
+    // What is so unlikely that it rounds to 0 is still on the reel.
+    for (const of of WEATHER_KINDS)
+      if (odds[of]) shares[of] = Math.max(1, percents[of]);
+    const next: WeatherSpin = {
+      id: newEventId(),
+      kind,
+      shares,
+      seed: Math.floor(Math.random() * MAX_SPIN_SEED),
     };
+    if (!isQuiet) onSend({ type: "spinWeather", spin: next });
+    // What they saw last does not count any more.
+    else if (isShown) onSend({ type: "stopWeatherSpin" });
+    setIsShown(!isQuiet);
+    setSpin(next);
     setLit(undefined);
     setPhase("running");
     const box = lamps.current;
-    if (!box || WEATHER_KINDS.every((kind) => odds[kind] > 0)) return light(0);
+    if (!box || lessMotion() || WEATHER_KINDS.every((of) => odds[of])) return;
     // As tall as before: two rows of lamps on a phone may become one.
     box.style.minHeight = `${box.offsetHeight}px`;
     fadeLamps(box);
-    timer.current = setTimeout(() => {
-      showOnlyPossible(true);
-      timer.current = setTimeout(() => light(0), SLIDE_MS);
-    }, LEAVE_MS);
+    timer.current = setTimeout(() => showOnlyPossible(true), LEAVE_MS);
   };
-
-  const title = drawn
-    ? WEATHER_NAMES[drawn]
-    : phase === "falseStop"
-      ? "Już? Nie, jeszcze nie…"
-      : isRunning
-        ? "Żywioły się naradzają…"
-        : "Co przyniesie niebo?";
-  const hint = drawn
-    ? WEATHER_QUIPS[drawn]
-    : isRunning
-      ? "Proszę nie poganiać żywiołów."
-      : canDraw
-        ? "Przeciągnij słupek, aby zmienić szansę. Kliknij obrazek, aby wyłączyć pogodę."
-        : "Daj szansę choć jednej pogodzie.";
+  const finish = () => {
+    clearTimeout(timer.current);
+    setLit(spin?.kind);
+    setPhase("drawn");
+    showOnlyPossible(false);
+  };
 
   return (
     <ResponsiveDialog
       opened
-      onClose={onClose}
+      onClose={close}
       title="Losowanie pogody"
       size="lg"
       footer={
         <>
-          <Button variant="default" onClick={onClose}>
+          <Button variant="default" onClick={close}>
             Anuluj
           </Button>
-          {/* Never `disabled` while the light runs: it would lose the focus, and Esc with it. */}
-          <Button
-            variant={drawn ? "light" : "filled"}
-            leftSection={<Dices size={16} />}
+          <SplitButton
+            quiet={drawn !== undefined}
             disabled={!canDraw}
-            aria-disabled={isRunning || undefined}
-            onClick={draw}
-          >
-            {drawn ? "Losuj ponownie" : "Losuj"}
-          </Button>
+            busy={isRunning}
+            actions={[
+              {
+                label: drawn ? "Losuj ponownie" : "Losuj",
+                icon: <Dices size={16} />,
+                onClick: () => draw(false),
+              },
+              {
+                label: "Po cichu",
+                icon: <EyeOff size={16} />,
+                iconOnly: isPhone,
+                onClick: () => draw(true),
+              },
+            ]}
+          />
           {drawn ? (
             <Button
               onClick={() => {
-                onSet({ kind: drawn });
+                onSend({ type: "setWeather", weather: { kind: drawn } });
                 onClose();
               }}
             >
@@ -222,25 +229,37 @@ export function WeatherDraw({
           </Button>
         </div>
         <div className={s.sky}>
-          {WEATHER_KINDS.map((kind) => (
-            <span
-              key={kind}
-              className={s.slice}
-              style={{
-                flexGrow: drawn ? (kind === drawn ? 100 : 0) : percents[kind],
-              }}
-            >
-              <WeatherScene
-                look={{ kind }}
-                isNight={isNight}
-                className={s.sliceScene}
-              />
-            </span>
-          ))}
-          <div className={s.words} data-surface="night" aria-live="polite">
-            <strong className={s.title}>{title}</strong>
-            <span>{hint}</span>
-          </div>
+          {spin ? (
+            <WeatherReel
+              key={spin.id}
+              spin={spin}
+              delayMs={REEL_DELAY_MS}
+              isNight={isNight}
+              onPass={setLit}
+              onEnd={finish}
+            />
+          ) : (
+            <>
+              {WEATHER_KINDS.map((kind) => (
+                <span
+                  key={kind}
+                  className={s.slice}
+                  style={{ flexGrow: percents[kind] }}
+                >
+                  <WeatherScene
+                    look={{ kind }}
+                    isNight={isNight}
+                    className={s.sliceScene}
+                  />
+                </span>
+              ))}
+              <SkyWords title="Co przyniesie niebo?">
+                {canDraw
+                  ? "Przeciągnij słupek, aby zmienić szansę. Kliknij obrazek, aby wyłączyć pogodę."
+                  : "Daj szansę choć jednej pogodzie."}
+              </SkyWords>
+            </>
+          )}
         </div>
         <div ref={lamps} className={s.lamps}>
           {WEATHER_KINDS.map((kind) => {

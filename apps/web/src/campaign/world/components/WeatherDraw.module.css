@@ -8,7 +8,7 @@
   align-items: center;
   gap: 8px;
 }
-/* The sky in the shares of the chances; the drawn weather takes it all. */
+/* The sky in the shares of the chances, or the reel. */
 .sky {
   position: relative;
   display: flex;
@@ -24,44 +24,9 @@
   overflow: hidden;
   transition: flex-grow 0.25s var(--ease-out);
 }
-.draw[data-phase="drawn"] .slice {
-  transition-duration: 0.7s;
-}
 .sliceScene {
   width: 100%;
   height: 100%;
-}
-/* It darkens while the light runs. */
-.sky::after {
-  position: absolute;
-  inset: 0;
-  background: var(--sky-night);
-  opacity: 0;
-  transition: opacity 0.5s;
-  content: "";
-}
-.draw:is([data-phase="running"], [data-phase="falseStop"]) .sky::after {
-  opacity: 0.85;
-}
-.words {
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 44px 20px 14px;
-  background: linear-gradient(
-    transparent,
-    color-mix(in srgb, var(--bg-solid) 66%, transparent) 65%
-  );
-  color: var(--text);
-  font-size: var(--fs-sm);
-}
-.title {
-  font-family: var(--font-display);
-  font-size: var(--fs-h1);
-  line-height: 1.1;
 }
 .lamps {
   --columns: 10;
@@ -121,9 +86,7 @@
     opacity: 1;
   }
 }
-.draw:is([data-phase="running"], [data-phase="falseStop"])
-  .lamp:not([data-lit])
-  .scene {
+.draw[data-phase="running"] .lamp:not([data-lit]) .scene {
   filter: saturate(0.4);
   opacity: 0.45;
 }
@@ -132,9 +95,6 @@
     color-mix(in srgb, var(--tone-accent) 60%, transparent);
   transform: scale(1.08);
   transition-duration: 0s;
-}
-.draw[data-phase="falseStop"] .lamp[data-lit] .scene {
-  animation: shake 0.35s linear infinite;
 }
 .draw[data-phase="drawn"] .lamp[data-lit] .scene {
   animation: win 0.7s var(--ease-out);
@@ -163,7 +123,7 @@
   box-shadow: inset 0 0 0 1px var(--border);
   transition: opacity 0.3s;
 }
-.draw:is([data-phase="running"], [data-phase="falseStop"]) .track {
+.draw[data-phase="running"] .track {
   opacity: 0.5;
 }
 .track:hover {
@@ -234,12 +194,6 @@
   .sky {
     height: 128px;
   }
-  .words {
-    padding: 30px 14px 10px;
-  }
-  .title {
-    font-size: var(--fs-h2);
-  }
   .lamps {
     --columns: 5;
   }
@@ -248,14 +202,6 @@
   }
   .track {
     height: 92px;
-  }
-}
-@keyframes shake {
-  25% {
-    transform: rotate(-9deg) scale(1.06);
-  }
-  75% {
-    transform: rotate(9deg) scale(1.06);
   }
 }
 @keyframes win {
@@ -268,7 +214,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .slice,
-  .sky::after,
   .fill,
   .lamp .scene {
     animation: none;

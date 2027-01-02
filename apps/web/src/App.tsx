@@ -16,6 +16,7 @@ import {
   readPendingInvite,
   useLeaveWithNewCharacter,
 } from "@/campaign/pendingInvite";
+import { WeatherDock } from "@/campaign/world/components/WeatherDock";
 import { SummoningRitual } from "@/components/companions/summoning/SummoningRitual";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AppTopBar } from "@/components/shell/AppTopBar";
@@ -174,6 +175,7 @@ function AppFrame() {
             <NewHandout key={summary.id} campaignId={summary.id} />
           ) : null}
           <UploadDock />
+          <WeatherDock />
           <TurnDock />
         </div>
         <UpdateBanner />

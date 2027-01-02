@@ -480,6 +480,8 @@ export const applyAction = (
     case "setFeature":
     case "setWorldTime":
     case "setWeather":
+    case "spinWeather":
+    case "stopWeatherSpin":
     case "putEvent":
     case "removeEvent": {
       const before = state.world ?? NEW_WORLD;

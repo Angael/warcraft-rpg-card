@@ -64,6 +64,19 @@ export const MainOnly: Story = {
   render: () => <SplitButton actions={[{ label: "Zapisz", onClick: noop }]} />,
 };
 
+/** Its work is going on. */
+export const Busy: Story = {
+  render: () => (
+    <SplitButton
+      busy
+      actions={[
+        { label: "Losuj", onClick: noop },
+        { label: "Po cichu", onClick: noop },
+      ]}
+    />
+  ),
+};
+
 /** Beside another main button. */
 export const Quiet: Story = {
   render: () => (

@@ -1,0 +1,134 @@
+/* Everything is measured in the height of the window, so a small reel is the big one made smaller. */
+.window {
+  --tile: 100cqh;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--sky-night), var(--sky-storm);
+  container-type: size;
+  animation: appear 0.25s var(--ease-out);
+}
+.strip {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  display: flex;
+  will-change: transform;
+}
+.tile {
+  flex: none;
+  width: var(--tile);
+  padding: 7cqh 2.5cqh;
+}
+.scene {
+  width: 100%;
+  height: 100%;
+}
+.tile > .scene {
+  border-radius: 7cqh;
+}
+/* Dark towards the sides, like a drum. */
+.window::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    var(--sky-cloud-dark),
+    transparent 32% 68%,
+    var(--sky-cloud-dark)
+  );
+  opacity: 0.85;
+  content: "";
+  pointer-events: none;
+}
+/* The frame of the winning place, with a notch above and below. */
+.pointer {
+  position: absolute;
+  inset: 3cqh calc(50% - var(--tile) / 2 - 0.5cqh);
+  z-index: 1;
+  border: 2px solid var(--tone-accent);
+  border-radius: 9cqh;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--tone-accent) 60%, transparent);
+}
+.pointer::before,
+.pointer::after {
+  position: absolute;
+  left: 50%;
+  width: 13cqh;
+  height: 8cqh;
+  background: var(--tone-accent);
+  transform: translateX(-50%);
+  content: "";
+}
+.pointer::before {
+  top: -3cqh;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.pointer::after {
+  bottom: -3cqh;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.result {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  animation: open 0.65s var(--ease-out) 0.25s backwards;
+}
+.words {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 44px 20px 14px;
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--bg-solid) 66%, transparent) 65%
+  );
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  line-height: 1.1;
+}
+@media (max-width: 640px) {
+  .words {
+    padding: 30px 14px 10px;
+  }
+  .title {
+    font-size: var(--fs-h2);
+  }
+}
+@container (max-height: 125px) {
+  .result .words {
+    gap: 0;
+    padding: 26px 12px 8px;
+    font-size: var(--fs-xs);
+  }
+  .result .title {
+    font-size: var(--fs-xl);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+/* From the winning place over the whole window. */
+@keyframes open {
+  from {
+    clip-path: inset(7cqh calc(50% - 47.5cqh) round 7cqh);
+  }
+  to {
+    clip-path: inset(0 round 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .window,
+  .result {
+    animation: none;
+  }
+}

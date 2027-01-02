@@ -31,6 +31,9 @@ export type SplitButtonProps = {
   tone?: Tone;
   /** All parts alike and unfilled, where another button is the main one. */
   quiet?: boolean;
+  disabled?: boolean;
+  /** At work: a press does nothing, but the pressed part keeps the focus (`disabled` would lose it). */
+  busy?: boolean;
   className?: string;
 };
 
@@ -41,9 +44,15 @@ export function SplitButton({
   menuWidth = 220,
   tone = "accent",
   quiet = false,
+  disabled,
+  busy = false,
   className,
 }: SplitButtonProps) {
   const [opened, setOpened] = useState(false);
+  const state = { disabled, "aria-disabled": busy || undefined };
+  const press = (action: SplitAction) => () => {
+    if (!busy) action.onClick();
+  };
   const side = quiet ? "default" : "light";
   return (
     // biome-ignore lint/a11y/useSemanticElements: a group of buttons, not a fieldset of inputs
@@ -53,7 +62,8 @@ export function SplitButton({
         tone={tone}
         className={s.part}
         leftSection={main.icon}
-        onClick={main.onClick}
+        {...state}
+        onClick={press(main)}
       >
         {main.label}
       </Button>
@@ -66,7 +76,8 @@ export function SplitButton({
             size="md"
             className={cx(s.part, s.square)}
             tooltip={action.label}
-            onClick={action.onClick}
+            {...state}
+            onClick={press(action)}
           >
             {action.icon}
           </IconButton>
@@ -77,7 +88,8 @@ export function SplitButton({
             variant={side}
             className={s.part}
             leftSection={action.icon}
-            onClick={action.onClick}
+            {...state}
+            onClick={press(action)}
           >
             {action.label}
           </Button>

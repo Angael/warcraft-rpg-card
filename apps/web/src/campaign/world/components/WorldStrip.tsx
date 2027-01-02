@@ -159,7 +159,7 @@ export function WorldStrip({
         <WeatherDraw
           campaignId={view.id}
           isNight={isNight}
-          onSet={(to) => onSend({ type: "setWeather", weather: to })}
+          onSend={onSend}
           onClose={() => {
             setIsDrawing(false);
             // The button that opened it is gone with its popover.

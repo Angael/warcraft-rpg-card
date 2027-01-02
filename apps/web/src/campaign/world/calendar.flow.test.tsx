@@ -277,18 +277,30 @@ it("the GM draws the weather by their own chances and saves it only with OK", as
     });
   await user.click(dialog.getByRole("button", { name: "Losuj" }));
   await dialog.findByRole("button", { name: "Losuj ponownie" });
+  // The players are shown the same draw, and its end with the GM's "Anuluj".
+  await waitFor(() =>
+    expect(stateForPlayers(server.state).world?.spin).toMatchObject({
+      kind: "snow",
+      shares: { snow: 100 },
+    }),
+  );
   await user.click(dialog.getByRole("button", { name: "Anuluj" }));
+  await waitFor(() => expect(server.state.world?.spin).toBeUndefined());
   expect(server.state.world?.weather).toBeUndefined();
 
   // The land and its chances are remembered.
   dialog = await open();
   dialog.getByRole("button", { name: "Kraina: Duskwood" });
   await user.click(dialog.getByRole("button", { name: "Losuj" }));
-  await user.click(dialog.getByRole("button", { name: "Losuj ponownie" }));
+  await waitFor(() => expect(server.state.world?.spin).toBeDefined());
+  // Drawn again quietly: the players stop seeing the first draw and see no other.
+  await user.click(dialog.getByRole("button", { name: "Po cichu" }));
+  await waitFor(() => expect(server.state.world?.spin).toBeUndefined());
   await user.click(dialog.getByRole("button", { name: "OK" }));
   await waitFor(() =>
     expect(server.state.world?.weather).toEqual({ kind: "snow" }),
   );
+  expect(server.state.world?.spin).toBeUndefined();
   expect(screen.queryByRole("dialog")).toBeNull();
 
   await user.click(screen.getByRole("button", { name: "Śnieg" }));

@@ -6,7 +6,6 @@ import {
   changeOdds,
   currentOdds,
   drawWeather,
-  lampPath,
   landOdds,
   landOf,
   percentsOf,
@@ -44,14 +43,6 @@ it("draws by the chances and never what has none", () => {
   expect(drawWeather(odds, 0.999)).toBe("snow");
   expect(drawWeather(only({}))).toBeUndefined();
   expect(percentsOf(only({}))).toEqual(only({}));
-});
-
-it("the light stops on the drawn weather and passes only possible ones", () => {
-  const typical = landOdds(landOf("typical"));
-  expect(lampPath(typical, "heat").at(-1)).toBe("heat");
-  const path = lampPath(only({ rain: 3, snow: 1 }), "snow");
-  expect(new Set(path)).toEqual(new Set(["rain", "snow"]));
-  expect(lampPath(only({ fog: 1 }), "fog")).toEqual(["fog"]);
 });
 
 it("a change stays with its land until the land's own chances are set again", () => {

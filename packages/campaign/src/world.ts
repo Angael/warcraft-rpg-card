@@ -103,6 +103,24 @@ export type Weather =
   | { kind: WeatherKind }
   | ({ kind: "custom"; name: string } & Mark);
 
+/**
+ * The GM's draw of the weather as everybody watches it: the same numbers turn the same reel on every screen. The weather
+ * itself changes only when the GM takes what was drawn (`setWeather`); `stopWeatherSpin` gives the draw up.
+ */
+export interface WeatherSpin {
+  /** Made by the GM's page (`newEventId`). */
+  id: string;
+  /** The one drawn. */
+  kind: WeatherKind;
+  /** Whole percents; a kind left out had no chance. */
+  shares: Partial<Record<WeatherKind, number>>;
+  /** Lays out the reel. */
+  seed: number;
+  /** The GM has made it the weather. */
+  taken?: true;
+}
+export const MAX_SPIN_SEED = 2 ** 31 - 1;
+
 export interface WorldEvent extends Mark {
   /** Made by the sender (`newEventId`). */
   id: string;
@@ -123,6 +141,7 @@ export interface CampaignWorld {
   /** Now, in minutes from midnight. */
   minute: number;
   weather?: Weather;
+  spin?: WeatherSpin;
   events: WorldEvent[];
 }
 
@@ -196,6 +215,8 @@ export type WorldAction =
   /** A correction: nothing passes and nothing renews. Time that passes is `timePassed`. */
   | { type: "setWorldTime"; day?: number; minute?: number }
   | { type: "setWeather"; weather: Weather | null }
+  | { type: "spinWeather"; spin: WeatherSpin }
+  | { type: "stopWeatherSpin" }
   /**
    * Adds the event or replaces the one with its id. `participantId`: the player's own character, who may touch only their own
    * events; null = the GM.
@@ -241,6 +262,22 @@ const parseWeather = (value: unknown): Weather | null => {
   const mark = parseMark(value);
   return kind === "custom" && mark && text(name, MAX_WEATHER_NAME)
     ? { kind, name: name.trim(), ...mark }
+    : null;
+};
+
+const parseSpin = (value: unknown): WeatherSpin | null => {
+  if (!isObject(value) || !isObject(value.shares)) return null;
+  const { id, kind, seed } = value;
+  const shares: WeatherSpin["shares"] = {};
+  for (const [of, share] of Object.entries(value.shares)) {
+    if (!oneOf(WEATHER_KINDS, of) || !int(share, 1, 100)) return null;
+    shares[of] = share;
+  }
+  return isEventId(id) &&
+    oneOf(WEATHER_KINDS, kind) &&
+    shares[kind] &&
+    int(seed, 0, MAX_SPIN_SEED)
+    ? { id, kind, shares, seed }
     : null;
 };
 
@@ -296,6 +333,12 @@ export const parseWorldAction = (a: Json): WorldAction | null | undefined => {
       const weather = parseWeather(a.weather);
       return weather && { type, weather };
     }
+    case "spinWeather": {
+      const spin = parseSpin(a.spin);
+      return spin && { type, spin };
+    }
+    case "stopWeatherSpin":
+      return { type };
     case "putEvent": {
       const event = parseEvent(a.event);
       return event && isActor
@@ -337,8 +380,23 @@ export const applyWorldAction = (
         : { ...world, day, minute };
     }
     case "setWeather": {
-      const { weather: _, ...rest } = world;
-      return action.weather ? { ...rest, weather: action.weather } : rest;
+      const { weather: _, spin, ...rest } = world;
+      if (!action.weather) return rest;
+      return {
+        ...rest,
+        weather: action.weather,
+        ...(spin?.kind === action.weather.kind
+          ? { spin: { ...spin, taken: true as const } }
+          : {}),
+      };
+    }
+    case "spinWeather":
+      return hasFeature(world, "weather")
+        ? { ...world, spin: action.spin }
+        : world;
+    case "stopWeatherSpin": {
+      const { spin, ...rest } = world;
+      return spin ? rest : world;
     }
     case "putEvent": {
       const { participantId: by, event } = action;
@@ -430,12 +488,13 @@ export const worldForPlayers = (
 ): CampaignWorld | undefined => {
   if (!world || !WORLD_FEATURES.some((f) => world.features[f]))
     return undefined;
-  const { weather, events, ...rest } = world;
+  const { weather, spin, events, ...rest } = world;
   return {
     ...rest,
     ...(rest.features.time ? {} : { minute: NEW_WORLD.minute }),
     ...(rest.features.calendar ? {} : { day: NEW_WORLD.day }),
     ...(weather && rest.features.weather ? { weather } : {}),
+    ...(spin && rest.features.weather ? { spin } : {}),
     events: rest.features.calendar ? events.filter((e) => !e.secret) : [],
   };
 };

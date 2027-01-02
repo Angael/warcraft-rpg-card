@@ -1,8 +1,7 @@
 /**
  * Why: the chances the GM draws the weather from: every land has its own (weatherLands.ts), the GM's changes to a land stay with it,
- * and the last land is remembered, all on this device for each campaign. Also the draw itself and the way the light runs over the
- * lamps to the drawn one. A chance is the height of a bar: its share is counted from the sum of all.
- * Use in: WeatherDraw, LandPicker. Keep out: timers and the look (WeatherDraw), the GM's own weather (never drawn).
+ * and the last land is remembered, all on this device for each campaign. Also the draw itself. A chance is the height of a bar: its share is counted from the sum of all.
+ * Use in: WeatherDraw, LandPicker. Keep out: the reel (weatherReel.ts), the look (WeatherDraw), the GM's own weather (never drawn).
  */
 import { WEATHER_KINDS, type WeatherKind } from "@wrpg/campaign";
 import { WEATHER_LANDS, type WeatherLand } from "./weatherLands";
@@ -54,20 +53,6 @@ export const drawWeather = (
       return left < 0;
     }) ?? possible.at(-1)
   );
-};
-
-const MIN_STEPS = 24;
-/** The lamps in the order they light up: round and round over those with a chance, ending on the drawn one. */
-export const lampPath = (
-  odds: WeatherOdds,
-  drawn: WeatherKind,
-): WeatherKind[] => {
-  const lamps = WEATHER_KINDS.filter((kind) => odds[kind] > 0);
-  if (lamps.length < 2) return [drawn];
-  const path: WeatherKind[] = [];
-  while (path.length < MIN_STEPS || path.at(-1) !== drawn)
-    path.push(lamps[path.length % lamps.length] ?? drawn);
-  return path;
 };
 
 /** What the GM has set: the land picked last and the lands whose chances they changed. */

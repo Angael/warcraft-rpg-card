@@ -293,3 +293,50 @@ test("a note is pinned to a day and let go; a folder is not", () => {
   assert.equal(applyNoteEdit(notes, pin("folder-01", 5), ""), notes);
   assert.equal(parseNoteEdit({ type: "pin", id: "note-0001" }), null);
 });
+
+test("everybody watches the GM's draw until the weather is taken or given up", () => {
+  const spin = {
+    id: "spin-0001",
+    kind: "fog",
+    shares: { fog: 40, rain: 60 },
+    seed: 7,
+  } as const;
+  assert.deepEqual(parseAction({ type: "spinWeather", spin }), {
+    type: "spinWeather",
+    spin,
+  });
+  for (const bad of [
+    { ...spin, kind: "snow" },
+    { ...spin, shares: { fog: 40, lava: 60 } },
+    { ...spin, shares: { fog: 0 } },
+    { ...spin, seed: -1 },
+    { ...spin, id: "x" },
+  ])
+    assert.equal(parseAction({ type: "spinWeather", spin: bad }), null);
+  const action = { type: "spinWeather", spin } as const;
+  assert.equal(
+    isAllowed(action, { isGm: false, ownIds: ["character:1:sali"] }),
+    false,
+  );
+  assert.equal(applyWorldAction(on("time"), action).spin, undefined);
+
+  const spun = applyWorldAction(on("weather"), action);
+  assert.deepEqual(worldForPlayers(spun)?.spin, spin);
+  assert.equal(
+    worldForPlayers({ ...spun, features: { time: true } })?.spin,
+    undefined,
+  );
+  const taken = applyWorldAction(spun, {
+    type: "setWeather",
+    weather: { kind: "fog" },
+  });
+  assert.deepEqual(taken.weather, { kind: "fog" });
+  assert.deepEqual(taken.spin, { ...spin, taken: true });
+  const other = applyWorldAction(spun, {
+    type: "setWeather",
+    weather: { kind: "rain" },
+  });
+  assert.equal(other.spin, undefined);
+  const given = applyWorldAction(spun, { type: "stopWeatherSpin" });
+  assert.deepEqual([given.spin, given.weather], [undefined, undefined]);
+});
