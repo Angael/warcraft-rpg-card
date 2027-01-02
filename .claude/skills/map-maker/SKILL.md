@@ -14,7 +14,7 @@ A region is **data read off the game's chart** in `apps/web/src/wiki/map/surveys
 When two of these pull apart, the higher one wins.
 
 1. **It is the real place.** Roads, rivers, borders, ranges, valleys and settlements lie where the chart has them, and roads go where they really go. Someone who knows the game finds their way without reading a name. Never guess what you can read.
-2. **Each step closer shows its own things, and only those.** World: continents. Then regions, without continents. Then capitals, then towns. Only when a region fills the view: its villages, farms, caves, paths, single trees. Several regions in view means no small names, paths or houses, but for a city with a plan. When in doubt, show less. **From very far a city is a painted picture, up close it is a real map, and the one gives way to the other early,** while both are small. A large picture that suddenly turns into a town is jarring.
+2. **Each step closer shows its own things, and only those.** World: continents. Then regions, without continents. Then capitals, then towns. Then the land opens, all regions at once: houses, paths, single trees and the names of villages and forts. A step later its farms, caves and lakes. **How close that is depends on what can be read, not on the size of the screen,** or a 4K monitor shows bare land beside a finished city. **From very far a city is a painted picture, up close it is a real map, and the one gives way to the other early,** while both are small. A large picture that suddenly turns into a town is jarring.
 3. **It has a soul.** A place looks like itself: Raven Hill is lanes between graves with chapels and a fence, not a house icon with a name. Find the three or four things this region is known for and spend your effort there.
 4. **Everything is one drawing.** Ink on parchment: brown outlines, olive woods, ochre ridges. Nothing looks pasted on: no hard edge between a mountain and the ground under it, no bright sticker, no generated picture of terrain. Painted pictures are for capitals and great landmarks only, and give way to a plan where there is one.
 5. **The land explains its colours.** Tint follows height, scarps and woods, with ragged edges. No circles, no blobs, no even grid of the same tree or the same field.
@@ -89,12 +89,13 @@ Fill in `surveys/<region>.ts`. Read every point off the grid, at 3x or closer; a
    - A city has three steps. You draw the plan; the engine makes the rest of it:
      1. **Picture**, the painted one, from very far only (up to `steps().cities`). It covers the whole city and grows with the land, so coming closer never makes it look smaller. Its name stands where it will stand on the plan.
      2. **Sketch**, from `steps().cities`, while several regions are still in view: ground, water, walls and streets where they are, fewer and larger houses, towers and great buildings (`sketchOf`, `paintCitySketch`), fewest from furthest away.
-     3. **Full plan with the names of its quarters**, from `steps().plans`, well before the region fills a large screen: every house, cobbles, bridges, ships.
+     3. **Full plan with the names of its quarters**, from `steps().plans`, a little after the land around it opens: every house, cobbles, bridges, ships.
    - When the change looks bad, make it happen from further away or the picture cover more of the city. Don't keep the picture longer.
    - Judge the sketch on its own: at 2.3 and 3.5 one should know the city by its outline, its water and two or three great buildings. If not, the plan lacks a `keep` or great buildings, or its walls are open.
    - Quarters are of the kind `district`, and all of them should have a name at 5.5. Give one that lies at the edge its own place for the name, outside the walls, when it would end up over another quarter.
    - Picture and plan never show together. A capital without a plan keeps its picture at every closeness. A lake that a river of the land runs into is `isOutside`, or the river would end in a meadow. Look with `M zooms <city>` and `M zooms <city> --phone`: go along the sheet picture by picture and ask whether a step between two looks wrong, and whether each name lies on its own quarter.
-8. **Names.** Set where a name goes when it would cover something worth seeing: `check` lists names that lie on buildings.
+8. **Names.** The kind of a place decides from when it is named (`STEP_OF` in `labels.ts`), the same in every region: pick the kind that is true, and `district` only for parts of a city. The tests fail when a name comes later than others of its kind, mostly because a neighbour's name is in the way. Then move one of the two. If there is truly no room, add the place to `LATE` in `worldMap.test.ts` with the reason. Never raise a number in `LATEST` for one region.
+   Set where a name goes when it would cover something worth seeing: `check` lists names that lie on buildings.
 
 Names are the game's English proper names unless the map or the handbook already has a Polish one. New ids are English snake_case and never change later: they are in shared links.
 
@@ -103,7 +104,6 @@ Names are the game's English proper names unless the map or the handbook already
 A region that needs something new gets it as a **new field of `SurveyChart`** or a new mark that any region can use, drawn by the shared painter. No `if (region === …)`. Known gaps, until somebody closes them:
 
 - Rivers don't change width along the way.
-- A region much larger than Duskwood opens from further away (`opensAt`), its signs are small there.
 - What a generated neighbour does next to a surveyed border is the generator's guess: a road or a river may stop or turn there until that region has its own survey.
 - Names of places may lie on water. `check` catches names on buildings, the tests names on names and regions on lakes.
 

@@ -230,7 +230,7 @@ export class MapPainter {
     return this.ways[(y | 0) * MAP_SIZE.width + (x | 0)] === 2;
   }
 
-  /** `isNear` brings out what belongs to one region: paths, houses, single trees, `opened` only in these; `hasPlan` the insides of cities, `isSketch` in few, large strokes. */
+  /** `isNear` brings out what belongs to one region: paths, houses, single trees; `hasPlan` the insides of cities, `isSketch` in few, large strokes. */
   paint(
     level: number,
     column: number,
@@ -238,12 +238,8 @@ export class MapPainter {
     isNear: boolean,
     hasPlan = false,
     isSketch = false,
-    opened: readonly string[] = [],
   ): OffscreenCanvas {
-    const shownIn = ({ region }: Survey) => ({
-      land: isNear || opened.includes(region),
-      city: hasPlan && !isSketch,
-    });
+    const shown = { land: isNear, city: hasPlan && !isSketch };
     const { palette } = this;
     this.ground.isSurveyed = level >= 3;
     const k = levelScale(level);
@@ -358,7 +354,7 @@ export class MapPainter {
               )
               .map(({ survey }) => survey)
           : [];
-      const close = here.filter((survey) => shownIn(survey).land);
+      const close = isNear ? here : [];
       if (hasPlan)
         for (const survey of here)
           paintGrounds(c, palette, survey, view, isSketch);
@@ -370,29 +366,17 @@ export class MapPainter {
         paintMasonry(c, palette, survey);
       }
       this.paintRoads(c, level, isNear, hasPlan, close, near, stroke, px);
-      for (const survey of here)
-        paintBridges(c, palette, survey, shownIn(survey));
+      for (const survey of here) paintBridges(c, palette, survey, shown);
       c.restore();
       stroke(shore, px(level < 2 ? 1.5 : 2), palette.ink);
       // Past the edge of the land too: trees and peaks on a shore stand higher than it, quays lead out.
+      for (const survey of here) paintAfloat(c, palette, survey, shown);
       for (const survey of here)
-        paintAfloat(c, palette, survey, shownIn(survey));
-      for (const survey of here)
-        paintSettlements(
-          c,
-          palette,
-          survey,
-          view,
-          k * this.density,
-          shownIn(survey),
-        );
+        paintSettlements(c, palette, survey, view, k * this.density, shown);
       if (isSketch)
         for (const survey of here)
           paintCitySketch(c, palette, survey, k * this.density, level < 4);
-      const isOpen = (id: string) => opened.includes(id);
-      this.paintGrowth(c, level, left, top, side, isNear, (id) => !isOpen(id));
-      if (opened.length)
-        this.paintGrowth(c, level, left, top, side, true, isOpen);
+      this.paintGrowth(c, level, left, top, side, isNear);
     }
     c.save();
     c.globalCompositeOperation = "overlay";
@@ -508,7 +492,6 @@ export class MapPainter {
     side: number,
     isNear: boolean,
     /** Of two looks, one for the regions that are open already, one for the rest. */
-    isMine: (region: string) => boolean,
   ) {
     const { ground, palette } = this;
     const k = levelScale(level);
@@ -541,7 +524,7 @@ export class MapPainter {
         const height = ground.mountain(x, y);
         if (height < 0.52 || this.isWay(x, y)) return;
         const region = ground.regionAt(x, y);
-        if (!region || !isMine(region.id)) return;
+        if (!region) return;
         // Roads go between mountains, not under them.
         const foot = peak * 0.3;
         if ([-foot, 0, foot].some((by) => ground.open(x + by, y) > 0.3)) return;
@@ -568,7 +551,7 @@ export class MapPainter {
       const clump = isNear ? 1 : Math.max(1, 1.1 / k);
       scatter(gap, gap * 0.8, plant * 3, 200, (x, y, luck) => {
         const region = ground.regionAt(x, y);
-        if (!region || !isMine(region.id)) return;
+        if (!region) return;
         const [density, ...kinds] = GROWTH[region.terrain];
         if (
           luck(3) >
@@ -641,7 +624,7 @@ export class MapPainter {
           col++
         ) {
           const plot = this.plotIn(col, row);
-          if (!plot || !isMine(ground.regionAt(plot.x, plot.y)!.id)) continue;
+          if (!plot) continue;
           const { x, y, width, shape } = plot;
           stamps.push({
             y,

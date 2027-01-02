@@ -43,7 +43,7 @@ const voldun: SurveyChart = {
       879,
       [1330, 770],
     ],
-    ["vultures_nest", "Vulture’s Nest", "fort", 2045, 945, [2060, 905]],
+    ["vultures_nest", "Vulture’s Nest", "fort", 2045, 945, [2090, 925]],
     ["abandoned_burrows", "Abandoned Burrows", "cave", 2490, 905, [2490, 870]],
     ["darkwood_shoal", "Darkwood Shoal", "grove", 2530, 690, [2540, 725]],
     ["brine_basin", "The Brine Basin", "lake", 2240, 1060, [2250, 1050]],
@@ -59,7 +59,7 @@ const voldun: SurveyChart = {
     [
       "terrace_of_the_devoted",
       "Terrace of the Devoted",
-      "district",
+      "ruin",
       1121,
       1312,
       [1040, 1455],
@@ -93,7 +93,7 @@ const voldun: SurveyChart = {
   ],
   labels: {
     vulpera_hideaway: [2200, 1180],
-    vorrik: [1815, 870],
+    vorrik: [1790, 845],
     akunda: [2060, 2390],
     tortaka: [2420, 480],
     sethraliss: [1190, 1235],

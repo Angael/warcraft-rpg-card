@@ -14,7 +14,15 @@ import { isInside, reach } from "./geometry";
 import { EDGE, lieOf } from "./ground";
 import { clearOfWays, plotAt, plotCell } from "./growth";
 import { LANDMARKS } from "./illustrations";
-import { boxesOf, layOut, opensAt, steps, wetness } from "./labels";
+import {
+  LATEST,
+  STEP_OF,
+  type Step,
+  boxesOf,
+  layOut,
+  steps,
+  wetness,
+} from "./labels";
 import { type Mark, SURVEYS, type Survey, surveyedRoads } from "./survey";
 import { bridgesOf } from "./surveyPainter";
 import {
@@ -164,8 +172,9 @@ it("joins every road and path of a survey to the roads around it", () => {
   expect([...own].map((line) => [line[0], line[1]])).toEqual([]);
 });
 
+/** About as wide as the map's own type. */
 const measure = (text: string, style: string) =>
-  text.length * (style === "capital" || style === "continent" ? 0.56 : 0.5);
+  text.length * (style === "capital" || style === "continent" ? 0.56 : 0.48);
 const SCREENS = [
   { width: 1400, height: 900 },
   { width: 1920, height: 950 },
@@ -220,30 +229,96 @@ it("shows more only step by step: continents, regions, cities, then a region's o
     expect(close).toContain("place:darkshire:");
     expect(close).toContain("place:stormwind:");
     expect(close).not.toContain("place:stormwind:far");
-    expect(close).not.toContain("region:duskwood");
+    // Its own name stays until the land fills a laptop's view.
+    expect(at(10)).not.toContain("region:duskwood");
   }
 });
 
-it("opens a surveyed region with all it has, however large it is", () => {
-  for (const frame of SCREENS) {
-    const labels = layOut(frame, measure);
-    for (const { region, places } of SURVEYS) {
-      const { k } = viewOf(spotBox(getSpot(region)!), frame, MAP_SIZE);
-      expect(opensAt(region, frame), region).toBeLessThanOrEqual(
-        Math.max(k, 3.6),
+// ---------- The same detail everywhere at the same closeness ----------
+const ALL_SCREENS = [
+  ...SCREENS,
+  { width: 2560, height: 1300 },
+  { width: 3440, height: 1300 },
+  { width: 3840, height: 2000 },
+];
+/**
+ * Places and regions that may be named later than others of their kind, and by when. Only for a name that has no room
+ * of its own; first try another place for the name, a shorter one, or the right kind.
+ */
+const LATE: Partial<Record<string, { by: number; why: string }>> = {
+  "place:tradewinds": { by: 14, why: "stands under the picture of Boralus" },
+  "place:kharanos": { by: 3.5, why: "stands at the gates of Ironforge" },
+  "place:shrine_remulos": { by: 5.4, why: "stands next to Nighthaven" },
+  "place:moonglade_nighthaven": {
+    by: 8,
+    why: "on a phone the name of its tiny region has nowhere else to go",
+  },
+  "region:deadwind": { by: 6, why: "a long name on a narrow strip of land" },
+};
+/** Names appear in strides of 1.12: one stride to make way for a neighbour is fine. */
+const STRIDE = 1.13;
+
+it("opens the land on every screen no later than the plans of its cities", () => {
+  expect(LATEST.capitals).toBeLessThan(LATEST.towns);
+  expect(LATEST.towns).toBeLessThan(LATEST.near);
+  expect(LATEST.near).toBeLessThan(LATEST.details);
+  // Or a finished city stands in bare land, as Stormwind once did beside Duskwood.
+  expect(LATEST.near).toBeLessThanOrEqual(LATEST.plans);
+  expect(LATEST.details).toBeLessThanOrEqual(LATEST.plans * 1.2);
+  for (const frame of ALL_SCREENS) {
+    const step = steps(frame);
+    for (const name of Object.keys(LATEST) as Step[])
+      expect(step[name], `${name} on ${frame.width}`).toBeLessThanOrEqual(
+        LATEST[name],
       );
-      const shown = new Set(
-        labels
-          .filter(({ from, to }) => k >= from && k < to)
-          .map(({ spot }) => spot?.id),
-      );
-      if (k >= 3.6)
-        expect(
-          places.filter(({ id }) => shown.has(id)).length,
-          `${region} on ${frame.width}`,
-        ).toBeGreaterThan(places.length / 4);
-    }
   }
+});
+
+it("names every place and region with the others of its kind, on every screen", () => {
+  const first = new Map<string, { from: number; usual: number }>();
+  for (const spot of spots) {
+    const usual =
+      spot.type === "region" ? LATEST.towns : LATEST[STEP_OF[spot.kind]];
+    first.set(`${spot.type}:${spot.id}`, { from: 0, usual });
+  }
+  for (const frame of ALL_SCREENS) {
+    const here = new Map<string, number>();
+    for (const { spot, from } of layOut(frame, measure)) {
+      if (!spot) continue;
+      const id = `${spot.type}:${spot.id}`;
+      here.set(id, Math.min(from, here.get(id) ?? Number.POSITIVE_INFINITY));
+    }
+    // The latest of all screens; a name that never shows is late as well.
+    for (const [id, name] of first)
+      name.from = Math.max(name.from, here.get(id) ?? Number.POSITIVE_INFINITY);
+  }
+  const late = [...first].flatMap(([id, { from, usual }]) =>
+    from > (LATE[id]?.by ?? usual * STRIDE)
+      ? `${id} is named from ${from.toFixed(1)}, its kind from ${usual}. Move its name or its neighbour's (the last pair of numbers in surveys/*.ts), check its kind, or add it to LATE with the reason.`
+      : [],
+  );
+  expect(late).toEqual([]);
+  const needless = Object.keys(LATE).filter((id) => {
+    const name = first.get(id);
+    return !name || name.from <= name.usual * STRIDE;
+  });
+  expect(needless, "no longer late: take them out of LATE").toEqual([]);
+});
+
+it("calls only parts of a city a district: they are named with its plan", () => {
+  const cities = SURVEYS.flatMap(({ cities }) => cities);
+  const astray = MAP_PLACES.filter(
+    ({ kind, x, y }) =>
+      kind === "district" &&
+      !cities.some(
+        ({ box }) =>
+          x > box.left - 5 &&
+          x < box.right + 5 &&
+          y > box.top - 5 &&
+          y < box.bottom + 5,
+      ),
+  );
+  expect(astray.map(({ id }) => id)).toEqual([]);
 });
 
 it("shows a capital by its picture until its plan takes over, and never neither", () => {

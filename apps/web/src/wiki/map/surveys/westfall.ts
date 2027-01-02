@@ -138,7 +138,7 @@ const westfall: SurveyChart = {
   ],
   labels: { sentinel_hill: [477, 300], moonbrook: [410, 426] },
   places: [
-    ["jansen_stead", "The Jansen Stead", "farm", 578, 127, [572, 88]],
+    ["jansen_stead", "The Jansen Stead", "farm", 578, 127, [550, 66]],
     [
       "furlbrows_pumpkin_farm",
       "Furlbrow’s Pumpkin Farm",
@@ -150,7 +150,7 @@ const westfall: SurveyChart = {
     ["saldeans_farm", "Saldean’s Farm", "farm", 572, 203, [544, 237]],
     ["molsen_farm", "The Molsen Farm", "farm", 480, 256, [460, 219]],
     ["raging_chasm", "The Raging Chasm", "ruin", 390, 283, [347, 319]],
-    ["alexston_farmstead", "Alexston Farmstead", "farm", 397, 384, [379, 404]],
+    ["alexston_farmstead", "Alexston Farmstead", "farm", 397, 384, [333, 404]],
     ["deadmines", "The Deadmines", "mine", 456, 491, [542, 458]],
     ["dagger_hills", "The Dagger Hills", "grove", 446, 543, [441, 539]],
     [

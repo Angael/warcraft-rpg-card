@@ -25,14 +25,12 @@ import {
   boxesOf,
   layOut,
   linesOf,
-  opensAt,
   steps,
 } from "./labels";
 import { LEVELS, type Palette, TILE, levelScale, pathOf } from "./mapPainter";
 import type { PaintOrder, PaintedTile, TileSpot } from "./mapPainter.worker";
 import { forgetStamps, signOf } from "./mapSprites";
 import { overview } from "./overview";
-import { SURVEYS } from "./survey";
 import {
   MAP_REGIONS,
   MAP_SIZE,
@@ -51,16 +49,8 @@ type Move =
 const FADE_MS = 170;
 const TILE_FADE_MS = 200;
 const TAP_TRAVEL = 6;
-const keyOf = ({
-  level,
-  column,
-  row,
-  isNear,
-  hasPlan,
-  isSketch,
-  opened,
-}: TileSpot) =>
-  `${level}/${column}/${row}${isNear ? "/near" : opened.map((id) => `/${id}`).join("")}${hasPlan ? (isSketch ? "/sketch" : "/plan") : ""}`;
+const keyOf = ({ level, column, row, isNear, hasPlan, isSketch }: TileSpot) =>
+  `${level}/${column}/${row}${isNear ? "/near" : ""}${hasPlan ? (isSketch ? "/sketch" : "/plan") : ""}`;
 const sideOf = (level: number) => TILE / levelScale(level);
 const isCityTile = (tile: TileAt) => hasCity(tile, sideOf);
 /** Always at hand, to stand in for what is not painted yet. */
@@ -72,36 +62,9 @@ const WHOLE_WORLD: TileSpot[] = [0, 1, 2].flatMap((column) =>
     isNear: false,
     hasPlan: false,
     isSketch: false,
-    opened: [],
   })),
 );
 
-const SURVEYED = MAP_REGIONS.filter(({ id }) =>
-  SURVEYS.some(({ region }) => region === id),
-);
-/** The tallest sign of a region stands this far over its border. */
-const EDGE = 15;
-function touching({ level, column, row }: TileAt, regions = SURVEYED) {
-  const side = sideOf(level);
-  return regions
-    .filter(
-      ({ box }) =>
-        box.left - EDGE < (column + 1) * side &&
-        box.right + EDGE > column * side &&
-        box.top - EDGE < (row + 1) * side &&
-        box.bottom + EDGE > row * side,
-    )
-    .map(({ id }) => id);
-}
-/** Which regions may be open on a tile that is painted already: those one sees, none, or all there are. */
-const openedOn = (at: TileAt, seen: readonly string[] = []) => [
-  touching(
-    at,
-    SURVEYED.filter(({ id }) => seen.includes(id)),
-  ),
-  [],
-  touching(at),
-];
 /** The tiles a view looks at, from the middle out. */
 function tilesIn(view: View, frame: Size): TileSpot[] {
   const closeness = Math.log2(view.k / levelScale(0)) - 0.35;
@@ -111,10 +74,6 @@ function tilesIn(view: View, frame: Size): TileSpot[] {
   const wantsPlan = level >= 3 && view.k >= steps(frame).cities;
   const isFull = view.k >= steps(frame).plans;
   const side = sideOf(level);
-  const open =
-    isNear || level < 4
-      ? []
-      : SURVEYED.filter(({ id }) => view.k >= opensAt(id, frame));
   const [halfWidth, halfHeight] = [
     frame.width / 2 / view.k,
     frame.height / 2 / view.k,
@@ -135,7 +94,6 @@ function tilesIn(view: View, frame: Size): TileSpot[] {
         isNear,
         hasPlan,
         isSketch: hasPlan && !isFull,
-        opened: touching({ level, column, row }, open),
       });
     }
   const far = ({ column, row }: TileSpot) =>
@@ -767,13 +725,7 @@ export class MapEngine {
     };
     const cityTiles = seen.filter((spot) => hasCity(spot, sideOf, box));
     const wasPlan = this.isPlan;
-    const isPainted = (at: TileAt) =>
-      Boolean(
-        this.planTile(
-          at,
-          seen.find((spot) => spot === at),
-        ),
-      );
+    const isPainted = (at: TileAt) => Boolean(this.planTile(at));
     const isCovered = (at: TileAt) => isPlanned(at, isPainted, isCityTile);
     this.isPlan = plansShown(
       wasPlan,
@@ -852,30 +804,25 @@ export class MapEngine {
     ];
     for (const form of wanted ? [wanted, ...forms] : forms) {
       const { isNear, isSketch } = form;
-      for (const opened of openedOn(at, wanted?.opened)) {
-        const tile = this.tiles.get(
-          keyOf({ ...at, isNear, isSketch, hasPlan: true, opened }),
-        );
-        if (tile) return tile;
-      }
+      const tile = this.tiles.get(
+        keyOf({ ...at, isNear, isSketch, hasPlan: true }),
+      );
+      if (tile) return tile;
     }
-  }
-  private landTile(at: TileAt, isNear: boolean, seen: readonly string[]) {
-    const plain = { ...at, hasPlan: false, isSketch: false };
-    for (const like of [isNear, !isNear])
-      for (const opened of openedOn(at, seen)) {
-        const tile = this.tiles.get(keyOf({ ...plain, isNear: like, opened }));
-        if (tile) return tile;
-      }
   }
   /** Until a tile is painted: the same land from further away, and over it from closer, as far as there is any. */
   private drawStandIn(spot: TileSpot) {
-    const { level, column, row, isNear, hasPlan, opened } = spot;
+    const { level, column, row, isNear, hasPlan } = spot;
     // With a plan only what has it too: its picture is gone already. Otherwise near or not does not matter much.
     const find = (at: TileAt) =>
       hasPlan && isCityTile(at)
         ? this.planTile(at, spot)
-        : this.landTile(at, isNear, opened);
+        : (this.tiles.get(
+            keyOf({ ...at, isNear, hasPlan: false, isSketch: false }),
+          ) ??
+          this.tiles.get(
+            keyOf({ ...at, isNear: !isNear, hasPlan: false, isSketch: false }),
+          ));
     // The same land with other detail is the closest there is.
     const twin = find({ level, column, row });
     if (twin) return this.putTile(twin.picture, spot);
