@@ -39,7 +39,7 @@ const DIM = Decoration.mark({ class: s.mark });
 const line = (name: string | undefined, attributes?: Record<string, string>) =>
   Decoration.line({ class: name, attributes });
 
-const CALLOUT = /^(\s*>\s*)\[!(\w+)\][+-]?[ \t]*/;
+const CALLOUT = /^>\s*\[!(\w+)\][+-]?[ \t]*/;
 
 /** The address of a link as NoteText would follow it; null when it would not. */
 const hrefOf = (address: string) => {
@@ -181,22 +181,20 @@ export function decorate(state: EditorState, hasFocus: boolean): DecorationSet {
           return;
         case "Blockquote": {
           const first = doc.lineAt(from);
-          const match =
-            ref.node.parent?.name === "Document"
-              ? CALLOUT.exec(first.text)
-              : null;
+          // It may stand inside a list, after the indent.
+          const match = CALLOUT.exec(doc.sliceString(from, first.to));
           if (!match) {
             eachLine(from, to, line(s.quote));
             return;
           }
-          const { tone, title } = calloutOf(match[2] ?? "");
+          const { tone, title } = calloutOf(match[1] ?? "");
           eachLine(from, to, line(s.callout, { "data-callout": tone }));
           found.push(line(s.calloutTitle).range(first.from));
           found.push(line(s.calloutEnd).range(doc.lineAt(to).from));
           if (isOpen(from)) return;
-          const titleAt = first.from + match[0].length;
+          const titleAt = from + match[0].length;
           replace(
-            first.from,
+            from,
             titleAt,
             titleAt < first.to
               ? HIDE

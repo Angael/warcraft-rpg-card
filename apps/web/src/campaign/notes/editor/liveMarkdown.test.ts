@@ -47,6 +47,9 @@ describe("live Markdown", () => {
   it("titles callouts, also those without a title", () => {
     expect(shown("> [!warning] Pułapka\n> Kolce")).toBe("Pułapka\nKolce");
     expect(shown("> [!tip]\n> Tekst")).toBe("‹Wskazówka›\nTekst");
+    expect(shown("- raz\n\n  > [!tip] Dwa\n  > Tekst")).toBe(
+      "‹•›raz\n\n  Dwa\n  Tekst",
+    );
   });
 
   it("hides a link's address, but not plain brackets", () => {
