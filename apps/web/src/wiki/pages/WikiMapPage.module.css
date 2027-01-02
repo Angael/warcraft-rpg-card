@@ -1,0 +1,73 @@
+html:has(.frame) {
+  scrollbar-gutter: auto;
+  overflow: hidden;
+}
+.frame {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  /* What floats over the map keeps to the edges of the top bar, also on a screen wider than the bar. */
+  --map-side: max(
+    var(--page-pad, 16px),
+    calc((100vw - var(--shell-width, 100vw)) / 2)
+  );
+  --map-top: var(--app-sticky-top, 16px);
+  --map-bottom: calc(
+    max(16px, env(safe-area-inset-bottom)) +
+    var(--turn-dock-space, 0px) +
+    var(--handout-space, 0px)
+  );
+}
+.search {
+  position: absolute;
+  z-index: 3;
+  top: var(--map-top);
+  left: var(--map-side);
+  width: min(340px, calc(100% - 2 * var(--map-side)));
+}
+.spot {
+  position: absolute;
+  z-index: 2;
+  bottom: var(--map-bottom);
+  left: var(--map-side);
+  display: grid;
+  gap: 4px;
+  box-sizing: border-box;
+  max-width: calc(100% - 90px);
+  padding: 9px 52px 10px 15px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-card);
+  background: var(--bg-float);
+  box-shadow: var(--shadow-float);
+  animation: arrive 220ms var(--ease-out);
+}
+.close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+.entries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spot {
+    animation: none;
+  }
+}
+@media (max-width: 640px) {
+  .search {
+    width: calc(100% - 2 * var(--map-side));
+  }
+}

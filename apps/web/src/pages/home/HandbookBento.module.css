@@ -5,6 +5,7 @@
   grid-template-areas:
     "cls cls race path"
     "cls cls school path"
+    "map map map map"
     "beast beast rule supp"
     "table recipe herb supp";
   gap: 12px;
@@ -286,6 +287,7 @@
       "cls cls"
       "race path"
       "school path"
+      "map map"
       "beast beast"
       "rule supp"
       "table supp"
@@ -301,6 +303,7 @@
       "cls cls"
       "race path"
       "school path"
+      "map map"
       "beast beast"
       "rule supp"
       "table supp"

@@ -12,6 +12,7 @@ import { KindIcon } from "../components/KindMarker";
 import { QuickFindTrigger } from "../components/QuickFind";
 import { BROWSE_KINDS, KIND_LABELS, MOUNTS_HREF, kindHref } from "../lib/kinds";
 import { wikiIndex } from "../lib/wikiIndex";
+import { WorldMapTeaser } from "../map/WorldMapTeaser";
 import { MarkdownLink } from "./WikiShared";
 import s from "./wiki.module.css";
 
@@ -62,6 +63,8 @@ export function WikiHomePage() {
           }
         />
       </section>
+
+      <WorldMapTeaser />
 
       <div className={s.twoCol}>
         <Card padding="md">

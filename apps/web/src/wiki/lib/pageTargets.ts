@@ -11,6 +11,7 @@ import type { EntryKind } from "@wrpg/handbook";
 import {
   BROWSE_KINDS,
   KIND_LABELS,
+  MAP_HREF,
   MOUNTS_HREF,
   WIKI_ROOT,
   kindHref,
@@ -90,6 +91,19 @@ const APP_PAGES: Omit<PageTarget, "id">[] = [
     kind: "creature",
     hint: "Porównanie w podręczniku",
     aliases: ["mounty", "konie", "jazda konna", "rumaki"],
+  },
+  {
+    label: "Mapa świata",
+    href: MAP_HREF,
+    hint: "Krainy i miasta Azeroth",
+    aliases: [
+      "azeroth",
+      "krainy",
+      "miasta",
+      "kontynenty",
+      "atlas",
+      "geografia",
+    ],
   },
   {
     label: "Karta postaci — Informacje",
