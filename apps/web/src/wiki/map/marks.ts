@@ -89,6 +89,56 @@ export function house(
   c.stroke(roof);
 }
 
+/** Steps of a troll pyramid, widest first: half widths and heights, with a lit front and a stair up the middle. */
+function steps(
+  c: Pen,
+  ink: Ink,
+  tiers: readonly (readonly [half: number, tall: number])[],
+  stair: number,
+) {
+  let foot = 0;
+  for (const [half, tall] of tiers) {
+    const top = foot - tall;
+    const inset = half * 0.07 + 0.06;
+    shape(
+      c,
+      ink.straw,
+      `M${-half} ${foot}L${-half + inset} ${top}H${half - inset}L${half} ${foot}Z`,
+    );
+    shade(
+      c,
+      ink,
+      `M${half * 0.42} ${foot}V${top}H${half - inset}L${half} ${foot}Z`,
+    );
+    // A cornice, and the joints of large blocks under it.
+    c.save();
+    c.globalAlpha = 0.45;
+    c.lineWidth = 0.05;
+    let joints = `M${-half + inset} ${top + 0.16}H${half - inset}`;
+    for (let x = -half + 0.5; x < half - 0.3; x += 0.62)
+      joints += `M${x} ${top + 0.16}V${foot - tall * 0.3}`;
+    c.stroke(new Path2D(joints));
+    c.restore();
+    foot = top;
+  }
+  shape(
+    c,
+    ink.paper,
+    `M${-stair} .1L${-stair * 0.62} ${foot}H${stair * 0.62}L${stair} .1Z`,
+  );
+  c.save();
+  c.globalAlpha = 0.6;
+  c.lineWidth = 0.05;
+  let treads = "";
+  for (let y = -0.1; y > foot; y -= 0.22) {
+    const half = stair * (1 - (0.38 * y) / foot);
+    treads += `M${-half} ${y}H${half}`;
+  }
+  c.stroke(new Path2D(treads));
+  c.restore();
+  return foot;
+}
+
 export const MARKS: Record<Mark, (c: Pen, ink: Ink) => void> = {
   house: (c, ink) => house(c, ink, 1.35, 0.62),
   chapel: (c, ink) => {
@@ -407,5 +457,189 @@ export const MARKS: Record<Mark, (c: Pen, ink: Ink) => void> = {
     c.globalAlpha = 0.45;
     c.stroke(new Path2D("M-1.5.3Q-1.1.18-.7.3T.1.3T.9.3T1.6.28"));
     c.restore();
+  } /** Columns that lost their roof. */,
+  ruin: (c, ink) => {
+    shape(c, ink.paper, "M-1 .08V-.16H1V.08Z");
+    shape(c, ink.paper, "M-.85-.16V-1.35H-.5V-.16Z");
+    shape(c, ink.paper, "M-.2-.16V-.72L-.04-.6L.14-.8V-.16Z");
+    shape(c, ink.paper, "M.45-.16V-1.05L.62-1.2L.8-1V-.16Z");
+    shape(c, ink.paper, "M-.98-1.35V-1.55H-.2L-.34-1.35Z");
+    shade(
+      c,
+      ink,
+      "M-.66-.16V-1.35H-.5V-.16ZM0-.16V-.62L.14-.8V-.16ZM.64-.16V-1.16L.8-1V-.16Z",
+    );
+  },
+  /** A small temple on steps. */
+  ziggurat: (c, ink) => {
+    const top = steps(
+      c,
+      ink,
+      [
+        [1.7, 0.6],
+        [1.2, 0.55],
+      ],
+      0.42,
+    );
+    shape(c, ink.paper, `M-.62 ${top}V${top - 0.6}H.62V${top}Z`);
+    shape(
+      c,
+      ink.clay,
+      `M-.85 ${top - 0.55}L-.55 ${top - 1}H.55L.85 ${top - 0.55}Z`,
+    );
+    dark(c, ink, `M-.2 ${top}V${top - 0.42}H.2V${top}Z`);
+  },
+  /** The greatest of them, half a city wide. */
+  pyramid: (c, ink) => {
+    c.save();
+    c.lineWidth = 0.13;
+    const top = steps(
+      c,
+      ink,
+      [
+        [5.2, 1.25],
+        [4.15, 1.2],
+        [3.1, 1.1],
+        [2.1, 1],
+      ],
+      0.95,
+    );
+    shape(c, ink.paper, `M-1.3 ${top}V${top - 1.15}H1.3V${top}Z`);
+    shade(c, ink, `M.55 ${top}V${top - 1.15}H1.3V${top}Z`);
+    shape(
+      c,
+      ink.clay,
+      `M-1.65 ${top - 1.1}L-1.15 ${top - 1.85}H1.15L1.65 ${top - 1.1}Z`,
+    );
+    dark(c, ink, `M-.4 ${top}V${top - 0.8}H.4V${top}Z`);
+    // Sand has climbed its lowest step.
+    shape(c, ink.sand, "M-5.9.35Q-4.6-.75-3.1.05Q-2.4.3-1.9.35Z");
+    shape(c, ink.sand, "M5.9.35Q5-.5 3.9 0Q3.2.25 2.7.35Z");
+    c.restore();
+  },
+  /** A temple under a serpent of stone that rears up with its hood spread. */
+  serpent: (c, ink) => {
+    c.save();
+    c.lineWidth = 0.14;
+    // The tail comes round the right side of the temple.
+    shape(
+      c,
+      ink.rock,
+      "M3.4-1.6Q6.4-2.5 6.1-.1Q5.9 1.5 3.7 1.75Q5 .9 4.9-.2Q4.8-1.1 3.3-.7Z",
+    );
+    // The hood.
+    shape(
+      c,
+      ink.rock,
+      "M-.95-3Q-1.5-4.6-3-5.9Q-4.3-7.3-3.6-8.9Q-2.6-10.9 0-11.1Q2.6-10.9 3.6-8.9Q4.3-7.3 3-5.9Q1.5-4.6.95-3Z",
+    );
+    shade(
+      c,
+      ink,
+      "M.7-3Q1.6-5.4 1.5-7.6Q1.5-9.6.4-11.08Q2.7-10.8 3.6-8.9Q4.3-7.3 3-5.9Q1.5-4.6.95-3Z",
+    );
+    c.save();
+    c.globalAlpha = 0.5;
+    c.lineWidth = 0.08;
+    c.stroke(
+      new Path2D(
+        "M-1.1-9.6Q-2.5-8.8-2.7-7.4M-1.1-8.6Q-2.1-7.8-2.1-6.6M1.1-9.6Q2.5-8.8 2.7-7.4M1.1-8.6Q2.1-7.8 2.1-6.6",
+      ),
+    );
+    c.restore();
+    // The throat, with the broad scales of a belly.
+    shape(c, ink.straw, "M-1.05-2.4Q-1.25-5-.9-7.6H.9Q1.25-5 1.05-2.4Z");
+    c.save();
+    c.globalAlpha = 0.65;
+    c.lineWidth = 0.08;
+    let scales = "";
+    for (let y = -7; y < -2.6; y += 0.5)
+      scales += `M-1 ${y}Q0 ${y + 0.34} 1 ${y}`;
+    c.stroke(new Path2D(scales));
+    c.restore();
+    // The head, from the front: horns, brow, eyes and fangs.
+    shape(c, ink.straw, "M-1.05-9.7L-1.95-11.3L-.55-10.4Z");
+    shape(c, ink.straw, "M1.05-9.7L1.95-11.3L.55-10.4Z");
+    shape(
+      c,
+      ink.straw,
+      "M-1.3-9.2Q-1.2-10.5 0-10.7Q1.2-10.5 1.3-9.2L.72-7.55Q0-7-.72-7.55Z",
+    );
+    shade(c, ink, "M.25-10.65Q1.2-10.4 1.3-9.2L.72-7.55Q.5-7.3.25-7.25Z");
+    dark(
+      c,
+      ink,
+      "M-1.05-9.25L-.3-8.85L-.4-8.6L-.95-8.8ZM1.05-9.25L.3-8.85L.4-8.6L.95-8.8Z",
+    );
+    c.fillStyle = ink.ember;
+    c.fillRect(-0.78, -9, 0.2, 0.17);
+    c.fillRect(0.58, -9, 0.2, 0.17);
+    dark(c, ink, "M-.62-7.95Q0-8.2.62-7.95L.5-7.6Q0-7.3-.5-7.6Z");
+    shape(
+      c,
+      ink.paper,
+      "M-.46-7.98L-.32-7.3L-.2-7.98ZM.46-7.98L.32-7.3L.2-7.98Z",
+    );
+    // The temple at its foot.
+    for (const x of [-3.1, 3.1]) {
+      shape(c, ink.paper, `M${x - 0.55} 0V-3H${x + 0.55}V0Z`);
+      shade(c, ink, `M${x + 0.1} 0V-3H${x + 0.55}V0Z`);
+      shape(c, ink.straw, `M${x - 0.8}-2.9V-3.4H${x + 0.8}V-2.9Z`);
+    }
+    const top = steps(
+      c,
+      ink,
+      [
+        [3.9, 0.85],
+        [2.9, 0.85],
+      ],
+      0.8,
+    );
+    shape(c, ink.paper, `M-1.6 ${top}V${top - 0.95}H1.6V${top}Z`);
+    shape(
+      c,
+      ink.clay,
+      `M-2 ${top - 0.9}L-1.5 ${top - 1.5}H1.5L2 ${top - 0.9}Z`,
+    );
+    dark(c, ink, `M-.45 ${top}V${top - 0.7}H.45V${top}Z`);
+    c.restore();
+  },
+  /** Ribs of something huge out of the sand, and its skull. */
+  bones: (c, ink) => {
+    c.save();
+    for (const [color, width] of [
+      [ink.ink, 0.3],
+      [ink.paper, 0.15],
+    ] as const) {
+      c.strokeStyle = color;
+      c.lineWidth = width;
+      c.stroke(
+        new Path2D(
+          "M-.5 0Q-.85-.9-.1-1.25M0 0Q-.3-1.05.45-1.35M.5 0Q.25-.95.95-1.2M1 0Q.85-.7 1.4-.9",
+        ),
+      );
+    }
+    c.restore();
+    shape(c, ink.paper, "M-1.65.05L-1.5-.45Q-1.1-.75-.8-.4L-.85.05L-1.2-.05Z");
+    c.fillStyle = ink.ink;
+    c.fillRect(-1.22, -0.42, 0.16, 0.15);
+  },
+  /** A caravan wagon of the vulpera, with a round cover. */
+  wagon: (c, ink) => {
+    shape(c, ink.clay, "M-.8-.25V-.55H.8V-.25Z");
+    shape(c, ink.paper, "M-.72-.55Q-.75-1.35 0-1.35Q.75-1.35.72-.55Z");
+    shade(c, ink, "M.15-.55V-1.34Q.75-1.3.72-.55Z");
+    c.stroke(
+      new Path2D(
+        "M-.3-.55Q-.35-1.2-.2-1.33M.3-.55Q.35-1.2.2-1.33M.8-.4L1.25-.15",
+      ),
+    );
+    for (const x of [-0.45, 0.45]) {
+      c.beginPath();
+      c.arc(x, -0.14, 0.24, 0, 7);
+      c.fillStyle = ink.straw;
+      c.fill();
+      c.stroke();
+    }
   },
 };

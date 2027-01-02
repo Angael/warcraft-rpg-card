@@ -100,7 +100,9 @@ const LARGE_MARKS = new Set<Mark>([
   "keep",
   "spire",
   "sawmill",
+  "ziggurat",
 ]);
+const HUGE_MARKS = new Set<Mark>(["pyramid", "serpent"]);
 /** How far around its region a survey still has a say. */
 export const EDGE = 8;
 /** What a survey says about each spot, worked out once: mountains, the fall of scarps, room kept free of trees. */
@@ -114,6 +116,8 @@ export type Lie = {
   scarps: Grid;
   open: Grid;
   woods: Grid;
+  /** Green in a dry land. */
+  oases: Grid;
 };
 export function lieOf(survey: Survey): Lie {
   const region = MAP_REGIONS.find(({ id }) => id === survey.region)!;
@@ -137,11 +141,14 @@ export function lieOf(survey: Survey): Lie {
     cell,
     data: new Float32Array(columns * rows),
   });
-  const [mountains, scarps, open, woods] = [grid(), grid(), grid(), grid()];
+  const [mountains, scarps, open] = [grid(), grid(), grid()];
+  const [woods, oases] = [grid(), grid()];
   const lines: [Line, number][] = [
     ...survey.roads.map((line): [Line, number] => [line, 1.3]),
     ...survey.trails.map((line): [Line, number] => [line, 0.9]),
-    ...survey.banks.map((line): [Line, number] => [line, 0.8]),
+    ...[...survey.banks, ...survey.dunes, ...survey.ruins].map(
+      (line): [Line, number] => [line, 0.8],
+    ),
     ...survey.cities.flatMap(({ walls }) =>
       walls.map((line): [Line, number] => [line, 1.3]),
     ),
@@ -166,6 +173,8 @@ export function lieOf(survey: Survey): Lie {
     ...survey.cities.flatMap(({ quarters }) =>
       quarters.map(({ ring }) => ({ rings: [ring], by: 0.9 })),
     ),
+    ...survey.flats.map((ring) => ({ rings: [ring], by: 0.6 })),
+    ...survey.terraces.map((ring) => ({ rings: [ring], by: 0.9 })),
     // Its trees are planted, not wild, and the hills end at its walls.
     ...survey.cities.map(({ ground }) => ({ rings: [ground], by: 1.3 })),
   ].map(({ rings, by }) => ({
@@ -176,9 +185,11 @@ export function lieOf(survey: Survey): Lie {
     ...survey.marks.map(({ kind, x, y }): [number, number, number, number] =>
       SMALL_MARKS.has(kind)
         ? [x, y, 1.3, 1.3]
-        : LARGE_MARKS.has(kind)
-          ? [x, y - 0.8, 3.2, 2.8]
-          : [x, y, 2, 1.9],
+        : HUGE_MARKS.has(kind)
+          ? [x, y - 2, 7, 5]
+          : LARGE_MARKS.has(kind)
+            ? [x, y - 0.8, 3.2, 2.8]
+            : [x, y, 2, 1.9],
     ),
     ...survey.fields.map(({ x, y, w, h }): [number, number, number, number] => [
       x,
@@ -233,10 +244,15 @@ export function lieOf(survey: Survey): Lie {
         );
       room = Math.max(room, 1.5 - Math.sqrt(closest));
       open.data[at] = Math.min(1, room * 2);
-      closest = 1 / 0.49;
-      for (const { x: u, y: v, w, h } of survey.woods)
-        closest = Math.min(closest, ((x - u) / w) ** 2 + ((y - v) / h) ** 2);
-      woods.data[at] = Math.max(0, 1 - Math.sqrt(closest) * 0.7);
+      for (const [patches, { data }] of [
+        [survey.woods, woods],
+        [survey.oases, oases],
+      ] as const) {
+        closest = 1 / 0.49;
+        for (const { x: u, y: v, w, h } of patches)
+          closest = Math.min(closest, ((x - u) / w) ** 2 + ((y - v) / h) ** 2);
+        data[at] = Math.max(0, 1 - Math.sqrt(closest) * 0.7);
+      }
       let height = 0;
       for (const entry of crests) {
         if (!isNearby(entry, x, y)) continue;
@@ -256,7 +272,7 @@ export function lieOf(survey: Survey): Lie {
       }
       scarps.data[at] = Math.max(-1, Math.min(1, fall));
     }
-  return { region, known, isDeep, mountains, scarps, open, woods };
+  return { region, known, isDeep, mountains, scarps, open, woods, oases };
 }
 
 /** Fills the region row by row, then measures how far outside each cell lies. */
@@ -350,7 +366,7 @@ export class Ground {
   isSurveyed = false;
   private readonly tint: ImageData;
   private readonly rockTint: ImageData;
-  private readonly shades: { deep: Shade; light: Shade };
+  private readonly shades: { deep: Shade; light: Shade; green: Shade };
 
   constructor(palette: Palette) {
     this.cells = readCells();
@@ -379,6 +395,7 @@ export class Ground {
     this.shades = {
       deep: shadeOf(palette.pine),
       light: shadeOf(palette.straw),
+      green: shadeOf(palette.fresh),
     };
   }
 
@@ -450,6 +467,13 @@ export class Ground {
       room = Math.max(room, sample(open, x, y));
     return room;
   }
+  /** How green a dry land is here, 0 to 1. */
+  oasis(x: number, y: number) {
+    let green = 0;
+    for (const { oases } of this.liesAt(x, y))
+      green = Math.max(green, sample(oases, x, y));
+    return between(0.2, 0.65, green);
+  }
   /** Where woods stand, 0 to 1: in clumps, with meadows between them. */
   woods(x: number, y: number, density: number, size = 1) {
     const clumps =
@@ -457,8 +481,12 @@ export class Ground {
       noise(x / (5.3 * size), y / (4.6 * size), 42) * 0.75 +
       noise(x / (1.9 * size), y / (1.9 * size), 43) * 0.3;
     let known = 0;
-    for (const { woods } of this.liesAt(x, y))
-      known = Math.max(known, sample(woods, x, y) * 0.55);
+    for (const { woods, oases } of this.liesAt(x, y))
+      known = Math.max(
+        known,
+        sample(woods, x, y) * 0.55,
+        sample(oases, x, y) * 0.55,
+      );
     return (
       between(0.34, 0.6, clumps + 0.1 + known + density * 0.72) *
       (1 - this.open(x, y))
@@ -544,8 +572,10 @@ export class Ground {
             Math.max(0, ((y - shift) * tint.width) / MAP_SIZE.width),
           ) | 0;
         const source = (sy * tint.width + sx) * 4;
+        const green = this.oasis(x + shift * 0.35, y - shift * 0.35) * 0.62;
         for (let k = 0; k < 3; k++) {
           let v = tint.data[source + k]!;
+          v += (shades.green[k]! - v) * green;
           v += (shades.deep[k]! - v) * low;
           v += (shades.light[k]! - v) * high;
           v += (rockTint.data[source + k]! - v) * rock * 0.8;
@@ -631,7 +661,16 @@ function readCells() {
   const numbers = new Map(
     MAP_REGIONS.map((region, i) => [region.id, (i + 1) * 3]),
   );
-  for (const { region } of SURVEYS) {
+  // A survey may move the far coast of a neighbour as well.
+  const moved = new Set(
+    SURVEYS.flatMap(({ region, borders }) => [
+      region,
+      ...borders
+        .filter(({ between }) => between[0] === "sea")
+        .map(({ between }) => between[1]),
+    ]),
+  );
+  for (const region of moved) {
     const { box } = MAP_REGIONS.find(({ id }) => id === region)!;
     // Land the survey took away would still grow trees.
     const own = numbers.get(region)!;

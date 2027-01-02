@@ -33,7 +33,13 @@ export type Mark =
   | "well"
   | "statue"
   | "boat"
-  | "ship";
+  | "ship"
+  | "ruin"
+  | "ziggurat"
+  | "pyramid"
+  | "serpent"
+  | "bones"
+  | "wagon";
 
 /** Edges of a chart in game coordinates and the size of its picture. */
 type Corners = {
@@ -134,6 +140,25 @@ export type SurveyChart = {
   cities?: readonly CityChart[];
   /** Where the woods are thick: x, y and half sizes. Their edge comes out ragged by itself. */
   woods: readonly (readonly [number, number, number, number])[];
+  /** Green places in a dry land, where palms grow instead: x, y and half sizes. */
+  oases?: readonly (readonly [number, number, number, number])[];
+  /** Salt and dried mud, shore to shore: pale, cracked and bare. */
+  flats?: readonly (readonly number[])[];
+  /** Crests of great dunes. The steep side is to the right of one who walks along, as with `banks`. */
+  dunes?: readonly (readonly number[])[];
+  /** Stone platforms and roofless blocks of old cities, seen from above, corner by corner. */
+  terraces?: readonly (readonly number[])[];
+  /** What is left of stone walls. */
+  ruins?: readonly (readonly number[])[];
+  /** Piers in the sea and bridges over its narrows: from x, y to x, y, how wide, and stone unless it says wood. */
+  piers?: readonly (readonly [
+    x: number,
+    y: number,
+    toX: number,
+    toY: number,
+    width: number,
+    isWood?: "wood",
+  ])[];
 };
 
 /** The shore first, then islands. What belongs to a city shows only near. */
@@ -154,6 +179,7 @@ export type City = {
   quays: { line: Line; width: number }[];
   box: { left: number; top: number; right: number; bottom: number };
 };
+type Patch = { x: number; y: number; w: number; h: number };
 /** The same in map units. Rounded lines keep every point that was read, so roads still meet. */
 export type Survey = {
   region: string;
@@ -179,7 +205,13 @@ export type Survey = {
   banks: Line[];
   fences: Line[];
   marks: { kind: Mark; x: number; y: number; isCity: boolean }[];
-  woods: { x: number; y: number; w: number; h: number }[];
+  woods: Patch[];
+  oases: Patch[];
+  flats: Line[];
+  dunes: Line[];
+  terraces: Line[];
+  ruins: Line[];
+  piers: { line: Line; width: number; isWood: boolean }[];
   fields: {
     x: number;
     y: number;
@@ -321,6 +353,8 @@ function read(chart: SurveyChart): Survey {
   const { X, Y, sx, sy, scale, left, top, line, marksOf, closed, box } =
     readerOf(chart.chart);
   const cities = (chart.cities ?? []).map(readCity);
+  const patches = (all: SurveyChart["oases"] = []) =>
+    all.map(([x, y, w, h]) => ({ x: X(x), y: Y(y), w: w * sx, h: h * sy }));
   const labels = new Map(
     Object.entries(chart.labels).map(([id, [x, y]]) => [
       id,
@@ -386,11 +420,18 @@ function read(chart: SurveyChart): Survey {
       ),
     ),
     marks: [...marksOf(chart.marks), ...cities.flatMap(({ marks }) => marks)],
-    woods: chart.woods.map(([x, y, w, h]) => ({
-      x: X(x),
-      y: Y(y),
-      w: w * sx,
-      h: h * sy,
+    woods: patches(chart.woods),
+    oases: patches(chart.oases),
+    flats: (chart.flats ?? []).map(closed),
+    dunes: (chart.dunes ?? []).map((points) => rounded(line(points))),
+    terraces: (chart.terraces ?? []).map((points) =>
+      line([...points, points[0]!, points[1]!]),
+    ),
+    ruins: (chart.ruins ?? []).map(line),
+    piers: (chart.piers ?? []).map(([x, y, toX, toY, width, kind]) => ({
+      line: line([x, y, toX, toY]),
+      width: width * sx,
+      isWood: kind === "wood",
     })),
     fields: chart.fields.map(([x, y, w, h, turn, crop = "grain"]) => ({
       x: X(x),

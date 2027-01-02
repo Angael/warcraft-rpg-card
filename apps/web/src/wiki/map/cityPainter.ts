@@ -14,7 +14,7 @@ import type { Line } from "./worldMap";
 
 type Pen = OffscreenCanvasRenderingContext2D;
 
-const ringOf = (line: Line) => {
+export const ringOf = (line: Line) => {
   const path = new Path2D();
   for (let i = 0; i < line.length; i += 2) path.lineTo(line[i]!, line[i + 1]!);
   return path;

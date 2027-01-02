@@ -550,6 +550,15 @@ it("lays timber decks over water with at least one end on land", () => {
 
 const way = (lines: readonly Float32Array[], at: Spot) =>
   Math.min(...lines.map((line) => reach(line, at.x, at.y).d));
+it("joins every pier and bridge over the sea to the land", () => {
+  const adrift = SURVEYS.flatMap(({ piers }) => piers)
+    .filter(
+      ({ line: [x, y, toX, toY] }) =>
+        !regionAt({ x: x!, y: y! }) && !regionAt({ x: toX!, y: toY! }),
+    )
+    .map(({ line }) => [...line]);
+  expect(adrift).toEqual([]);
+});
 const around = (at: Spot, r: number): Spot[] =>
   [0, 1, 2, 3].map((i) => ({
     x: at.x + r * Math.cos((i * Math.PI) / 2),
@@ -601,6 +610,9 @@ it.each(SURVEYS.map((survey) => [survey.region, survey] as const))(
           found.push(`${name}: field`);
         if (!ON_ROAD.has(mark.kind) && way(roads, mark) < 0.28 + r * 0.8)
           found.push(`${name}: road`);
+        if (way(survey.ruins, mark) < 0.2 + r * 0.8)
+          found.push(`${name}: wall`);
+        if (!regionAt(mark)) found.push(`${name}: sea`);
       }
       for (const other of marks.slice(i + 1)) {
         const gap = (r + footOf(other.kind)) * 0.9;
