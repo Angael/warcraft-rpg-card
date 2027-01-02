@@ -10,6 +10,7 @@
  */
 import { useCampaignList } from "@/campaign/campaignStore";
 import { TurnDock } from "@/campaign/components/TurnDock";
+import { UploadDock } from "@/campaign/notes/components/UploadDock";
 import { useOwnPlace } from "@/campaign/ownCampaign";
 import {
   readPendingInvite,
@@ -172,6 +173,7 @@ function AppFrame() {
           {summary?.role === "player" ? (
             <NewHandout key={summary.id} campaignId={summary.id} />
           ) : null}
+          <UploadDock />
           <TurnDock />
         </div>
         <UpdateBanner />

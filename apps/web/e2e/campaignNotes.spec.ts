@@ -191,8 +191,10 @@ test("several rows are picked and dragged into a folder; a right click renames",
   await openNotes(gm);
   for (const title of ["Miasto", "Karczma", "Wątki"]) await addNote(gm, title);
   await button(gm, "Nowy folder").click();
+  // It is there at once, last, with its name selected: typing replaces it.
+  await expect(item(gm, "Nowy folder")).toBeVisible();
+  await expect(gm.getByRole("textbox", { name: "Nowa nazwa" })).toBeFocused();
   await gm.keyboard.type("Akt");
-  await expect(item(gm, "Akt")).toHaveCount(0);
   await gm.keyboard.press("Enter");
   await expect
     .poll(() => treeShape(gm))
@@ -262,8 +264,12 @@ test("files are dropped on a note and pasted anywhere", async ({
     ]);
   // What cannot be added says why and can be put away.
   await expect(gm.getByRole("alert")).toContainText("Można dodać obrazy");
-  await button(gm, "Porzuć: zle").click();
+  const dock = gm.getByRole("region", { name: "Wysyłanie plików" });
+  await expect(dock).toContainText("Dodano 3 pliki");
+  await expect(dock).toContainText("zle.bin");
+  await button(dock, "Wyczyść").click();
   await expect(gm.getByRole("alert")).toHaveCount(0);
+  await expect(dock).toHaveCount(0);
 
   // A screenshot pasted while writing lands in the same note; a text pasted outside of a field is a new one.
   await item(gm, "Wątki").click();
@@ -353,9 +359,10 @@ test("new handouts stay above the independent turn queue @phone", async ({
   await startFight(gm);
   await openNotes(gm);
   await button(gm, "Nowy folder").click();
-  await gm.getByLabel("Nazwa folderu").fill("Tymczasowy");
-  await gm.keyboard.press("Escape");
-  await expect(item(gm, "Tymczasowy")).toHaveCount(0);
+  // Left without a name, a folder keeps the one it was made with.
+  await gm.getByRole("textbox", { name: "Nowa nazwa" }).fill("");
+  await gm.getByRole("heading", { name: /^Materiały/ }).click({ force: true });
+  await expect(item(gm, "Nowy folder")).toBeVisible();
   await addNote(gm, "Rozkaz", "Do portu!");
   await button(gm, "Pokaż graczom").click();
   const notice = player.getByRole("button", { name: /Marek pokazuje/ });

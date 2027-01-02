@@ -2,7 +2,7 @@
  * Why: the GM's add control: "Nowa notatka" in one click, "Nowy folder" beside it, files of a kind behind the caret (the picker then shows only those).
  * Use in: the notes page. Keep out: making them (callers), which file types the API takes (packages/campaign).
  */
-import { MenuItem, MenuLabel, SplitButton, Text } from "@/ui";
+import { MenuItem, MenuLabel, SplitButton } from "@/ui";
 import {
   FileText,
   Film,
@@ -27,7 +27,7 @@ export function AddMenu({
   onAddFolder,
   onAddFiles,
 }: {
-  /** The folder new things go into; shown so the GM knows. */
+  /** The folder new things go into, named in the menu; in the tree it is the lit row. */
   into?: string;
   onAddNote: () => void;
   onAddFolder: () => void;
@@ -75,11 +75,6 @@ export function AddMenu({
           </>
         }
       />
-      {into ? (
-        <Text size="xs" color="muted" truncate>
-          Do folderu: {into}
-        </Text>
-      ) : null}
     </div>
   );
 }

@@ -1,7 +1,8 @@
 /**
  * Why: the GM's materials ("Materiały") at `/campaigns/:id/materials/:noteId?`: the tree of folders, notes, pictures, PDFs and videos on the left,
  * the open one beside it. With nothing open it is the one worked on last, on this device. Files and folders can be dropped
- * or pasted anywhere on the page; they go into the open folder or note, and "Dodaj" adds into the open folder. Under the tree: how much space files take.
+ * or pasted anywhere on the page; they go into the open folder or note, and "Dodaj" adds into the open folder. A new folder is made at once, in its place, and waits there for its name.
+ * Under the tree: how much space files take. The tree is as wide as the GM pulled it. Files on their way are in UploadDock.
  * On a phone the tree is the page and a note opens over it.
  * Use in: CampaignPage, for the GM, loaded only then (the editor is big). Keep out: saving and uploading (campaign/notes/notesStore).
  */
@@ -11,18 +12,16 @@ import {
   type AddFileKind,
   AddMenu,
 } from "@/campaign/notes/components/AddMenu";
-import { FolderName } from "@/campaign/notes/components/FolderName";
 import { MoveDialog } from "@/campaign/notes/components/MoveDialog";
 import { NotePane } from "@/campaign/notes/components/NotePane";
 import { NotesTree } from "@/campaign/notes/components/NotesTree";
+import { SideResizer } from "@/campaign/notes/components/SideResizer";
 import { type DroppedItem, countItems } from "@/campaign/notes/droppedItems";
 import { materialsPath, notePath } from "@/campaign/notes/noteActions";
-import { formatBytes } from "@/campaign/notes/noteTree";
+import { formatBytes, newFolderTitle, pathOf } from "@/campaign/notes/noteTree";
 import {
   addItems,
-  dismissUpload,
   editNotes,
-  retryUpload,
   shareNote,
   useCampaignNotes,
 } from "@/campaign/notes/notesStore";
@@ -96,12 +95,10 @@ export function GmNotes({
   noteId: addressId,
 }: { view: CampaignView; noteId: string | null }) {
   const { id: campaignId } = view;
-  const { server, notes, uploads, offline, refused } = useCampaignNotes(view);
+  const { server, notes, offline, refused } = useCampaignNotes(view);
   const navigate = useNavigate();
+  const [renamingId, setRenamingId] = useState<string | null>(null);
   // The router changes the address a moment later, but the title of a new note must take the very next key.
-  const [draftFolder, setDraftFolder] = useState<{
-    parentId: string | null;
-  } | null>(null);
   const [newId, setNewId] = useState<string | null>(null);
   const [isArriving, setIsArriving] = useState(false);
   if (isArriving && addressId === newId) setIsArriving(false);
@@ -138,24 +135,44 @@ export function GmNotes({
     const note = notes?.find((other) => other.id === id);
     return canHold(note?.kind) ? (note?.id ?? null) : (note?.parentId ?? null);
   };
-  const addNote = (
-    parentId: string | null,
-    title = "",
-    text = "",
-    kind: "note" | "folder" = "note",
-  ) => {
+  /** What is added into it is in sight, also when it lies in a folded one. */
+  const unfold = (id: string | null) => {
+    const note = notes?.find((other) => other.id === id);
+    if (!notes || !note) return;
+    const shut = [...pathOf(notes, note), note].filter((one) =>
+      closed.has(one.id),
+    );
+    if (!shut.length) return;
+    const next = new Set(closed);
+    for (const one of shut) next.delete(one.id);
+    setClosed(next);
+  };
+  /** What is open stays open: the GM names the folder in the tree, and can make the next one right after. */
+  const addFolder = (parentId: string | null) => {
     const id = newNoteId();
     editNotes(campaignId, {
       type: "add",
       id,
-      ...(kind === "folder" ? { kind } : {}),
+      kind: "folder",
+      title: newFolderTitle(notes ?? [], parentId),
+      text: "",
+      parentId,
+      beforeId: null,
+    });
+    unfold(parentId);
+    setRenamingId(id);
+  };
+  const addNote = (parentId: string | null, title = "", text = "") => {
+    const id = newNoteId();
+    editNotes(campaignId, {
+      type: "add",
+      id,
       title,
       text,
       parentId,
       beforeId: null,
     });
-    if (parentId && closed.has(parentId))
-      setClosed(new Set([...closed].filter((other) => other !== parentId)));
+    unfold(parentId);
     flushSync(() => {
       setNewId(id);
       setIsArriving(true);
@@ -256,7 +273,7 @@ export function GmNotes({
           <AddMenu
             into={folder ? folder.title || "Bez tytułu" : undefined}
             onAddNote={() => addNote(folder?.id ?? null)}
-            onAddFolder={() => setDraftFolder({ parentId: folder?.id ?? null })}
+            onAddFolder={() => addFolder(folder?.id ?? null)}
             onAddFiles={(kind) => pickFiles(kind, folder?.id ?? null)}
           />
         </div>
@@ -275,19 +292,9 @@ export function GmNotes({
             {problem}
           </Text>
         ) : null}
-        {draftFolder && (
-          <FolderName
-            onCancel={() => setDraftFolder(null)}
-            onCreate={(name) => {
-              setDraftFolder(null);
-              addNote(draftFolder.parentId, name, "", "folder");
-            }}
-          />
-        )}
         <NotesTree
           campaignId={campaignId}
           notes={notes}
-          uploads={uploads}
           selectedId={selected?.id ?? null}
           closed={closed}
           fileTargetId={isOver ? target : null}
@@ -303,13 +310,14 @@ export function GmNotes({
           onRename={(note, title) =>
             editNotes(campaignId, { type: "update", id: note.id, title })
           }
-          onRetryUpload={(id) => retryUpload(campaignId, id)}
-          onDismissUpload={(id) => dismissUpload(campaignId, id)}
+          renamingId={renamingId}
+          onRenamingChange={setRenamingId}
         />
         <Text size="xs" color="muted" className={s.storage}>
           Pliki: {formatBytes(usedBytes)} z{" "}
           {formatBytes(MAX_CAMPAIGN_FILE_BYTES)}
         </Text>
+        <SideResizer />
       </aside>
 
       <div className={s.main}>
