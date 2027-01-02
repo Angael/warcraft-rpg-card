@@ -4,7 +4,7 @@ import { typoMatch } from "@/lib/fuzzy";
  * Why: quick find only indexes handbook entries, so section names ("przedmioty", "istoty") and app pages
  * ("karta", "ekwipunek") never matched. This is a small list of navigation targets (wiki section lists, wiki home,
  * sheet tabs, home, character creator) with hidden synonyms, matched by word prefix.
- * Use in: quick find dialog ("Strony" group above entry hits).
+ * Use in: lib/quickFind ("Strony" group of the quick find dialog).
  * Keep out: React, handbook data, entry ranking (lib/search).
  */
 import type { EntryKind } from "@wrpg/handbook";
@@ -165,32 +165,50 @@ const words = (s: string) =>
     .filter(Boolean);
 
 /**
+ * How a page matched: its whole label, whole words of the label or an alias, the start of a label word, the start of
+ * a hidden alias word, or only by assuming a typo.
+ */
+export type PageMatch = "label" | "words" | "prefix" | "alias" | "typo";
+
+export interface PageHit {
+  page: PageTarget;
+  match: PageMatch;
+}
+
+/**
  * Every query token must prefix a word of the label or one alias (or match one with a typo, ranked lower);
  * label hits rank above alias hits.
  */
-function score(target: PageTarget, tokens: string[]): number {
-  const fields = [target.label, ...target.aliases].map(words);
-  let best = 0;
+function matchPage(
+  page: PageTarget,
+  tokens: string[],
+): (PageHit & { score: number }) | undefined {
+  const fields = [page.label, ...page.aliases].map(words);
+  let best: (PageHit & { score: number }) | undefined;
   fields.forEach((ws, i) => {
+    const isLabel = i === 0;
     const prefix = tokens.every((t) => ws.some((w) => w.startsWith(t)));
     const typo =
       !prefix &&
       tokens.every((t) => ws.some((w) => w.startsWith(t) || typoMatch(t, w)));
     if (!prefix && !typo) return;
     const exact = tokens.every((t) => ws.includes(t));
-    const s = (exact ? 100 : prefix ? 50 : 30) - (i === 0 ? 0 : 10);
-    best = Math.max(best, s);
+    const score = (exact ? 100 : prefix ? 50 : 30) - (isLabel ? 0 : 10);
+    if (best && best.score >= score) return;
+    let match: PageMatch = "typo";
+    if (isLabel && ws.join(" ") === tokens.join(" ")) match = "label";
+    else if (exact) match = "words";
+    else if (prefix) match = isLabel ? "prefix" : "alias";
+    best = { page, match, score };
   });
   return best;
 }
 
 /** Page targets for a query (needs 3+ letters in total, so "k" alone doesn't list every page). */
-export function searchPages(query: string, limit = 3): PageTarget[] {
+export function searchPages(query: string, limit = 3): PageHit[] {
   const tokens = words(query);
   if (!tokens.length || tokens.join("").length < 3) return [];
-  return PAGE_TARGETS.map((t) => ({ t, s: score(t, tokens) }))
-    .filter((x) => x.s > 0)
-    .sort((a, b) => b.s - a.s)
-    .slice(0, limit)
-    .map((x) => x.t);
+  return PAGE_TARGETS.flatMap((t) => matchPage(t, tokens) ?? [])
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit);
 }

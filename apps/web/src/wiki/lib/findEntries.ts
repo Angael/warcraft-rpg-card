@@ -13,16 +13,20 @@ import {
 } from "./search";
 
 let docs: SearchDoc[] | undefined;
+/** Built on the first search and shared by every search box. */
+export const searchDocs = () => {
+  docs ??= buildSearchDocs(handbook.entries, handbook.aliases);
+  return docs;
+};
 
-export function findEntries(
+export const recentEntries = (limit: number): SearchHit[] =>
+  readRecentEntries()
+    .flatMap(({ id }) => handbook.byId.get(id) ?? [])
+    .slice(0, limit)
+    .map((entry) => ({ entry, score: 0 }));
+
+export const findEntries = (
   query: string,
   { limit, recent }: { limit: number; recent: number },
-): SearchHit[] {
-  if (!query.trim())
-    return readRecentEntries()
-      .flatMap(({ id }) => handbook.byId.get(id) ?? [])
-      .slice(0, recent)
-      .map((entry) => ({ entry, score: 0 }));
-  docs ??= buildSearchDocs(handbook.entries, handbook.aliases);
-  return search(docs, query, { limit });
-}
+): SearchHit[] =>
+  query.trim() ? search(searchDocs(), query, { limit }) : recentEntries(recent);

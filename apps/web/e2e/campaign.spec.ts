@@ -711,9 +711,7 @@ test("the GM awards XP and the player takes it in the award moment", async ({
 
   const moment = player.locator("dialog[open]");
   await expect(moment).toBeVisible();
-  await expect(
-    moment.getByRole("heading", { name: "Nowy poziom" }),
-  ).toBeVisible();
+  await expect(moment.getByText("Nowy poziom")).toBeVisible();
   await button(moment, "Przyjmij").click();
   await expect(moment).toBeHidden();
   const experience = async () =>

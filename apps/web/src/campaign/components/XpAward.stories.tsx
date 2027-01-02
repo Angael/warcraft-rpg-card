@@ -6,8 +6,6 @@ const meta = {
   component: XpAwardMoment,
   parameters: { layout: "fullscreen" },
   args: {
-    name: "Grommash",
-    giver: "Krzysztof",
     onAccept: () => {},
     gain: {
       raw: 40,
@@ -29,15 +27,15 @@ export const Experience: StoryObj<typeof meta> = {};
 export const LevelUp: StoryObj<typeof meta> = {
   args: {
     gain: {
-      raw: 120,
-      coefficient: 115,
-      gained: 138,
-      fromLevel: 5,
-      toLevel: 6,
-      fromXP: 140,
-      toXP: 103,
-      fromNeeded: 175,
-      toNeeded: 200,
+      raw: 285,
+      coefficient: 107.8,
+      gained: 307.2,
+      fromLevel: 11,
+      toLevel: 12,
+      fromXP: 262.8,
+      toXP: 245,
+      fromNeeded: 325,
+      toNeeded: 350,
     },
   },
 };
