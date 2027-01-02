@@ -18,6 +18,7 @@ import {
 import {
   paintAfloat,
   paintBridges,
+  paintCitySketch,
   paintGrounds,
   paintScarps,
   paintSettlements,
@@ -223,14 +224,16 @@ export class MapPainter {
     return this.ways[(y | 0) * MAP_SIZE.width + (x | 0)] === 2;
   }
 
-  /** `isNear` brings out what belongs to one region: paths, houses, single trees; `hasPlan` the insides of cities. */
+  /** `isNear` brings out what belongs to one region: paths, houses, single trees; `hasPlan` the insides of cities, `isSketch` in few, large strokes. */
   paint(
     level: number,
     column: number,
     row: number,
     isNear: boolean,
     hasPlan = false,
+    isSketch = false,
   ): OffscreenCanvas {
+    const shown = { land: isNear, city: hasPlan && !isSketch };
     const { palette } = this;
     this.ground.isSurveyed = level >= 3;
     const k = levelScale(level);
@@ -347,17 +350,21 @@ export class MapPainter {
           : [];
       const close = isNear ? here : [];
       if (hasPlan)
-        for (const survey of close) paintGrounds(c, palette, survey, view);
+        for (const survey of here)
+          paintGrounds(c, palette, survey, view, isSketch);
       this.paintWater(c, level, hasPlan, near, stroke, px);
       for (const survey of close) paintScarps(c, palette, survey);
       this.paintRoads(c, level, isNear, hasPlan, near, stroke, px);
-      for (const survey of close) paintBridges(c, palette, survey, hasPlan);
+      for (const survey of here) paintBridges(c, palette, survey, shown);
       c.restore();
       stroke(shore, px(level < 2 ? 1.5 : 2), palette.ink);
       // Past the edge of the land too: trees and peaks on a shore stand higher than it, quays lead out.
-      for (const survey of close) paintAfloat(c, palette, survey, hasPlan);
-      for (const survey of close)
-        paintSettlements(c, palette, survey, view, k * this.density, hasPlan);
+      for (const survey of here) paintAfloat(c, palette, survey, shown);
+      for (const survey of here)
+        paintSettlements(c, palette, survey, view, k * this.density, shown);
+      if (isSketch)
+        for (const survey of here)
+          paintCitySketch(c, palette, survey, k * this.density, level < 4);
       this.paintGrowth(c, level, left, top, side, isNear);
     }
     c.save();

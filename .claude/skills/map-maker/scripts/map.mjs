@@ -15,7 +15,7 @@
  *   map.mjs review <region>                        one sheet with every step of detail, and what changed next door
  *   map.mjs compare <region> [x,y,w,h …]           chart and map side by side
  *   map.mjs shots <region> [x,y,w,h …]             single full-size pictures
- *   map.mjs zooms <place> [k …] [--phone]          one place at several closenesses, in and out again
+ *   map.mjs zooms <place> [k …] [--phone]          one place cut out at several closenesses, in and out again
  *   map.mjs media <region> [x,y,w,h]               WebP and WebM for the PR
  *   map.mjs status                                 who else works on the map
  *   map.mjs issue <region> start|pr|merged [link] [--write]
@@ -757,8 +757,9 @@ async function zooms() {
   const isPhone = flags.includes("--phone");
   const steps = extras.length
     ? extras.map(Number)
-    : [2, 4, 6.5, 7.5, 10, 16, 24];
-  const way = [...steps, ...steps.slice(0, -1).reverse()];
+    : [1.4, 2, 2.3, 3.5, 5.5, 7.5, 12];
+  // Out again in two strides: enough to catch a tile that stayed behind.
+  const way = [...steps, steps[Math.floor(steps.length / 2)], steps[0]];
   await withPage(async (page) => {
     await page.setViewportSize(
       isPhone ? { width: 400, height: 850 } : { width: 1400, height: 900 },
@@ -768,7 +769,12 @@ async function zooms() {
     const pictures = [];
     for (const [i, k] of way.entries()) {
       await zoomTo(page, { ...at, k });
-      const png = await page.screenshot();
+      // Only the place itself: a whole screen made small hides what is wrong with it.
+      const png = await page.screenshot({
+        clip: isPhone
+          ? { x: 0, y: 297, width: 400, height: 256 }
+          : { x: 380, y: 245, width: 640, height: 410 },
+      });
       const cities = await page
         .locator("section > canvas")
         .first()
@@ -781,7 +787,7 @@ async function zooms() {
     const name = `zooms-${region}${isPhone ? "-phone" : ""}.jpg`;
     save(
       name,
-      await contact(page, pictures, isPhone ? 7 : 4, isPhone ? 330 : 480),
+      await contact(page, pictures, 3, isPhone ? 400 : 640),
     );
   });
 }
@@ -879,7 +885,8 @@ async function film(page, file, name, target) {
   };
   if (target) await zoomTo(page, target);
   await glide(target ? target.k : Math.min(24, there.k * 2), 24);
-  await glide(3, 36);
+  // Far enough out to see a city give way to its picture.
+  await glide(1.5, 44);
   await session.send("Page.stopScreencast");
   const list = taken
     .map(({ path, at }, i) => {

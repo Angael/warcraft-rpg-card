@@ -11,8 +11,10 @@ export type TileSpot = {
   row: number;
   /** With what belongs to one region: paths, houses, single trees. */
   isNear: boolean;
-  /** With the plans of cities: only ever on a tile that is near and has one. */
+  /** With the plans of cities: only ever on a tile that has one. */
   hasPlan: boolean;
+  /** The plan drawn small: fewer, larger houses and towers, until single ones can be told apart. */
+  isSketch: boolean;
 };
 export type PaintedTile = TileSpot & { picture: ImageBitmap };
 
@@ -23,7 +25,14 @@ self.onmessage = ({ data }: MessageEvent<PaintOrder>) => {
     return;
   }
   const picture = painter!
-    .paint(data.level, data.column, data.row, data.isNear, data.hasPlan)
+    .paint(
+      data.level,
+      data.column,
+      data.row,
+      data.isNear,
+      data.hasPlan,
+      data.isSketch,
+    )
     .transferToImageBitmap();
   const tile: PaintedTile = { ...data, picture };
   self.postMessage(tile, { transfer: [picture] });

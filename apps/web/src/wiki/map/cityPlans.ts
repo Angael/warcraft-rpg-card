@@ -2,6 +2,7 @@
  * Why: a city with a chart of its own is shown either by its painted picture or by its plan on the land, never by both
  * and never by neither. Tiles are painted in another thread and come one by one, so the closeness alone cannot decide:
  * the picture stays until every tile the city lies on has the plan, and the plan until every such tile is without it.
+ * The plan has two forms, a sketch and the full one; as either shows the same city, any of them covers a tile.
  * Use in: MapEngine (which tiles to ask for and to show). Keep out: drawing, and what the plan looks like (cityPainter).
  */
 import { SURVEYS } from "./survey";

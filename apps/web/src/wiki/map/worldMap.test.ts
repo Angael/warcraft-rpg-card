@@ -2,7 +2,7 @@
 import { HANDBOOK_ENTRIES } from "@wrpg/handbook";
 import { expect, it } from "vitest";
 import { flight, keepInside, project, unproject, viewOf } from "./camera";
-import { housesOf, plantsOf } from "./cities";
+import { housesOf, plantsOf, sketchOf } from "./cities";
 import {
   CITY_BOXES,
   type TileAt,
@@ -215,7 +215,7 @@ it("shows more only step by step: continents, regions, cities, then a region's o
     // A phone goes from region to its places almost at once.
     if (frame.width > 1000) expect(afar).toContain("place:darkshire:far");
     expect(afar).not.toContain("place:twilight_grove:");
-    const close = at(Math.max(step.near * 1.6, step.cities));
+    const close = at(Math.max(step.near * 1.6, step.plans));
     expect(close).toContain("place:twilight_grove:");
     expect(close).toContain("place:darkshire:");
     expect(close).toContain("place:stormwind:");
@@ -232,7 +232,7 @@ it("shows a capital by its picture until its plan takes over, and never neither"
   for (const frame of [...SCREENS, { width: 3200, height: 1440 }]) {
     const labels = layOut(frame, measure);
     const step = steps(frame);
-    expect(step.cities).toBeGreaterThanOrEqual(step.near);
+    expect(step.cities).toBeLessThan(step.plans);
     for (const { id } of capitals) {
       const own = labels.filter(({ spot }) => spot?.id === id);
       const start = Math.min(...own.map(({ from }) => from));
@@ -248,8 +248,42 @@ it("shows a capital by its picture until its plan takes over, and never neither"
     // Parts of a city are named on its plan only.
     for (const { from, spot } of labels)
       if (spot?.type === "place" && spot.kind === "district")
-        expect(from, spot.id).toBeGreaterThanOrEqual(step.cities);
+        expect(from, spot.id).toBeGreaterThanOrEqual(step.plans);
+    // The great ones while the whole city is still in view.
+    for (const id of ["cathedral_square", "trade_district", "mage_quarter"]) {
+      const own = labels.find(({ spot }) => spot?.id === id);
+      expect(own?.from, `${id} on ${frame.width}`).toBeLessThan(9);
+    }
   }
+});
+
+it("changes a city's picture for its plan while the picture covers the city", () => {
+  for (const frame of SCREENS) {
+    const k = steps(frame).cities;
+    for (const { spot, sign, to } of layOut(frame, measure)) {
+      const city = SURVEYS.flatMap(({ cities }) => cities).find(
+        ({ place }) => place === spot?.id,
+      );
+      if (!city || !sign || to !== k) continue;
+      const picture = Math.min(sign.most, Math.max(sign.least, sign.at * k));
+      const plan = (city.box.right - city.box.left) * k;
+      expect(plan / picture, city.place).toBeLessThan(1);
+      expect(plan / picture, city.place).toBeGreaterThan(0.7);
+    }
+  }
+});
+
+it("keeps every quarter and great building of a city in its sketch", () => {
+  for (const survey of SURVEYS)
+    for (const city of survey.cities) {
+      const { houses, towers, great } = sketchOf(city, survey);
+      const all = housesOf(city, survey);
+      for (const { roof } of all)
+        expect(houses.some((house) => house.roof === roof)).toBe(true);
+      expect(houses.length).toBeLessThan(all.length / 2);
+      expect(towers.length).toBeGreaterThan(5);
+      expect(great.length).toBeGreaterThan(1);
+    }
 });
 
 it("covers all quarters and gardens of a city with its ground", () => {

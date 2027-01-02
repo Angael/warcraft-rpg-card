@@ -60,7 +60,7 @@ const elwynn: SurveyChart = {
     ["mage_quarter", "Mage Quarter", "district", 197, 292],
     ["dwarven_district", "Dwarven District", "district", 267, 134],
     ["old_town", "Old Town", "district", 319, 211],
-    ["valley_of_heroes", "Valley of Heroes", "district", 258, 299],
+    ["valley_of_heroes", "Valley of Heroes", "district", 258, 299, [318, 342]],
     ["lions_rest", "Lion’s Rest", "district", 158, 230],
   ],
   labels: { goldshire: [434, 477] },
