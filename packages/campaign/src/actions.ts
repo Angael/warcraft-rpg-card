@@ -494,6 +494,7 @@ export const applyAction = (
         ...state,
         ...(state.world ? { world: worldAfter(state.world, passed) } : {}),
         lastTimePassed: passed,
+        ...(passed.newSession ? { sessionAt: passed.at } : {}),
         clock: (state.clock ?? 0) + passed.minutes,
         ...(passed.newDay ? { days: (state.days ?? 0) + 1 } : {}),
         participants: passed.newDay

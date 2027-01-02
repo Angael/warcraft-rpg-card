@@ -152,53 +152,6 @@ it("tells a player that the campaign has no calendar while it is off", async () 
   await screen.findByText("Ta kampania nie ma kalendarza");
 });
 
-it("the GM moves the clock without renewing anything, also back", async () => {
-  const server = serve("gm", {
-    ...EMPTY_CAMPAIGN_STATE,
-    world: { ...NEW_WORLD, features: { time: true }, minute: 9 * 60 },
-  });
-  const user = await openApp("/campaigns/stol");
-  await user.click(await screen.findByRole("button", { name: "Czas: 09:00" }));
-  const panel = within(await screen.findByRole("dialog", { name: "Czas" }));
-  await user.click(panel.getByRole("radio", { name: "Do pory dnia" }));
-  // Nine o'clock: dawn and nine itself are tomorrow's, the rest is still today's.
-  const dayOf = (name: string) =>
-    panel.getByRole("button", { name }).getAttribute("aria-description");
-  expect(["Świt", "Rano", "Popołudnie", "Noc"].map(dayOf)).toEqual([
-    "jutro",
-    "jutro",
-    "dziś",
-    "dziś",
-  ]);
-  await user.click(panel.getByRole("button", { name: "Świt" }));
-  // Time only goes forward, so dawn is tomorrow's.
-  panel.getByRole("button", { name: /^Mija 21 godz\. · nowy dzień$/ });
-  panel.getByText("21 godz.");
-  await user.click(
-    panel.getByRole("switch", { name: "Bez regeneracji zasobów" }),
-  );
-  // A new session can be marked with it, though nothing renews.
-  await user.click(panel.getByRole("switch", { name: "Nowa sesja" }));
-  await user.click(panel.getByRole("switch", { name: /^Cofnij zegar/ }));
-  expect(dayOf("Świt")).toBe("dziś");
-  panel.getByText("−3 godz.");
-  await user.click(panel.getByRole("button", { name: "Ustaw 06:00" }));
-  await screen.findByRole("button", { name: "Czas: 06:00" });
-  expect(server.state.world).toMatchObject({
-    day: NEW_WORLD.day,
-    minute: 6 * 60,
-  });
-  expect(server.state.clock ?? 0).toBe(0);
-
-  // The panel opens the way it was last used.
-  await user.click(screen.getByRole("button", { name: "Czas: 06:00" }));
-  const again = within(await screen.findByRole("dialog", { name: "Czas" }));
-  expect(
-    again.getByRole<HTMLInputElement>("radio", { name: "Do pory dnia" })
-      .checked,
-  ).toBe(true);
-});
-
 it("the weather is saved as the GM chooses it, the written name also on closing", async () => {
   const server = serve("gm", {
     ...EMPTY_CAMPAIGN_STATE,
@@ -366,37 +319,6 @@ it("leads through distant events without moving the calendar by itself", async (
   await user.keyboard("{Enter}");
   await screen.findByRole("button", { name: /^Rok: 10\s000 przed Portalem$/ });
   expect(screen.queryByRole("dialog", { name: "Rok" })).toBeNull();
-});
-
-it("the GM writes the hour it will be, whatever way was chosen before", async () => {
-  const server = serve("gm", {
-    ...EMPTY_CAMPAIGN_STATE,
-    world: { ...NEW_WORLD, features: { time: true }, minute: 9 * 60 },
-  });
-  const user = await openApp("/campaigns/stol");
-  await user.click(await screen.findByRole("button", { name: "Czas: 09:00" }));
-  const panel = within(await screen.findByRole("dialog", { name: "Czas" }));
-  await user.click(
-    panel.getByRole("switch", { name: "Bez regeneracji zasobów" }),
-  );
-  await user.click(panel.getByRole("radio", { name: "Ile czasu" }));
-  const hour = panel.getByRole<HTMLInputElement>("textbox", {
-    name: "Do godziny",
-  });
-  expect(hour.value).toBe("10:00");
-  await user.click(hour);
-  await user.keyboard("1930");
-  expect(hour.value).toBe("19:30");
-  expect(
-    panel.getByRole<HTMLInputElement>("radio", { name: "Do pory dnia" })
-      .checked,
-  ).toBe(true);
-  panel.getByRole("button", { name: "Ustaw 19:30" });
-  // The first Enter ends the writing, the second sends the form.
-  await user.keyboard("{Enter}");
-  expect(server.state.world?.minute).toBe(9 * 60);
-  await user.keyboard("{Enter}");
-  await waitFor(() => expect(server.state.world?.minute).toBe(19 * 60 + 30));
 });
 
 it("a player plans from the table and finds it in the calendar beside it", async () => {

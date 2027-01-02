@@ -126,6 +126,8 @@ export interface CampaignState {
   bench: Participant[];
   /** Absent until the GM first passes time. */
   lastTimePassed?: TimePassed;
+  /** When the GM last began a session (ms since the epoch). Absent until the first. */
+  sessionAt?: number;
   /** Minutes the GM has passed in all, so short rests add up. Absent until then. */
   clock?: number;
   /** New days the GM has passed in all. Absent until the first. */
@@ -137,6 +139,16 @@ export interface CampaignState {
   /** The date, the hour, the weather and the planned events. Absent until the GM turns on any of them. */
   world?: CampaignWorld;
 }
+
+/** Campaigns from before `sessionAt` know it only while nothing has passed since. */
+export const sessionStart = ({
+  sessionAt,
+  lastTimePassed,
+}: Pick<CampaignState, "sessionAt" | "lastTimePassed">): number | undefined =>
+  sessionAt ?? (lastTimePassed?.newSession ? lastTimePassed.at : undefined);
+
+/** Longer than an evening of play, shorter than the time between two: after it the GM is offered a new session. */
+export const SESSION_MS = 12 * 60 * 60 * 1000;
 
 /** Leaves the list out when it is empty. */
 export const withOffers = (

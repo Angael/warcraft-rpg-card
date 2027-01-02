@@ -1,6 +1,6 @@
 /**
  * Why: what the chosen time gives back by the rules, in one row of resources. It does not look at how much anybody lacks.
- * Use in: TimePassedForm. Keep out: counting (localTime › timeGains).
+ * Use in: PassTime (the GM) and TimePassedForm (the player). Keep out: counting (localTime › timeGains).
  */
 import { RESOURCE_VISUALS } from "@/components/shared/resourceVisuals";
 import { Tooltip, toneVar } from "@/ui";
@@ -27,18 +27,15 @@ const VISUALS = {
 
 export function TimeGains({
   gains,
-  off = false,
 }: {
   gains: readonly TimeGain[];
-  /** Time passes without renewing anything. */
-  off?: boolean;
 }) {
   if (!gains.length) return null;
   return (
     <ul className={s.row} aria-label="Odnowi się">
       {gains.map(({ pool, by }) => {
         const { icon: Icon, tone } = VISUALS[pool];
-        const isNone = off || by === 0;
+        const isNone = by === 0;
         return (
           <li key={pool}>
             <Tooltip label={POOL_NAMES[pool]} size="sm">

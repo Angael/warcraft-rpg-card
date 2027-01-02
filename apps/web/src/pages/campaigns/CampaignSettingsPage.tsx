@@ -1,13 +1,15 @@
 /**
  * Why: the page at `/campaigns/:id/settings`: what is done once in a while, so it does not clutter the table.
  * On top is the campaign's picture and name (CampaignBanner), which the GM changes there. Under it the GM has the party with the
- * invite link (who is away, removing characters) beside the optional parts (calendar, hour, weather) and deleting the campaign;
+ * invite link (who is away, removing characters) beside the optional parts (calendar, hour, weather), a second session of the same
+ * day (the first has its button on the table, SessionButton) and deleting the campaign;
  * a player sees who runs it and can leave.
  * Use in: App route. Keep out: anything needed during play (CampaignPage).
  */
 import { campaignApi } from "@/campaign/campaignApi";
 import {
   type LiveCampaign,
+  passTime,
   refreshCampaignList,
   renameCampaign,
   replaceCampaignInvite,
@@ -21,11 +23,31 @@ import {
   inviteLink,
 } from "@/campaign/components/CopyInviteButton";
 import { CharacterPortrait } from "@/campaign/components/Portrait";
+import { SESSION_GIVES } from "@/campaign/components/SessionButton";
 import { FeatureSwitches } from "@/campaign/world/components/FeatureSwitches";
 import { characterSubtitle } from "@/components/characters/CharacterRow";
-import { Button, Card, IconButton, Switch, TextInput, cx } from "@/ui";
-import type { CampaignCharacter, CampaignView } from "@wrpg/campaign";
-import { ArrowLeft, LogOut, RefreshCw, Trash2, UserMinus } from "lucide-react";
+import {
+  Button,
+  Card,
+  IconButton,
+  Switch,
+  TextInput,
+  cx,
+  showToast,
+} from "@/ui";
+import {
+  type CampaignCharacter,
+  type CampaignView,
+  NEW_SESSION,
+} from "@wrpg/campaign";
+import {
+  ArrowLeft,
+  DoorOpen,
+  LogOut,
+  RefreshCw,
+  Trash2,
+  UserMinus,
+} from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { CampaignProblems, LiveCampaignGate } from "./CampaignGate";
@@ -104,6 +126,7 @@ export function SettingsContent({
   const [failed, setFailed] = useState(false);
   const [removing, setRemoving] = useState<CampaignCharacter | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [starting, setStarting] = useState(false);
   const isGm = view.role === "gm";
   const members = isGm
     ? view.characters
@@ -118,6 +141,18 @@ export function SettingsContent({
       setFailed(true);
       return false;
     }
+  };
+  const startSession = async () => {
+    setStarting(true);
+    const ok = await passTime(view.id, NEW_SESSION);
+    setStarting(false);
+    setFailed(!ok);
+    if (ok)
+      showToast({
+        title: "Zaczęta nowa sesja",
+        message: "Punkty Przeznaczenia wróciły do graczy.",
+        tone: "success",
+      });
   };
   const removeCharacter = async (id: string) => {
     const removed = await run(() => campaignApi.removeCharacter(view.id, id));
@@ -274,6 +309,25 @@ export function SettingsContent({
                 }
               />
             </Section>
+            {members.length ? (
+              <Card component="section" padding="lg" className={s.delete}>
+                <div className={s.grow}>
+                  <h2 className={s.inviteTitle}>Kolejna sesja tego dnia</h2>
+                  <p className={s.about}>
+                    {SESSION_GIVES} Na nowe spotkanie ten sam przycisk czeka nad
+                    stołem.
+                  </p>
+                </div>
+                <Button
+                  variant="outline"
+                  loading={starting}
+                  leftSection={<DoorOpen size={16} />}
+                  onClick={() => void startSession()}
+                >
+                  Zacznij sesję
+                </Button>
+              </Card>
+            ) : null}
             <Card component="section" padding="lg" className={s.delete}>
               <div className={s.grow}>
                 <h2 className={s.inviteTitle}>Usunięcie kampanii</h2>
