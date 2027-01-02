@@ -16,7 +16,11 @@ import {
   defaultCandidate,
   joinCandidates,
 } from "@/campaign/joinCandidates";
-import { readPendingInvite, rememberInvite } from "@/campaign/pendingInvite";
+import {
+  type NewCharacterState,
+  readPendingInvite,
+  rememberInvite,
+} from "@/campaign/pendingInvite";
 import { CloudListError } from "@/components/characters/CloudListError";
 import { GoogleIcon } from "@/components/shared/GoogleIcon";
 import {
@@ -39,11 +43,11 @@ import {
 } from "@/store/persistence/characterSync";
 import { useAuthStore } from "@/store/useAuthStore";
 import type { Character } from "@/types/character";
-import { Button, EmberwakeLoader, EmptyState, Text } from "@/ui";
+import { Button, EmberwakeLoader, EmptyState } from "@/ui";
 import type { CampaignInvite } from "@wrpg/campaign";
 import { Link2Off, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router";
+import { useLocation, useNavigate, useParams } from "react-router";
 import s from "./campaigns.module.css";
 
 /** Key of the open character in the list: its cloud slug, or a placeholder until its first save picks one. */
@@ -116,11 +120,16 @@ function JoinContent({
   const openKey = open && (openSlug ?? NEW_OPEN);
   const inBrowser = useBrowserCharacter(user !== null);
   const campaigns = useCampaignList().list ?? [];
-  // Back from the wizard: the new character takes the seat, whoever else could.
-  const [pickedSlug, setPickedSlug] = useState(() =>
-    open && readPendingInvite()?.code === code ? openKey : null,
-  );
+  const state = useLocation().state as NewCharacterState | null;
+  const [pickedSlug, setPickedSlug] = useState<string | null>(null);
   const { sending, error, submit, reset } = useSubmit();
+
+  // Remembered from the first look, so a character made or imported by any way from here comes back. Not for the
+  // campaign's own GM and players: their next character may be for another game.
+  const isInCampaign = campaigns.some(({ id }) => id === invite.id);
+  useEffect(() => {
+    rememberInvite(isInCampaign ? null : { code, campaign: invite.name });
+  }, [isInCampaign, code, invite.name]);
 
   const candidates = joinCandidates(
     user ? cloud : [],
@@ -132,6 +141,11 @@ function JoinContent({
   );
   const picked =
     candidates.find((c) => c.slug === pickedSlug) ??
+    // Just made for this invite: it takes the seat, whoever else could. Found by the current key, because its first
+    // save gives it a slug while this page is open.
+    (state?.newCharacter
+      ? candidates.find((c) => c.slug === openKey && canSit(c, invite.id))
+      : undefined) ??
     defaultCandidate(candidates, invite.id, openKey);
   const isMember = picked?.campaign?.id === invite.id;
 
@@ -267,13 +281,14 @@ function LoadInvite({ code }: { code: string }) {
     campaignApi
       .invite(code)
       .then(setInvite)
-      .catch((reason) =>
-        setInvite(
-          reason instanceof CampaignApiError && reason.status === 404
-            ? "invalid"
-            : "failed",
-        ),
-      );
+      .catch((reason) => {
+        const isInvalid =
+          reason instanceof CampaignApiError && reason.status === 404;
+        // A dead link must not be where the next character ends up.
+        if (isInvalid && readPendingInvite()?.code === code)
+          rememberInvite(null);
+        setInvite(isInvalid ? "invalid" : "failed");
+      });
   }, [code]);
 
   if (user && failedFor === user.id)
@@ -301,11 +316,9 @@ function LoadInvite({ code }: { code: string }) {
             ) : undefined
           }
         >
-          {invite === "invalid" ? (
-            <Text>Poproś mistrza gry o nowy link.</Text>
-          ) : (
-            <Text>Sprawdź połączenie z internetem.</Text>
-          )}
+          {invite === "invalid"
+            ? "Poproś mistrza gry o nowy link."
+            : "Sprawdź połączenie z internetem."}
         </EmptyState>
       </main>
     );

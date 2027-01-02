@@ -11,7 +11,10 @@
 import { useCampaignList } from "@/campaign/campaignStore";
 import { TurnDock } from "@/campaign/components/TurnDock";
 import { useOwnPlace } from "@/campaign/ownCampaign";
-import { readPendingInvite } from "@/campaign/pendingInvite";
+import {
+  readPendingInvite,
+  useLeaveWithNewCharacter,
+} from "@/campaign/pendingInvite";
 import { SummoningRitual } from "@/components/companions/summoning/SummoningRitual";
 import { NoteEditorModal } from "@/components/notes/NoteEditorModal";
 import { AppTopBar } from "@/components/shell/AppTopBar";
@@ -30,7 +33,6 @@ import {
   Route,
   Routes,
   useLocation,
-  useNavigate,
   useParams,
 } from "react-router";
 import classes from "./App.module.css";
@@ -59,7 +61,7 @@ import { JoinCampaignPage } from "@/pages/campaigns/JoinCampaignPage";
 import WikiRoutes from "@/wiki/WikiRoutes";
 
 function WizardRoute() {
-  const navigate = useNavigate();
+  const leave = useLeaveWithNewCharacter();
   const invite = readPendingInvite();
   return (
     <>
@@ -69,9 +71,7 @@ function WizardRoute() {
           zakończeniu wrócisz do zaproszenia.
         </output>
       ) : null}
-      <CharacterCreationWizard
-        onComplete={() => navigate(invite ? `/join/${invite.code}` : "/info")}
-      />
+      <CharacterCreationWizard onComplete={leave} />
     </>
   );
 }
