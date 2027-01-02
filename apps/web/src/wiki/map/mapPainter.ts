@@ -4,8 +4,10 @@
  * Use in: mapPainter.worker (away from the page's thread). Keep out: names and signs of places (they keep their size on the screen: MapEngine draws them) and
  * anything that moves.
  */
+import { surveyedRoads, trails } from "./duskwood";
 import { Illustrations, TERRAIN_ART } from "./illustrations";
 import { type DrawingName, type Ink, drawingOf } from "./mapSprites";
+import { ridge, twilightRim } from "./relief";
 import {
   BORDERS,
   COAST,
@@ -19,7 +21,7 @@ import { GROUND, LAKES, RIVERS, ROADS, SHIPS } from "./worldMapShapes";
 
 /** The side of a tile in CSS pixels at its own level. */
 export const TILE = 512;
-export const LEVELS = 6;
+export const LEVELS = 7;
 /** Pixels per map unit at a level. */
 export const levelScale = (level: number) => 0.25 * 2 ** level;
 
@@ -124,8 +126,8 @@ const PEAKS: Partial<Record<Terrain, DrawingName[]>> = {
   savanna: ["redPeak"],
 };
 /** Sizes on the screen, by level. */
-const PLANT = [7, 11, 20, 30, 42, 54];
-const PEAK = [12, 19, 34, 52, 70, 88];
+const PLANT = [7, 11, 20, 30, 40, 48, 56];
+const PEAK = [12, 19, 34, 52, 70, 88, 98];
 
 type Found = { x: number; y: number; cell: number } | null;
 
@@ -135,7 +137,8 @@ export class MapPainter {
   private readonly borders = shorten(BORDERS).map(pieceOf());
   private readonly lakes = LAKES.map(readLine).map(pieceOf(true));
   private readonly rivers = RIVERS.map(readLine).map(pieceOf());
-  private readonly roads = ROADS.map(readLine).map(pieceOf());
+  private readonly roads = surveyedRoads(ROADS.map(readLine)).map(pieceOf());
+  private readonly paths = trails.map(pieceOf());
   private readonly ships = SHIPS.map(readLine).map(pieceOf());
   private readonly ground = readGround();
   private readonly spots = new Map<string, Found>();
@@ -249,13 +252,21 @@ export class MapPainter {
       for (const width of [22, 13, 6]) stroke(shore, px(width), palette.ink);
       c.globalAlpha = 1;
       this.paintGrowth(c, level, left, top, side);
+      if (
+        level >= 2 &&
+        left < 2549 &&
+        left + side > 2511 &&
+        top < 1379 &&
+        top + side > 1341
+      )
+        twilightRim(c, palette);
       this.paintInland(c, level, near, stroke, px);
       c.restore();
       stroke(shore, px(level < 2 ? 1.5 : 2), palette.ink);
     }
     c.save();
     c.globalCompositeOperation = "overlay";
-    c.globalAlpha = 0.27;
+    c.globalAlpha = 0.43;
     c.drawImage(this.grain, left, top, side, side);
     c.restore();
     return canvas;
@@ -271,8 +282,12 @@ export class MapPainter {
     const { palette } = this;
     const rivers = near(this.rivers, 4);
     if (level > 0) {
-      stroke(rivers, px([0, 1.6, 2.6, 4, 6, 9][level]!), palette.ink);
-      stroke(rivers, px([0, 0.9, 1.5, 2.6, 4.4, 7]![level]!), palette.water);
+      stroke(rivers, px([0, 1.6, 2.6, 4, 6, 9, 15][level]!), palette.ink);
+      stroke(
+        rivers,
+        px([0, 0.9, 1.5, 2.6, 4.4, 7, 12]![level]!),
+        palette.water,
+      );
     }
     for (const { path } of near(this.lakes, 4)) {
       c.fillStyle = palette.water;
@@ -283,19 +298,33 @@ export class MapPainter {
     }
     const borders = near(this.borders, 4);
     c.globalAlpha = 0.13;
-    stroke(borders, px([3, 5, 7, 9, 11, 13][level]!), palette.border);
-    c.globalAlpha = 0.75;
+    stroke(borders, px([3, 5, 7, 9, 11, 13, 15][level]!), palette.border);
+    c.globalAlpha = 0.56;
     c.setLineDash(level < 2 ? [px(2.5), px(3)] : [px(7), px(4), px(1), px(4)]);
-    stroke(borders, px([0.8, 1, 1.4, 1.7, 2, 2.2][level]!), palette.border);
+    stroke(
+      borders,
+      px([0.8, 1, 1.4, 1.7, 2, 2.2, 2.4][level]!),
+      palette.border,
+    );
     c.setLineDash([]);
     c.globalAlpha = 1;
     if (level < 2) return;
     const roads = near(this.roads, 4);
-    const width = [0, 0, 3.6, 5, 6.5, 8][level]!;
-    c.globalAlpha = 0.72;
+    const width = [0, 0, 3.2, 4.4, 5.2, 6.8, 9][level]!;
+    if (level >= 4) {
+      const paths = near(this.paths, 2);
+      c.globalAlpha = 0.57;
+      stroke(paths, px(width * 0.68), palette.ink);
+      c.globalAlpha = 0.86;
+      stroke(paths, px(width * 0.45), palette.road);
+    }
+    c.globalAlpha = 0.19;
+    stroke(roads, px(width * 1.85), palette.ink);
+    c.globalAlpha = 0.75;
     stroke(roads, px(width), palette.ink);
+    c.globalAlpha = 0.9;
+    stroke(roads, px(width - 1.75), palette.road);
     c.globalAlpha = 1;
-    stroke(roads, px(width - 1.9), palette.road);
   }
 
   // ---------- What grows ----------
@@ -366,7 +395,12 @@ export class MapPainter {
           const spot = this.spotIn(isPeak, level, column, row);
           if (!spot) continue;
           const { x, y } = spot;
-          const { terrain } = MAP_REGIONS[Math.floor(spot.cell / 3) - 1]!;
+          const { terrain, id } = MAP_REGIONS[Math.floor(spot.cell / 3) - 1]!;
+          if (
+            id === "duskwood" &&
+            (isPeak || Math.hypot(x - 2530, y - 1360) < 16)
+          )
+            continue;
           const [luck, pick, grow] = [7, 8, 9].map((salt) =>
             chance(x * 16, y * 16, salt),
           ) as [number, number, number];
@@ -385,6 +419,16 @@ export class MapPainter {
     for (const { x, y, size, name } of stamps) {
       // A few sizes of each picture are enough.
       const drawn = Math.round((size * this.density) / 2) * 2;
+      if (
+        name === "peak" ||
+        name === "peakLeft" ||
+        name === "redPeak" ||
+        name === "ashPeak"
+      ) {
+        c.globalAlpha = level < 2 ? 0.36 : 0.68;
+        ridge(c, this.palette, x, y, size / k, chance(x * 16, y * 16, 22));
+        continue;
+      }
       const cell = TERRAIN_ART[name];
       const art =
         cell !== undefined && this.art
@@ -393,7 +437,7 @@ export class MapPainter {
       const width = art ? size : size * 1.2;
       const flip = art && chance(x * 16, y * 16, 11) < 0.5;
       if (flip) c.scale(-1, 1);
-      c.globalAlpha = level < 2 ? 0.46 : art ? 0.78 : 0.48;
+      c.globalAlpha = level < 2 ? 0.32 : art ? 0.48 : 0.4;
       c.drawImage(
         art ?? drawingOf(name, drawn, this.palette),
         (flip ? -x : x) - width / 2 / k,

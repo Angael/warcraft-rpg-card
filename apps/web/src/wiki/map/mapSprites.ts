@@ -259,6 +259,36 @@ const tower = (
     );
 };
 const SIGNS: Record<PlaceKind, Drawing> = {
+  portal: ({ line, round, ink }) => {
+    line(
+      [7, 88, 17, 40, 82, 40, 93, 88, 76, 88, 70, 53, 30, 53, 24, 88, 7, 88],
+      ink.straw,
+      5,
+    );
+    round(50, 43, 30, ink.sand);
+    round(50, 43, 19, ink.pine);
+    for (const y of [74, 83, 92])
+      line([99 - y * 0.8, y, 1 + y * 0.8, y], undefined, 4);
+  },
+  farm: (pen) => house(pen, 22, 86, 56),
+  grove: (pen) => {
+    pine(false)(pen);
+  },
+  cemetery: ({ line, ink }) => {
+    for (const [x, y] of [
+      [22, 52],
+      [76, 43],
+      [49, 85],
+    ] as const) {
+      line([x, y - 34, x, y], undefined, 8);
+      line([x - 12, y - 23, x + 12, y - 23], undefined, 8);
+      line(
+        [x - 16, y + 5, x - 8, y - 2, x + 10, y - 2, x + 16, y + 5],
+        ink.straw,
+        4,
+      );
+    }
+  },
   capital: (pen) => {
     tower(pen, 38, 34, 24);
     pen.line([10, 96, 10, 62, 90, 62, 90, 96, 10, 96], pen.ink.paper, 5);

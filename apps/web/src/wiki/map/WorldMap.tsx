@@ -12,7 +12,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { MapEngine } from "./MapEngine";
+import { MapEngine, type MapOverlay } from "./MapEngine";
 import s from "./WorldMap.module.css";
 import { type Spot, spotKicker } from "./worldMap";
 
@@ -21,12 +21,14 @@ const CARD_WIDTH = 270;
 export function WorldMap({
   selected,
   onSelect,
+  overlay,
   className,
   ref,
 }: {
   /** Opens on it. */
   selected?: Spot;
   onSelect: (spot: Spot | undefined) => void;
+  overlay?: MapOverlay;
   className?: string;
   ref?: Ref<Pick<MapEngine, "show">>;
 }) {
@@ -58,6 +60,7 @@ export function WorldMap({
     if (first.current) map.show(first.current, true);
     return () => map.destroy();
   }, []);
+  useEffect(() => engine.current?.setOverlay(overlay), [overlay]);
   useEffect(() => engine.current?.pick(selected), [selected]);
   useImperativeHandle(ref, () => ({
     show: (spot, isJump) => engine.current?.show(spot, isJump),

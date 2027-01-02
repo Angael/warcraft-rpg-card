@@ -14,7 +14,6 @@ import { MapSearch } from "../map/MapSearch";
 import { WorldMap } from "../map/WorldMap";
 import { type Spot, getSpot, spotKicker } from "../map/worldMap";
 import s from "./WikiMapPage.module.css";
-import { Crumbs } from "./WikiShared";
 
 const PARAM = "miejsce";
 
@@ -31,33 +30,22 @@ export default function WikiMapPage() {
     });
 
   return (
-    <div className={s.page}>
-      <Crumbs
-        items={[<span key="page">Mapa świata</span>]}
-        showMarkdown={false}
+    <div className={s.frame}>
+      <WorldMap ref={map} selected={selected} onSelect={select} />
+      <MapSearch
+        className={s.search}
+        onPick={(spot) => {
+          select(spot);
+          map.current?.show(spot);
+        }}
       />
-      <div className={s.frame}>
-        <WorldMap
-          ref={map}
-          className={s.map}
-          selected={selected}
-          onSelect={select}
+      {selected ? (
+        <SpotCard
+          key={selected.id}
+          spot={selected}
+          onClose={() => select(undefined)}
         />
-        <MapSearch
-          className={s.search}
-          onPick={(spot) => {
-            select(spot);
-            map.current?.show(spot);
-          }}
-        />
-        {selected ? (
-          <SpotCard
-            key={selected.id}
-            spot={selected}
-            onClose={() => select(undefined)}
-          />
-        ) : null}
-      </div>
+      ) : null}
     </div>
   );
 }
@@ -73,7 +61,7 @@ function SpotCard({ spot, onClose }: { spot: Spot; onClose: () => void }) {
         {spotKicker(spot)}
       </Text>
       <Title order={2}>{spot.name}</Title>
-      {spot.text ? <Text size="sm">{spot.text}</Text> : null}
+
       {spot.entries?.length ? (
         <ul className={s.entries}>
           {spot.entries.map((id) => (

@@ -1,31 +1,35 @@
-.page {
-  min-width: 0;
+html:has(.frame) {
+  scrollbar-gutter: auto;
+  overflow: hidden;
 }
 .frame {
-  position: relative;
+  position: fixed;
+  inset: 0;
   display: grid;
-  height: max(420px, calc(100dvh - var(--app-sticky-top, 80px) - 64px));
-}
-.map {
-  grid-area: 1 / 1;
+  --map-top: var(--app-sticky-top, 16px);
+  --map-bottom: calc(
+    max(16px, env(safe-area-inset-bottom)) +
+    var(--turn-dock-space, 0px) +
+    var(--handout-space, 0px)
+  );
 }
 .search {
   position: absolute;
   z-index: 3;
-  top: 16px;
+  top: var(--map-top);
   left: 16px;
   width: min(340px, calc(100% - 32px));
 }
 .spot {
   position: absolute;
   z-index: 2;
-  bottom: 16px;
+  bottom: var(--map-bottom);
   left: 16px;
   display: grid;
   gap: 4px;
   box-sizing: border-box;
-  width: min(340px, calc(100% - 100px));
-  padding: 14px 18px 16px;
+  max-width: calc(100% - 90px);
+  padding: 9px 52px 10px 15px;
   border: 1px solid var(--border-strong);
   border-radius: var(--r-card);
   background: var(--bg-float);

@@ -14,6 +14,17 @@
  * Soft/strong variants are derived in component CSS with color-mix(), so a tone is a single value.
  */
 :root {
+  /* Printed atlas pigments stay the same under both UI themes. */
+  --atlas-ink: #50351d;
+  --atlas-vellum: #e6ce93;
+  --atlas-ochre: #a67c44;
+  --atlas-olive: #858052;
+  --atlas-shade: #515642;
+  --atlas-sea: #638481;
+  --atlas-river: #98aaa0;
+  --atlas-road: #d3ac69;
+  --atlas-border: #8c472d;
+
   /* ---------- 1. Palette (open-color scales) ---------- */
   --palette-gray-0: #f8f9fa;
   --palette-gray-1: #f1f3f5;

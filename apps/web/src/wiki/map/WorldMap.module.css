@@ -4,9 +4,6 @@
   min-height: 0;
   overflow: clip;
   isolation: isolate;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-card);
-  box-shadow: var(--shadow-card);
 }
 .stage:focus-visible {
   outline: 2px solid var(--focus-ring);
@@ -25,35 +22,23 @@
 
 /* The colours of the map, read by MapEngine. */
 .canvas {
-  --map-paper: color-mix(in srgb, var(--metal-gold) 10%, var(--bg-solid));
-  --map-ink: color-mix(in srgb, var(--tone-resource-umber) 42%, var(--text));
-  --map-land: color-mix(in srgb, var(--metal-gold) 34%, var(--bg-solid));
-  --map-sea: color-mix(
-    in srgb,
-    color-mix(in srgb, var(--tone-resource-teal) 45%, var(--tone-info)) 54%,
-    color-mix(in srgb, var(--metal-gold) 38%, var(--bg-solid))
-  );
+  --map-paper: var(--atlas-vellum);
+  --map-ink: var(--atlas-ink);
+  --map-land: color-mix(in srgb, var(--atlas-ochre) 50%, var(--map-paper));
+  --map-sea: var(--atlas-sea);
   --map-shoal: color-mix(in srgb, var(--map-paper) 16%, var(--map-sea));
   --map-shallows: color-mix(in srgb, var(--map-paper) 29%, var(--map-sea));
   --map-shore: color-mix(in srgb, var(--map-paper) 41%, var(--map-sea));
-  --map-water: color-mix(in srgb, var(--tone-info) 42%, var(--map-sea));
-  --map-border: color-mix(in srgb, var(--tone-danger) 45%, var(--map-ink));
-  --map-road: color-mix(in srgb, var(--metal-gold) 18%, var(--map-paper));
+  --map-water: var(--atlas-river);
+  --map-border: var(--atlas-border);
+  --map-road: var(--atlas-road);
 
-  --map-leaf: color-mix(in srgb, var(--tone-success) 52%, var(--map-land));
-  --map-pine: color-mix(
-    in srgb,
-    color-mix(in srgb, var(--tone-success) 50%, var(--tone-resource-teal)) 62%,
-    var(--map-land)
-  );
-  --map-palm: color-mix(in srgb, var(--tone-success) 68%, var(--metal-gold));
-  --map-straw: color-mix(in srgb, var(--metal-gold) 62%, var(--map-paper));
-  --map-sand: color-mix(in srgb, var(--metal-copper) 42%, var(--map-paper));
-  --map-rock: color-mix(
-    in srgb,
-    var(--tone-resource-umber) 32%,
-    var(--map-paper)
-  );
+  --map-leaf: var(--atlas-olive);
+  --map-pine: var(--atlas-shade);
+  --map-palm: var(--atlas-olive);
+  --map-straw: color-mix(in srgb, var(--map-paper) 80%, var(--atlas-ochre));
+  --map-sand: var(--map-land);
+  --map-rock: var(--atlas-ochre);
   --map-snow: color-mix(in srgb, var(--tone-info) 5%, var(--bg-solid));
   --map-ash: color-mix(in srgb, var(--tone-neutral) 62%, var(--map-sand));
   --map-ember: var(--tone-danger);
@@ -61,16 +46,16 @@
   --map-magic: color-mix(in srgb, var(--tone-magic) 46%, var(--map-paper));
   --map-roof: color-mix(in srgb, var(--tone-danger) 62%, var(--map-rock));
 
-  --map-on-forest: color-mix(in srgb, var(--tone-success) 23%, var(--map-land));
-  --map-on-pines: color-mix(in srgb, var(--map-pine) 36%, var(--map-land));
-  --map-on-jungle: color-mix(in srgb, var(--tone-success) 48%, var(--map-land));
+  --map-on-forest: color-mix(in srgb, var(--atlas-olive) 78%, var(--map-land));
+  --map-on-pines: color-mix(in srgb, var(--map-pine) 76%, var(--atlas-olive));
+  --map-on-jungle: color-mix(in srgb, var(--map-pine) 40%, var(--atlas-olive));
   --map-on-swamp: color-mix(
     in srgb,
     var(--tone-resource-teal) 34%,
     color-mix(in srgb, var(--tone-resource-umber) 22%, var(--map-land))
   );
   --map-on-plains: color-mix(in srgb, var(--tone-success) 18%, var(--map-straw));
-  --map-on-fields: color-mix(in srgb, var(--metal-gold) 42%, var(--map-paper));
+  --map-on-fields: color-mix(in srgb, var(--atlas-ochre) 63%, var(--map-paper));
   --map-on-savanna: color-mix(in srgb, var(--metal-gold) 52%, var(--map-sand));
   --map-on-hills: color-mix(
     in srgb,
@@ -79,7 +64,7 @@
   );
   --map-on-mesa: color-mix(in srgb, var(--metal-copper) 52%, var(--map-land));
   --map-on-desert: color-mix(in srgb, var(--metal-gold) 34%, var(--map-paper));
-  --map-on-snow: color-mix(in srgb, var(--tone-info) 9%, var(--map-paper));
+  --map-on-snow: color-mix(in srgb, var(--atlas-river) 52%, var(--map-paper));
   --map-on-ash: color-mix(in srgb, var(--tone-neutral) 46%, var(--map-sand));
   --map-on-blight: color-mix(
     in srgb,
@@ -89,13 +74,13 @@
   --map-on-autumn: color-mix(in srgb, var(--metal-gold) 50%, var(--map-sand));
   --map-on-magic: color-mix(in srgb, var(--tone-magic) 18%, var(--map-paper));
 
-  --map-name: var(--text);
-  --map-name-region: color-mix(in srgb, var(--tone-danger) 38%, var(--text));
-  --map-name-sea: color-mix(in srgb, var(--tone-info) 40%, var(--text));
+  --map-name: color-mix(in srgb, var(--map-ink) 75%, black);
+  --map-name-region: var(--map-ink);
+  --map-name-sea: color-mix(in srgb, var(--map-pine) 55%, var(--map-ink));
   --map-halo: var(--map-paper);
   --map-fade: color-mix(in srgb, var(--map-paper) 1%, transparent);
-  --map-halo-sea: var(--map-sea);
-  --map-accent: var(--tone-accent);
+  --map-halo-sea: var(--atlas-river);
+  --map-accent: var(--atlas-road);
 
   display: block;
   width: 100%;
@@ -134,7 +119,7 @@
   position: absolute;
   z-index: 1;
   right: 14px;
-  bottom: 14px;
+  bottom: var(--map-bottom, 14px);
   display: grid;
   gap: 2px;
   padding: 4px;
@@ -173,7 +158,7 @@
 .teaserText {
   position: absolute;
   left: 14px;
-  bottom: 14px;
+  bottom: var(--map-bottom, 14px);
   display: grid;
   gap: 2px;
   max-width: calc(100% - 28px);
@@ -199,7 +184,7 @@
 
 .overview {
   position: absolute;
-  top: 16px;
+  top: var(--map-top, 16px);
   right: 16px;
   width: 156px;
   z-index: 1;
@@ -225,7 +210,7 @@
 }
 @media (max-width: 640px) {
   .overview {
-    top: 72px;
+    top: calc(var(--map-top, 16px) + 52px);
     width: 99px;
   }
 }

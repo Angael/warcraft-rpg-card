@@ -11,6 +11,8 @@ import {
   type View,
   flight,
   keepInside,
+  project,
+  unproject,
   viewOf,
   wholeScale,
 } from "./camera";
@@ -56,6 +58,10 @@ const PLACE_LOOK: Record<
   PlaceKind,
   { from: number; size: number; style: NameStyle }
 > = {
+  portal: { from: 2.5, size: 23, style: "town" },
+  cemetery: { from: 3.3, size: 19, style: "small" },
+  grove: { from: 5, size: 16, style: "small" },
+  farm: { from: 5, size: 17, style: "small" },
   capital: { from: 0, size: 32, style: "capital" },
   wonder: { from: 0.7, size: 24, style: "town" },
   town: { from: 0.95, size: 27, style: "town" },
@@ -69,7 +75,15 @@ const PLACE_LOOK: Record<
 /** Well-known places come first: they show up earlier and their names win. */
 const PLACES_BY_RANK = MAP_PLACES.map((place) => {
   const look = PLACE_LOOK[place.kind];
-  return { place, ...look, from: place.text ? look.from * 0.75 : look.from };
+  const local =
+    place.region?.id === "duskwood" &&
+    (place.kind === "ruin" || place.kind === "cave");
+  return {
+    place,
+    ...look,
+    size: local ? 16 : look.size,
+    from: local ? 5.5 : place.text ? look.from * 0.75 : look.from,
+  };
 }).sort((a, b) => a.from - b.from);
 
 type TileSpot = { level: number; column: number; row: number };
@@ -102,7 +116,18 @@ function tilesIn(view: View, frame: Size): TileSpot[] {
   return spots.sort((a, b) => far(a) - far(b));
 }
 
+/** Optional live layer over the cached terrain, below labels. The pen already
+ * uses world coordinates. Divide by scale for strokes of constant CSS width.
+ * Data, permissions and persistence belong to the caller. */
+export type MapOverlay = (pen: CanvasRenderingContext2D, scale: number) => void;
+
 export class MapEngine {
+  private overlay?: MapOverlay;
+  setOverlay(overlay?: MapOverlay) {
+    this.overlay = overlay;
+    this.wake();
+  }
+
   onPoint?: (spot: Spot | undefined, at: Point) => void;
   onPick?: (spot: Spot | undefined) => void;
 
@@ -165,7 +190,7 @@ export class MapEngine {
     const color = colorReader(canvas);
     const style = getComputedStyle(canvas);
     const display = style.getPropertyValue("--font-display");
-    const sans = style.getPropertyValue("--font-sans");
+
     this.palette = {
       ink: color("ink"),
       paper: color("paper"),
@@ -222,7 +247,7 @@ export class MapEngine {
         bay: `italic 500 18px ${display}`,
         capital: `800 20px ${display}`,
         town: `700 16px ${display}`,
-        small: `600 13px ${sans}`,
+        small: `700 15px ${display}`,
       },
       color: {
         continent: text,
@@ -334,8 +359,7 @@ export class MapEngine {
       return;
     }
     const to = viewOf(spotBox(spot), this.frame, MAP_SIZE);
-    // A large region fits only from afar; a tiny one or a place is not stared at from a hand's breadth.
-    this.travel({ ...to, k: Math.min(to.k, 4) }, isJump);
+    this.travel(to, isJump);
   }
   locate(u: number, v: number) {
     if (this.picked) this.onPick?.(undefined);
@@ -556,8 +580,10 @@ export class MapEngine {
       delete canvas.dataset.dragging;
       if (event.type === "pointercancel" || !pressed) return;
       if (event.pointerType !== "touch") this.cursor = pointOf(event);
-      if (!pressed.hasMoved) this.onPick?.(pressed.spot);
-      else if (
+      if (!pressed.hasMoved) {
+        this.onPick?.(pressed.spot);
+        if (pressed.spot?.type === "region") this.show(pressed.spot);
+      } else if (
         !this.isCalm &&
         event.timeStamp - speed.time < 60 &&
         Math.hypot(speed.x, speed.y) > 0.15
@@ -586,10 +612,7 @@ export class MapEngine {
         y < rect.bottom + reach,
     );
     const { view } = this;
-    return (
-      sign?.place ??
-      regionAt({ x: view.x + at.x / view.k, y: view.y + at.y / view.k })
-    );
+    return sign?.place ?? regionAt(unproject(view, this.frame, x, y));
   }
   private point(spot: Spot | undefined) {
     const at = this.cursor ?? { x: 0, y: 0 };
@@ -630,6 +653,11 @@ export class MapEngine {
     this.hasLand ||= this.isComplete;
     if (this.hasLand) {
       this.drawLit();
+      if (this.overlay) {
+        this.beginWorldLayer();
+        this.overlay(c, this.view.k);
+        c.restore();
+      }
       this.drawNames();
       this.drawOverview(this.view, this.frame);
     }
@@ -642,11 +670,7 @@ export class MapEngine {
       this.canvas.dataset.view = [x, y, k].map((v) => v.toFixed(3)).join(" ");
   }
   private toScreen(x: number, y: number): Point {
-    const { view, frame } = this;
-    return {
-      x: (x - view.x) * view.k + frame.width / 2,
-      y: (y - view.y) * view.k + frame.height / 2,
-    };
+    return project(this.view, this.frame, x, y);
   }
 
   private drawLand(now: number) {
@@ -757,8 +781,15 @@ export class MapEngine {
     if (next !== to) this.isChanging = true;
     return next;
   }
-  private drawLit() {
+  private beginWorldLayer() {
     const { c, view, frame } = this;
+    c.save();
+    c.translate(frame.width / 2, frame.height / 2);
+    c.scale(view.k, view.k);
+    c.translate(-view.x, -view.y);
+  }
+  private drawLit() {
+    const { c, view } = this;
     const lit = [
       [this.picked, "picked"],
       [this.pointed, "pointed"],
@@ -781,16 +812,15 @@ export class MapEngine {
         );
         this.shapes.set(id, path);
       }
-      c.save();
-      c.translate(frame.width / 2, frame.height / 2);
-      c.scale(view.k, view.k);
-      c.translate(-view.x, -view.y);
+      this.beginWorldLayer();
       c.lineJoin = "round";
       c.fillStyle = c.strokeStyle = this.names.accent;
-      c.globalAlpha = 0.11 * alpha;
+      c.globalAlpha = 0.035 * alpha;
       c.fill(path, "evenodd");
       c.globalAlpha = alpha;
-      c.lineWidth = (isPicked ? 3.5 : 2) / view.k;
+      if (view.k >= 3)
+        c.setLineDash([9 / view.k, 5 / view.k, 2 / view.k, 5 / view.k]);
+      c.lineWidth = (isPicked ? 2 : 1.5) / view.k;
       c.stroke(path);
       c.restore();
     }
@@ -934,19 +964,19 @@ export class MapEngine {
     const isLit = (spot: Spot) => spot === this.picked || spot === this.pointed;
     const small = Math.min(1, 0.45 + k * 0.5);
     for (const { place, from, size, style } of [
-      ...PLACES_BY_RANK.filter(({ place }) => isLit(place)),
-      ...PLACES_BY_RANK.filter(({ place }) => !isLit(place)),
+      ...PLACES_BY_RANK.filter(({ place }) => place === this.picked),
+      ...PLACES_BY_RANK.filter(({ place }) => place !== this.picked),
     ]) {
       const id = `sign:${place.id}`;
       const lit = isLit(place);
-      const isWanted = lit || (k >= from && !isTiny);
+      const isWanted = place === this.picked || (k >= from && !isTiny);
       if (!isWanted && !this.shown.has(id)) continue;
       const at = this.toScreen(place.x, place.y);
       const landmark = LANDMARKS.has(place.id);
       const scale = landmark
         ? Math.min(2.35, 0.62 + k * 0.53)
         : Math.min(1.58, small + k * 0.13);
-      const side = size * scale * (lit ? 1.18 : 1);
+      const side = size * scale;
       const rect = around(at, { width: side, height: side });
       if (!isInView(rect)) {
         this.shown.delete(id);
@@ -973,12 +1003,12 @@ export class MapEngine {
       const pad = painted ? 0 : side * 0.1;
       c.globalAlpha = alpha;
       if (lit || painted) {
-        c.globalAlpha = lit ? alpha : alpha * 0.68;
+        c.globalAlpha = lit ? alpha * 0.64 : alpha * 0.38;
         const x = rect.left + side / 2;
         const y = rect.top + side / 2;
         const glow = c.createRadialGradient(x, y, 0, x, y, side * 0.88);
         glow.addColorStop(0, this.palette.paper);
-        glow.addColorStop(0.42, this.palette.paper);
+        glow.addColorStop(0.28, this.palette.paper);
         glow.addColorStop(1, this.names.fade);
         c.fillStyle = glow;
         c.fillRect(x - side, y - side, side * 2, side * 2);
@@ -992,8 +1022,8 @@ export class MapEngine {
         side + pad * 2,
       );
       c.globalAlpha = 1;
-      if (k > 0.5 || lit)
-        this.writeBeside(place, rect, style, lit, alpha, {
+      if (k > 0.5 || place === this.picked)
+        this.writeBeside(place, rect, style, place === this.picked, alpha, {
           isFree,
           taken,
           sizeOf,
@@ -1010,7 +1040,17 @@ export class MapEngine {
       );
       if (line !== undefined) this.sides.set(key, line);
       at.y += (line ?? this.sides.get(key) ?? 0) * 24;
-      write(key, name, "region", at, k > 0.62 && room * k > width * 0.8);
+      write(
+        key,
+        name,
+        "region",
+        at,
+        k > 0.62 &&
+          room * k > width * 0.8 &&
+          room * k < frame.width * 0.68 &&
+          at.x >= width / 2 &&
+          at.x + width / 2 <= frame.width,
+      );
     }
     for (const { name, x, y, size } of WATERS)
       write(
@@ -1028,7 +1068,7 @@ export class MapEngine {
     place: MapPlace,
     sign: Rect,
     style: NameStyle,
-    isLit: boolean,
+    isPicked: boolean,
     weight: number,
     {
       isFree,
@@ -1046,7 +1086,7 @@ export class MapEngine {
     const picture = this.writtenName(place.name, style);
     const { width, height } = sizeOf(picture);
     const [x, y] = [(sign.left + sign.right) / 2, (sign.top + sign.bottom) / 2];
-    const gap = isLit ? 5 : 0;
+    const gap = 1;
     const at = (side: number): Rect => {
       const [left, top] = [
         [x - width / 2, sign.bottom + gap],
@@ -1057,8 +1097,17 @@ export class MapEngine {
       return { left, top, right: left + width, bottom: top + height };
     };
     const kept = this.sides.get(place.id) ?? 0;
-    const side = [kept, 0, 1, 2, 3].find((option) => isFree(at(option)));
-    const isShown = side !== undefined || isLit;
+    const side = [kept, 0, 1, 2, 3].find((option) => {
+      const rect = at(option);
+      return (
+        rect.left >= 2 &&
+        rect.right <= this.frame.width - 2 &&
+        rect.top >= 0 &&
+        rect.bottom <= this.frame.height &&
+        isFree(rect)
+      );
+    });
+    const isShown = side !== undefined || isPicked;
     const now = side ?? kept;
     if (now !== kept) this.sides.set(place.id, now);
     const rect = at(now);

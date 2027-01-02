@@ -8,7 +8,7 @@ import type { Box } from "./worldMap";
 export type View = { x: number; y: number; k: number };
 export type Size = { width: number; height: number };
 
-export const CLOSEST = 7;
+export const CLOSEST = 24;
 
 /** The whole world in view. */
 export const wholeScale = (frame: Size, world: Size) =>
@@ -88,5 +88,21 @@ export function flight(from: View, to: View, frame: Size) {
         k: (from.k * Math.cosh(s)) / Math.cosh(r0),
       };
     },
+  };
+}
+
+/** Screen coordinates are CSS pixels from the top left. Persist marks in world
+ * units only, independent of pixel density, viewport and zoom. */
+export function project(view: View, frame: Size, x: number, y: number) {
+  return {
+    x: (x - view.x) * view.k + frame.width / 2,
+    y: (y - view.y) * view.k + frame.height / 2,
+  };
+}
+
+export function unproject(view: View, frame: Size, x: number, y: number) {
+  return {
+    x: view.x + (x - frame.width / 2) / view.k,
+    y: view.y + (y - frame.height / 2) / view.k,
   };
 }

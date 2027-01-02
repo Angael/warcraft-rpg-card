@@ -1,9 +1,10 @@
+import { foldText } from "@/lib/fuzzy";
 /**
  * Why: the world map as things one can ask about: its land read from worldMapShapes, where a place lies, what is at a
  * point, and search over names.
  * Use in: the map page and its painter (mapPainter, MapEngine). Keep out: React and drawing; the data is in worldMapData.
  */
-import { foldText } from "@/lib/fuzzy";
+import { localPlaces } from "./duskwood";
 import {
   CONTINENTS,
   PLACES,
@@ -127,15 +128,21 @@ function regionNear(point: Point) {
       if (region) return region;
     }
 }
-export const MAP_PLACES: readonly MapPlace[] = PLACES.map((place) => {
-  const [frame, north, west] = place.at;
-  const { scale, left, top } = FRAMES[frame];
-  const at = { x: left - west * scale, y: top - north * scale };
-  return { ...place, ...at, type: "place", region: regionNear(at) };
-});
+export const MAP_PLACES: readonly MapPlace[] = [...PLACES, ...localPlaces].map(
+  (place) => {
+    const [frame, north, west] = place.at;
+    const { scale, left, top } = FRAMES[frame];
+    const at = { x: left - west * scale, y: top - north * scale };
+    return { ...place, ...at, type: "place", region: regionNear(at) };
+  },
+);
 
 // ---------- Names ----------
 const PLACE_KIND_LABELS: Record<PlaceKind, string> = {
+  farm: "Gospodarstwo",
+  grove: "Okolica",
+  portal: "Portal",
+  cemetery: "Cmentarz",
   capital: "Stolica",
   town: "Miasto",
   village: "Osada",
@@ -193,7 +200,8 @@ export function searchSpots(query: string, limit = 8): Spot[] {
 
 /** What to bring into view to show a spot among its neighbours. */
 export function spotBox(spot: Spot): Box {
-  const by = spot.type === "place" ? 75 : 24;
+  const by =
+    spot.type === "place" ? (spot.region?.id === "duskwood" ? 20 : 60) : 3;
   const { left, top, right, bottom } =
     spot.type === "place"
       ? { left: spot.x, right: spot.x, top: spot.y, bottom: spot.y }

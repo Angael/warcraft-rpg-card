@@ -85,3 +85,30 @@ test("the small overview stays below search and accepts taps @phone-only", async
     })
     .toBeLessThan(35);
 });
+
+test("the entire viewport is a map and clicking Duskwood fits the zone @phone", async ({
+  page,
+}) => {
+  await page.goto("/wiki/mapa?miejsce=twilight_grove");
+  const canvas = page.locator("canvas[data-view]");
+  await expect(canvas).toBeVisible();
+  const { width, height } = page.viewportSize()!;
+  expect(await canvas.boundingBox()).toEqual({ x: 0, y: 0, width, height });
+  await expect(
+    page.getByRole("heading", { name: "Twilight Grove" }),
+  ).toBeVisible();
+  // Inside the basin, away from the portal sign.
+  await page.mouse.click(width / 2 + 45, height / 2 + 30);
+  await expect(page).toHaveURL(/miejsce=duskwood$/);
+  await expect
+    .poll(async () =>
+      Number((await canvas.getAttribute("data-view"))?.split(" ")[2]),
+    )
+    .toBeCloseTo(Math.min(width / 105, height / 77), 2);
+  await page.getByRole("button", { name: "Przybliż", exact: true }).click();
+  await expect
+    .poll(async () =>
+      Number((await canvas.getAttribute("data-view"))?.split(" ")[2]),
+    )
+    .toBeGreaterThan(Math.min(width / 105, height / 77) * 1.5);
+});

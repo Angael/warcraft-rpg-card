@@ -1,7 +1,8 @@
 /** The map holds together: ids, links to the handbook, every region on its land and every place on its shore. */
 import { HANDBOOK_ENTRIES } from "@wrpg/handbook";
 import { expect, it } from "vitest";
-import { flight, keepInside, viewOf } from "./camera";
+import { flight, keepInside, project, unproject, viewOf } from "./camera";
+import { DUSKWOOD_PLACES, highway, surveyedRoads, trails } from "./duskwood";
 import { LANDMARKS } from "./illustrations";
 import {
   COAST,
@@ -9,11 +10,13 @@ import {
   MAP_REGIONS,
   MAP_SIZE,
   getSpot,
+  readLine,
   regionAt,
   searchSpots,
   spotBox,
 } from "./worldMap";
 import { REGIONS } from "./worldMapData";
+import { ROADS } from "./worldMapShapes";
 
 const spots = [...MAP_REGIONS, ...MAP_PLACES];
 
@@ -95,4 +98,49 @@ it("assigns distinct illustrations to all capitals and only to known landmarks",
   const cells = capitals.map((place) => LANDMARKS.get(place.id));
   expect(cells).not.toContain(undefined);
   expect(new Set(cells).size).toBe(capitals.length);
+});
+
+it("keeps local places searchable in Duskwood", () => {
+  for (const [id, name] of DUSKWOOD_PLACES) {
+    expect(searchSpots(name)[0]?.id).toBe(id);
+    expect(MAP_PLACES.find((place) => place.id === id)?.region?.id, id).toBe(
+      "duskwood",
+    );
+  }
+});
+
+it("connects the southern highway, both towns and every local branch", () => {
+  const generated = ROADS.map(readLine);
+  expect(surveyedRoads(generated)).toHaveLength(
+    generated.length - 4 + highway.length,
+  );
+  const remaining = new Set([...highway, ...trails]);
+  const nodes = new Set(["2497.5,1372.5"]);
+  for (let size = Number.POSITIVE_INFINITY; size > remaining.size; ) {
+    size = remaining.size;
+    for (const line of remaining) {
+      const points = [];
+      for (let i = 0; i < line.length; i += 2)
+        points.push(line.slice(i, i + 2).join(","));
+      if (points.some((p) => nodes.has(p))) {
+        for (const point of points) nodes.add(point);
+        remaining.delete(line);
+      }
+    }
+  }
+  expect(remaining.size).toBe(0);
+  expect(nodes.has("2557.5,1366.5")).toBe(true);
+});
+
+it("keeps world coordinates when a pin moves between screens and zoom levels", () => {
+  for (const frame of [
+    { width: 400, height: 850 },
+    { width: 1400, height: 900 },
+  ]) {
+    const view = viewOf(spotBox(getSpot("duskwood")!), frame, MAP_SIZE);
+    const pixel = project(view, frame, 2529.7, 1359);
+    const point = unproject(view, frame, pixel.x, pixel.y);
+    expect(point.x).toBeCloseTo(2529.7, 6);
+    expect(point.y).toBeCloseTo(1359, 6);
+  }
 });

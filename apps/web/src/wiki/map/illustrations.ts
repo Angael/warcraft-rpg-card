@@ -31,21 +31,18 @@ const SETTLEMENTS: Partial<Record<PlaceKind, number>> = {
   port: 10,
 };
 export function illustrationFor(place: MapPlace) {
+  if (place.id === "raven_hill") return undefined;
   return LANDMARKS.get(place.id) ?? SETTLEMENTS[place.kind];
 }
 
 export const TERRAIN_ART: Partial<Record<DrawingName, number>> = {
   tree: 12,
   pine: 13,
-  peak: 14,
-  peakLeft: 14,
   snowPeak: 14,
   field: 15,
   gold: 22,
   palm: 23,
   violet: 24,
-  ashPeak: 25,
-  redPeak: 26,
   mesa: 27,
   deadTree: 28,
   tuft: 29,
@@ -54,6 +51,8 @@ export const TERRAIN_ART: Partial<Record<DrawingName, number>> = {
   hill: 32,
   dune: 33,
 };
+
+const terrainCells = new Set(Object.values(TERRAIN_ART));
 
 export class Illustrations {
   private cache = new Map<number, OffscreenCanvas>();
@@ -74,6 +73,8 @@ export class Illustrations {
     const c = picture.getContext("2d")!;
     c.imageSmoothingQuality = "high";
     const side = this.sheet.width / 6;
+    if (terrainCells.has(cell))
+      c.filter = "saturate(0.38) sepia(0.4) brightness(0.87)";
     c.drawImage(
       this.sheet,
       (cell % 6) * side,
@@ -85,6 +86,18 @@ export class Illustrations {
       size,
       size,
     );
+    // On the worker, print foliage as a thin wash. Fade the foot of each
+    // group into the paper once, before the tile painter reuses the stamp.
+    if (terrainCells.has(cell)) {
+      c.filter = "none";
+      c.globalCompositeOperation = "destination-in";
+      const fade = c.createLinearGradient(0, 0, 0, size);
+      fade.addColorStop(0, "black");
+      fade.addColorStop(0.52, "black");
+      fade.addColorStop(0.96, "transparent");
+      c.fillStyle = fade;
+      c.fillRect(0, 0, size, size);
+    }
     this.cache.set(key, picture);
     return picture;
   }

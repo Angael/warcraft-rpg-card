@@ -45,6 +45,10 @@ export type PlaceKind =
   | "ruin"
   | "cave"
   | "temple"
+  | "farm"
+  | "grove"
+  | "portal"
+  | "cemetery"
   | "wonder";
 
 export type Place = {
