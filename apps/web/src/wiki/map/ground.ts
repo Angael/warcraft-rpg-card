@@ -1,12 +1,20 @@
 /**
  * Why: the lie of the land. Height, woods and colour of every point come from one place, so what stands on the land and
  * the tint under it always agree: mountains are ochre, hollows dark, woods darker than the meadows between them.
- * In a surveyed region heights follow its crests and scarps; elsewhere the generator's mountains and noise.
+ * In a surveyed region heights follow its crests and scarps; elsewhere the generator's mountains and noise. Surveys of
+ * neighbours add up: what one says near a shared border holds on both sides of it, so there is no seam.
  * Use in: mapPainter (worker). Keep out: lines, buildings and names.
  */
+import { isInside, reach } from "./geometry";
 import type { Palette } from "./mapPainter";
-import { SURVEYS, type Survey } from "./survey";
-import { type Line, MAP_REGIONS, MAP_SIZE, regionAt } from "./worldMap";
+import { type Mark, SURVEYS, type Survey } from "./survey";
+import {
+  type Line,
+  MAP_REGIONS,
+  MAP_SIZE,
+  type MapRegion,
+  regionAt,
+} from "./worldMap";
 import { GROUND } from "./worldMapShapes";
 
 /** A number from 0 to 1 that is always the same for the same spot. */
@@ -29,28 +37,6 @@ const between = (from: number, to: number, v: number) => {
   const t = Math.min(1, Math.max(0, (v - from) / (to - from)));
   return t * t * (3 - 2 * t);
 };
-
-/** Distance from a point to a line's nearest stretch; `side` is 1 on its right, -1 on its left, less past its ends. */
-function reach(line: Line, x: number, y: number, step: 2 | 3) {
-  let best = Number.POSITIVE_INFINITY;
-  let [side, along, index] = [0, 0, 0];
-  for (let i = 0; i + step + 1 < line.length; i += step) {
-    const [ax, ay] = [line[i]!, line[i + 1]!];
-    const [dx, dy] = [line[i + step]! - ax, line[i + step + 1]! - ay];
-    const length = dx * dx + dy * dy || 1e-6;
-    const t = Math.min(
-      1,
-      Math.max(0, ((x - ax) * dx + (y - ay) * dy) / length),
-    );
-    const [px, py] = [x - ax - t * dx, y - ay - t * dy];
-    const d = px * px + py * py;
-    if (d >= best) continue;
-    best = d;
-    [along, index] = [t, i];
-    side = (dx * (y - ay) - dy * (x - ax)) / Math.sqrt(length * d || 1e-6);
-  }
-  return { d: Math.sqrt(best), side, along, index };
-}
 
 type Grid = {
   left: number;
@@ -105,22 +91,43 @@ function measured(
 const isNearby = ({ box }: Measured, x: number, y: number) =>
   x > box[0] && y > box[1] && x < box[2] && y < box[3];
 
+const SMALL_MARKS = new Set<Mark>(["cross", "stone", "menhir", "stump"]);
+const LARGE_MARKS = new Set<Mark>([
+  "abbey",
+  "cathedral",
+  "garrison",
+  "gate",
+  "spire",
+  "sawmill",
+]);
 /** How far around its region a survey still has a say. */
-const EDGE = 8;
+export const EDGE = 8;
 /** What a survey says about each spot, worked out once: mountains, the fall of scarps, room kept free of trees. */
-type Lie = {
-  survey: Survey;
+export type Lie = {
+  region: MapRegion;
+  /** 1 in the region, 0 from EDGE away on, in between around its border. */
+  known: Grid;
+  /** Cells with nothing but the region around them: no need to ask its border there. */
+  isDeep: Uint8Array;
   mountains: Grid;
   scarps: Grid;
   open: Grid;
   woods: Grid;
 };
-function lieOf(survey: Survey): Lie {
-  const { box } = MAP_REGIONS.find(({ id }) => id === survey.region)!;
+export function lieOf(survey: Survey): Lie {
+  const region = MAP_REGIONS.find(({ id }) => id === survey.region)!;
+  const { box } = region;
   const cell = 0.5;
   const [left, top] = [box.left - EDGE, box.top - EDGE];
   const columns = Math.ceil((box.right - left + EDGE) / cell);
   const rows = Math.ceil((box.bottom - top + EDGE) / cell);
+  const { known, isDeep } = knownIn(region, {
+    left,
+    top,
+    columns,
+    rows,
+    cell,
+  });
   const grid = (): Grid => ({
     left,
     top,
@@ -134,6 +141,9 @@ function lieOf(survey: Survey): Lie {
     ...survey.roads.map((line): [Line, number] => [line, 1.3]),
     ...survey.trails.map((line): [Line, number] => [line, 0.9]),
     ...survey.banks.map((line): [Line, number] => [line, 0.8]),
+    ...survey.cities.flatMap(({ walls }) =>
+      walls.map((line): [Line, number] => [line, 1.3]),
+    ),
     ...survey.rivers.map(({ line, width }): [Line, number] => [
       line,
       width * 0.5 + 0.9,
@@ -149,9 +159,23 @@ function lieOf(survey: Survey): Lie {
     measured(line, 0, 3, 2 * Math.max(...line.filter((_, i) => i % 3 === 2))),
   );
   const banks = survey.banks.map((line) => measured(line, 0, 2, 17));
+  /** Nothing grows in a lake or between the houses of a city. */
+  const filled = [
+    ...survey.lakes.map(({ rings }) => ({ rings, by: 1.1 })),
+    ...survey.cities.flatMap(({ quarters }) =>
+      quarters.map(({ ring }) => ({ rings: [ring], by: 0.9 })),
+    ),
+  ].map(({ rings, by }) => ({
+    rings,
+    ...measured(rings[0]!, by, 2, by * 1.5),
+  }));
   const spots: [number, number, number, number][] = [
     ...survey.marks.map(({ kind, x, y }): [number, number, number, number] =>
-      kind === "cross" || kind === "stone" ? [x, y, 1.3, 1.3] : [x, y, 2, 1.9],
+      SMALL_MARKS.has(kind)
+        ? [x, y, 1.3, 1.3]
+        : LARGE_MARKS.has(kind)
+          ? [x, y - 0.8, 3.2, 2.8]
+          : [x, y, 2, 1.9],
     ),
     ...survey.fields.map(({ x, y, w, h }): [number, number, number, number] => [
       x,
@@ -160,9 +184,24 @@ function lieOf(survey: Survey): Lie {
       h * 0.85,
     ]),
     // Names are printed on the land: nothing grows through them.
-    ...[...survey.labels.values()].map(
-      ({ x, y }): [number, number, number, number] => [x, y, 4.2, 1.7],
+    ...[...survey.labels].map(
+      ([id, { x, y }]): [number, number, number, number] => [
+        x,
+        y,
+        Math.max(
+          4.2,
+          (survey.places.find((place) => place.id === id)?.name.length ?? 0) *
+            0.36,
+        ),
+        1.7,
+      ],
     ),
+    ...survey.cities.map(({ label }): [number, number, number, number] => [
+      label.x,
+      label.y,
+      8.5,
+      2.4,
+    ]),
   ];
   for (let row = 0; row < rows; row++)
     for (let column = 0; column < columns; column++) {
@@ -176,13 +215,25 @@ function lieOf(survey: Survey): Lie {
         const { d } = reach(line, x, y, 2);
         room = Math.max(room, 1.5 - d / width);
       }
+      for (const entry of filled) {
+        if (!isNearby(entry, x, y)) continue;
+        if (isInside({ x, y }, entry.rings)) room = 2;
+        else
+          for (const ring of entry.rings)
+            room = Math.max(room, 1.5 - reach(ring, x, y).d / entry.width);
+      }
+      let closest = 2.25;
       for (const [sx, sy, rx, ry] of spots)
-        room = Math.max(room, 1.5 - Math.hypot((x - sx) / rx, (y - sy) / ry));
+        closest = Math.min(
+          closest,
+          ((x - sx) / rx) ** 2 + ((y - sy) / ry) ** 2,
+        );
+      room = Math.max(room, 1.5 - Math.sqrt(closest));
       open.data[at] = Math.min(1, room * 2);
-      let wood = 0;
+      closest = 1 / 0.49;
       for (const { x: u, y: v, w, h } of survey.woods)
-        wood = Math.max(wood, 1 - Math.hypot((x - u) / w, (y - v) / h) * 0.7);
-      woods.data[at] = wood;
+        closest = Math.min(closest, ((x - u) / w) ** 2 + ((y - v) / h) ** 2);
+      woods.data[at] = Math.max(0, 1 - Math.sqrt(closest) * 0.7);
       let height = 0;
       for (const entry of crests) {
         if (!isNearby(entry, x, y)) continue;
@@ -202,7 +253,65 @@ function lieOf(survey: Survey): Lie {
       }
       scarps.data[at] = Math.max(-1, Math.min(1, fall));
     }
-  return { survey, mountains, scarps, open, woods };
+  return { region, known, isDeep, mountains, scarps, open, woods };
+}
+
+/** Fills the region row by row, then measures how far outside each cell lies. */
+function knownIn(
+  { rings }: MapRegion,
+  grid: Omit<Grid, "data">,
+): Pick<Lie, "known" | "isDeep"> {
+  const { left, top, columns, rows, cell } = grid;
+  const data = new Float32Array(columns * rows).fill(EDGE);
+  for (let row = 0; row < rows; row++) {
+    const y = top + (row + 0.5) * cell;
+    const cuts: number[] = [];
+    for (const ring of rings)
+      for (let i = 0; i + 3 < ring.length; i += 2) {
+        const [ay, by] = [ring[i + 1]!, ring[i + 3]!];
+        if (ay > y !== by > y)
+          cuts.push(
+            ring[i]! + ((y - ay) / (by - ay)) * (ring[i + 2]! - ring[i]!),
+          );
+      }
+    cuts.sort((a, b) => a - b);
+    for (let i = 0; i + 1 < cuts.length; i += 2) {
+      const first = Math.max(0, Math.ceil((cuts[i]! - left) / cell - 0.5));
+      const end = Math.min(
+        columns,
+        Math.ceil((cuts[i + 1]! - left) / cell - 0.5),
+      );
+      if (first < end) data.fill(0, row * columns + first, row * columns + end);
+    }
+  }
+  const isDeep = new Uint8Array(data.length);
+  for (let at = columns + 1; at < data.length - columns - 1; at++) {
+    let out = 0;
+    for (const row of [at - columns, at, at + columns])
+      out += data[row - 1]! + data[row]! + data[row + 1]!;
+    isDeep[at] = out === 0 ? 1 : 0;
+  }
+  const [straight, across] = [cell, cell * Math.SQRT2];
+  const pass = (at: number, step: 1 | -1) => {
+    const column = at % columns;
+    const before = at - step * columns;
+    const hasSide = step > 0 ? column > 0 : column < columns - 1;
+    const hasFar = step > 0 ? column < columns - 1 : column > 0;
+    const isIn = before >= 0 && before < data.length;
+    data[at] = Math.min(
+      data[at]!,
+      hasSide ? data[at - step]! + straight : EDGE,
+      isIn ? data[before]! + straight : EDGE,
+      isIn && hasSide ? data[before - step]! + across : EDGE,
+      isIn && hasFar ? data[before + step]! + across : EDGE,
+    );
+  };
+  for (let at = 0; at < data.length; at++) pass(at, 1);
+  for (let at = data.length - 1; at >= 0; at--) pass(at, -1);
+  return {
+    known: { ...grid, data: data.map((d) => between(EDGE - 1, 1, d)) },
+    isDeep,
+  };
 }
 
 type Shade = [number, number, number];
@@ -216,16 +325,22 @@ function shadeOf(color: string): Shade {
 }
 
 const SAMPLES = 128;
+const NONE: readonly Lie[] = [];
 
 export class Ground {
   /** Region number * 3 + 1 for mountains, by squares of GROUND.cell. */
   private readonly cells: Uint16Array;
   private readonly ranges: Grid;
-  private readonly lies = new Map<Survey, Lie>();
   private readonly areas = SURVEYS.map((survey) => ({
     survey,
     box: MAP_REGIONS.find(({ id }) => id === survey.region)!.box,
+    lie: undefined as Lie | undefined,
   }));
+  private near: { x: number; y: number; lies: readonly Lie[] } = {
+    x: Number.NaN,
+    y: Number.NaN,
+    lies: [],
+  };
   /** From afar the generator's mountains do: surveys are worked out only when one comes closer. */
   isSurveyed = false;
   private readonly tint: ImageData;
@@ -263,6 +378,18 @@ export class Ground {
   }
 
   regionAt(x: number, y: number) {
+    // The squares are coarse: along a border that was read off a chart, ask the border itself.
+    let isEdge = false;
+    for (const { region, known, isDeep } of this.liesAt(x, y)) {
+      const column = Math.floor((x - known.left) / known.cell);
+      const row = Math.floor((y - known.top) / known.cell);
+      if (isDeep[row * known.columns + column]) return region;
+      const share = sample(known, x, y);
+      if (share > 0.999 && isInside({ x, y }, region.rings)) return region;
+      // A square is told by its middle, so it can be wrong only this close to the border.
+      isEdge ||= share > 0.7;
+    }
+    if (isEdge) return regionAt({ x, y });
     const column = Math.floor(x / GROUND.cell);
     if (column < 0 || column >= GROUND.columns || y < 0 || y >= MAP_SIZE.height)
       return;
@@ -270,46 +397,53 @@ export class Ground {
       this.cells[Math.floor(y / GROUND.cell) * GROUND.columns + column]!;
     return cell ? MAP_REGIONS[Math.floor(cell / 3) - 1] : undefined;
   }
-  private lieAt(x: number, y: number) {
-    if (!this.isSurveyed) return;
-    const area = this.areas.find(
-      ({ box }) =>
-        x > box.left - EDGE &&
-        x < box.right + EDGE &&
-        y > box.top - EDGE &&
-        y < box.bottom + EDGE,
-    );
-    if (!area) return;
-    let lie = this.lies.get(area.survey);
-    if (!lie) {
-      lie = lieOf(area.survey);
-      this.lies.set(area.survey, lie);
+  /** All surveys with a say here; each is worked out when first needed. */
+  private liesAt(x: number, y: number): readonly Lie[] {
+    if (!this.isSurveyed) return NONE;
+    // Asked several times over for the same spot.
+    if (this.near.x === x && this.near.y === y) return this.near.lies;
+    let lies = NONE;
+    for (const area of this.areas) {
+      const { box } = area;
+      if (
+        x < box.left - EDGE ||
+        x > box.right + EDGE ||
+        y < box.top - EDGE ||
+        y > box.bottom + EDGE
+      )
+        continue;
+      area.lie ??= lieOf(area.survey);
+      lies = [...lies, area.lie];
     }
-    return lie;
-  }
-  /** 1 in a surveyed region, 0 away from it, in between around its border. */
-  private known(x: number, y: number, { mountains: m }: Lie) {
-    const edge = Math.min(
-      x - m.left,
-      y - m.top,
-      m.left + m.columns * m.cell - x,
-      m.top + m.rows * m.cell - y,
-    );
-    return between(1, 7, edge);
+    this.near = { x, y, lies };
+    return lies;
   }
 
   /** How much of a mountain stands here: from about 0.5 up it is rock. */
   mountain(x: number, y: number) {
-    const lie = this.lieAt(x, y);
-    const wild = sample(this.ranges, x, y);
-    if (!lie) return wild;
-    const known = this.known(x, y, lie);
-    return wild * (1 - known) + sample(lie.mountains, x, y) * known;
+    let known = 0;
+    let height = 0;
+    for (const lie of this.liesAt(x, y)) {
+      const share = sample(lie.known, x, y);
+      known = Math.max(known, share);
+      height = Math.max(height, sample(lie.mountains, x, y) * share);
+    }
+    return known === 1
+      ? height
+      : Math.max(height, sample(this.ranges, x, y) * (1 - known));
+  }
+  /** The fall of scarps, from -1 to 1. */
+  private scarp(x: number, y: number) {
+    let fall = 0;
+    for (const { scarps } of this.liesAt(x, y)) fall += sample(scarps, x, y);
+    return fall;
   }
   /** Room for what people made, 0 to 1. */
   open(x: number, y: number) {
-    const lie = this.lieAt(x, y);
-    return lie ? sample(lie.open, x, y) : 0;
+    let room = 0;
+    for (const { open } of this.liesAt(x, y))
+      room = Math.max(room, sample(open, x, y));
+    return room;
   }
   /** Where woods stand, 0 to 1: in clumps, with meadows between them. */
   woods(x: number, y: number, density: number, size = 1) {
@@ -317,8 +451,9 @@ export class Ground {
       noise(x / (15 * size), y / (12 * size), 41) * 1.1 +
       noise(x / (5.3 * size), y / (4.6 * size), 42) * 0.75 +
       noise(x / (1.9 * size), y / (1.9 * size), 43) * 0.3;
-    const lie = this.lieAt(x, y);
-    const known = lie ? sample(lie.woods, x, y) * 0.55 : 0;
+    let known = 0;
+    for (const { woods } of this.liesAt(x, y))
+      known = Math.max(known, sample(woods, x, y) * 0.55);
     return (
       between(0.34, 0.6, clumps + 0.1 + known + density * 0.72) *
       (1 - this.open(x, y))
@@ -357,16 +492,14 @@ export class Ground {
           fine * noise(x / 1.7, y / 1.7, 4) * 1.5;
         const at = row * (n + 1) + column;
         const mountain = this.mountain((x + wx) / 2, (y + wy) / 2);
-        const lie = this.lieAt(x, y);
         // Under a scarp the shift would tear the edge from its hatching: only a little of it here.
-        const scarp = lie
-          ? sample(lie.scarps, x + (wx - x) * 0.25, y + (wy - y) * 0.25)
-          : 0;
+        const scarp = this.scarp(x + (wx - x) * 0.25, y + (wy - y) * 0.25);
         const rolling =
           noise(wx / 26, wy / 21, 5) +
           noise(wx / 9, wy / 8, 6) * 0.45 +
           patch(wx, wy) * 0.5;
-        const rock = between(0.2, 0.8, mountain) * (1 - this.open(x, y) * 0.5);
+        const rock =
+          between(0.26, 0.82, mountain) * (1 - this.open(x, y) * 0.5);
         colors[at * 2] = rolling * 0.62 + scarp * 0.42;
         colors[at * 2 + 1] = rock;
         heights[at] =
@@ -473,7 +606,7 @@ function wash(
       if (isEdge) c.stroke(path);
       else c.fill(path, "evenodd");
     }
-  const soft = sheet(sheet(canvas, 220).canvas, 1500);
+  const soft = sheet(sheet(canvas, 440).canvas, 1500);
   return soft.c.getImageData(0, 0, 1500, 1000);
 }
 
@@ -493,6 +626,17 @@ function readCells() {
   );
   for (const { region } of SURVEYS) {
     const { box } = MAP_REGIONS.find(({ id }) => id === region)!;
+    // Land the survey took away would still grow trees.
+    const own = numbers.get(region)!;
+    for (let i = 0; i < cells.length; i++) {
+      const [x, y] = [(i % columns) * cell, Math.floor(i / columns) * cell];
+      const isFar =
+        x < box.left - cell * 2 ||
+        x > box.right + cell ||
+        y < box.top - cell * 2 ||
+        y > box.bottom + cell;
+      if (isFar && cells[i]! - (cells[i]! % 3) === own) cells[i] = 0;
+    }
     for (
       let row = Math.floor(box.top / cell) - 2;
       row < box.bottom / cell + 2;
@@ -508,7 +652,7 @@ function readCells() {
           x: (column + 0.5) * cell,
           y: (row + 0.5) * cell,
         });
-        if (found) cells[index] = numbers.get(found.id)! + (cells[index]! % 3);
+        cells[index] = found ? numbers.get(found.id)! + (cells[index]! % 3) : 0;
       }
   }
   return cells;

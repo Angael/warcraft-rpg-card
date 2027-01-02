@@ -15,6 +15,7 @@ export type Tree =
   | "palm"
   | "gold"
   | "violet"
+  | "linden"
   | "snowPine";
 
 const VARIANTS = 9;
@@ -34,7 +35,7 @@ function stampOf(key: string, size: number, draw: (c: Pen) => void) {
   return canvas;
 }
 /** `width` is in map units, `k` in device pixels per unit. */
-function put(
+export function stampAt(
   c: Pen,
   key: string,
   x: number,
@@ -64,7 +65,7 @@ export function putRock(
   luck: number,
 ) {
   const variant = Math.floor(luck * VARIANTS);
-  put(c, `${kind}${variant}`, x, y, width, k, (pen) =>
+  stampAt(c, `${kind}${variant}`, x, y, width, k, (pen) =>
     rock(pen, ink, kind, variant),
   );
 }
@@ -79,7 +80,7 @@ export function putTree(
   luck: number,
 ) {
   const variant = Math.floor(luck * 5);
-  put(c, `${kind}${variant}`, x, y, width, k, (pen) =>
+  stampAt(c, `${kind}${variant}`, x, y, width, k, (pen) =>
     tree(pen, ink, kind, variant),
   );
 }
@@ -95,7 +96,7 @@ export function putPlot(
   luck: number,
 ) {
   const variant = Math.floor(luck * 7);
-  put(c, `plot${variant}`, x, y, width, k, (pen) => {
+  stampAt(c, `plot${variant}`, x, y, width, k, (pen) => {
     pen.translate(0, -0.3);
     pen.rotate((chance(variant, 1, 91) - 0.5) * 1.5);
     const half = 0.26 + chance(variant, 2, 91) * 0.1;
@@ -168,12 +169,9 @@ function rock(c: Pen, ink: Ink, kind: Rock, variant: number) {
   const mass = new Path2D(outline);
   mass.quadraticCurveTo(0.3, 0.1, 0.05, 0.085);
   mass.quadraticCurveTo(-0.3, 0.1, -0.62, 0);
-  // Opaque, so that it hides what stands behind; only the very foot melts into the ground.
   const wash = c.createLinearGradient(0, -tall, 0, 0.1);
   wash.addColorStop(0, ink[light]);
   wash.addColorStop(0.42, ink[body]);
-  wash.addColorStop(0.8, ink[body]);
-  wash.addColorStop(1, "transparent");
   c.fillStyle = wash;
   c.fill(mass);
   c.save();
@@ -238,6 +236,15 @@ function rock(c: Pen, ink: Ink, kind: Rock, variant: number) {
   c.lineWidth = 0.024;
   c.globalAlpha = 0.92;
   c.stroke(outline);
+  // Opaque above, so that it hides what stands behind; the very foot, with its shading, melts into the ground.
+  const melt = c.createLinearGradient(0, -0.09, 0, 0.085);
+  melt.addColorStop(0, "rgb(0 0 0 / 0)");
+  melt.addColorStop(1, "rgb(0 0 0 / 1)");
+  c.globalCompositeOperation = "destination-out";
+  c.globalAlpha = 1;
+  c.fillStyle = melt;
+  c.fillRect(-1, -0.09, 2, 0.6);
+  c.globalCompositeOperation = "source-over";
   // Long strokes at the foot tie neighbours into one range.
   c.lineWidth = 0.012;
   c.globalAlpha = 0.6;
@@ -262,6 +269,7 @@ const LEAVES: Record<Tree, keyof Ink> = {
   palm: "palm",
   gold: "autumn",
   violet: "magic",
+  linden: "fresh",
   snowPine: "snow",
 };
 function tree(c: Pen, ink: Ink, kind: Tree, variant: number) {

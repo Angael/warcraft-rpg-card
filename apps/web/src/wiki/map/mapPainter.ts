@@ -7,8 +7,21 @@
 import { type Rock, type Tree, putPlot, putRock, putTree } from "./glyphs";
 import { Ground, chance } from "./ground";
 import { type DrawingName, type Ink, drawingOf } from "./mapSprites";
-import { SURVEYS, keptRivers, surveyedRoads } from "./survey";
-import { paintScarps, paintSettlements } from "./surveyPainter";
+import {
+  SURVEYS,
+  type Survey,
+  keptLakes,
+  keptRivers,
+  surveyedRoads,
+} from "./survey";
+import {
+  paintAfloat,
+  paintBridges,
+  paintFootprint,
+  paintGrounds,
+  paintScarps,
+  paintSettlements,
+} from "./surveyPainter";
 import { BORDERS, COAST, type Line, MAP_SIZE, readLine } from "./worldMap";
 import type { Terrain } from "./worldMapData";
 import { LAKES, RIVERS, ROADS, SHIPS } from "./worldMapShapes";
@@ -46,6 +59,8 @@ export function pathOf(lines: readonly Line[], isClosed = false): Path2D {
   return path;
 }
 type Piece = { path: Path2D; box: [number, number, number, number] };
+/** Water of a city shows only near, with the city. */
+type WaterPiece = Piece & { isCity: boolean };
 type Pen = OffscreenCanvasRenderingContext2D;
 type Near = (pieces: readonly Piece[], by: number) => Piece[];
 type Stroke = (pieces: readonly Piece[], width: number, color: string) => void;
@@ -96,6 +111,7 @@ const GROWTH: Record<
   blight: [0.42, "dead", "dead", "pine", "dead"],
   autumn: [0.62, "gold", "gold", "oak", "gold"],
   magic: [0.6, "violet", "violet", "oak", "violet"],
+  meadows: [0.5, "linden", "oak", "linden", "linden", "pine", "linden"],
 };
 const TREES = new Set<string>([
   "oak",
@@ -104,6 +120,7 @@ const TREES = new Set<string>([
   "palm",
   "gold",
   "violet",
+  "linden",
   "snowPine",
 ] satisfies Tree[]);
 const ROCKS: Partial<Record<Terrain, Rock>> = {
@@ -118,16 +135,31 @@ const PLANT = [4, 5, 7, 10, 13, 16, 20];
 const PEAK = [10, 14, 19, 27, 36, 50, 70];
 const NEAR_PLANT = 1.75;
 const NEAR_PEAK = 6.4;
+/** How wide a field of the generated lands is, and the square each has to itself. */
+const PLOT = 3.4;
+const PLOT_CELL = PLOT * 1.34;
 
 export class MapPainter {
   private readonly coast = COAST.map(pieceOf(true));
   private readonly shore = shorten(COAST).map(pieceOf());
   private readonly borders = shorten(BORDERS).map(pieceOf());
-  private readonly lakes = LAKES.map(readLine).map(pieceOf(true));
+  private readonly lakes: WaterPiece[] = [
+    ...keptLakes(LAKES.map(readLine)).map((line) => ({
+      ...pieceOf(true)(line),
+      isCity: false,
+    })),
+    ...SURVEYS.flatMap(({ lakes }) => lakes).map(({ rings, isCity }) => ({
+      box: pieceOf()(rings[0]!).box,
+      path: pathOf(rings, true),
+      isCity,
+    })),
+  ];
   private readonly rivers = keptRivers(RIVERS.map(readLine)).map(pieceOf());
-  private readonly broadRivers = SURVEYS.flatMap(({ rivers }) => rivers).map(
-    ({ width, line }) => ({ width, ...pieceOf()(line) }),
-  );
+  private readonly broadRivers: (WaterPiece & { width: number })[] =
+    SURVEYS.flatMap(({ rivers }) => rivers).map(({ line, ...river }) => ({
+      ...river,
+      ...pieceOf()(line),
+    }));
   private readonly roads = surveyedRoads(ROADS.map(readLine)).map(pieceOf());
   private readonly paths = SURVEYS.flatMap(({ trails }) => trails).map(
     pieceOf(),
@@ -137,7 +169,12 @@ export class MapPainter {
   private readonly palette: Palette;
   private readonly density: number;
   private readonly grain = paperGrain();
-  private readonly ways: Uint8ClampedArray;
+  private readonly ways: Uint8Array;
+  /** What each survey draws, and where. */
+  private readonly surveys = SURVEYS.map((survey) => ({
+    survey,
+    box: boxAround(survey),
+  }));
 
   constructor(palette: Palette, density: number) {
     this.palette = palette;
@@ -146,26 +183,42 @@ export class MapPainter {
     this.ways = this.markWays();
   }
 
-  /** Water and roads, two units to a pixel */
+  /** 1 for roads, 2 for water and shores, a unit to a pixel. */
   private markWays() {
-    const c = new OffscreenCanvas(
-      MAP_SIZE.width / 2,
-      MAP_SIZE.height / 2,
-    ).getContext("2d", { willReadFrequently: true })!;
-    c.scale(0.5, 0.5);
+    const c = new OffscreenCanvas(MAP_SIZE.width, MAP_SIZE.height).getContext(
+      "2d",
+      { willReadFrequently: true },
+    )!;
     c.lineJoin = c.lineCap = "round";
-    c.lineWidth = 2.6;
-    for (const { path } of [...this.rivers, ...this.roads]) c.stroke(path);
-    for (const { path } of this.lakes) {
-      c.fill(path);
+    c.lineWidth = 2.4;
+    c.strokeStyle = "red";
+    for (const { path } of this.roads) c.stroke(path);
+    c.strokeStyle = c.fillStyle = "blue";
+    for (const { path } of this.rivers) c.stroke(path);
+    for (const { path, width } of this.broadRivers) {
+      c.lineWidth = width + 1;
       c.stroke(path);
     }
-    return c.getImageData(0, 0, c.canvas.width, c.canvas.height).data;
+    c.lineWidth = 1.6;
+    for (const { path } of this.coast) c.stroke(path);
+    for (const { path } of this.lakes) {
+      c.fill(path, "evenodd");
+      c.stroke(path);
+    }
+    const { data } = c.getImageData(0, 0, c.canvas.width, c.canvas.height);
+    const ways = new Uint8Array(data.length / 4);
+    for (let i = 0; i < ways.length; i++)
+      if (data[i * 4 + 3]! > 110)
+        ways[i] = data[i * 4 + 2]! > data[i * 4]! ? 2 : 1;
+    return ways;
   }
   /** Whether a road or water runs here, so that nothing grows on it. */
   private isWay(x: number, y: number) {
-    const width = MAP_SIZE.width / 2;
-    return this.ways[((y >> 1) * width + (x >> 1)) * 4 + 3]! > 90;
+    return this.ways[(y | 0) * MAP_SIZE.width + (x | 0)]! > 0;
+  }
+
+  private isWater(x: number, y: number) {
+    return this.ways[(y | 0) * MAP_SIZE.width + (x | 0)] === 2;
   }
 
   /** `isNear` brings out what belongs to one region: paths, houses, single trees. */
@@ -243,22 +296,34 @@ export class MapPainter {
       for (const width of [22, 13, 6]) stroke(shore, px(width), palette.ink);
       c.globalAlpha = 1;
       this.paintBorders(c, level, near, stroke, px);
-      this.paintWater(c, level, near, stroke, px);
-      const here = isNear
-        ? SURVEYS.filter(
-            ({ crests, rivers }) =>
-              near(
-                [...crests, ...rivers.map(({ line }) => line)].map(pieceOf()),
-                10,
-              ).length > 0,
-          )
-        : [];
-      for (const survey of here) paintScarps(c, palette, survey);
+      const view = [left, top, left + side, top + side] as const;
+      const here =
+        level >= 3
+          ? this.surveys
+              .filter(
+                ({ box }) =>
+                  box[0] < view[2] &&
+                  box[1] < view[3] &&
+                  box[2] > view[0] &&
+                  box[3] > view[1],
+              )
+              .map(({ survey }) => survey)
+          : [];
+      const close = isNear ? here : [];
+      if (!isNear)
+        for (const survey of here) paintFootprint(c, palette, survey);
+      for (const survey of close) paintGrounds(c, palette, survey);
+      this.paintWater(c, level, isNear, near, stroke, px);
+      for (const survey of close) paintScarps(c, palette, survey);
       this.paintRoads(c, level, isNear, near, stroke, px);
-      for (const survey of here) paintSettlements(c, palette, survey);
-      this.paintGrowth(c, level, left, top, side, isNear);
+      for (const survey of close) paintBridges(c, palette, survey);
       c.restore();
       stroke(shore, px(level < 2 ? 1.5 : 2), palette.ink);
+      // Past the edge of the land too: trees and peaks on a shore stand higher than it, quays lead out.
+      for (const survey of close) paintAfloat(c, palette, survey);
+      for (const survey of close)
+        paintSettlements(c, palette, survey, view, k * this.density);
+      this.paintGrowth(c, level, left, top, side, isNear);
     }
     c.save();
     c.globalCompositeOperation = "overlay";
@@ -289,6 +354,7 @@ export class MapPainter {
   private paintWater(
     c: Pen,
     level: number,
+    isNear: boolean,
     near: Near,
     stroke: Stroke,
     px: (length: number) => number,
@@ -300,7 +366,9 @@ export class MapPainter {
       const width = px([0, 0.9, 1.5, 2.6, 4.4, 7, 12][level]!);
       stroke(rivers, width + edge, palette.ink);
       stroke(rivers, width, palette.water);
-      const broad = near(this.broadRivers, 4) as typeof this.broadRivers;
+      const broad = (
+        near(this.broadRivers, 4) as typeof this.broadRivers
+      ).filter(({ isCity }) => isNear || !isCity);
       const wide = (river: { width: number }) =>
         Math.max(width, river.width * Math.min(1, 0.4 + level * 0.12));
       for (const river of broad)
@@ -313,9 +381,10 @@ export class MapPainter {
           stroke([river], wide(river) * share, palette.paper);
       c.globalAlpha = 1;
     }
-    for (const { path } of near(this.lakes, 4)) {
+    for (const { path, isCity } of near(this.lakes, 4) as WaterPiece[]) {
+      if (isCity && !isNear) continue;
       c.fillStyle = palette.water;
-      c.fill(path);
+      c.fill(path, "evenodd");
       c.strokeStyle = palette.ink;
       c.lineWidth = edge * 0.7;
       c.stroke(path);
@@ -401,6 +470,12 @@ export class MapPainter {
         // Roads go between mountains, not under them.
         const foot = peak * 0.3;
         if ([-foot, 0, foot].some((by) => ground.open(x + by, y) > 0.3)) return;
+        // The lines at their foot run out wider still, and not over water.
+        if (
+          isNear &&
+          [-2.2, -1.2, 1.2, 2.2].some((by) => this.isWater(x + by * foot, y))
+        )
+          return;
         const size =
           peak * (0.52 + Math.min(1, height) * 0.42 + luck(3) * 0.34);
         const kind = ROCKS[region.terrain] ?? "rock";
@@ -411,6 +486,14 @@ export class MapPainter {
         });
       });
     }
+    if (isNear)
+      scatter(PLOT_CELL, PLOT_CELL, PLOT, 300, (x, y) => {
+        const plot = this.plotIn(
+          Math.floor(x / PLOT_CELL),
+          Math.floor(y / PLOT_CELL),
+        );
+        if (plot) putPlot(c, palette, plot.x, plot.y, PLOT, pixels, plot.shape);
+      });
     if (level > 1) {
       const plant = isNear ? NEAR_PLANT : PLANT[level]! / k;
       const gap = plant * (isNear ? 0.82 : 0.9);
@@ -427,7 +510,8 @@ export class MapPainter {
         if (
           ground.mountain(x, y) > 0.32 ||
           ground.open(x, y) > 0.35 ||
-          this.isWay(x, y)
+          this.isWay(x, y) ||
+          (isNear && this.isOnPlot(x, y))
         )
           return;
         const kind = kinds[Math.floor(luck(4) * kinds.length)]!;
@@ -441,16 +525,8 @@ export class MapPainter {
           });
           return;
         }
-        if (kind === "field") {
-          // Fields belong to the close look.
-          if (!isNear || luck(7) > 0.34) return;
-          const shape = luck(6);
-          stamps.push({
-            y,
-            draw: () => putPlot(c, palette, x, y, size * 2, pixels, shape),
-          });
-          return;
-        }
+        // Fields are laid out on their own, or they would lie on each other.
+        if (kind === "field") return;
         // Dunes and the like are wider than a tree and stand apart.
         const isWide = kind === "hill" || kind === "mesa" || kind === "dune";
         if (isWide && luck(7) > 0.3) return;
@@ -469,6 +545,45 @@ export class MapPainter {
     }
     stamps.sort((a, b) => a.y - b.y);
     for (const { draw } of stamps) draw();
+  }
+
+  /** The field of one square, if there is one: it never reaches past the square. */
+  private readonly plotIn = (column: number, row: number) => {
+    const luck = (salt: number) => chance(column, row, 400 + salt);
+    if (luck(1) > 0.5) return;
+    const slack = PLOT_CELL - PLOT;
+    const x = (column + 0.5) * PLOT_CELL + (luck(2) - 0.5) * slack;
+    const y = (row + 0.5) * PLOT_CELL + (luck(3) - 0.5) * slack;
+    const { ground } = this;
+    const region = ground.regionAt(x, y);
+    if (!region || !GROWTH[region.terrain].includes("field")) return;
+    const half = PLOT / 2;
+    for (const [dx, dy] of [
+      [0, 0],
+      [-half, 0],
+      [half, 0],
+      [0, -half],
+      [0, half],
+    ] as const)
+      if (
+        this.isWay(x + dx, y + dy) ||
+        ground.mountain(x + dx, y + dy) > 0.25 ||
+        ground.open(x + dx, y + dy) > 0.2
+      )
+        return;
+    return { x, y, shape: luck(4) };
+  };
+  private isOnPlot(x: number, y: number) {
+    const plot = this.plotIn(
+      Math.floor(x / PLOT_CELL),
+      Math.floor(y / PLOT_CELL),
+    );
+    return Boolean(
+      plot &&
+        Math.abs(plot.x - x) < PLOT * 0.62 &&
+        plot.y - y < PLOT * 0.5 &&
+        y - plot.y < PLOT * 0.75,
+    );
   }
 
   // ---------- The open sea ----------
@@ -541,6 +656,31 @@ export class MapPainter {
       }
     c.restore();
   }
+}
+
+/** Everything a survey draws, with room for its tallest sign. */
+function boxAround(survey: Survey): Piece["box"] {
+  const box: Piece["box"] = [1e9, 1e9, -1e9, -1e9];
+  const add = (x: number, y: number) => {
+    box[0] = Math.min(box[0], x - 8);
+    box[1] = Math.min(box[1], y - 8);
+    box[2] = Math.max(box[2], x + 8);
+    box[3] = Math.max(box[3], y + 8);
+  };
+  const { banks, trails, roads, fences, cities, marks, fields } = survey;
+  for (const line of [
+    ...banks,
+    ...trails,
+    ...roads,
+    ...fences,
+    ...cities.flatMap(({ walls, quays }) => [
+      ...walls,
+      ...quays.map(({ line }) => line),
+    ]),
+  ])
+    for (let i = 0; i < line.length; i += 2) add(line[i]!, line[i + 1]!);
+  for (const { x, y } of [...marks, ...fields]) add(x, y);
+  return box;
 }
 
 /** Open water the decorations lie on; the whirlpool is also a place on the map. */

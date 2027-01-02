@@ -8,8 +8,9 @@
  * Use in: MapEngine, which lays out again when its size changes. Keep out: drawing.
  */
 import { CLOSEST, type Size, wholeScale } from "./camera";
+import { isInside } from "./geometry";
 import { LANDMARKS } from "./illustrations";
-import { SURVEYS } from "./survey";
+import { SURVEYS, keptLakes } from "./survey";
 import {
   MAP_PLACES,
   MAP_REGIONS,
@@ -17,8 +18,10 @@ import {
   type MapPlace,
   type Point,
   type Spot,
+  readLine,
 } from "./worldMap";
 import { CONTINENTS, type PlaceKind, WATERS } from "./worldMapData";
+import { LAKES } from "./worldMapShapes";
 
 export type NameStyle =
   | "continent"
@@ -47,6 +50,10 @@ export type Label = {
   sign?: Growth;
   /** Of the sign; without one the name lies on `at`. */
   side?: Side;
+  /** With a sign: the name is printed here, away from it. */
+  name?: Point;
+  /** The sign stands on land drawn for it. */
+  stands?: boolean;
   spot?: Spot;
 };
 export type Side = "below" | "above" | "right" | "left";
@@ -102,7 +109,7 @@ export const isPrinted = ({ id, region }: MapPlace) =>
 export const linesOf = (name: string) =>
   name
     .replace(
-      / (Cemetery|Catacombs|Farmstead|Orchard|Ogre Mound|Mistmantle)$/,
+      / (Cemetery|Catacombs|Farmstead|Orchard|Ogre Mound|Mistmantle|Pumpkin Patch|Logging Camp)$/,
       "\n$1",
     )
     .replace(/^(Twilight|Brightwood) /, "$1\n")
@@ -124,6 +131,7 @@ export function boxesOf(label: Label, k: number, measure: Measure) {
         bottom: y + side / 2,
       }
     : undefined;
+  if (label.name) [x, y] = [label.name.x * k, label.name.y * k];
   if (label.side === "below") y += side / 2 + height / 2;
   if (label.side === "above") y -= side / 2 + height / 2;
   if (label.side === "right") x += side / 2 + width / 2 + 2;
@@ -136,6 +144,55 @@ export function boxesOf(label: Label, k: number, measure: Measure) {
   };
   return { name, sign, font };
 }
+const cityOf = (place: MapPlace) =>
+  surveyed
+    .get(place.region?.id ?? "")
+    ?.cities.find((city) => city.place === place.id);
+/** The painted picture of a city drawn on the land: it grows with the land it stands on. */
+const STANDING: Growth = { at: 13.5, grow: 1, least: 40, most: 324 };
+
+/** Where in its region a name may go, the middle first: shares of the region's width and height. */
+const REGION_SPOTS = Array.from({ length: 7 * 17 }, (_, i) => [
+  ((i % 7) - 3) * 0.06,
+  (Math.floor(i / 7) - 8) * 0.0375,
+]).sort(
+  ([ax, ay], [bx, by]) => Math.hypot(ax!, ay!) - Math.hypot(bx!, by!),
+) as [number, number][];
+/** Of every lake, a few points to a side: enough to tell whether a name would be printed on water. */
+const LAKE_POINTS = [
+  ...keptLakes(LAKES.map(readLine)),
+  ...SURVEYS.flatMap(({ lakes }) =>
+    lakes.filter(({ isCity }) => !isCity).map(({ rings }) => rings[0]!),
+  ),
+].flatMap((ring) => {
+  const points: Point[] = [];
+  const xs = ring.filter((_, i) => i % 2 === 0);
+  const ys = ring.filter((_, i) => i % 2 === 1);
+  for (let y = Math.min(...ys); y <= Math.max(...ys); y += 1)
+    for (let x = Math.min(...xs); x <= Math.max(...xs); x += 1)
+      if (isInside({ x, y }, [ring])) points.push({ x, y });
+  return points;
+});
+/** How much of the name of a region lies on lakes halfway to where it goes away: from afar a lake is but a dot. */
+export function wetness(
+  label: Label,
+  measure: Measure,
+  lakes: readonly Point[] = LAKE_POINTS,
+) {
+  const k = Math.max(label.from, label.to / 2);
+  const { name } = boxesOf(label, k, measure);
+  let wet = 0;
+  for (const { x, y } of lakes)
+    if (
+      x * k > name.left &&
+      x * k < name.right &&
+      y * k > name.top &&
+      y * k < name.bottom
+    )
+      wet++;
+  return wet;
+}
+
 const isApart = (a: Box, b: Box) =>
   a.left >= b.right ||
   a.right <= b.left ||
@@ -153,9 +210,13 @@ const RANK: readonly PlaceKind[] = [
   "portal",
   "cemetery",
   "farm",
+  "tower",
+  "lake",
   "cave",
+  "mine",
   "ruin",
   "grove",
+  "district",
 ];
 
 /** All labels of the map on a screen of this size, the most important first. */
@@ -173,19 +234,27 @@ export function layOut(frame: Size, measure: Measure): Label[] {
           const k = Math.max(other.from, from);
           // Most are far apart: no need to measure them.
           if (
-            Math.abs(label.at.x - other.at.x) * k > 420 ||
-            Math.abs(label.at.y - other.at.y) * k > 300
+            !label.name &&
+            !other.name &&
+            (Math.abs(label.at.x - other.at.x) * k > 420 ||
+              Math.abs(label.at.y - other.at.y) * k > 300)
           )
             return false;
-          const [a, b] = [
-            boxesOf(label, k, measure),
-            boxesOf(other, k, measure),
-          ];
-          return [a.name, a.sign].some(
-            (mine) =>
-              mine &&
-              [b.name, b.sign].some((its) => its && !isApart(mine, its)),
-          );
+          // Names grow with the land, signs do not: two may meet only later.
+          const end = Math.min(label.to, other.to, k * 2.5);
+          for (let at = k; at < end; at *= 1.12) {
+            const a = boxesOf(label, at, measure);
+            const b = boxesOf(other, at, measure);
+            if (
+              [a.name, a.sign].some(
+                (mine) =>
+                  mine &&
+                  [b.name, b.sign].some((its) => its && !isApart(mine, its)),
+              )
+            )
+              return true;
+          }
+          return false;
         });
         if (meets) continue;
         placed.push(label);
@@ -255,8 +324,20 @@ export function layOut(frame: Size, measure: Measure): Label[] {
   };
   const isMajor = (place: MapPlace) => styleOf(place.kind) !== "small";
 
-  for (const place of places)
-    if (place.kind === "capital") settle(signed(place, step.capitals));
+  for (const place of places) {
+    if (place.kind !== "capital") continue;
+    const city = cityOf(place);
+    settle(signed(place, step.capitals, city && step.near));
+    if (!city) continue;
+    const [near] = signed(place, step.near);
+    placed.push({
+      ...near!,
+      sign: STANDING,
+      side: undefined,
+      name: city.label,
+      stands: true,
+    });
+  }
 
   for (const region of [...MAP_REGIONS].sort((a, b) => b.room - a.room)) {
     const { id, name, label, room, box } = region;
@@ -275,32 +356,28 @@ export function layOut(frame: Size, measure: Measure): Label[] {
     );
     const to = surveyed.has(id) ? step.near : Math.max(fit * 1.02, from * 1.5);
     const height = box.bottom - box.top;
-    settle(
-      [
-        [0, 0],
-        [0, 0.1],
-        [0, -0.1],
-        [0.14, 0],
-        [-0.14, 0],
-        [0.14, 0.1],
-        [-0.14, 0.1],
-        [0.14, -0.1],
-        [-0.14, -0.1],
-        [0, 0.18],
-        [0, -0.18],
-      ].map(([dx, dy]) => ({
+    const variants = REGION_SPOTS.map(
+      ([dx, dy]): Label => ({
         id: `region:${id}`,
         text: name,
         style: "region",
         font,
         at: {
-          x: label.x + dx! * (box.right - box.left),
-          y: label.y + dy! * height,
+          x: label.x + dx * (box.right - box.left),
+          y: label.y + dy * height,
         },
         from,
         to,
         spot: region,
-      })),
+      }),
+    );
+    // A dry spot first, then the least wet; of two alike, the one nearer the middle.
+    const lakes = LAKE_POINTS.filter(
+      ({ x, y }) => Math.hypot(x - label.x, y - label.y) < 90 + room,
+    );
+    const wet = new Map(variants.map((v) => [v, wetness(v, measure, lakes)]));
+    settle(
+      variants.sort((a, b) => wet.get(a)! - wet.get(b)!),
       to,
     );
   }
@@ -337,7 +414,8 @@ export function layOut(frame: Size, measure: Measure): Label[] {
           style: "small",
           font: { ...PRINTED, at: 1.05 },
           at: { x: place.x, y: place.y + dy },
-          from: step.near * 1.3,
+          // The parts of a city have to let one see the city first.
+          from: step.near * (place.kind === "district" ? 1.7 : 1.3),
           to: Number.POSITIVE_INFINITY,
           spot: place,
         })),

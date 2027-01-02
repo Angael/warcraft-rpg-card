@@ -21,7 +21,13 @@ export type Ink = Record<
   | "autumn"
   | "magic"
   | "roof"
-  | "clay",
+  | "clay"
+  | "fresh"
+  | "slate"
+  | "plum"
+  | "umber"
+  | "pumpkin"
+  | "water",
   string
 >;
 
@@ -273,6 +279,22 @@ const SIGNS: Record<PlaceKind, Drawing> = {
     line([14, 84, 14, 46, 86, 46, 86, 84], ink.paper, 5);
     for (const x of [32, 50, 68]) line([x, 50, x, 82], undefined, 6);
     line([4, 46, 50, 14, 96, 46, 4, 46], ink.roof, 5);
+  },
+  tower: (pen) => {
+    pen.line([32, 96, 36, 40, 64, 40, 68, 96, 32, 96], pen.ink.paper, 5);
+    pen.line([26, 42, 50, 6, 74, 42, 26, 42], pen.ink.slate, 5);
+  },
+  mine: ({ line, ink }) => {
+    line([4, 96, 20, 40, 52, 16, 84, 44, 96, 96, 4, 96], ink.rock, 5);
+    line([32, 96, 32, 56, 68, 56, 68, 96], ink.ink, 5);
+  },
+  lake: ({ line }) => {
+    for (const y of [40, 60, 80])
+      line([10, y, 30, y - 10, 50, y, 70, y - 10, 90, y], undefined, 7);
+  },
+  district: (pen) => {
+    house(pen, 8, 94, 40);
+    house(pen, 50, 94, 40);
   },
   wonder: ({ line, ink }) => {
     line(

@@ -52,6 +52,16 @@
     color-mix(in srgb, var(--atlas-ochre) 82%, var(--map-ink))
   );
 
+  --map-fresh: color-mix(in srgb, var(--tone-success) 30%, var(--atlas-olive));
+  --map-slate: color-mix(
+    in srgb,
+    var(--tone-info) 36%,
+    color-mix(in srgb, var(--atlas-sea) 70%, var(--map-ink))
+  );
+  --map-plum: color-mix(in srgb, var(--tone-magic) 26%, var(--map-slate));
+  --map-umber: color-mix(in srgb, var(--map-clay) 62%, var(--map-ink));
+  --map-pumpkin: color-mix(in srgb, var(--metal-copper) 78%, var(--metal-gold));
+
   --map-on-forest: color-mix(in srgb, var(--atlas-olive) 78%, var(--map-land));
   --map-on-pines: color-mix(in srgb, var(--map-pine) 76%, var(--atlas-olive));
   --map-on-jungle: color-mix(in srgb, var(--map-pine) 40%, var(--atlas-olive));
@@ -78,6 +88,11 @@
     color-mix(in srgb, var(--tone-success) 20%, var(--map-land))
   );
   --map-on-autumn: color-mix(in srgb, var(--metal-gold) 50%, var(--map-sand));
+  --map-on-meadows: color-mix(
+    in srgb,
+    var(--tone-success) 20%,
+    color-mix(in srgb, var(--atlas-olive) 66%, var(--map-straw))
+  );
   --map-on-magic: color-mix(in srgb, var(--tone-magic) 18%, var(--map-paper));
 
   --map-name: color-mix(in srgb, var(--map-ink) 75%, black);

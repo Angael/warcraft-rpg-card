@@ -5,6 +5,7 @@
  * Use in: worldMap (borders, places), mapPainter and ground. Keep out: drawing.
  */
 import duskwood from "./surveys/duskwood";
+import elwynn from "./surveys/elwynn";
 import type { Line } from "./worldMap";
 import type { Place, PlaceKind } from "./worldMapData";
 import { FRAMES } from "./worldMapShapes";
@@ -17,20 +18,67 @@ export type Mark =
   | "cave"
   | "tent"
   | "cross"
-  | "stone";
+  | "stone"
+  | "menhir"
+  | "abbey"
+  | "cathedral"
+  | "spire"
+  | "garrison"
+  | "gate"
+  | "inn"
+  | "sawmill"
+  | "logs"
+  | "stump"
+  | "mine"
+  | "falls"
+  | "well"
+  | "statue"
+  | "boat"
+  | "ship";
+
+/** Edges of a chart in game coordinates and the size of its picture. */
+type Corners = {
+  frame: keyof typeof FRAMES;
+  west: number;
+  north: number;
+  east: number;
+  south: number;
+  width: number;
+  height: number;
+};
+/** A closed shore, with the islands in it. */
+type LakeChart = {
+  points: readonly number[];
+  islands?: readonly (readonly number[])[];
+};
+export type Crop = "grain" | "vines" | "pumpkins";
+export type Roof = "slate" | "clay" | "violet" | "umber";
+
+/** A walled city, read off its own chart. Seen only from near: from afar its painted picture stands for it. */
+export type CityChart = {
+  /** The place whose painted picture stands in it, and where its name goes near. */
+  place: string;
+  label: readonly [number, number];
+  chart: Corners;
+  /** Paved ground packed with houses, but for squares (x, y, radius), streets and water. */
+  quarters: readonly {
+    roof: Roof;
+    points: readonly number[];
+    squares?: readonly (readonly [number, number, number])[];
+  }[];
+  /** With a tower at every point. */
+  walls: readonly (readonly number[])[];
+  /** Over water: from x, y to x, y, and how wide. */
+  quays: readonly (readonly [number, number, number, number, number])[];
+  streets: readonly (readonly number[])[];
+  canals: readonly { width: number; points: readonly number[] }[];
+  lakes: readonly LakeChart[];
+  marks: Partial<Record<Mark, readonly number[]>>;
+};
 
 export type SurveyChart = {
   region: string;
-  /** Edges of the zone's chart in game coordinates and the size of its picture. */
-  chart: {
-    frame: keyof typeof FRAMES;
-    west: number;
-    north: number;
-    east: number;
-    south: number;
-    width: number;
-    height: number;
-  };
+  chart: Corners;
   /** Without a place for its name, a name appears later, where it fits. */
   places: readonly (readonly [
     id: string,
@@ -49,13 +97,17 @@ export type SurveyChart = {
     roads: readonly (readonly [number, number])[];
     rivers: readonly (readonly [number, number])[];
     borders: readonly (readonly [string, string])[];
+    /** Lakes whose shore starts there. */
+    lakes?: readonly (readonly [number, number])[];
   };
+  /** With "sea" as the first of the two, a coast; the whole of it, islands too. */
   borders: readonly (readonly [
     string,
     string,
     readonly number[] | { world: readonly number[] },
   ])[];
   rivers: readonly { width: number; points: readonly number[] }[];
+  lakes?: readonly LakeChart[];
   roads: readonly (readonly number[])[];
   trails: readonly (readonly number[])[];
   /** Mountains: x, y and half the width of the range, along its middle. */
@@ -63,19 +115,47 @@ export type SurveyChart = {
   /** Edges of scarps. The ground falls to the right of one who walks along. */
   banks: readonly (readonly number[])[];
   marks: Partial<Record<Mark, readonly number[]>>;
-  fields: readonly (readonly [number, number, number, number, number])[];
+  /** The middle, width, height and turn. */
+  fields: readonly (readonly [
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+    turn: number,
+    crop?: Crop,
+  ])[];
   fences: readonly (readonly number[])[];
+  cities?: readonly CityChart[];
   /** Where the woods are thick: x, y and half sizes. Their edge comes out ragged by itself. */
   woods: readonly (readonly [number, number, number, number])[];
 };
 
+/** The shore first, then islands. What belongs to a city shows only near. */
+export type Lake = { rings: Line[]; isCity: boolean };
+export type River = { width: number; line: Line; isCity: boolean };
+export type City = {
+  place: string;
+  label: { x: number; y: number };
+  quarters: {
+    roof: Roof;
+    ring: Line;
+    squares: { x: number; y: number; r: number }[];
+  }[];
+  walls: Line[];
+  quays: { line: Line; width: number }[];
+  box: { left: number; top: number; right: number; bottom: number };
+};
 /** The same in map units. Rounded lines keep every point that was read, so roads still meet. */
 export type Survey = {
   region: string;
+  /** The land the chart shows: what to bring into view. */
+  box: City["box"];
+  cities: City[];
+  lakes: Lake[];
   places: Place[];
   labels: Map<string, { x: number; y: number }>;
   borders: { between: readonly [string, string]; line: Line }[];
-  rivers: { width: number; line: Line }[];
+  rivers: River[];
   roads: Line[];
   trails: Line[];
   /** x, y, half width… */
@@ -84,14 +164,26 @@ export type Survey = {
   fences: Line[];
   marks: { kind: Mark; x: number; y: number }[];
   woods: { x: number; y: number; w: number; h: number }[];
-  fields: { x: number; y: number; w: number; h: number; turn: number }[];
+  fields: {
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    turn: number;
+    crop: Crop;
+  }[];
   replaces: SurveyChart["replaces"];
 };
 
-const CHARTS: readonly SurveyChart[] = [duskwood];
+const CHARTS: readonly SurveyChart[] = [duskwood, elwynn];
 
-/** A smooth line through all the points (Catmull-Rom). */
-function rounded(points: ArrayLike<number>, steps = 4): Line {
+/** A smooth line through all the points (Catmull-Rom). A ring, whose last point is its first, is smooth there too. */
+function rounded(
+  points: ArrayLike<number>,
+  steps = 4,
+  isRing = points[0] === points[points.length - 2] &&
+    points[1] === points[points.length - 1],
+): Line {
   const out: number[] = [];
   const last = points.length - 2;
   for (let i = 0; i < last; i += 2)
@@ -99,7 +191,9 @@ function rounded(points: ArrayLike<number>, steps = 4): Line {
       const t = s / steps;
       for (const axis of [0, 1]) {
         const at = (j: number) =>
-          points[Math.min(last, Math.max(0, j)) + axis]!;
+          points[
+            (isRing ? (j + last) % last : Math.min(last, Math.max(0, j))) + axis
+          ]!;
         const [a, b, c, d] = [at(i - 2), at(i), at(i + 2), at(i + 4)];
         out.push(
           b +
@@ -115,8 +209,9 @@ function rounded(points: ArrayLike<number>, steps = 4): Line {
   return Float32Array.from(out);
 }
 
-function read(chart: SurveyChart): Survey {
-  const { frame, west, north, east, south, width, height } = chart.chart;
+/** From pixels of a chart to the map. */
+function readerOf(chart: Corners) {
+  const { frame, west, north, east, south, width, height } = chart;
   const { scale, left, top } = FRAMES[frame];
   const [sx, sy] = [
     ((west - east) * scale) / width,
@@ -131,6 +226,72 @@ function read(chart: SurveyChart): Survey {
       x: X(points[i * 2]!),
       y: Y(points[i * 2 + 1]!),
     }));
+  const marksOf = (marks: SurveyChart["marks"]) =>
+    Object.entries(marks).flatMap(([kind, points]) =>
+      pairs(points).map((at) => ({ kind: kind as Mark, ...at })),
+    );
+  const closed = (points: readonly number[]) =>
+    rounded(line([...points, points[0]!, points[1]!]));
+  const box = {
+    left: X(0),
+    top: Y(0),
+    right: X(width),
+    bottom: Y(height),
+  };
+  return { X, Y, sx, sy, scale, left, top, line, marksOf, closed, box };
+}
+
+function readCity(city: CityChart) {
+  const { X, Y, sx, line, marksOf, closed } = readerOf(city.chart);
+  const walls = city.walls.map(line);
+  const box = { left: 1e9, top: 1e9, right: -1e9, bottom: -1e9 };
+  for (const wall of walls)
+    for (let i = 0; i < wall.length; i += 2) {
+      box.left = Math.min(box.left, wall[i]!);
+      box.right = Math.max(box.right, wall[i]!);
+      box.top = Math.min(box.top, wall[i + 1]!);
+      box.bottom = Math.max(box.bottom, wall[i + 1]!);
+    }
+  const isCity = true;
+  return {
+    city: {
+      place: city.place,
+      label: { x: X(city.label[0]), y: Y(city.label[1]) },
+      quarters: city.quarters.map(({ roof, points, squares = [] }) => ({
+        roof,
+        ring: line([...points, points[0]!, points[1]!]),
+        squares: squares.map(([x, y, r]) => ({ x: X(x), y: Y(y), r: r * sx })),
+      })),
+      walls,
+      quays: city.quays.map(([x, y, toX, toY, wide]) => ({
+        line: line([x, y, toX, toY]),
+        width: wide * sx,
+      })),
+      box,
+    } satisfies City,
+    streets: city.streets.map((points) => rounded(line(points))),
+    canals: city.canals.map(
+      ({ width, points }): River => ({
+        width,
+        line: rounded(line(points)),
+        isCity,
+      }),
+    ),
+    lakes: city.lakes.map(
+      ({ points, islands = [] }): Lake => ({
+        rings: [points, ...islands].map(closed),
+        isCity,
+      }),
+    ),
+    marks: marksOf(city.marks),
+  };
+}
+
+function read(chart: SurveyChart): Survey {
+  const { frame } = chart.chart;
+  const { X, Y, sx, sy, scale, left, top, line, marksOf, closed, box } =
+    readerOf(chart.chart);
+  const cities = (chart.cities ?? []).map(readCity);
   const labels = new Map(
     Object.entries(chart.labels).map(([id, [x, y]]) => [
       id,
@@ -141,6 +302,17 @@ function read(chart: SurveyChart): Survey {
     if (at) labels.set(id, { x: X(at[0]), y: Y(at[1]) });
   return {
     region: chart.region,
+    box,
+    cities: cities.map(({ city }) => city),
+    lakes: [
+      ...(chart.lakes ?? []).map(
+        ({ points, islands = [] }): Lake => ({
+          rings: [points, ...islands].map(closed),
+          isCity: false,
+        }),
+      ),
+      ...cities.flatMap(({ lakes }) => lakes),
+    ],
     places: chart.places.map(([id, name, kind, x, y]) => ({
       id,
       name,
@@ -155,12 +327,21 @@ function read(chart: SurveyChart): Survey {
           ? Float32Array.from(points.world)
           : rounded(line(points)),
     })),
-    rivers: chart.rivers.map(({ width, points }) => ({
-      width,
-      line: rounded(line(points)),
-    })),
+    rivers: [
+      ...chart.rivers.map(
+        ({ width, points }): River => ({
+          width,
+          line: rounded(line(points)),
+          isCity: false,
+        }),
+      ),
+      ...cities.flatMap(({ canals }) => canals),
+    ],
     roads: chart.roads.map((points) => rounded(line(points))),
-    trails: chart.trails.map((points) => rounded(line(points))),
+    trails: [
+      ...chart.trails.map((points) => rounded(line(points))),
+      ...cities.flatMap(({ streets }) => streets),
+    ],
     banks: chart.banks.map((points) => rounded(line(points))),
     fences: chart.fences.map((points) => line(points)),
     crests: chart.crests.map((points) =>
@@ -168,21 +349,20 @@ function read(chart: SurveyChart): Survey {
         i % 3 === 0 ? X(v) : i % 3 === 1 ? Y(v) : v * sx,
       ),
     ),
-    marks: Object.entries(chart.marks).flatMap(([kind, points]) =>
-      pairs(points).map((at) => ({ kind: kind as Mark, ...at })),
-    ),
+    marks: [...marksOf(chart.marks), ...cities.flatMap(({ marks }) => marks)],
     woods: chart.woods.map(([x, y, w, h]) => ({
       x: X(x),
       y: Y(y),
       w: w * sx,
       h: h * sy,
     })),
-    fields: chart.fields.map(([x, y, w, h, turn]) => ({
+    fields: chart.fields.map(([x, y, w, h, turn, crop = "grain"]) => ({
       x: X(x),
       y: Y(y),
       w: w * sx,
       h: h * sy,
       turn,
+      crop,
     })),
     replaces: {
       ...chart.replaces,
@@ -216,6 +396,14 @@ export const keptRivers = (generated: Line[]): Line[] =>
     (line) =>
       !SURVEYS.some(({ replaces }) =>
         replaces.rivers.some((at) => isAt(line, 0, at)),
+      ),
+  );
+
+export const keptLakes = (generated: Line[]): Line[] =>
+  generated.filter(
+    (line) =>
+      !SURVEYS.some(({ replaces }) =>
+        replaces.lakes?.some((at) => isAt(line, 0, at)),
       ),
   );
 
