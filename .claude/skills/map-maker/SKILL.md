@@ -5,7 +5,7 @@ description: Draw or improve a region of the world map (`/wiki/mapa`) to the sta
 
 # Map maker
 
-Duskwood (`/wiki/mapa?miejsce=duskwood`) is the standard: the owner calls it impeccable and wants every region like it. Las Elwynn (`miejsce=elwynn`) is the example for a coast, lakes and a large city. Look at both, and at their charts, before you draw anything.
+Duskwood (`/wiki/mapa?miejsce=duskwood`) is the standard: the owner calls it impeccable and wants every region like it. Las Elwynn (`miejsce=elwynn`) is the example for a coast, lakes and a large city. Vol’dun (`miejsce=voldun`) is the one for a desert, old ruins and a coast shared with two neighbours. Look at the one nearest in kind, and at its chart, before you draw anything.
 
 A region is **data read off the game's chart** in `apps/web/src/wiki/map/surveys/<region>.ts`, drawn by an engine all regions share. Your time goes into reading the chart well and looking at the result, not into code for one region.
 
@@ -37,7 +37,7 @@ When two of these pull apart, the higher one wins.
 
 - Without `--write` it only shows the change. It reads the issue anew, changes the one line (and the count in the TLDR), and looks whether that held. Never paste back a whole description you read earlier: another thread has written since. Leave other lines, the order and the user's words alone.
 - If you don't see the merge yourself, say in your report that the last step is still to be done, and by whom.
-- Take the first free region from the top. **Vol’dun goes first**, the user asked for it.
+- Take the first free region from the top.
 - `M status` shows open PRs and worktrees that change the map. Don't take a region that shares a border with one in hand. Never change, rebase or merge somebody else's branch or PR, and don't touch their worktree.
 
 ## How to draw a region
@@ -70,7 +70,7 @@ The chart is Blizzard's. Read it, link to it, and never commit it or attach it t
 Fill in `surveys/<region>.ts`. Read every point off the grid, at 3x or closer; a guess from the whole chart is visibly off. In this order, with `M lines <region>` after the second and the fourth step and `M check <region>` after each:
 
 1. **Coast, lakes, borders and rivers.**
-   - A coast is a border with `"sea"` as the first of the two; list all of it, islands too. Where the chart ends before the region does, keep the generator's line and say so.
+   - A coast is a border with `"sea"` as the first of the two; list all of it, islands too. Where the chart ends before the region does, keep the generator's line and say so. First look at the neighbour's chart (`M chart <neighbour> "<Name>"`): it often shows the missing shore. The generator may even have put sea where the two regions meet.
    - A lake is a shore with `islands`. Drop the generated one in `replaces.lakes`.
    - A border follows the river or the ridge it follows in the game. The same point list for both, where they run together.
    - A line shared with a surveyed neighbour belongs to one survey, and a test says so. Keep the neighbour's line and junctions and leave it out of yours; when your chart shows more of it, move the whole line, never draw it twice.
@@ -79,6 +79,8 @@ Fill in `surveys/<region>.ts`. Read every point off the grid, at 3x or closer; a
 3. **Crests and banks.** A crest is the middle of a range, with half its width at each point; vary the width, or it looks like a wall. Leave passes open where roads go through. A bank falls to the **right** of the way it is listed: check each one, a flipped bank turns a valley into a hill.
 4. **Woods.** Several overlapping patches of different sizes, with clearings. Dense where the chart is dark.
 5. **Places, fields, fences, marks.** Every name on the chart. Then compose the ones with a soul from `marks`: lanes, graves, houses around a square. A farm has its house beside the field, not on it. A field may name its crop (`Crop`). All marks are in `Mark`.
+   - For dry and ruined land there are `dunes` (long crests, steep side to the right), `flats` (salt and dry river beds), `oases` (green, with palms), `terraces` (stone platforms seen from above), `ruins` (what is left of walls) and `piers` (over the sea, where `decks` are for lakes). Put signs beside a wall, never on it: a test says so.
+   - Names and places the chart leaves out have exact positions in the game's tables: flight points in `https://wago.tools/db2/TaxiNodes/csv`, others in `AreaPOI`. A name without a position is left out, not guessed.
 6. **`replaces`.** `start` lists all roads, rivers and lakes that lie within the region. Add the ones that cross the border and that you draw anew; `M lines <region> --generated` writes the ends of all of them to `lines.txt`.
 7. **A city**, if there is one with a chart of its own: `surveys/cities/<city>.ts`, in the pixels of that chart (`CityChart`), listed in the region's `cities`.
    - `ground` is all the city covers, out to its walls: it is paved and nothing wild grows there. Then quarters, `gardens`, walls, canals, streets and quays; houses and garden trees are packed in by `cities.ts`.
@@ -101,6 +103,7 @@ Names are the game's English proper names unless the map or the handbook already
 A region that needs something new gets it as a **new field of `SurveyChart`** or a new mark that any region can use, drawn by the shared painter. No `if (region === …)`. Known gaps, until somebody closes them:
 
 - Rivers don't change width along the way.
+- A region much larger than Duskwood opens from further away (`opensAt`), its signs are small there.
 - What a generated neighbour does next to a surveyed border is the generator's guess: a road or a river may stop or turn there until that region has its own survey.
 - Names of places may lie on water. `check` catches names on buildings, the tests names on names and regions on lakes.
 

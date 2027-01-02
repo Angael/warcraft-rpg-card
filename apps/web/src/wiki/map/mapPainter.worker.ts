@@ -15,6 +15,8 @@ export type TileSpot = {
   hasPlan: boolean;
   /** The plan drawn small: fewer, larger houses and towers, until single ones can be told apart. */
   isSketch: boolean;
+  /** Regions so large that they show what is theirs before the others do. Not on a near tile: there all do. */
+  opened: readonly string[];
 };
 export type PaintedTile = TileSpot & { picture: ImageBitmap };
 
@@ -32,6 +34,7 @@ self.onmessage = ({ data }: MessageEvent<PaintOrder>) => {
       data.isNear,
       data.hasPlan,
       data.isSketch,
+      data.opened,
     )
     .transferToImageBitmap();
   const tile: PaintedTile = { ...data, picture };

@@ -104,6 +104,21 @@ export function steps(frame: Size) {
   };
 }
 
+/**
+ * From where on a surveyed region shows all it has. One much larger than Duskwood fills the view from further away, and
+ * would open as bare land if it waited for the step of the others.
+ */
+export function opensAt(regionId: string, frame: Size) {
+  const { near } = steps(frame);
+  const box = MAP_REGIONS.find(({ id }) => id === regionId)?.box;
+  if (!box) return near;
+  const fit = Math.min(
+    frame.width / (box.right - box.left),
+    frame.height / (box.bottom - box.top),
+  );
+  return Math.min(near, Math.max(3.6, fit * 0.8));
+}
+
 // Keep the names in the clearings south of the lake and the ring of mountains.
 const clearings = new Map([
   ["elwynn", { x: 2518, y: 1320 }],
@@ -233,6 +248,11 @@ const RANK: readonly PlaceKind[] = [
 export function layOut(frame: Size, measure: Measure): Label[] {
   const step = steps(frame);
   const whole = wholeScale(frame, MAP_SIZE);
+  const open = new Map(
+    SURVEYS.map(({ region }) => [region, opensAt(region, frame)]),
+  );
+  const nearOf = ({ region }: MapPlace) =>
+    open.get(region?.id ?? "") ?? step.near;
   const placed: Label[] = [];
   /** Puts a label at the first closeness, and in the first variant, where it meets nothing. */
   const settle = (variants: Label[], latest = CLOSEST) => {
@@ -380,7 +400,7 @@ export function layOut(frame: Size, measure: Measure): Label[] {
       frame.width / (box.right - box.left),
       frame.height / (box.bottom - box.top),
     );
-    const to = surveyed.has(id) ? step.near : Math.max(fit * 1.02, from * 1.5);
+    const to = open.get(id) ?? Math.max(fit * 1.02, from * 1.5);
     const height = box.bottom - box.top;
     const variants = REGION_SPOTS.map(
       ([dx, dy]): Label => ({
@@ -410,10 +430,11 @@ export function layOut(frame: Size, measure: Measure): Label[] {
   for (const place of places)
     if (isMajor(place) && place.kind !== "capital")
       settle(
-        signed(place, step.towns, isPrinted(place) ? step.near : undefined),
-        isPrinted(place) ? step.near : CLOSEST,
+        signed(place, step.towns, isPrinted(place) ? nearOf(place) : undefined),
+        isPrinted(place) ? nearOf(place) : CLOSEST,
       );
 
+  const isQuarter = ({ kind }: MapPlace) => kind === "district";
   for (const place of places) {
     if (!isPrinted(place)) continue;
     settle([
@@ -423,14 +444,13 @@ export function layOut(frame: Size, measure: Measure): Label[] {
         style: "small",
         font: PRINTED,
         at: surveyed.get(place.region!.id)!.labels.get(place.id)!,
-        from: place.kind === "district" ? step.plans : step.near,
+        from: isQuarter(place) ? step.plans : nearOf(place),
         to: Number.POSITIVE_INFINITY,
         spot: place,
       },
     ]);
   }
   // Quarters first: they are named from further away than what lies around the city.
-  const isQuarter = ({ kind }: MapPlace) => kind === "district";
   for (const place of [
     ...places.filter(isQuarter),
     ...places.filter((place) => !isQuarter(place)),
@@ -447,7 +467,7 @@ export function layOut(frame: Size, measure: Measure): Label[] {
             ? { ...PRINTED, least: 12 }
             : { ...PRINTED, at: 1.05 },
           at: { x: place.x, y: place.y + dy },
-          from: isQuarter(place) ? step.plans : step.near * 1.3,
+          from: isQuarter(place) ? step.plans : nearOf(place) * 1.3,
           to: Number.POSITIVE_INFINITY,
           spot: place,
         })),

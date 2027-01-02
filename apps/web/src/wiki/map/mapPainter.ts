@@ -19,7 +19,10 @@ import {
   paintAfloat,
   paintBridges,
   paintCitySketch,
+  paintDunes,
+  paintFlats,
   paintGrounds,
+  paintMasonry,
   paintScarps,
   paintSettlements,
 } from "./surveyPainter";
@@ -163,10 +166,13 @@ export class MapPainter {
   private readonly streets = SURVEYS.flatMap(({ cities }) =>
     cities.flatMap(({ streets }) => streets),
   ).map(pieceOf());
-  private readonly paths = SURVEYS.flatMap(({ trails, cities }) => {
-    const streets = new Set(cities.flatMap((city) => city.streets));
-    return trails.filter((line) => !streets.has(line));
-  }).map(pieceOf());
+  private readonly paths = new Map(
+    SURVEYS.map((survey) => {
+      const streets = new Set(survey.cities.flatMap((city) => city.streets));
+      const own = survey.trails.filter((line) => !streets.has(line));
+      return [survey, own.map(pieceOf())];
+    }),
+  );
   private readonly ships = SHIPS.map(readLine).map(pieceOf());
   private readonly ground: Ground;
   private readonly palette: Palette;
@@ -224,7 +230,7 @@ export class MapPainter {
     return this.ways[(y | 0) * MAP_SIZE.width + (x | 0)] === 2;
   }
 
-  /** `isNear` brings out what belongs to one region: paths, houses, single trees; `hasPlan` the insides of cities, `isSketch` in few, large strokes. */
+  /** `isNear` brings out what belongs to one region: paths, houses, single trees, `opened` only in these; `hasPlan` the insides of cities, `isSketch` in few, large strokes. */
   paint(
     level: number,
     column: number,
@@ -232,8 +238,12 @@ export class MapPainter {
     isNear: boolean,
     hasPlan = false,
     isSketch = false,
+    opened: readonly string[] = [],
   ): OffscreenCanvas {
-    const shown = { land: isNear, city: hasPlan && !isSketch };
+    const shownIn = ({ region }: Survey) => ({
+      land: isNear || opened.includes(region),
+      city: hasPlan && !isSketch,
+    });
     const { palette } = this;
     this.ground.isSurveyed = level >= 3;
     const k = levelScale(level);
@@ -348,24 +358,41 @@ export class MapPainter {
               )
               .map(({ survey }) => survey)
           : [];
-      const close = isNear ? here : [];
+      const close = here.filter((survey) => shownIn(survey).land);
       if (hasPlan)
         for (const survey of here)
           paintGrounds(c, palette, survey, view, isSketch);
+      for (const survey of here) paintFlats(c, palette, survey);
       this.paintWater(c, level, hasPlan, near, stroke, px);
-      for (const survey of close) paintScarps(c, palette, survey);
-      this.paintRoads(c, level, isNear, hasPlan, near, stroke, px);
-      for (const survey of here) paintBridges(c, palette, survey, shown);
+      for (const survey of close) {
+        paintDunes(c, palette, survey);
+        paintScarps(c, palette, survey);
+        paintMasonry(c, palette, survey);
+      }
+      this.paintRoads(c, level, isNear, hasPlan, close, near, stroke, px);
+      for (const survey of here)
+        paintBridges(c, palette, survey, shownIn(survey));
       c.restore();
       stroke(shore, px(level < 2 ? 1.5 : 2), palette.ink);
       // Past the edge of the land too: trees and peaks on a shore stand higher than it, quays lead out.
-      for (const survey of here) paintAfloat(c, palette, survey, shown);
       for (const survey of here)
-        paintSettlements(c, palette, survey, view, k * this.density, shown);
+        paintAfloat(c, palette, survey, shownIn(survey));
+      for (const survey of here)
+        paintSettlements(
+          c,
+          palette,
+          survey,
+          view,
+          k * this.density,
+          shownIn(survey),
+        );
       if (isSketch)
         for (const survey of here)
           paintCitySketch(c, palette, survey, k * this.density, level < 4);
-      this.paintGrowth(c, level, left, top, side, isNear);
+      const isOpen = (id: string) => opened.includes(id);
+      this.paintGrowth(c, level, left, top, side, isNear, (id) => !isOpen(id));
+      if (opened.length)
+        this.paintGrowth(c, level, left, top, side, true, isOpen);
     }
     c.save();
     c.globalCompositeOperation = "overlay";
@@ -438,6 +465,7 @@ export class MapPainter {
     level: number,
     isNear: boolean,
     hasPlan: boolean,
+    close: readonly Survey[],
     near: Near,
     stroke: Stroke,
     px: (length: number) => number,
@@ -452,7 +480,8 @@ export class MapPainter {
       c.globalAlpha = 1;
       stroke(pieces, width, palette.road);
     };
-    if (isNear) draw(near(this.paths, 2), 0.3, 0.08);
+    const paths = close.flatMap((survey) => this.paths.get(survey)!);
+    draw(near(paths, 2), 0.3, 0.08);
     if (hasPlan) draw(near(this.streets, 2), 0.3, 0.08);
     draw(
       near(this.roads, 4),
@@ -478,6 +507,8 @@ export class MapPainter {
     top: number,
     side: number,
     isNear: boolean,
+    /** Of two looks, one for the regions that are open already, one for the rest. */
+    isMine: (region: string) => boolean,
   ) {
     const { ground, palette } = this;
     const k = levelScale(level);
@@ -510,7 +541,7 @@ export class MapPainter {
         const height = ground.mountain(x, y);
         if (height < 0.52 || this.isWay(x, y)) return;
         const region = ground.regionAt(x, y);
-        if (!region) return;
+        if (!region || !isMine(region.id)) return;
         // Roads go between mountains, not under them.
         const foot = peak * 0.3;
         if ([-foot, 0, foot].some((by) => ground.open(x + by, y) > 0.3)) return;
@@ -537,7 +568,7 @@ export class MapPainter {
       const clump = isNear ? 1 : Math.max(1, 1.1 / k);
       scatter(gap, gap * 0.8, plant * 3, 200, (x, y, luck) => {
         const region = ground.regionAt(x, y);
-        if (!region) return;
+        if (!region || !isMine(region.id)) return;
         const [density, ...kinds] = GROWTH[region.terrain];
         if (
           luck(3) >
@@ -551,7 +582,10 @@ export class MapPainter {
           (isNear && this.isOnPlot(x, y))
         )
           return;
-        const kind = kinds[Math.floor(luck(4) * kinds.length)]!;
+        const kind =
+          luck(8) < ground.oasis(x, y) * 1.4
+            ? "palm"
+            : kinds[Math.floor(luck(4) * kinds.length)]!;
         const size = plant * (0.72 + luck(5) * 0.5);
         if (TREES.has(kind)) {
           if (!clearOfWays(this.ways, MAP_SIZE.width, x, y, size)) return;
@@ -567,17 +601,31 @@ export class MapPainter {
         if (kind === "field") return;
         // Dunes and the like are wider than a tree and stand apart.
         const isWide = kind === "hill" || kind === "mesa" || kind === "dune";
-        if (isWide && luck(7) > 0.3) return;
+        if (isWide && luck(7) > (kind === "dune" ? 0.16 : 0.3)) return;
         const width = size * (isWide ? 2.1 : 1);
+        // On a narrow shore its ends would lie in the water.
+        if (
+          isWide &&
+          [-0.8, 0.8].some((side) => this.isWater(x + side * width, y))
+        )
+          return;
         const picture = drawingOf(
           kind as DrawingName,
           Math.max(6, Math.round((width * pixels) / 4) * 4),
           palette,
         );
+        // Dunes lie with the wind but for a few, and no two are as long.
+        const turn = kind === "dune" && luck(9) < 0.35 ? -1 : 1;
+        const long = kind === "dune" ? 0.8 + luck(10) * 0.9 : 1;
         stamps.push({
           y,
-          draw: () =>
-            c.drawImage(picture, x - width / 2, y - width * 0.87, width, width),
+          draw: () => {
+            c.save();
+            c.translate(x, y);
+            c.scale(turn * long, 1);
+            c.drawImage(picture, -width / 2, -width * 0.87, width, width);
+            c.restore();
+          },
         });
       });
     }
@@ -593,7 +641,7 @@ export class MapPainter {
           col++
         ) {
           const plot = this.plotIn(col, row);
-          if (!plot) continue;
+          if (!plot || !isMine(ground.regionAt(plot.x, plot.y)!.id)) continue;
           const { x, y, width, shape } = plot;
           stamps.push({
             y,
@@ -713,11 +761,16 @@ function boxAround(survey: Survey): Piece["box"] {
     box[0] = Math.min(box[0], x - 8);
     box[1] = Math.min(box[1], y - 8);
     box[2] = Math.max(box[2], x + 8);
-    box[3] = Math.max(box[3], y + 8);
+    box[3] = Math.max(box[3], y + 15);
   };
   const { banks, trails, roads, fences, cities, marks, fields } = survey;
   for (const line of [
     ...banks,
+    ...survey.flats,
+    ...survey.dunes,
+    ...survey.terraces,
+    ...survey.ruins,
+    ...survey.piers.map(({ line }) => line),
     ...trails,
     ...roads,
     ...fences,
