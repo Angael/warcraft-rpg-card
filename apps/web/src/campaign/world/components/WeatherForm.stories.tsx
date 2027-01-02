@@ -8,6 +8,7 @@ const meta = {
   args: {
     weather: { kind: "storm" },
     onSet: () => {},
+    onDone: () => {},
   },
   decorators: [
     (Story) => (

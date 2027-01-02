@@ -1,6 +1,7 @@
 /**
  * Why: the GM picks the weather by its picture, or makes their own (a name, an icon, a colour).
- * Every choice is saved at once and the name while it is written, so there is no button.
+ * Every choice is saved at once and the name while it is written, so there is no button;
+ * Enter in the name closes the editor (`onDone`).
  * Use in: WorldStrip, in the popover of the weather. Keep out: sending (callers pass `onSet`) and any effect on numbers.
  */
 import { TextInput } from "@/ui";
@@ -28,10 +29,12 @@ export function WeatherForm({
   weather,
   isNight = false,
   onSet,
+  onDone,
 }: {
   weather: Weather | undefined;
   isNight?: boolean;
   onSet: (weather: Weather | null) => void;
+  onDone: () => void;
 }) {
   const own = weather?.kind === "custom" ? weather : undefined;
   const group = useId();
@@ -122,6 +125,12 @@ export function WeatherForm({
               unsaved.current = { kind: "custom", name: value.trim(), ...mark };
               clearTimeout(timer.current);
               timer.current = setTimeout(flush, NAME_PAUSE_MS);
+            }}
+            onKeyDown={(event) => {
+              if (event.key !== "Enter") return;
+              // Focus goes back to the trigger: the same Enter must not press it.
+              event.preventDefault();
+              onDone();
             }}
           />
           <MarkPicker

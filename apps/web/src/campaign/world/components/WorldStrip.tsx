@@ -121,11 +121,14 @@ export function WorldStrip({
             </PlainButton>
           }
         >
-          <WeatherForm
-            weather={weather}
-            isNight={isNight}
-            onSet={(to) => onSend({ type: "setWeather", weather: to })}
-          />
+          {(close) => (
+            <WeatherForm
+              weather={weather}
+              isNight={isNight}
+              onSet={(to) => onSend({ type: "setWeather", weather: to })}
+              onDone={close}
+            />
+          )}
         </Popover>
       ) : (
         <span className={cx(s.item, s.sky)}>{sky}</span>

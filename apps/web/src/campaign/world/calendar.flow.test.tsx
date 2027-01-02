@@ -163,8 +163,10 @@ it("the weather is saved as the GM chooses it, the written name also on closing"
   );
   await user.click(panel.getByRole("radio", { name: "Własna" }));
   await user.click(panel.getByRole("radio", { name: "Ogień" }));
-  await user.type(panel.getByLabelText("Nazwa"), "Deszcz popiołu");
-  await user.keyboard("{Escape}");
+  await user.type(panel.getByLabelText("Nazwa"), "Deszcz popiołu{Enter}");
+  await waitFor(() =>
+    expect(screen.queryByRole("dialog", { name: "Pogoda" })).toBeNull(),
+  );
   await screen.findByRole("button", { name: "Deszcz popiołu" });
   await waitFor(() =>
     expect(server.state.world?.weather).toEqual({
