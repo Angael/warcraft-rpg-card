@@ -1,0 +1,40 @@
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: calc(100% + 16px);
+  margin-inline: -8px;
+  padding: 5px 8px;
+  border-radius: var(--r-md);
+  text-align: left;
+}
+.row:hover {
+  background: var(--bg-hover);
+}
+.row:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+.row > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--text-muted);
+}
+.words {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.author {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}

@@ -5,6 +5,7 @@
  */
 import type { Mark, MarkColor, MarkIcon } from "@wrpg/campaign";
 import {
+  AlignLeft,
   Anchor,
   Beer,
   Bell,
@@ -140,6 +141,10 @@ export function MarkSign({
   // An event written before events had icons has none.
   const Icon = MARKS[icon] ?? Star;
   return <Icon size={size} style={{ color: MARK_TONES[color] }} aria-hidden />;
+}
+/** There is more to read inside. */
+export function TextSign({ size = 15 }: { size?: number }) {
+  return <AlignLeft size={size} role="img" aria-label="Ma opis" />;
 }
 /** Whether the players see the GM's event: an eye, or a crossed one. For the GM only. */
 export function SeenSign({

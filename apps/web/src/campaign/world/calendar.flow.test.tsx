@@ -95,12 +95,13 @@ it("is turned on, used and turned off by the GM without losing anything", async 
     secret: true,
   });
   expect(stateForPlayers(server.state).world?.events).toEqual([]);
-  // On its day it opens itself, and is then shown to the players.
+  // From its day it opens to be read, and is then shown to the players.
   await user.click(
     within(screen.getByLabelText("Styczeń 33")).getByRole("button", {
       name: "Atak Niewidoczne dla graczy",
     }),
   );
+  await user.click(await screen.findByRole("button", { name: "Edytuj" }));
   await user.click(
     await screen.findByRole("switch", { name: "Widoczne dla graczy" }),
   );
@@ -173,4 +174,50 @@ it("the weather is saved as the GM chooses it, the written name also on closing"
       color: "purple",
     }),
   );
+});
+
+it("leads through distant events without moving the calendar by itself", async () => {
+  const event = (id: string, day: number, title: string, text?: string) => ({
+    id,
+    day,
+    title,
+    icon: "star" as const,
+    color: "blue" as const,
+    ...(text ? { text } : {}),
+  });
+  serve("player", {
+    ...EMPTY_CAMPAIGN_STATE,
+    world: {
+      ...NEW_WORLD,
+      features: { calendar: true },
+      events: [
+        event("a", NEW_WORLD.day - 400, "Dawna bitwa"),
+        event("b", NEW_WORLD.day + 800, "Powrót statku", "Z Kalimdoru."),
+      ],
+    },
+  });
+  const user = await openApp("/campaigns/stol/calendar");
+  await user.click(await screen.findByRole("button", { name: /^Powrót/ }));
+  const opened = within(await screen.findByRole("dialog"));
+  opened.getByText("Z Kalimdoru.");
+  expect(opened.queryByRole("button", { name: "Edytuj" })).toBeNull();
+  await user.keyboard("{Escape}");
+  screen.getByLabelText("Styczeń 33");
+
+  await user.click(screen.getByRole("button", { name: "Wszystkie (2)" }));
+  await user.click(await screen.findByRole("button", { name: "Dawna bitwa" }));
+  await user.click(
+    await screen.findByRole("button", { name: "Pokaż w kalendarzu" }),
+  );
+  await screen.findByLabelText("Listopad 31");
+
+  await user.click(screen.getByRole("button", { name: "Rok: 31" }));
+  await user.click(
+    await screen.findByRole("button", { name: "35, 1 wydarzenie" }),
+  );
+  await user.click(screen.getByRole("button", { name: "Miesiąc: Listopad" }));
+  await user.click(
+    await screen.findByRole("button", { name: "Marzec, 1 wydarzenie" }),
+  );
+  await screen.findByLabelText("Marzec 35");
 });

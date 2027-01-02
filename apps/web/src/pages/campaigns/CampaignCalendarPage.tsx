@@ -1,6 +1,6 @@
 /**
  * Why: the campaign's calendar at `/campaigns/:id/calendar?day=…`, shared by the GM and the players: a month of Azeroth beside
- * the picked day. Everybody can plan something; players change only their own events. The GM also says which day it is today and
+ * what is coming and the picked day. Everybody can plan something; players change only their own events. The GM also says which day it is today and
  * ties notes to days. To the GM it is a tab of the campaign, a player comes from the strip on their campaign page.
  * Use in: App route, only while the GM has the calendar on. Keep out: the rules of who may change what (packages/campaign ›
  * world.ts) and passing time, which also renews resources (TimePassed).
@@ -12,26 +12,15 @@ import {
 import { notePath } from "@/campaign/notes/noteActions";
 import { editNotes, useCampaignNotes } from "@/campaign/notes/notesStore";
 import { useOpenMemberCharacter } from "@/campaign/ownCampaign";
-import { DateField } from "@/campaign/world/components/DateField";
 import { DayPanel } from "@/campaign/world/components/DayPanel";
+import { EventDetails } from "@/campaign/world/components/EventDetails";
 import { EventDialog } from "@/campaign/world/components/EventDialog";
 import { FindNoteDialog } from "@/campaign/world/components/FindNoteDialog";
 import { MonthGrid } from "@/campaign/world/components/MonthGrid";
-import {
-  MONTHS,
-  fullDate,
-  shortYear,
-  yearMeaning,
-} from "@/campaign/world/worldText";
-import {
-  Button,
-  EmptyState,
-  IconButton,
-  PlainButton,
-  Popover,
-  Stack,
-  Text,
-} from "@/ui";
+import { MonthNav } from "@/campaign/world/components/MonthNav";
+import { UpcomingEvents } from "@/campaign/world/components/UpcomingEvents";
+import { fullDate } from "@/campaign/world/worldText";
+import { Button, EmptyState, IconButton } from "@/ui";
 import {
   type CampaignAction,
   type CampaignNote,
@@ -39,47 +28,15 @@ import {
   type CampaignWorld,
   type WorldEvent,
   dateOf,
-  dayOf,
   hasFeature,
   isWorldDay,
   newNoteId,
 } from "@wrpg/campaign";
-import {
-  ArrowLeft,
-  CalendarDays,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import { ArrowLeft, CalendarDays } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import s from "./CampaignCalendarPage.module.css";
 import { CampaignProblems, LiveCampaignGate } from "./CampaignGate";
-
-const UPCOMING = 5;
-
-function GoToDate({ day, onGo }: { day: number; onGo: (day: number) => void }) {
-  const [draft, setDraft] = useState(day);
-  return (
-    <form
-      onSubmit={(event) => {
-        event.preventDefault();
-        onGo(draft);
-      }}
-    >
-      <Stack gap="sm">
-        <DateField label="Data" day={draft} onChange={setDraft} />
-        <Text size="xs" color="muted">
-          {yearMeaning(dateOf(draft).year)}. Rok poniżej zera to czas przed
-          Portalem.
-        </Text>
-        <Button type="submit" fullWidth>
-          Pokaż
-        </Button>
-      </Stack>
-    </form>
-  );
-}
 
 function Calendar({
   view,
@@ -97,6 +54,10 @@ function Calendar({
   const [shown, setShown] = useState({ of: selected, ...dateOf(selected) });
   if (shown.of !== selected) setShown({ of: selected, ...dateOf(selected) });
   const [editing, setEditing] = useState<WorldEvent | "new" | null>(null);
+  /** Read in the dialog; gone from it when somebody removes it. */
+  const [openedId, setOpenedId] = useState<string | null>(null);
+  const opened = events.find(({ id }) => id === openedId);
+  const [isAllOpen, setIsAllOpen] = useState(false);
   const [isFinding, setIsFinding] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -114,12 +75,6 @@ function Calendar({
       preventScrollReset: true,
     });
   };
-  const turn = (by: number) => {
-    const { year, month } = dateOf(
-      dayOf({ year: shown.year, month: shown.month + by, date: 1 }),
-    );
-    setShown({ ...shown, year, month });
-  };
   const pin = (id: string) =>
     editNotes(view.id, { type: "pin", id, day: selected });
   const addNote = () => {
@@ -136,10 +91,9 @@ function Calendar({
     navigate(notePath(view.id, id));
   };
   const canEdit = (event: WorldEvent) => isGm || isOwn(event);
-  const edit = (event: WorldEvent) => {
-    select(event.day);
-    setEditing(event);
-  };
+  const authorOf = ({ byId }: WorldEvent) =>
+    view.characters.find((c) => c.participantId === byId)?.name;
+  const openEvent = ({ id }: WorldEvent) => setOpenedId(id);
   const openNote = ({ id }: CampaignNote) => navigate(notePath(view.id, id));
   const edited = editing === "new" ? undefined : (editing ?? undefined);
 
@@ -156,53 +110,14 @@ function Calendar({
             <ArrowLeft size={18} />
           </IconButton>
         )}
-        <div className={s.names}>
-          <h1 className={s.title}>
-            <Popover
-              title="Pokaż datę"
-              width={340}
-              placement="bottom-start"
-              trigger={
-                <PlainButton className={s.month}>
-                  {MONTHS[shown.month - 1]} {shortYear(shown.year)}
-                  <ChevronDown size={20} aria-hidden />
-                </PlainButton>
-              }
-            >
-              {(close) => (
-                <GoToDate
-                  day={selected}
-                  onGo={(day) => {
-                    select(day);
-                    close();
-                  }}
-                />
-              )}
-            </Popover>
-          </h1>
-          <Text size="sm" color="muted">
-            {yearMeaning(shown.year)}
-          </Text>
-        </div>
-        <div className={s.pages}>
-          <IconButton
-            size={40}
-            tooltip="Poprzedni miesiąc"
-            onClick={() => turn(-1)}
-          >
-            <ChevronLeft size={20} />
-          </IconButton>
-          <Button variant="default" onClick={() => select(today)}>
-            Dziś
-          </Button>
-          <IconButton
-            size={40}
-            tooltip="Następny miesiąc"
-            onClick={() => turn(1)}
-          >
-            <ChevronRight size={20} />
-          </IconButton>
-        </div>
+        <MonthNav
+          year={shown.year}
+          month={shown.month}
+          today={today}
+          events={events}
+          onShow={(next) => setShown({ ...shown, ...next })}
+          onToday={() => select(today)}
+        />
       </header>
       <CampaignProblems offline={offline} failed={failed} />
 
@@ -215,54 +130,77 @@ function Calendar({
           events={events}
           notes={notes ?? []}
           isGm={isGm}
-          canEdit={canEdit}
           onSelect={select}
-          onEdit={edit}
+          onOpenEvent={openEvent}
           onOpenNote={openNote}
         />
-        <DayPanel
-          day={selected}
+        <div className={s.side}>
+          <UpcomingEvents
+            events={events}
+            today={today}
+            isGm={isGm}
+            onOpen={openEvent}
+            isAllOpen={isAllOpen}
+            onAllOpen={setIsAllOpen}
+          />
+          <DayPanel
+            day={selected}
+            today={today}
+            events={events.filter((event) => event.day === selected)}
+            notes={(notes ?? []).filter((note) => note.day === selected)}
+            authorOf={authorOf}
+            onAdd={isGm || participantId ? () => setEditing("new") : undefined}
+            onOpenEvent={openEvent}
+            onOpenNote={openNote}
+            gm={
+              isGm
+                ? {
+                    onMakeToday: () =>
+                      send({ type: "setWorldTime", day: selected }),
+                    onAddNote: addNote,
+                    onFindNote: () => setIsFinding(true),
+                  }
+                : undefined
+            }
+          />
+        </div>
+      </div>
+
+      {opened ? (
+        <EventDetails
+          event={opened}
           today={today}
-          events={events.filter((event) => event.day === selected)}
-          notes={(notes ?? []).filter((note) => note.day === selected)}
-          upcoming={events
-            .filter((event) => event.day >= today)
-            .slice(0, UPCOMING)}
-          authorOf={({ byId }) =>
-            view.characters.find((c) => c.participantId === byId)?.name
-          }
-          canEdit={canEdit}
-          onAdd={isGm || participantId ? () => setEditing("new") : undefined}
-          onEdit={edit}
-          onOpenNote={openNote}
-          onSelect={select}
-          gm={
-            isGm
-              ? {
-                  onMakeToday: () =>
-                    send({ type: "setWorldTime", day: selected }),
-                  onAddNote: addNote,
-                  onFindNote: () => setIsFinding(true),
+          author={authorOf(opened)}
+          isGm={isGm}
+          onShowDay={() => {
+            select(opened.day);
+            setOpenedId(null);
+            setIsAllOpen(false);
+          }}
+          onEdit={
+            canEdit(opened)
+              ? () => {
+                  setEditing(opened);
+                  setOpenedId(null);
                 }
               : undefined
           }
+          onClose={() => setOpenedId(null)}
         />
-      </div>
-
+      ) : null}
       {editing ? (
         <EventDialog
           day={selected}
           event={edited}
           canHide={isGm && !edited?.byId}
-          onSave={(event) => {
+          onSave={(event) =>
             // A player's other character may have written it.
             send({
               type: "putEvent",
               participantId: isGm ? null : (edited?.byId ?? participantId),
               event,
-            });
-            select(event.day);
-          }}
+            })
+          }
           onRemove={(eventId) =>
             send({
               type: "removeEvent",

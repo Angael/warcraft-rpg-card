@@ -24,7 +24,7 @@ import {
   shortYear,
 } from "../worldText";
 import s from "./MonthGrid.module.css";
-import { MARK_TONES, MarkSign, SeenSign } from "./WorldIcons";
+import { MARK_TONES, MarkSign, SeenSign, TextSign } from "./WorldIcons";
 
 const CELLS = 42;
 const SHOWN = 3;
@@ -38,22 +38,14 @@ function Line({
   icon: ReactNode;
   text: string;
   aside: ReactNode;
-  /** Absent: a click on it picks the day. */
-  onOpen?: () => void;
+  onOpen: () => void;
 }) {
-  const words = (
-    <>
+  return (
+    <PlainButton className={s.line} onClick={onOpen}>
       {icon}
       <span>{text}</span>
       {aside}
-    </>
-  );
-  return onOpen ? (
-    <PlainButton className={s.line} onClick={onOpen}>
-      {words}
     </PlainButton>
-  ) : (
-    <span className={s.line}>{words}</span>
   );
 }
 
@@ -65,9 +57,8 @@ export function MonthGrid({
   events,
   notes,
   isGm = false,
-  canEdit,
   onSelect,
-  onEdit,
+  onOpenEvent,
   onOpenNote,
 }: {
   year: number;
@@ -79,10 +70,9 @@ export function MonthGrid({
   notes: readonly CampaignNote[];
   /** Each event says whether the players see it. */
   isGm?: boolean;
-  /** Other events only lead to their day. */
-  canEdit: (event: WorldEvent) => boolean;
   onSelect: (day: number) => void;
-  onEdit: (event: WorldEvent) => void;
+  /** Opens it without picking its day. */
+  onOpenEvent: (event: WorldEvent) => void;
   onOpenNote: (note: CampaignNote) => void;
 }) {
   const first = dayOf({ year, month, date: 1 });
@@ -113,10 +103,13 @@ export function MonthGrid({
               color: MARK_TONES[event.color],
               icon: <MarkSign mark={event} size={13} />,
               text: event.title,
-              aside: isGm ? (
-                <SeenSign isSecret={event.secret} size={13} />
-              ) : null,
-              onOpen: canEdit(event) ? () => onEdit(event) : undefined,
+              aside: (
+                <>
+                  {event.text ? <TextSign size={13} /> : null}
+                  {isGm ? <SeenSign isSecret={event.secret} size={13} /> : null}
+                </>
+              ),
+              onOpen: () => onOpenEvent(event),
             })),
             ...pinned.map((note) => ({
               key: note.id,

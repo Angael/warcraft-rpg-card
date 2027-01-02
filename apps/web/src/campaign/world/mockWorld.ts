@@ -45,6 +45,15 @@ export const MOCK_WORLD: CampaignWorld = {
       color: "red",
       secret: true,
     }),
+    event("event-eclipse", 150, "Zaćmienie nad Karazhanem", {
+      icon: "eclipse",
+      color: "purple",
+      text: "Medivh wspominał o tej nocy.",
+    }),
+    event("event-tribute", 1100, "Theramore spłaca dług", {
+      icon: "coins",
+      color: "orange",
+    }),
   ],
 };
 

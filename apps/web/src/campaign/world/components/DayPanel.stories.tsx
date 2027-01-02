@@ -13,13 +13,10 @@ const meta = {
   args: {
     ...on(MOCK_TODAY + 3),
     today: MOCK_TODAY,
-    upcoming: MOCK_WORLD.events.slice(1),
     authorOf: ({ byId }) => (byId ? "Grommash" : undefined),
-    canEdit: ({ byId }) => byId !== "nobody",
     onAdd: () => {},
-    onEdit: () => {},
+    onOpenEvent: () => {},
     onOpenNote: () => {},
-    onSelect: () => {},
     gm: { onMakeToday: () => {}, onAddNote: () => {}, onFindNote: () => {} },
   },
   decorators: [
@@ -36,5 +33,5 @@ type Story = StoryObj<typeof meta>;
 export const GameMaster: Story = {};
 /** A player's event, a secret one of the GM and the feast of the day. */
 export const Busy: Story = { args: on(MOCK_TODAY + 9) };
-export const Player: Story = { args: { gm: undefined, canEdit: () => false } };
-export const Empty: Story = { args: { ...on(MOCK_TODAY + 1), upcoming: [] } };
+export const Player: Story = { args: { gm: undefined } };
+export const Empty: Story = { args: on(MOCK_TODAY + 1) };

@@ -7,6 +7,7 @@ import {
   minuteOf,
   partOfDay,
   relativeDay,
+  roughlyAway,
   yearMeaning,
 } from "./worldText";
 
@@ -62,6 +63,27 @@ describe("words about time", () => {
       "Wczoraj",
       "Za 3 dni",
       "22 dni temu",
+    ]);
+  });
+
+  it("count a long way in months and years", () => {
+    const from = day(33, 7, 2);
+    expect(
+      [
+        day(33, 9, 1),
+        day(33, 9, 2),
+        day(33, 12, 1),
+        day(35, 7, 1),
+        day(36, 7, 2),
+        day(28, 7, 2),
+      ].map((at) => roughlyAway(at, from)),
+    ).toEqual([
+      "Za 61 dni",
+      "Za 2 miesiące",
+      "Za 4 miesiące",
+      "Za 23 miesiące",
+      "Za 3 lata",
+      "5 lat temu",
     ]);
   });
 

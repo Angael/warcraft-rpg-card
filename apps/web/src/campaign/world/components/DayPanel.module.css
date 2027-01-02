@@ -1,9 +1,3 @@
-.side {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-}
 .panel {
   display: flex;
   flex-direction: column;
@@ -37,8 +31,6 @@
   padding: 0;
   list-style: none;
 }
-.event,
-.coming,
 .note,
 .feast {
   display: flex;
@@ -47,37 +39,17 @@
   width: 100%;
   text-align: left;
 }
-.event > svg,
-.coming > svg,
 .note > svg,
 .feast > svg {
   flex: none;
   margin-top: 2px;
   color: var(--kind, var(--text-muted));
 }
-.words {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
 .facts {
   display: block;
   font-size: var(--fs-xs);
   color: var(--text-muted);
 }
-.facts svg {
-  vertical-align: -2px;
-}
-.text {
-  margin-top: 4px;
-  font-size: var(--fs-sm);
-  color: var(--text-secondary);
-  white-space: pre-wrap;
-}
-.opens,
-.coming,
 .note,
 .feast {
   margin: -5px -8px;
@@ -87,14 +59,10 @@
   color: inherit;
   text-decoration: none;
 }
-.opens:hover,
-.coming:hover,
 .note:hover,
 .feast:hover {
   background: var(--bg-hover);
 }
-.opens:focus-visible,
-.coming:focus-visible,
 .note:focus-visible,
 .feast:focus-visible {
   outline: 2px solid var(--focus-ring);

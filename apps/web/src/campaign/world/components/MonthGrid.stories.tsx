@@ -13,9 +13,8 @@ const meta = {
     events: MOCK_WORLD.events,
     notes: MOCK_DATED_NOTES,
     isGm: true,
-    canEdit: () => true,
     onSelect: () => {},
-    onEdit: () => {},
+    onOpenEvent: () => {},
     onOpenNote: () => {},
   },
 } satisfies Meta<typeof MonthGrid>;

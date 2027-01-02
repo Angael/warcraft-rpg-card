@@ -90,6 +90,25 @@ export const relativeDay = (day: number, today: number): string => {
   return ahead > 0 ? `Za ${days}` : `${days} temu`;
 };
 
+/** As `relativeDay`, but a long way off in months, then in years: "Za 5 miesięcy", "3 lata temu". */
+export const roughlyAway = (day: number, today: number): string => {
+  // Any 62 days hold at least two whole months.
+  if (Math.abs(day - today) < 62) return relativeDay(day, today);
+  const from = dateOf(Math.min(day, today));
+  const to = dateOf(Math.max(day, today));
+  const months =
+    (to.year - from.year) * 12 +
+    to.month -
+    from.month -
+    (to.date < from.date ? 1 : 0);
+  const years = Math.floor(months / 12);
+  const span =
+    months < 24
+      ? `${months} ${plural(months, "miesiąc", "miesiące", "miesięcy")}`
+      : `${plain(years)} ${plural(years, "rok", "lata", "lat")}`;
+  return day > today ? `Za ${span}` : `${span} temu`;
+};
+
 /** "08:05". */
 export const clockOf = (minute: number): string =>
   `${String(Math.floor(minute / 60)).padStart(2, "0")}:${String(minute % 60).padStart(2, "0")}`;

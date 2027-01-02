@@ -107,6 +107,7 @@
 }
 .line {
   position: relative;
+  pointer-events: auto;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -117,13 +118,10 @@
   line-height: 1.35;
   text-align: left;
 }
-button.line {
-  pointer-events: auto;
-}
-button.line:hover {
+.line:hover {
   background: color-mix(in srgb, var(--tone-accent) 16%, transparent);
 }
-button.line:focus-visible {
+.line:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
 }
@@ -136,8 +134,8 @@ button.line:focus-visible {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.line > [role="img"] {
-  margin-left: auto;
+.line > span {
+  flex: 1;
 }
 .more {
   font-size: var(--fs-xs);
