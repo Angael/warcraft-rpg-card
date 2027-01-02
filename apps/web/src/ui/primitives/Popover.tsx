@@ -49,7 +49,7 @@ export type PopoverProps = {
   placement?: Placement;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
-  /** Start in the first field instead of on the panel. */
+  /** Start in the first field (or `data-autofocus`) instead of on the panel. */
   focusField?: boolean;
   children: ReactNode | ((close: () => void) => ReactNode);
   className?: string;
@@ -102,7 +102,7 @@ export function Popover({
   useEffect(() => {
     if (!isPositioned || !focusField) return;
     refs.floating.current
-      ?.querySelector<HTMLElement>("input, textarea, select")
+      ?.querySelector<HTMLElement>("input, textarea, select, [data-autofocus]")
       ?.focus({ preventScroll: true });
   }, [isPositioned, focusField, refs]);
 

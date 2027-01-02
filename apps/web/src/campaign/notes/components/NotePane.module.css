@@ -5,6 +5,16 @@
   align-content: start;
   gap: 16px;
   min-width: 0;
+  padding: 22px 36px 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-card);
+}
+/* A sheet down to the edge of the window; what lies in the note is at its foot. */
+.pane[data-kind="note"] {
+  min-height: calc(100dvh - var(--app-sticky-top, 80px) - 24px);
+  grid-template-rows: auto minmax(200px, 1fr);
 }
 .pane > * {
   grid-column: 1 / -1;
@@ -25,7 +35,9 @@
   align-items: flex-end;
   gap: 8px;
 }
+/* Beside the tree there is nowhere to go back to. */
 .back {
+  display: none;
   flex: none;
   margin-left: -8px;
 }
@@ -57,7 +69,7 @@
   background: none;
   color: var(--text);
   font-family: var(--font-display);
-  font-size: 1.8rem;
+  font-size: 1.9rem;
   font-weight: 700;
   line-height: 1.3;
   text-overflow: ellipsis;
@@ -76,8 +88,9 @@
   padding-bottom: 4px;
 }
 
+/* The whole width of the sheet takes a click; the lines stay short enough to read. */
 .text {
-  max-width: 76ch;
+  padding-right: max(0px, 100% - 76ch);
   font-size: var(--fs-lg);
   line-height: var(--lh-lg);
 }
@@ -86,7 +99,7 @@
 .picture {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
-  height: max(380px, calc(100dvh - var(--app-sticky-top, 80px) - 170px));
+  height: max(380px, calc(100dvh - var(--app-sticky-top, 80px) - 225px));
   overflow: hidden;
   border-radius: var(--r-card);
   background: var(--bg-art);
@@ -96,31 +109,35 @@
   outline-offset: 2px;
 }
 
-.add {
+.inside {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  width: 170px;
-  min-height: 120px;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
 }
-.add button {
-  flex: 1;
+.insideHead {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border: 1px dashed var(--border-strong);
-  border-radius: 10px;
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-  font-weight: 600;
+  gap: 4px;
 }
-.add button:hover {
-  border-color: var(--tone-accent);
-  color: var(--text);
+.insideTitle {
+  flex: 1;
+  font-size: var(--fs-md);
 }
 
 @media (max-width: 992px) {
+  .pane {
+    padding: 14px 16px 20px;
+  }
+  .pane[data-kind="note"] {
+    grid-template-rows: auto auto minmax(200px, 1fr);
+    min-height: calc(100dvh - var(--app-sticky-top, 80px) - 100px);
+  }
+  .back {
+    display: inline-grid;
+  }
   .head {
     align-items: center;
     gap: 4px;

@@ -1,7 +1,7 @@
 .page {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
-  gap: 28px;
+  gap: 16px;
   align-items: start;
   width: min(100%, 1680px);
   margin: 0 auto;
@@ -49,7 +49,7 @@
   padding: 32px;
   border: 2px dashed var(--border-strong);
   border-radius: var(--r-card);
-  background: none;
+  background: var(--bg-panel);
   color: var(--text-muted);
   font: inherit;
   cursor: pointer;

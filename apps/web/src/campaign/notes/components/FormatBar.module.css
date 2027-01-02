@@ -1,0 +1,171 @@
+/* Stays in sight over a long note; the sheet's paper under it, so the text does not show through. */
+.bar {
+  position: sticky;
+  top: var(--app-sticky-top, 80px);
+  z-index: 2;
+  order: -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-inline: -8px;
+  padding-block: 4px;
+  border-block: 1px solid var(--border);
+  background: var(--bg-solid);
+  /* Covers the gap up to the top bar, where the scrolled text would show. */
+  box-shadow: 0 -16px 0 var(--bg-solid);
+}
+.group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.group + .group {
+  margin-left: 6px;
+  padding-left: 6px;
+  border-left: 1px solid var(--border);
+}
+.group:last-child:not(:nth-child(4)) {
+  margin-left: auto;
+  border-left: 0;
+}
+.button {
+  width: 34px;
+  height: 34px;
+}
+.button[aria-pressed="true"],
+.button[data-on] {
+  background: color-mix(in srgb, var(--tone-accent) 15%, transparent);
+  color: var(--text);
+}
+.button[aria-expanded="true"] {
+  background: var(--bg-inset);
+}
+.button[aria-disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+.drop {
+  display: inline-flex;
+  gap: 2px;
+  width: auto;
+  padding-inline: 8px 5px;
+}
+.chevron {
+  flex: none;
+  opacity: 0.6;
+}
+.style {
+  justify-content: space-between;
+  min-width: 116px;
+}
+.level {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hint {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+.hint code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-xs);
+  opacity: 0.75;
+}
+.hint small {
+  font-size: var(--fs-xs);
+  opacity: 0.8;
+}
+.key {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+.sample[data-level="h1"],
+.sample[data-level="h2"],
+.sample[data-level="h3"] {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.sample[data-level="h1"] {
+  font-size: 1.35rem;
+}
+.sample[data-level="h2"] {
+  font-size: 1.18rem;
+}
+.sample[data-level="h3"] {
+  font-size: 1.02rem;
+}
+
+.tone {
+  color: var(--tone-info);
+}
+.tone[data-tone="success"] {
+  color: var(--tone-success);
+}
+.tone[data-tone="warning"] {
+  color: var(--tone-warning);
+}
+.tone[data-tone="danger"] {
+  color: var(--tone-danger);
+}
+.tone[data-tone="magic"] {
+  color: var(--tone-magic);
+}
+
+.sizes {
+  display: grid;
+  gap: 8px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+.cell {
+  aspect-ratio: 1.35;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg-field);
+  cursor: pointer;
+}
+.cell[data-picked] {
+  border-color: var(--tone-accent);
+  background: color-mix(in srgb, var(--tone-accent) 22%, var(--bg-field));
+}
+.cell:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+@media (max-width: 700px) {
+  .bar {
+    justify-content: space-between;
+    margin-inline: -10px;
+  }
+  .group + .group {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .button:not(.drop) {
+    width: 36px;
+  }
+  .button {
+    height: 40px;
+  }
+  .style {
+    min-width: 0;
+  }
+  .drop {
+    padding-inline: 6px 2px;
+  }
+  .level {
+    max-width: 5.2em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

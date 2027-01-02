@@ -1,10 +1,9 @@
 import { cx } from "@/ui";
-import { WIKI_ROOT } from "@/wiki/lib/kinds";
 /**
  * Why: a note's text as Markdown, the way Obsidian shows it: headings, emphasis, lists and task lists, quotes and callouts,
  * code, tables, rules; web addresses are links. The GM's text reaches players, so HTML in it is dropped, never
  * rendered; pictures by address are left out and only wiki entry and http(s)/mailto links are kept.
- * Use in: every place that shows a note's text (viewer, captions, the GM's read view). Keep out: editing (NoteBody).
+ * Use in: every place that shows a note's text (viewer, captions, tiles, the players' table). `excerpt`: only to look at, inside a button. Keep out: editing (NoteBody).
  */
 import ReactMarkdown, {
   type Components,
@@ -13,10 +12,8 @@ import ReactMarkdown, {
 import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
 import { remarkCallouts } from "../markdown/callouts";
-import { remarkHandbookLinks } from "../markdown/handbookLinks";
+import { linkTo } from "../markdown/links";
 import s from "./NoteText.module.css";
-
-const SAFE_LINK = /^(https?:|mailto:)/i;
 
 const components: Components = {
   a: ({ href, children }) =>
@@ -39,27 +36,29 @@ const components: Components = {
     ) : null,
 };
 
+/** Inside a button nothing else can be pressed. */
+const EXCERPT: Components = {
+  ...components,
+  a: ({ children }) => <>{children}</>,
+};
+
 /** One Enter is a new line, as in Obsidian. */
-const REMARK = [remarkGfm, remarkBreaks, remarkCallouts, remarkHandbookLinks];
+const REMARK = [remarkGfm, remarkBreaks, remarkCallouts];
 
 export function NoteText({
   text,
   className,
-}: { text: string; className?: string }) {
+  excerpt = false,
+}: { text: string; className?: string; excerpt?: boolean }) {
   return (
-    <div className={cx(s.text, className)}>
+    <div className={cx(s.text, excerpt && s.excerpt, className)}>
       <ReactMarkdown
         remarkPlugins={REMARK}
-        components={components}
+        components={excerpt ? EXCERPT : components}
         skipHtml
         disallowedElements={["img"]}
         unwrapDisallowed
-        urlTransform={(url) => {
-          const safe = defaultUrlTransform(url);
-          return SAFE_LINK.test(safe) || safe.startsWith(`${WIKI_ROOT}/wpis/`)
-            ? safe
-            : "";
-        }}
+        urlTransform={(url) => linkTo(defaultUrlTransform(url)) ?? ""}
       >
         {text}
       </ReactMarkdown>

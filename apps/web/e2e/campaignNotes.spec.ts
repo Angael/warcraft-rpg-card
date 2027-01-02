@@ -26,13 +26,8 @@ const loaded = (picture: Locator) =>
     )
     .toBeGreaterThan(0);
 
-/** The text is read rendered; a click opens the raw Markdown. */
-async function writeText(gm: Page, text: string) {
-  const field = gm.getByRole("textbox", { name: "Treść" });
-  if (!(await field.isVisible())) await gm.getByLabel("Treść").click();
-  await field.fill(text);
-}
-const textOf = (gm: Page) => gm.getByLabel("Treść");
+const textOf = (gm: Page) => gm.getByRole("textbox", { name: "Treść" });
+const writeText = (gm: Page, text: string) => textOf(gm).fill(text);
 
 async function openNotes(gm: Page) {
   await gm.getByRole("link", { name: "Materiały", exact: true }).click();
@@ -123,9 +118,9 @@ test("the GM shows a map and a text, and players get them where they are", async
   // The old address still leads there.
   await gm.goto(`${gm.url().split("/materials")[0]}/notes`);
   await expect(gm).toHaveURL(/\/materials$/);
-  await expect(
-    gm.getByRole("list", { name: "Materiały na stole" }).getByRole("listitem"),
-  ).toHaveCount(2);
+  // With nothing in the address, the last thing worked on is open.
+  await expect(gm.getByRole("textbox", { name: "Tytuł" })).toHaveValue("List");
+  await expect(textOf(gm)).toContainText("O świcie");
 });
 
 test("notes are arranged by dragging and with the keyboard, and survive a reload", async ({
@@ -317,11 +312,12 @@ test("the GM drags things onto the table and off it, and players read Markdown",
   await field.fill(
     "## Uwaga\n**Podłoga** się zapada\n\n> [!warning] Nie wchodź\n> Kolce\n\n<b>html</b>",
   );
-  // Left, the text is shown as it will look.
-  await gm.getByRole("textbox", { name: "Tytuł" }).focus();
-  await expect(
-    textOf(gm).getByRole("heading", { name: "Uwaga" }),
-  ).toBeVisible();
+  // It looks finished while it is written: marks show only on the line with the caret.
+  await expect(field).not.toContainText("##");
+  await expect(field).not.toContainText("**");
+  await field.getByText("Uwaga").click();
+  await expect(field).toContainText("## Uwaga");
+  await expect(field).not.toContainText("**");
   await gm.locator("input[type=file]").setInputFiles(MAP);
   await expect(gm.getByRole("textbox", { name: "Tytuł" })).toHaveValue(
     MAP_TITLE,
@@ -409,4 +405,83 @@ test("new handouts stay above the independent turn queue @phone", async ({
     .toBe(true);
   await button(player, "Zamknij").click();
   await expect(queue.getByRole("list", { name: "Kolejka" })).toBeVisible();
+});
+
+test("the format bar writes what the players then see @phone", async ({
+  campaign: { gm, player },
+}) => {
+  await openNotes(gm);
+  await addNote(gm, "Młyn", "latarnia");
+  const bar = gm.getByRole("toolbar", { name: "Formatowanie" });
+  const pick = async (menu: string, name: string) => {
+    await button(bar, menu).click();
+    await gm.getByRole("menuitemradio", { name }).click();
+  };
+  // The selection outlives the press of a button, and an open menu.
+  await gm.keyboard.press("Shift+Home");
+  await button(bar, "Pogrubienie").click();
+  await expect(button(bar, "Pogrubienie")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await pick("Ramka", "Uwaga");
+  await expect(textOf(gm)).toBeFocused();
+  await gm.keyboard.press("ControlOrMeta+End");
+  await gm.keyboard.press("Enter");
+  await gm.keyboard.press("Enter");
+
+  await button(bar, "Tabela").click();
+  await button(gm, "Kolumny: 2, wiersze: 1").click();
+  await gm.keyboard.type("Kto");
+  await gm.keyboard.press("Tab");
+  await gm.keyboard.type("Cena");
+  await gm.keyboard.press("Tab");
+  await gm.keyboard.type("Jan");
+  await gm.keyboard.press("Tab");
+  await gm.keyboard.type("5 sz");
+  await pick("Tabela", "Wyrównaj do prawej");
+  await gm.keyboard.press("End");
+  await gm.keyboard.press("Enter");
+  await gm.keyboard.press("Enter");
+  // In the editor Ctrl+K is a link, not the search.
+  await gm.keyboard.press("ControlOrMeta+k");
+  await gm.keyboard.type("Wiki");
+  await gm.keyboard.press("ControlOrMeta+k");
+  await gm.keyboard.type("example.com");
+
+  await button(gm, "Pokaż graczom").click();
+  await player.getByRole("button", { name: /Marek pokazuje/ }).click();
+  const note = player.getByRole("dialog", { name: "Młyn" });
+  await expect(note.locator("[data-callout=warning] strong")).toHaveText(
+    "latarnia",
+  );
+  await expect(note.getByRole("columnheader")).toHaveText(["Kto", "Cena"]);
+  await expect(note.getByRole("cell")).toHaveText(["Jan", "5 sz"]);
+  await expect(note.getByRole("cell", { name: "5 sz" })).toHaveCSS(
+    "text-align",
+    "right",
+  );
+  await expect(note.getByRole("link", { name: "Wiki" })).toHaveAttribute(
+    "href",
+    "https://example.com",
+  );
+});
+
+test("the line being written stays above the phone's tabs @phone-only", async ({
+  campaign: { gm },
+}) => {
+  await openNotes(gm);
+  await addNote(gm, "Pokoje");
+  for (let room = 1; room <= 30; room++) {
+    await gm.keyboard.type(`Pokój ${room}`);
+    await gm.keyboard.press("Enter");
+  }
+  await gm.keyboard.type("Smok");
+  const line = await gm.getByText("Smok").boundingBox();
+  const tabs = await gm
+    .getByRole("link", { name: "Ustawienia" })
+    .last()
+    .boundingBox();
+  if (!line || !tabs) throw new Error("Not on the page");
+  expect(line.y + line.height).toBeLessThan(tabs.y);
 });

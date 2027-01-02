@@ -1,6 +1,6 @@
 /**
- * Why: one note of the GM, opened for work. Title and text are written straight on the page and save themselves. A picture
- * fills the space, to zoom and move in place, and goes full screen; what lies in a note is shown under its text.
+ * Why: one note of the GM, opened for work. All of it is one sheet: title and text are written straight on it and save themselves. A picture
+ * fills the space, to zoom and move in place, and goes full screen; what lies in a note is at the foot of the sheet.
  * Use in: the notes page. Keep out: the tree (NotesTree), saving (callers pass `onEdit`).
  */
 import {
@@ -9,7 +9,8 @@ import {
   Menu,
   MenuDivider,
   MenuItem,
-  PlainButton,
+  Text,
+  Title,
   ZoomButton,
   ZoomControls,
   ZoomStage,
@@ -30,12 +31,11 @@ import {
   Expand,
   Eye,
   EyeOff,
-  FilePlus2,
   Image as ImageIcon,
-  ImagePlus,
   Mail,
   MoreHorizontal,
   PenLine,
+  Plus,
   Trash2,
 } from "lucide-react";
 import { useState } from "react";
@@ -263,6 +263,7 @@ export function NotePane({
   const children = childrenOf(notes, note.id);
   const siblings = childrenOf(notes, note.parentId);
   const isFolder = note.kind === "folder";
+  const insideLabel = isFolder ? "W tym folderze" : "W tej notatce";
   return (
     <article
       className={s.pane}
@@ -328,14 +329,14 @@ export function NotePane({
         <NoteBody
           key={note.id}
           className={s.text}
+          hasBar={note.kind === "note"}
           text={note.text}
           label={note.kind === "note" ? "Treść" : "Podpis"}
           placeholder={
             note.kind === "note"
-              ? "Pisz tutaj… [[ wstawia wpis z wiki"
+              ? "Pisz tutaj…"
               : "Podpis, gracze też go zobaczą"
           }
-          minRows={note.kind === "note" ? 6 : 1}
           onChange={(text) => onEdit({ text })}
         />
       )}
@@ -386,22 +387,46 @@ export function NotePane({
       </div>
 
       {canHold(note.kind) ? (
-        <HandoutGallery
-          campaignId={campaignId}
-          notes={children}
-          label={isFolder ? "W tym folderze" : "W tej notatce"}
-          onOpen={({ id }) => onOpen(id)}
-          onShare={onShare}
-        >
-          <li className={s.add}>
-            <PlainButton onClick={onAddFiles}>
-              <ImagePlus size={20} /> Dodaj pliki
-            </PlainButton>
-            <PlainButton onClick={onAddNote}>
-              <FilePlus2 size={20} /> Dodaj notatkę
-            </PlainButton>
-          </li>
-        </HandoutGallery>
+        <section className={s.inside} aria-label={insideLabel}>
+          <div className={s.insideHead}>
+            {children.length ? (
+              <Title order={2} className={s.insideTitle}>
+                {insideLabel}
+              </Title>
+            ) : (
+              <Text as="span" size="sm" color="muted">
+                {isFolder ? "Dodaj do folderu:" : "Dodaj do notatki:"}
+              </Text>
+            )}
+            <Button
+              size="compact-md"
+              variant="subtle"
+              leftSection={<Plus size={16} />}
+              aria-label="Dodaj pliki"
+              onClick={onAddFiles}
+            >
+              Plik
+            </Button>
+            <Button
+              size="compact-md"
+              variant="subtle"
+              leftSection={<Plus size={16} />}
+              aria-label="Dodaj notatkę"
+              onClick={onAddNote}
+            >
+              Notatka
+            </Button>
+          </div>
+          {children.length ? (
+            <HandoutGallery
+              campaignId={campaignId}
+              notes={children}
+              label={insideLabel}
+              onOpen={({ id }) => onOpen(id)}
+              onShare={onShare}
+            />
+          ) : null}
+        </section>
       ) : null}
 
       <HandoutViewer

@@ -1,13 +1,12 @@
 /**
  * Why: the GM's table of materials: what lies on the table (the players see it) and what waits under it. A tile dragged
  * from under the table onto it is shown to the players (a picture with its drawing), dragged back it is hidden again. The
- * eye on every tile does the same by click or keyboard.
- * With `slots` there is no eye (the GM drags; an open thing has a button for it), and the two zones are portaled into places on the GM's board (on the table / in the GM's screen): the
+ * buttons of an open thing do the same. The two zones are portaled into places on the GM's board (on the table / in the GM's screen): the
  * DOM is there, the drag context stays this one, apart from the board's own. A tile then needs no aim: anywhere above the
  * screen is the table, anywhere on it is behind it. It is held like a creature's row (rowDrag): the tile itself is in the
  * hand with an eye on its corner, the tiles make room where it would land, and the side it can go to lights up (GmScreen
  * `data-peek`, `data-reveal`, `data-target`), a folded screen opening a crack.
- * Use in: the GM's table page (`compact`: a strip under the table) and the GM's notes overview. Keep out: what an edit
+ * Use in: the GM's table page. Keep out: what an edit
  * does (callers pass `onShare`, which sends a `share` NoteEdit) and what players get (`notesForPlayers`).
  */
 import { lessMotion } from "@/lib/lessMotion";
@@ -26,7 +25,7 @@ import {
   useSensors,
 } from "@dnd-kit/core";
 import { type CampaignNote, sharedNotes } from "@wrpg/campaign";
-import { Eye, EyeOff, Plus } from "lucide-react";
+import { Eye, Plus } from "lucide-react";
 import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router";
@@ -66,30 +65,21 @@ function DropZone({
   title,
   hint,
   icon,
-  from,
   className,
   children,
 }: {
   className?: string;
   zone: Zone;
-  /** Where the tile being dragged lies now. */
-  from: Zone | null;
   title: string;
   hint: string | null;
   icon: ReactNode;
   children: ReactNode;
 }) {
-  const { setNodeRef, isOver } = useDroppable({ id: zone });
-  const isTarget = from !== null && from !== zone;
+  const { setNodeRef } = useDroppable({ id: zone });
   return (
     <section
       ref={setNodeRef}
-      className={cx(
-        s.zone,
-        className,
-        isTarget && !className && s.target,
-        isTarget && isOver && !className && s.over,
-      )}
+      className={cx(s.zone, className)}
       aria-label={title}
     >
       <header className={s.head}>
@@ -111,25 +101,22 @@ function DropZone({
 export function TableBoard({
   campaignId,
   notes,
-  compact = false,
   slots,
   onOpen,
   onShare,
 }: {
-  /** Where each zone goes instead of one column here. */
-  slots?: { on: HTMLElement | null; under: HTMLElement | null };
+  /** Where each zone goes. */
+  slots: { on: HTMLElement | null; under: HTMLElement | null };
   campaignId: string;
   /** All the GM's notes. */
   notes: readonly CampaignNote[];
-  /** The table page: under the table is a strip of small tiles. */
-  compact?: boolean;
   onOpen: (note: CampaignNote) => void;
   onShare: (note: CampaignNote, shared: boolean, drawing?: boolean) => void;
 }) {
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const [over, setOver] = useState<Zone | null>(null);
   /** The GM's screen, when the zones lie on it and above it. */
-  const screen = slots?.under?.closest<HTMLElement>("[data-surface=night]");
+  const screen = slots.under?.closest<HTMLElement>("[data-surface=night]");
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
     useSensor(TouchSensor, {
@@ -209,12 +196,11 @@ export function TableBoard({
 
   const onZone = (
     <DropZone
-      className={slots ? cx(s.onBoard, panel.panel) : undefined}
+      className={cx(s.onBoard, panel.panel)}
       zone="on"
-      title={compact ? "Materiały na stole" : "Na stole"}
+      title="Materiały na stole"
       hint={onTable.length ? "Gracze to widzą" : null}
       icon={<Eye size={18} />}
-      from={from}
     >
       {onTable.length ? (
         <HandoutGallery
@@ -222,10 +208,9 @@ export function TableBoard({
           notes={onTable}
           label="Materiały na stole"
           onOpen={onOpen}
-          onShare={slots ? undefined : share}
           isDraggable
           held={heldIn("on")}
-          size={compact ? "small" : "normal"}
+          size="small"
         />
       ) : (
         <div className={s.empty}>
@@ -236,26 +221,11 @@ export function TableBoard({
   );
   const underZone = (
     <DropZone
-      className={slots ? s.inPanel : undefined}
+      className={s.inPanel}
       zone="under"
-      title={
-        slots
-          ? "Materiały"
-          : compact
-            ? "Materiały za zasłoną"
-            : "Zasłona Mistrza Gry"
-      }
-      hint={
-        under.length
-          ? slots
-            ? null
-            : "Gracze tego nie widzą. Przeciągnij na stół albo kliknij oko"
-          : onTable.length || !slots
-            ? "Wszystko leży na stole"
-            : null
-      }
-      icon={slots ? null : <EyeOff size={18} />}
-      from={from}
+      title="Materiały"
+      hint={!under.length && onTable.length ? "Wszystko leży na stole" : null}
+      icon={null}
     >
       {under.length ? (
         <HandoutGallery
@@ -263,18 +233,17 @@ export function TableBoard({
           notes={under}
           label="Materiały za zasłoną"
           onOpen={onOpen}
-          onShare={slots ? undefined : share}
           isDraggable
           held={heldIn("under")}
-          data-surface={slots ? "day" : undefined}
-          size={compact ? "small" : "normal"}
+          data-surface="day"
+          size="small"
         />
-      ) : slots ? (
+      ) : (
         <Link className={s.add} to={`/campaigns/${campaignId}/materials`}>
           <Plus size={16} aria-hidden />
           Przygotuj obraz albo notatkę
         </Link>
-      ) : null}
+      )}
     </DropZone>
   );
 
@@ -296,17 +265,8 @@ export function TableBoard({
       onDragCancel={letGo}
       onDragEnd={onDragEnd}
     >
-      {slots ? (
-        <>
-          {slots.on ? createPortal(onZone, slots.on) : null}
-          {slots.under ? createPortal(underZone, slots.under) : null}
-        </>
-      ) : (
-        <div className={cx(s.board, compact && s.compact)}>
-          {onZone}
-          {under.length || compact ? underZone : null}
-        </div>
-      )}
+      {slots.on ? createPortal(onZone, slots.on) : null}
+      {slots.under ? createPortal(underZone, slots.under) : null}
       {createPortal(
         <DragOverlay dropAnimation={lessMotion() ? null : LAND}>
           {dragged ? (
@@ -316,7 +276,7 @@ export function TableBoard({
                 notes={[dragged]}
                 label=""
                 onOpen={onOpen}
-                size={compact ? "small" : "normal"}
+                size="small"
               />
               <Mark to={to} />
             </div>
