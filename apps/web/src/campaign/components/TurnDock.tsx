@@ -6,6 +6,8 @@
  * the page and upward, the order of play with statuses and the health players may see, and how many enemies
  * fight. Open or closed is remembered in localStorage. On tablets/phones it sits above the bottom tab bar.
  * When the GM calls for initiative, the same corner asks for the player's roll (RollDock).
+ * A GM at work (`useGmCampaign`) does not see it: they run a table, not a character. Only the home page and the
+ * handbook, which belong to both, still show it.
  * Use in: App, once, on every route (`TurnDock`); `TurnDockView` is the store-free view for stories.
  * Keep out: the player's own statuses (FightPanel in battle mode), GM controls (CampaignPage), turn rules
  * (packages/campaign).
@@ -30,7 +32,9 @@ import {
   useRef,
   useState,
 } from "react";
+import { useLocation } from "react-router";
 import { type LiveCampaign, sendCampaignAction } from "../campaignStore";
+import { useGmCampaign } from "../gmPlace";
 import { turnStateOf, useOwnCampaign } from "../ownCampaign";
 import { participantName } from "../participantName";
 import { statusProgress, turnsLabel } from "../statuses";
@@ -372,6 +376,9 @@ export function RollDock({
 export function TurnDock() {
   const own = useOwnCampaign();
   const [open, setOpen] = useState(readOpen);
+  const isGm = useGmCampaign() !== null;
+  const { pathname } = useLocation();
+  if (isGm && pathname !== "/" && !pathname.startsWith("/wiki")) return null;
   if (own?.view.state.rolling && own.me.inCombat)
     return (
       <RollDock
