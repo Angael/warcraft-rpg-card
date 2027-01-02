@@ -323,8 +323,8 @@ export function troublesOf(land, regionId, chart) {
       break;
     }
 
-  // Names as printed when the region opens, on a laptop and the GM's screen. On a phone they always cover
-  // something until one comes closer: look at the picture instead.
+  // Names as printed when the region fills a laptop and the GM's screen. Further away, and on a phone, they always
+  // cover something until one comes closer: look at the picture instead.
   const named = new Map();
   for (const frame of [
     { width: 1400, height: 900 },
@@ -332,7 +332,7 @@ export function troublesOf(land, regionId, chart) {
   ])
     for (const label of land.layOut(frame, (text) => text.length * 0.5)) {
       if (label.spot?.region?.id !== regionId || label.sign) continue;
-      const k = Math.max(label.from, land.steps(frame).near);
+      const k = Math.max(label.from, 8.5);
       const { name } = land.boxesOf(label, k, (text) => text.length * 0.5);
       const box = {
         left: name.left / k,
