@@ -600,6 +600,23 @@ test("the GM pulls the screen up, down and shut", async ({
   await expect.poll(top).toBeCloseTo(before - 72, 0);
 });
 
+test("the buttons on a turned leaf of the screen take a press", async ({
+  campaign: { gm },
+}) => {
+  // Held as long as a hand holds it: a pressed button moves, and must still be under the pointer.
+  const press = { delay: 150 };
+  await button(gm, "Szukaj w podręczniku").click(press);
+  await gm
+    .getByRole("combobox", { name: "Szukaj w podręczniku" })
+    .fill("dosiadanie");
+  await gm.getByRole("option").first().click(press);
+  const opened = gm.waitForEvent("popup");
+  await gm.getByRole("link", { name: "Otwórz w nowej karcie" }).click(press);
+  await (await opened).close();
+  await button(gm, "Wróć").click(press);
+  await expect(gm.getByRole("option").first()).toBeVisible();
+});
+
 test("the GM pulls out a creature's maximum health, or types it", async ({
   campaign: { gm },
 }) => {
