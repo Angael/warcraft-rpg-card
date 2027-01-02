@@ -5,6 +5,7 @@
 }
 .place {
   display: flex;
+  align-items: center;
   gap: 8px;
 }
 /* The sky in the shares of the chances; the drawn weather takes it all. */
@@ -52,7 +53,7 @@
   padding: 44px 20px 14px;
   background: linear-gradient(
     transparent,
-    color-mix(in srgb, var(--bg-solid) 82%, transparent) 60%
+    color-mix(in srgb, var(--bg-solid) 66%, transparent) 65%
   );
   color: var(--text);
   font-size: var(--fs-sm);
