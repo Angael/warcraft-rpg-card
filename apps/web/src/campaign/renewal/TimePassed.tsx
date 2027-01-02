@@ -1,7 +1,8 @@
 /**
  * Why: "time passes" in one small panel, for the GM (the whole party, through the API) and for a player on their
  * own sheet (renewed in place). First how to say it: how long (quick picks for what happens at a table and an exact amount), or
- * until which hour; then one button applies it. It shows now and then, and what will renew (`gainsOf`).
+ * until which hour; then one button applies it. It shows now and then, and what will renew (`gainsOf`). The hour it will be
+ * is a field: writing it there means "until".
  * Use in: the GM's campaign page (`TimePassedPopover` + campaignStore › passCampaignTime) and the sheet's
  * resources (with localTime › passTimeOnSheet). `TimePassedForm` is the body alone, for stories.
  * With the campaign's clock on (`world`) hours can be chosen, a night lasts at least to dawn, and a new day comes by itself at
@@ -11,6 +12,7 @@
 import { useSubmit } from "@/lib/useSubmit";
 import {
   Button,
+  ClockInput,
   NumberInput,
   PlainButton,
   Popover,
@@ -18,7 +20,6 @@ import {
   Stack,
   Switch,
   Text,
-  TextInput,
 } from "@/ui";
 import type { Placement } from "@floating-ui/react";
 import {
@@ -42,26 +43,44 @@ import {
   WEEKDAYS_SHORT,
   clockOf,
   dayAndMonth,
-  minuteOf,
   partOfDay,
   weekday,
 } from "../world/worldText";
 import { type TimeGain, TimeGains } from "./TimeGains";
 import s from "./TimePassed.module.css";
 import { elapsedTitle, formatDuration } from "./renewal";
+import {
+  type TimeMode,
+  readTimeMode,
+  saveTimeMode,
+} from "./timeModePreference";
 
 type Unit = "min" | "h" | "day";
 const UNIT_MINUTES: Record<Unit, number> = { min: 1, h: 60, day: 24 * 60 };
-type Preset = "rest" | "hour" | "march" | "night" | "session";
+type Preset = "rest" | "hour" | "march" | "night";
 
-type Mode = "amount" | "until";
 type Moment = Pick<CampaignWorld, "day" | "minute">;
 
-/** The campaign's moment now and after the time that passes: "20:30 → 21:30". */
-function Moves({ world, after }: { world: CampaignWorld; after: Moment }) {
+/** The campaign's moment now and after the time that passes: "20:30 → 21:30", with how long that is under the arrow. The second hour can be written. */
+function Moves({
+  world,
+  after,
+  minutes,
+  onHour,
+}: {
+  world: CampaignWorld;
+  after: Moment;
+  onHour: (minute: number) => void;
+  /** How much passes; below zero when the clock goes back. */
+  minutes: number;
+}) {
   const hasTime = hasFeature(world, "time");
   const hasCalendar = hasFeature(world, "calendar");
-  const moment = (label: string, { day, minute }: Moment) => (
+  const moment = (
+    label: string,
+    { day, minute }: Moment,
+    field?: ReactElement,
+  ) => (
     // biome-ignore lint/a11y/useSemanticElements: two readings side by side, not a set of fields
     <div
       role="group"
@@ -69,7 +88,9 @@ function Moves({ world, after }: { world: CampaignWorld; after: Moment }) {
       className={s.moment}
       data-days={!hasTime || undefined}
     >
-      <strong>{hasTime ? clockOf(minute) : dayAndMonth(day)}</strong>
+      <strong>
+        {!hasTime ? dayAndMonth(day) : (field ?? clockOf(minute))}
+      </strong>
       <span>
         {!hasTime
           ? weekday(day).toLocaleLowerCase("pl")
@@ -82,8 +103,25 @@ function Moves({ world, after }: { world: CampaignWorld; after: Moment }) {
   return (
     <div className={s.moves}>
       {moment("Teraz", world)}
-      <ArrowRight size={20} aria-hidden />
-      {moment("Będzie", after)}
+      <div className={s.passing}>
+        <ArrowRight size={20} aria-hidden />
+        {minutes ? (
+          <span>
+            {minutes < 0 ? "−" : ""}
+            {/* A number never parts from its unit. */}
+            {formatDuration(Math.abs(minutes)).replace(/(\d) /g, "$1\u00a0")}
+          </span>
+        ) : null}
+      </div>
+      {moment(
+        "Będzie",
+        after,
+        <ClockInput
+          aria-label="Do godziny"
+          value={after.minute}
+          onChange={onHour}
+        />,
+      )}
     </div>
   );
 }
@@ -96,7 +134,7 @@ const MODES = [
 function ModePicker({
   mode,
   onChange,
-}: { mode: Mode; onChange: (mode: Mode) => void }) {
+}: { mode: TimeMode; onChange: (mode: TimeMode) => void }) {
   const name = useId();
   return (
     <div className={s.modes} role="radiogroup" aria-label="Jak mija czas">
@@ -117,6 +155,58 @@ function ModePicker({
 }
 
 const PART_KEYS = Object.keys(PARTS_OF_DAY) as PartOfDay[];
+
+/** The hours of the day. Those already gone are tomorrow's: a line between two buttons parts them from today's. */
+function PartPicker({
+  now,
+  today,
+  target,
+  onPick,
+}: {
+  now: number;
+  /** All of them are today's, also the ones already gone. */
+  today: boolean;
+  target: number;
+  onPick: (minute: number) => void;
+}) {
+  const dayOfPart = (part: PartOfDay) =>
+    !today && PARTS_OF_DAY[part].at * 60 <= now ? "jutro" : "dziś";
+  const first = dayOfPart("dawn");
+  // The parts go from dawn to night, so tomorrow's are always the first ones.
+  const cut = PART_KEYS.find((part) => dayOfPart(part) !== first);
+  return (
+    // biome-ignore lint/a11y/useSemanticElements: a row of buttons, not a set of fields
+    <div className={s.parts} role="group" aria-label="Pora dnia">
+      {PART_KEYS.map((part) => {
+        const { name, at } = PARTS_OF_DAY[part];
+        return (
+          <div key={part} className={s.partSlot}>
+            {part === cut ? (
+              <span className={s.dayCut} aria-hidden>
+                <span>{first}</span>
+                <span>{dayOfPart(part)}</span>
+              </span>
+            ) : part === "dawn" && !cut ? (
+              <span className={s.onlyDay} aria-hidden>
+                {first}
+              </span>
+            ) : null}
+            <PlainButton
+              className={s.part}
+              aria-pressed={target === at * 60}
+              aria-description={dayOfPart(part)}
+              onClick={() => onPick(at * 60)}
+            >
+              <PartOfDayIcon part={part} />
+              {name}
+            </PlainButton>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 /** Which hour comes next: the first guess of "until". */
 const nextPart = (minute: number) =>
   PARTS_OF_DAY[
@@ -128,7 +218,6 @@ const PRESETS: Record<Preset, { label: string } & Elapsed> = {
   hour: { label: "1 godz.", minutes: 60, newDay: false },
   march: { label: "4 godz.", minutes: 240, newDay: false },
   night: { label: "Noc", minutes: 480, newDay: true },
-  session: { label: "Sesja", minutes: 0, newDay: false, newSession: true },
 };
 
 export function TimePassedForm({
@@ -152,38 +241,32 @@ export function TimePassedForm({
   const hasTime = hasFeature(world, "time");
   const moves = hasTime || hasFeature(world, "calendar") ? world : undefined;
   const night = nightMinutes(world);
-  const [mode, setMode] = useState<Mode>("amount");
+  const [mode, setMode] = useState(readTimeMode);
   const [amount, setAmount] = useState(1);
   const [unit, setUnit] = useState<Unit>("h");
-  const [until, setUntil] = useState(() =>
-    clockOf(nextPart(world?.minute ?? 0)),
-  );
+  const [target, setTarget] = useState(() => nextPart(world?.minute ?? 0));
   const [dayCalled, setDayCalled] = useState(false);
   const [sessionCalled, setSessionCalled] = useState(false);
   const [skips, setSkips] = useState(false);
   const [goesBack, setGoesBack] = useState(false);
 
-  const target = minuteOf(until);
+  const changeMode = (next: TimeMode) => {
+    setMode(next);
+    saveTimeMode(next);
+  };
   const minutes =
     world && mode === "until"
-      ? target === null
-        ? 0
-        : minutesUntil(world, target)
+      ? minutesUntil(world, target)
       : Math.min(MAX_TIME_MINUTES, Math.max(0, amount) * UNIT_MINUTES[unit]);
   // The clock knows when it dawns.
   const newDay = world && hasTime ? reachesDawn(world, minutes) : dayCalled;
-  const newSession = sessionCalled && !skips;
   const elapsed: Elapsed = {
     minutes,
     newDay,
-    ...(newSession ? { newSession } : {}),
+    ...(sessionCalled ? { newSession: true } : {}),
   };
   const canGoBack =
-    !!world &&
-    skips &&
-    mode === "until" &&
-    target !== null &&
-    target < world.minute;
+    !!world && skips && mode === "until" && target < world.minute;
   const after: Moment | undefined =
     moves &&
     (canGoBack && goesBack
@@ -192,19 +275,16 @@ export function TimePassedForm({
   const isNothing =
     skips && moves
       ? after?.day === moves.day && after.minute === moves.minute
-      : minutes < 1 && !newDay && !newSession;
+      : minutes < 1 && !newDay && !sessionCalled;
 
   const minutesOf = (key: Preset) =>
     key === "night" ? night : PRESETS[key].minutes;
-  const presets = (Object.keys(PRESETS) as Preset[]).filter(
-    (key) => !(skips && key === "session"),
-  );
+  const presets = Object.keys(PRESETS) as Preset[];
   const preset =
     presets.find(
       (key) =>
         minutesOf(key) === minutes &&
-        (hasTime || PRESETS[key].newDay === newDay) &&
-        !!PRESETS[key].newSession === newSession,
+        (hasTime || PRESETS[key].newDay === newDay),
     ) ?? "custom";
   const pick = (key: Preset) => {
     const chosen = minutesOf(key);
@@ -212,7 +292,6 @@ export function TimePassedForm({
     setUnit(inHours ? "h" : "min");
     setAmount(inHours ? chosen / 60 : chosen);
     setDayCalled(PRESETS[key].newDay);
-    setSessionCalled(!!PRESETS[key].newSession);
   };
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -223,34 +302,26 @@ export function TimePassedForm({
 
   return (
     <form className={s.form} onSubmit={submit}>
-      {moves && after ? <Moves world={moves} after={after} /> : null}
-      {hasTime ? <ModePicker mode={mode} onChange={setMode} /> : null}
+      {moves && after ? (
+        <Moves
+          world={moves}
+          after={after}
+          minutes={canGoBack && goesBack ? target - moves.minute : minutes}
+          onHour={(minute) => {
+            setTarget(minute);
+            if (mode !== "until") changeMode("until");
+          }}
+        />
+      ) : null}
+      {hasTime ? <ModePicker mode={mode} onChange={changeMode} /> : null}
       {hasTime && mode === "until" ? (
-        <>
-          {/* biome-ignore lint/a11y/useSemanticElements: a row of buttons, not a set of fields */}
-          <div className={s.parts} role="group" aria-label="Pora dnia">
-            {PART_KEYS.map((part) => {
-              const { name, at } = PARTS_OF_DAY[part];
-              return (
-                <PlainButton
-                  key={part}
-                  className={s.part}
-                  aria-pressed={target === at * 60}
-                  onClick={() => setUntil(clockOf(at * 60))}
-                >
-                  <PartOfDayIcon part={part} />
-                  {name}
-                </PlainButton>
-              );
-            })}
-          </div>
-          <TextInput
-            type="time"
-            aria-label="Do godziny"
-            value={until}
-            onChange={({ currentTarget }) => setUntil(currentTarget.value)}
-          />
-        </>
+        <PartPicker
+          now={world?.minute ?? 0}
+          // The clock goes back: every hour is today's.
+          today={skips && goesBack}
+          target={target}
+          onPick={setTarget}
+        />
       ) : (
         <>
           <Segmented<Preset | "custom">
@@ -270,6 +341,7 @@ export function TimePassedForm({
             <NumberInput
               aria-label="Ile czasu"
               className={s.amount}
+              wheel
               value={amount}
               min={0}
               max={MAX_TIME_MINUTES / UNIT_MINUTES[unit]}
@@ -309,8 +381,7 @@ export function TimePassedForm({
       )}
       <Switch
         label="Nowa sesja"
-        disabled={skips}
-        checked={newSession}
+        checked={sessionCalled}
         onChange={(event) => setSessionCalled(event.currentTarget.checked)}
       />
       {moves && onMove ? (

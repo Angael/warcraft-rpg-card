@@ -5,6 +5,7 @@
  * (WorldIcons) and the feasts (feasts.ts).
  */
 import { plural } from "@/lib/plural";
+export { clockOf } from "@/ui";
 import {
   type MarkColor,
   type MarkIcon,
@@ -107,15 +108,6 @@ export const roughlyAway = (day: number, today: number): string => {
       ? `${months} ${plural(months, "miesiąc", "miesiące", "miesięcy")}`
       : `${plain(years)} ${plural(years, "rok", "lata", "lat")}`;
   return day > today ? `Za ${span}` : `${span} temu`;
-};
-
-/** "08:05". */
-export const clockOf = (minute: number): string =>
-  `${String(Math.floor(minute / 60)).padStart(2, "0")}:${String(minute % 60).padStart(2, "0")}`;
-/** The minute of an `<input type="time">`; null when it is empty. */
-export const minuteOf = (clock: string): number | null => {
-  const [, hours, minutes] = /^(\d{2}):(\d{2})/.exec(clock) ?? [];
-  return hours && minutes ? Number(hours) * 60 + Number(minutes) : null;
 };
 
 export type PartOfDay = "dawn" | "morning" | "afternoon" | "evening" | "night";

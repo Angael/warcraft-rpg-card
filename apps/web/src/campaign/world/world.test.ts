@@ -4,7 +4,6 @@ import { FEASTS, feastsOn } from "./feasts";
 import {
   clockOf,
   fullDate,
-  minuteOf,
   partOfDay,
   relativeDay,
   roughlyAway,
@@ -89,9 +88,6 @@ describe("words about time", () => {
 
   it("name hours", () => {
     expect(clockOf(485)).toBe("08:05");
-    expect(minuteOf("08:05")).toBe(485);
-    expect(minuteOf("00:00")).toBe(0);
-    expect(minuteOf("")).toBeNull();
     expect([0, 299, 300, 480, 720, 1080, 1320].map(partOfDay)).toEqual([
       "night",
       "night",
