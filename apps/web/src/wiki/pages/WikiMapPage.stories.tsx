@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MemoryRouter } from "react-router";
 import { WorldMapTeaser } from "../map/WorldMapTeaser";
-import { WikiMapPage } from "./WikiMapPage";
+import WikiMapPage from "./WikiMapPage";
 
 const meta = {
   title: "Wiki/World map",

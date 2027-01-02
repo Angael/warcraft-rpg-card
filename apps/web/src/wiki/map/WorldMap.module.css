@@ -3,222 +3,164 @@
   min-width: 0;
   min-height: 0;
   overflow: clip;
-  touch-action: none;
-  user-select: none;
-  cursor: grab;
+  isolation: isolate;
   border: 1px solid var(--border-strong);
   border-radius: var(--r-card);
-  background: radial-gradient(
-    circle at 50% 50%,
-    color-mix(in srgb, var(--tone-info) 24%, var(--bg-solid)),
-    color-mix(in srgb, var(--tone-info) 40%, var(--bg-solid))
-  );
+  box-shadow: var(--shadow-card);
 }
-/* A finger on the whole map scrolls the page; two fingers or the buttons zoom. */
-.stage[data-whole] {
-  touch-action: pan-y;
+.stage:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
-.stage[data-pointing] {
-  cursor: pointer;
-}
-.stage:active {
-  cursor: grabbing;
-}
-
-.svg {
+/* Darker towards the edges, like an old sheet. Over the canvas, so that no frame has to draw it. */
+.stage::after {
+  content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 90px
+    color-mix(in srgb, var(--tone-resource-umber) 34%, transparent);
+}
+
+/* The colours of the map, read by MapEngine. */
+.canvas {
+  --map-paper: color-mix(in srgb, var(--metal-gold) 10%, var(--bg-solid));
+  --map-ink: color-mix(in srgb, var(--tone-resource-umber) 42%, var(--text));
+  --map-land: color-mix(in srgb, var(--metal-gold) 24%, var(--bg-solid));
+  --map-sea: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--tone-resource-teal) 55%, var(--tone-info)) 40%,
+    color-mix(in srgb, var(--metal-gold) 26%, var(--bg-solid))
+  );
+  --map-shoal: color-mix(in srgb, var(--map-paper) 16%, var(--map-sea));
+  --map-shallows: color-mix(in srgb, var(--map-paper) 29%, var(--map-sea));
+  --map-shore: color-mix(in srgb, var(--map-paper) 41%, var(--map-sea));
+  --map-water: color-mix(in srgb, var(--tone-info) 42%, var(--map-sea));
+  --map-border: color-mix(in srgb, var(--tone-danger) 45%, var(--map-ink));
+  --map-road: color-mix(in srgb, var(--metal-copper) 30%, var(--map-paper));
+
+  --map-leaf: color-mix(in srgb, var(--tone-success) 52%, var(--map-land));
+  --map-pine: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--tone-success) 50%, var(--tone-resource-teal)) 62%,
+    var(--map-land)
+  );
+  --map-palm: color-mix(in srgb, var(--tone-success) 68%, var(--metal-gold));
+  --map-straw: color-mix(in srgb, var(--metal-gold) 62%, var(--map-paper));
+  --map-sand: color-mix(in srgb, var(--metal-copper) 42%, var(--map-paper));
+  --map-rock: color-mix(
+    in srgb,
+    var(--tone-resource-umber) 32%,
+    var(--map-paper)
+  );
+  --map-snow: color-mix(in srgb, var(--tone-info) 5%, var(--bg-solid));
+  --map-ash: color-mix(in srgb, var(--tone-neutral) 62%, var(--map-sand));
+  --map-ember: var(--tone-danger);
+  --map-autumn: color-mix(in srgb, var(--metal-copper) 50%, var(--metal-gold));
+  --map-magic: color-mix(in srgb, var(--tone-magic) 46%, var(--map-paper));
+  --map-roof: color-mix(in srgb, var(--tone-danger) 62%, var(--map-rock));
+
+  --map-on-forest: color-mix(in srgb, var(--tone-success) 34%, var(--map-land));
+  --map-on-pines: color-mix(in srgb, var(--map-pine) 42%, var(--map-land));
+  --map-on-jungle: color-mix(in srgb, var(--tone-success) 48%, var(--map-land));
+  --map-on-swamp: color-mix(
+    in srgb,
+    var(--tone-resource-teal) 34%,
+    color-mix(in srgb, var(--tone-resource-umber) 22%, var(--map-land))
+  );
+  --map-on-plains: color-mix(in srgb, var(--tone-success) 18%, var(--map-straw));
+  --map-on-fields: color-mix(in srgb, var(--metal-gold) 42%, var(--map-paper));
+  --map-on-savanna: color-mix(in srgb, var(--metal-gold) 52%, var(--map-sand));
+  --map-on-hills: color-mix(
+    in srgb,
+    var(--tone-resource-umber) 24%,
+    var(--map-land)
+  );
+  --map-on-mesa: color-mix(in srgb, var(--metal-copper) 52%, var(--map-land));
+  --map-on-desert: color-mix(in srgb, var(--metal-gold) 34%, var(--map-paper));
+  --map-on-snow: color-mix(in srgb, var(--tone-info) 9%, var(--bg-solid));
+  --map-on-ash: color-mix(in srgb, var(--tone-neutral) 46%, var(--map-sand));
+  --map-on-blight: color-mix(
+    in srgb,
+    var(--tone-neutral) 34%,
+    color-mix(in srgb, var(--tone-success) 20%, var(--map-land))
+  );
+  --map-on-autumn: color-mix(in srgb, var(--metal-gold) 50%, var(--map-sand));
+  --map-on-magic: color-mix(in srgb, var(--tone-magic) 18%, var(--map-paper));
+
+  --map-name: var(--text);
+  --map-name-region: color-mix(in srgb, var(--tone-danger) 38%, var(--text));
+  --map-name-sea: color-mix(in srgb, var(--tone-info) 40%, var(--text));
+  --map-halo: var(--map-paper);
+  --map-halo-sea: var(--map-sea);
+  --map-accent: var(--tone-accent);
+
+  display: block;
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  background: var(--map-sea);
 }
-.svg[data-motion="quick"] .moving {
-  transition: transform 160ms var(--ease-out);
+.canvas[data-pointing] {
+  cursor: pointer;
 }
-.svg[data-motion="glide"] .moving {
-  transition: transform 420ms var(--ease-out);
-}
-
-/* Land. */
-.shelf {
-  fill: none;
-  stroke: var(--bg-solid);
-  stroke-linejoin: round;
-  opacity: 0.16;
-}
-.shelf[data-depth="far"] {
-  stroke-width: 44;
-}
-.shelf[data-depth="near"] {
-  stroke-width: 20;
-  opacity: 0.28;
-}
-.coast {
-  fill: none;
-  stroke: color-mix(in srgb, var(--tone-resource-umber) 65%, var(--text));
-  stroke-width: 4;
-  stroke-linejoin: round;
-}
-.region {
-  --land: var(--tone-success);
-  fill: color-mix(in srgb, var(--land) 34%, var(--bg-solid));
-}
-.region[data-terrain="plains"] {
-  --land: color-mix(in srgb, var(--tone-success) 35%, var(--metal-gold));
-}
-.region[data-terrain="jungle"] {
-  --land: var(--tone-resource-teal);
-  fill: color-mix(in srgb, var(--land) 46%, var(--bg-solid));
-}
-.region[data-terrain="desert"] {
-  --land: var(--metal-copper);
-}
-.region[data-terrain="snow"] {
-  --land: var(--tone-info);
-  fill: color-mix(in srgb, var(--land) 7%, var(--bg-solid));
-}
-.region[data-terrain="mountains"] {
-  --land: var(--tone-resource-umber);
-  fill: color-mix(in srgb, var(--land) 44%, var(--bg-solid));
-}
-.region[data-terrain="blight"] {
-  --land: var(--tone-neutral);
-  fill: color-mix(in srgb, var(--land) 42%, var(--bg-solid));
-}
-.region[data-terrain="magic"] {
-  --land: var(--tone-magic);
-  fill: color-mix(in srgb, var(--land) 28%, var(--bg-solid));
-}
-.grid {
-  fill: none;
-  stroke: var(--text);
-  stroke-width: 0.5;
-  opacity: 0.1;
-}
-.borders {
-  fill: none;
-  stroke: var(--text);
-  stroke-width: 1.4;
-  stroke-linejoin: round;
-  opacity: 0.5;
-}
-.whirl {
-  fill: none;
-  stroke: var(--bg-solid);
-  stroke-width: 3;
-  stroke-linecap: round;
-  opacity: 0.6;
-}
-
-/* Under the pointer, and picked. */
-.lit {
-  fill: color-mix(in srgb, var(--tone-accent) 26%, transparent);
-  stroke: var(--tone-accent);
-  stroke-width: 2.5px;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-  animation: light 140ms var(--ease-out);
-}
-.lit[data-selected] {
-  stroke-width: 4px;
-}
-
-/* Names: one size on the screen, a paper halo instead of a box. */
-.regionName,
-.placeName,
-.continentName {
-  fill: var(--text);
-  stroke: var(--bg-solid);
-  stroke-width: 3.5px;
-  stroke-linejoin: round;
-  paint-order: stroke;
-  text-anchor: middle;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--dur-med) ease;
-}
-.regionName[data-shown],
-.placeName[data-shown],
-.continentName[data-shown],
-.place[data-shown] {
-  opacity: 1;
-}
-.regionName {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-style: italic;
-  font-weight: 500;
-  fill: var(--text-secondary);
-}
-.placeName {
-  font-size: 12px;
-  font-weight: 600;
-}
-.continentName {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 800;
-  stroke-width: 5px;
-}
-.continentName[data-small] {
-  font-size: 12px;
-  stroke-width: 3px;
-}
-
-.place {
-  opacity: 0;
-  transition: opacity var(--dur-med) ease;
-}
-.marker {
-  fill: var(--bg-solid);
-  stroke: var(--text);
-  stroke-width: 2;
-}
-.markerCore {
-  fill: var(--text);
-}
-.place[data-lit] .marker {
-  fill: var(--tone-accent);
-}
-.place[data-lit] .placeName {
-  font-size: 14px;
+.canvas[data-dragging] {
+  cursor: grabbing;
 }
 
 .card {
   position: absolute;
   z-index: 1;
+  top: 0;
+  left: 0;
   width: max-content;
-  padding: 10px 14px 12px;
+  max-width: 270px;
   pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
 }
+.card[data-shown] {
+  visibility: visible;
+}
+.cardBody {
+  padding: 10px 14px 12px;
+}
+
 .controls {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
+  z-index: 1;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--border-strong);
   border-radius: var(--r-md);
-  background: var(--bg-art-scrim);
+  background: var(--bg-float);
+  box-shadow: var(--shadow-card);
 }
 
 /* The way to the map from the wiki home. */
 .teaser {
   position: relative;
   display: block;
-  height: 190px;
+  height: 210px;
   margin-bottom: 22px;
   overflow: hidden;
   border: 1px solid var(--border-strong);
   border-radius: var(--r-card);
   color: var(--text);
   text-decoration: none;
-  background: color-mix(in srgb, var(--tone-info) 32%, var(--bg-solid));
   box-shadow: var(--shadow-card);
 }
 .teaserMap {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
-  transition: transform 600ms var(--ease-out);
+  object-fit: cover;
+  transition: transform 700ms var(--ease-out);
 }
 .teaser:hover .teaserMap {
   transform: scale(1.04);
@@ -248,18 +190,8 @@
   font-size: var(--fs-h3);
   font-weight: 700;
 }
-
-@keyframes light {
-  from {
-    opacity: 0;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .svg .moving,
   .teaserMap {
-    transition: none !important;
-  }
-  .lit {
-    animation: none;
+    transition: none;
   }
 }

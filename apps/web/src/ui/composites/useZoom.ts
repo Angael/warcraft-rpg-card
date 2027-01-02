@@ -114,34 +114,6 @@ export function useZoom(options: ZoomOptions) {
   );
   const zoomIn = () => zoomTo(now.current.view.scale * STEP);
   const zoomOut = () => zoomTo(now.current.view.scale / STEP);
-  /** Brings a part of the picture (in its own pixels, unturned) to the middle, as close as it fits. */
-  const showArea = useCallback(
-    (
-      area: { left: number; top: number; right: number; bottom: number },
-      motion: State["motion"] = "glide",
-    ) => {
-      const { fit, options } = now.current;
-      const { clientWidth = 0, clientHeight = 0 } = element ?? {};
-      const scale = Math.max(
-        fit,
-        Math.min(
-          clientWidth / (area.right - area.left),
-          clientHeight / (area.bottom - area.top),
-          maxScale(fit),
-        ),
-      );
-      const { width, height } = options.picture;
-      move(
-        {
-          scale,
-          x: (width / 2 - (area.left + area.right) / 2) * scale,
-          y: (height / 2 - (area.top + area.bottom) / 2) * scale,
-        },
-        motion,
-      );
-    },
-    [element, move],
-  );
   const showWhole = () => update({ view: null, motion: "quick" });
   const toggleCloseUp = useCallback(
     (at?: Point) => {
@@ -395,7 +367,6 @@ export function useZoom(options: ZoomOptions) {
     zoomIn,
     zoomOut,
     showWhole,
-    showArea,
     toggleCloseUp,
     turn,
     onKey,

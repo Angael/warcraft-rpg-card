@@ -1,56 +1,59 @@
 .page {
   min-width: 0;
 }
-.header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 16px;
-  margin-bottom: 12px;
-}
-
-.layout {
+.frame {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 16px;
-  height: max(460px, calc(100dvh - var(--app-sticky-top, 80px) - 110px));
+  height: max(420px, calc(100dvh - var(--app-sticky-top, 80px) - 64px));
 }
 .map {
+  grid-area: 1 / 1;
+}
+.search {
+  position: absolute;
+  z-index: 3;
+  top: 16px;
+  left: 16px;
+  width: min(340px, calc(100% - 32px));
+}
+.spot {
+  position: absolute;
+  z-index: 2;
+  bottom: 16px;
+  left: 16px;
   display: grid;
-  min-width: 0;
-  min-height: 0;
-  border-radius: var(--r-card);
-  scroll-margin-top: calc(var(--app-sticky-top, 80px) + 8px);
-}
-.map:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-.side {
-  min-height: 0;
-  overflow: hidden;
-}
-.shade {
-  height: 100%;
-}
-.scroller {
+  gap: 4px;
   box-sizing: border-box;
-  height: 100%;
-  padding: 16px;
+  width: min(340px, calc(100% - 100px));
+  padding: 14px 18px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-card);
+  background: var(--bg-float);
+  box-shadow: var(--shadow-float);
+  animation: arrive 220ms var(--ease-out);
 }
-
-/* Under each other: the map keeps its shape, the list is as long as it is. */
-@media (max-width: 992px) {
-  .layout {
-    display: flex;
-    flex-direction: column;
-    height: auto;
+.close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+.entries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
-  .stage {
-    height: min(62dvh, 90vw);
-  }
-  .shade,
-  .scroller {
-    height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spot {
+    animation: none;
   }
 }

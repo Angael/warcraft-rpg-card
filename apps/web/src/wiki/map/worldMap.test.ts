@@ -1,10 +1,20 @@
-/** The map data holds together: ids, links to the handbook, and every region and place on its own land. */
+/** The map holds together: ids, links to the handbook, every region on its land and every place on its shore. */
 import { HANDBOOK_ENTRIES } from "@wrpg/handbook";
 import { expect, it } from "vitest";
-import { continentBox, getHexMap, getSpot, searchSpots } from "./worldMap";
-import { CONTINENTS, MAP_SIZE, PLACES, REGIONS } from "./worldMapData";
+import { flight, keepInside, viewOf } from "./camera";
+import {
+  COAST,
+  MAP_PLACES,
+  MAP_REGIONS,
+  MAP_SIZE,
+  getSpot,
+  regionAt,
+  searchSpots,
+  spotBox,
+} from "./worldMap";
+import { REGIONS } from "./worldMapData";
 
-const spots = [...REGIONS, ...PLACES];
+const spots = [...MAP_REGIONS, ...MAP_PLACES];
 
 it("has unique ids", () => {
   expect(new Set(spots.map(({ id }) => id)).size).toBe(spots.length);
@@ -16,33 +26,63 @@ it("links only to existing handbook entries", () => {
   expect(linked.filter((id) => !known.has(id))).toEqual([]);
 });
 
-it("gives every region land and every place its region", () => {
-  const { shapes, regionAt } = getHexMap();
-  expect(REGIONS.filter(({ id }) => !shapes.has(id))).toEqual([]);
-  const astray = PLACES.filter(
-    (place) => (regionAt(place) ?? null) !== place.region,
+it("gives every region closed land with its name on it", () => {
+  expect(MAP_REGIONS.map(({ id }) => id).sort()).toEqual(
+    REGIONS.map(({ id }) => id).sort(),
   );
-  expect(astray.map(({ id }) => id)).toEqual([]);
-});
-
-it("closes every outline inside the map", () => {
-  for (const { id, path, box } of getHexMap().shapes.values()) {
-    const loops = path.split("M").filter(Boolean);
-    for (const loop of loops)
-      expect(loop.split("L").length, id).toBeGreaterThanOrEqual(6);
-    expect(Math.min(box.left, box.top), id).toBeGreaterThan(0);
-    expect(box.right, id).toBeLessThan(MAP_SIZE.width);
-    expect(box.bottom, id).toBeLessThan(MAP_SIZE.height);
+  for (const region of MAP_REGIONS) {
+    expect(regionAt(region.label)?.id).toBe(region.id);
+    for (const ring of [...region.rings, ...COAST])
+      expect([...ring.slice(0, 2)], region.id).toEqual([...ring.slice(-2)]);
   }
-  for (const { id } of CONTINENTS)
-    expect(continentBox(id).right, id).toBeGreaterThan(0);
 });
 
-it("finds names without diacritics, the start of a name first", () => {
+it("puts places in the regions they belong to", () => {
+  const atSea = MAP_PLACES.filter(({ region }) => !region);
+  expect(atSea.map(({ id }) => id)).toEqual(["maelstrom"]);
+  const regionOf = (id: string) => {
+    const spot = getSpot(id);
+    return spot?.type === "place" ? spot.region?.id : undefined;
+  };
+  expect({
+    stormwind: regionOf("stormwind"),
+    orgrimmar: regionOf("orgrimmar"),
+    silvermoon: regionOf("silvermoon"),
+    exodar: regionOf("exodar"),
+    dalaran: regionOf("dalaran"),
+    boralus: regionOf("boralus"),
+  }).toEqual({
+    stormwind: "elwynn",
+    orgrimmar: "durotar",
+    silvermoon: "quelthalas",
+    exodar: "azuremyst",
+    dalaran: "crystalsong",
+    boralus: "tiragarde",
+  });
+});
+
+it("finds names without diacritics, the best known first", () => {
   expect(searchSpots("zelazna")[0]).toBe(getSpot("zelazna_kuznia"));
+  expect(searchSpots("storm")[0]).toBe(getSpot("stormwind"));
   expect(searchSpots("gilneas").map(({ id }) => id)).toEqual([
     "gilneas",
     "miasto_gilneas",
   ]);
   expect(searchSpots("xyz")).toEqual([]);
+});
+
+it("flies from view to view and never looks past the edge of the world", () => {
+  const frame = { width: 1200, height: 700 };
+  const [from, to] = ["darnassus", "stormwind"].map((id) =>
+    viewOf(spotBox(getSpot(id)!), frame, MAP_SIZE),
+  ) as [ReturnType<typeof viewOf>, ReturnType<typeof viewOf>];
+  const path = flight(from, to, frame);
+  expect(path.at(0).x).toBeCloseTo(from.x, 3);
+  expect(path.at(0).k).toBeCloseTo(from.k, 3);
+  expect(path.at(1)).toEqual(to);
+  expect(path.at(0.999).x).toBeCloseTo(to.x, 0);
+  // A long way is flown high.
+  expect(path.at(0.5).k).toBeLessThan(from.k / 2);
+  const corner = keepInside({ x: -500, y: 9999, k: 2 }, frame, MAP_SIZE);
+  expect(corner).toEqual({ x: 300, y: MAP_SIZE.height - 175, k: 2 });
 });

@@ -1,32 +1,152 @@
 /**
- * Why: one way to look up and search what is on the map, whether it is a region or a place, and the hex map itself,
- * built once and only when a map is shown.
- * Use in: the map page, its list, the teaser. Keep out: React; the data is in worldMapData.
+ * Why: the world map as things one can ask about: its land read from worldMapShapes, where a place lies, what is at a
+ * point, and search over names.
+ * Use in: the map page and its painter (mapPainter, MapEngine). Keep out: React and drawing; the data is in worldMapData.
  */
 import { foldText } from "@/lib/fuzzy";
-import { type HexMap, buildHexMap } from "./hexMap";
 import {
   CONTINENTS,
-  MAP_SIZE,
   PLACES,
   type Place,
   type PlaceKind,
   REGIONS,
   type Region,
 } from "./worldMapData";
+import { FRAMES, LINES, MAP_SIZE, REGION_SHAPES } from "./worldMapShapes";
 
-export type Spot = ({ type: "region" } & Region) | ({ type: "place" } & Place);
+export type Point = { x: number; y: number };
+export type Box = { left: number; top: number; right: number; bottom: number };
+/** x, y, x, y… in map units. */
+export type Line = Float32Array;
 
+export type MapRegion = Region & {
+  type: "region";
+  /** Where its name goes and how wide the land is there. */
+  label: Point;
+  room: number;
+  box: Box;
+  /** Closed lines: the outline, islands and holes. */
+  rings: Line[];
+};
+export type MapPlace = Place & Point & { type: "place"; region?: MapRegion };
+export type Spot = MapRegion | MapPlace;
+
+// ---------- Land ----------
+export function readLine(packed: string): Line {
+  const line = Float32Array.from(packed.split(" "), Number);
+  for (let i = 2; i < line.length; i++) line[i]! += line[i - 2];
+  return line.map((v) => v / 10);
+}
+const lines = LINES.map(([a, b, packed]) => ({ a, b, line: readLine(packed) }));
+
+/** Joins lines end to end into closed rings. */
+function joinRings(pieces: readonly Line[]): Line[] {
+  const key = (line: Line, end: boolean) =>
+    `${Math.round(line.at(end ? -2 : 0)! * 10)},${Math.round(line.at(end ? -1 : 1)! * 10)}`;
+  const byEnd = new Map<string, Set<Line>>();
+  for (const line of pieces)
+    for (const end of [false, true]) {
+      const at = key(line, end);
+      byEnd.set(at, (byEnd.get(at) ?? new Set()).add(line));
+    }
+  const left = new Set(pieces);
+  const rings: Line[] = [];
+  for (const first of pieces) {
+    if (!left.delete(first)) continue;
+    const start = key(first, false);
+    const ring = [...first];
+    let at = key(first, true);
+    while (at !== start) {
+      const next = [...(byEnd.get(at) ?? [])].find((line) => left.has(line));
+      if (!next) break;
+      left.delete(next);
+      const isForward = key(next, false) === at;
+      for (let i = 2; i < next.length; i += 2) {
+        const from = isForward ? i : next.length - 2 - i;
+        ring.push(next[from]!, next[from + 1]!);
+      }
+      at = key(next, isForward);
+    }
+    rings.push(Float32Array.from(ring));
+  }
+  return rings;
+}
+
+export const COAST: readonly Line[] = joinRings(
+  lines.filter(({ a }) => a < 0).map(({ line }) => line),
+);
+export const BORDERS: readonly Line[] = lines
+  .filter(({ a }) => a >= 0)
+  .map(({ line }) => line);
+
+const regionData = new Map(REGIONS.map((region) => [region.id, region]));
+/** In the order of REGION_SHAPES, which the numbers in LINES and GROUND use. */
+export const MAP_REGIONS: readonly MapRegion[] = Object.entries(
+  REGION_SHAPES,
+).map(([id, [x, y, room, left, top, right, bottom]], index) => ({
+  ...regionData.get(id)!,
+  type: "region",
+  label: { x: x!, y: y! },
+  room: room!,
+  box: { left: left!, top: top!, right: right!, bottom: bottom! },
+  rings: joinRings(
+    lines.filter(({ a, b }) => a === index || b === index).map((l) => l.line),
+  ),
+}));
+
+const isInside = ({ x, y }: Point, rings: readonly Line[]) => {
+  let inside = false;
+  for (const ring of rings)
+    for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) {
+      const [ax, ay, bx, by] = [ring[i]!, ring[i + 1]!, ring[j]!, ring[j + 1]!];
+      if (ay > y !== by > y && x < ax + ((y - ay) / (by - ay)) * (bx - ax))
+        inside = !inside;
+    }
+  return inside;
+};
+export const regionAt = (point: Point) =>
+  MAP_REGIONS.find(
+    ({ box, rings }) =>
+      point.x >= box.left - 2 &&
+      point.x <= box.right + 2 &&
+      point.y >= box.top - 2 &&
+      point.y <= box.bottom + 2 &&
+      isInside(point, rings),
+  );
+
+// ---------- Places ----------
+/** A port may stand a step into the water: it belongs to the shore beside it. */
+function regionNear(point: Point) {
+  for (let reach = 0; reach <= 20; reach += 5)
+    for (let turn = 0; turn < 8; turn++) {
+      const angle = (turn * Math.PI) / 4;
+      const region = regionAt({
+        x: point.x + Math.cos(angle) * reach,
+        y: point.y + Math.sin(angle) * reach,
+      });
+      if (region) return region;
+    }
+}
+export const MAP_PLACES: readonly MapPlace[] = PLACES.map((place) => {
+  const [frame, north, west] = place.at;
+  const { scale, left, top } = FRAMES[frame];
+  const at = { x: left - west * scale, y: top - north * scale };
+  return { ...place, ...at, type: "place", region: regionNear(at) };
+});
+
+// ---------- Names ----------
 const PLACE_KIND_LABELS: Record<PlaceKind, string> = {
   capital: "Stolica",
   town: "Miasto",
-  site: "Miejsce",
+  village: "Osada",
+  port: "Port",
+  fort: "Twierdza",
+  ruin: "Ruiny",
+  cave: "Podziemia",
+  temple: "Świątynia",
+  wonder: "Niezwykłe miejsce",
 };
-
-const SPOTS: readonly Spot[] = [
-  ...PLACES.map((place) => ({ type: "place" as const, ...place })),
-  ...REGIONS.map((region) => ({ type: "region" as const, ...region })),
-];
+const SPOTS: readonly Spot[] = [...MAP_PLACES, ...MAP_REGIONS];
 const byId = new Map(SPOTS.map((spot) => [spot.id, spot]));
 const continentNames = new Map(CONTINENTS.map(({ id, name }) => [id, name]));
 
@@ -35,65 +155,55 @@ export const getSpot = (id: string | null | undefined) =>
 
 /** "Stolica · Durotar", "Kraina · Kalimdor". */
 export function spotKicker(spot: Spot): string {
-  if (spot.type === "region")
-    return `Kraina · ${continentNames.get(spot.continent)}`;
-  const region = getSpot(spot.region);
-  return `${PLACE_KIND_LABELS[spot.kind]} · ${region?.name ?? "Wielkie Morze"}`;
+  if (spot.type === "place")
+    return `${PLACE_KIND_LABELS[spot.kind]} · ${spot.region?.name ?? "Wielkie Morze"}`;
+  const continent = continentNames.get(spot.continent);
+  return continent ? `Kraina · ${continent}` : "Kraina";
 }
 
-/** Spots with the query at the start of a word; those whose name starts with it go first. */
-export function searchSpots(query: string): Spot[] {
+const searched = SPOTS.map((spot) => {
+  const name = foldText(spot.name);
+  const weight =
+    spot.type === "region"
+      ? 1
+      : spot.kind === "capital"
+        ? 0
+        : spot.text
+          ? 2
+          : 3;
+  return { spot, name, words: name.split(/[\s-]+/), weight };
+});
+/** Spots with the query at the start of a word. Names that start with it go first, then the better known ones. */
+export function searchSpots(query: string, limit = 8): Spot[] {
   const q = foldText(query);
   if (!q) return [];
-  const rank = ({ name }: Spot) => {
-    const folded = foldText(name);
-    if (folded.startsWith(q)) return 0;
-    return folded.split(/[\s-]+/).some((word) => word.startsWith(q)) ? 1 : 2;
-  };
-  return SPOTS.filter((spot) => rank(spot) < 2).sort(
-    (a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, "pl"),
-  );
+  return searched
+    .flatMap(({ spot, name, words, weight }) => {
+      if (name.startsWith(q)) return { spot, rank: weight };
+      if (words.some((word) => word.startsWith(q)))
+        return { spot, rank: 4 + weight };
+      return [];
+    })
+    .sort(
+      (a, b) => a.rank - b.rank || a.spot.name.localeCompare(b.spot.name, "pl"),
+    )
+    .slice(0, limit)
+    .map(({ spot }) => spot);
 }
-
-let hexMap: HexMap | undefined;
-export const getHexMap = (): HexMap => {
-  hexMap ??= buildHexMap(REGIONS, MAP_SIZE);
-  return hexMap;
-};
-
-export type Box = { left: number; top: number; right: number; bottom: number };
-
-const padded = (box: Box, by: number): Box => ({
-  left: box.left - by,
-  top: box.top - by,
-  right: box.right + by,
-  bottom: box.bottom + by,
-});
 
 /** What to bring into view to show a spot among its neighbours. */
 export function spotBox(spot: Spot): Box {
-  if (spot.type === "place") {
-    const { x, y } = spot;
-    return padded({ left: x, right: x, top: y, bottom: y }, 130);
-  }
-  const shape = getHexMap().shapes.get(spot.id);
-  return padded(
-    shape?.box ?? { left: 0, top: 0, right: MAP_SIZE.width, bottom: 0 },
-    90,
-  );
+  const by = spot.type === "place" ? 75 : 24;
+  const { left, top, right, bottom } =
+    spot.type === "place"
+      ? { left: spot.x, right: spot.x, top: spot.y, bottom: spot.y }
+      : spot.box;
+  return {
+    left: left - by,
+    top: top - by,
+    right: right + by,
+    bottom: bottom + by,
+  };
 }
 
-export function continentBox(id: string): Box {
-  const boxes = REGIONS.filter((region) => region.continent === id).flatMap(
-    (region) => getHexMap().shapes.get(region.id)?.box ?? [],
-  );
-  return padded(
-    {
-      left: Math.min(...boxes.map((box) => box.left)),
-      top: Math.min(...boxes.map((box) => box.top)),
-      right: Math.max(...boxes.map((box) => box.right)),
-      bottom: Math.max(...boxes.map((box) => box.bottom)),
-    },
-    24,
-  );
-}
+export { MAP_SIZE };

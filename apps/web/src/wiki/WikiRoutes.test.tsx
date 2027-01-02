@@ -259,18 +259,19 @@ it("a school shows recipe cards from crafting", async () => {
   ).toBeTruthy();
 });
 
-it("the map opens a linked place and picks others from the list", async () => {
+it("the map opens a linked place and searches for another", async () => {
   await open("/mapa?miejsce=gilneas");
-  expect(heading("Gilneas")).not.toBeNull();
-  const search = page().getByRole<HTMLInputElement>("searchbox");
-  await act(async () =>
-    fireEvent.change(search, { target: { value: "orgr" } }),
-  );
-  await act(async () =>
-    page()
-      .getByRole("button", { name: /^Orgrimmar/ })
-      .click(),
-  );
+  expect(
+    await page().findByRole("heading", { name: "Gilneas" }),
+  ).not.toBeNull();
+  const search = page().getByRole("combobox", { name: "Szukaj na mapie" });
+  await act(async () => {
+    fireEvent.focus(search);
+    fireEvent.change(search, { target: { value: "orgr" } });
+  });
+  expect(page().getByRole("option", { name: /^Orgrimmar/ })).toBeTruthy();
+  await act(async () => fireEvent.keyDown(search, { key: "Enter" }));
+  expect(page().queryByRole("listbox")).toBeNull();
   expect(heading("Orgrimmar")).not.toBeNull();
   expect(page().getByRole("link", { name: /Hordy/ })).toBeTruthy();
 });

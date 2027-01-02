@@ -1,104 +1,88 @@
 /**
- * Why: the world map as a page of the handbook: the map, what is picked on it and the list of everything there. What
- * is picked lives in the address (`?miejsce=stormwind`), so a GM can send a link to a place.
+ * Why: the world map as a page of the handbook: the map, a field that travels to a place, and a card about what is
+ * picked. What is picked lives in the address (`?miejsce=stormwind`), so a GM can send a link to a place.
  * Use in: WikiRoutes (`/wiki/mapa`), linked from the wiki home and quick find.
- * Keep out: drawing (WorldMap) and the data (worldMapData).
+ * Keep out: drawing (MapEngine) and the data (worldMapData).
  */
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
-import { Card, ScrollShade, Text, Title, useZoom } from "@/ui";
-import { useEffect, useRef, useState } from "react";
+import { IconButton, Text, Title } from "@/ui";
+import { X } from "lucide-react";
+import { useRef } from "react";
 import { useSearchParams } from "react-router";
-import { MapIndex, SpotDetails } from "../map/MapIndex";
+import { EntryLink } from "../components/Entry";
+import { MapSearch } from "../map/MapSearch";
 import { WorldMap } from "../map/WorldMap";
-import { type Spot, continentBox, getSpot, spotBox } from "../map/worldMap";
-import { MAP_SIZE } from "../map/worldMapData";
+import { type Spot, getSpot, spotKicker } from "../map/worldMap";
 import s from "./WikiMapPage.module.css";
 import { Crumbs } from "./WikiShared";
 
 const PARAM = "miejsce";
 
-export function WikiMapPage() {
+export default function WikiMapPage() {
   const [params, setParams] = useSearchParams();
   const selected = getSpot(params.get(PARAM));
   useDocumentTitle(selected ? `${selected.name} · Mapa świata` : "Mapa świata");
-  const zoom = useZoom({ pictureKey: "world", picture: MAP_SIZE });
-  const [pointedId, setPointedId] = useState<string>();
-  const mapRef = useRef<HTMLElement>(null);
+  const map = useRef<{ show: (spot: Spot) => void }>(null);
 
-  const select = (id: string | undefined) =>
-    setParams(id ? { [PARAM]: id } : {}, {
+  const select = (spot: Spot | undefined) =>
+    setParams(spot ? { [PARAM]: spot.id } : {}, {
       replace: true,
       preventScrollReset: true,
     });
-  const bringMap = () =>
-    mapRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  const pick = (spot: Spot) => {
-    select(spot.id);
-    zoom.showArea(spotBox(spot));
-    bringMap();
-  };
 
-  // A link to a place opens on it; later picks on the map leave the map where it is.
-  const { isReady, showArea } = zoom;
-  const linked = useRef(selected);
-  useEffect(() => {
-    if (!isReady || !linked.current) return;
-    showArea(spotBox(linked.current), "none");
-    linked.current = undefined;
-  }, [isReady, showArea]);
-
-  const list = {
-    selectedId: selected?.id,
-    onPick: pick,
-    onPoint: setPointedId,
-  };
   return (
     <div className={s.page}>
       <Crumbs
         items={[<span key="page">Mapa świata</span>]}
         showMarkdown={false}
       />
-      <header className={s.header}>
-        <Title order={1}>Mapa świata</Title>
-        <Text size="sm" color="muted">
-          Układ umowny: kształty i odległości są przybliżone.
-        </Text>
-      </header>
-      <div className={s.layout}>
-        <section
-          ref={mapRef}
+      <div className={s.frame}>
+        <WorldMap
+          ref={map}
           className={s.map}
-          // biome-ignore lint/a11y/noNoninteractiveTabindex: arrows and +/- move the map
-          tabIndex={0}
-          aria-label="Mapa. Strzałki przesuwają, plus i minus przybliżają."
-          onKeyDown={(event) => {
-            if (event.target !== event.currentTarget) return;
-            if (event.key === "Escape") select(undefined);
-            else if (event.key.toLowerCase() !== "r" && zoom.onKey(event))
-              event.preventDefault();
+          selected={selected}
+          onSelect={select}
+        />
+        <MapSearch
+          className={s.search}
+          onPick={(spot) => {
+            select(spot);
+            map.current?.show(spot);
           }}
-        >
-          <WorldMap
-            className={s.stage}
-            zoom={zoom}
-            selectedId={selected?.id}
-            pointedId={pointedId}
-            onSelect={select}
+        />
+        {selected ? (
+          <SpotCard
+            key={selected.id}
+            spot={selected}
+            onClose={() => select(undefined)}
           />
-        </section>
-        <Card padding={0} className={s.side}>
-          <ScrollShade className={s.shade} scrollerClassName={s.scroller}>
-            {selected ? <SpotDetails spot={selected} {...list} /> : null}
-            <MapIndex
-              {...list}
-              onShowContinent={(id) => {
-                zoom.showArea(continentBox(id));
-                bringMap();
-              }}
-            />
-          </ScrollShade>
-        </Card>
+        ) : null}
       </div>
     </div>
+  );
+}
+
+/** What is picked and the handbook entries that belong there. */
+function SpotCard({ spot, onClose }: { spot: Spot; onClose: () => void }) {
+  return (
+    <section className={s.spot} aria-label={spot.name}>
+      <IconButton className={s.close} tooltip="Zamknij" onClick={onClose}>
+        <X size={17} />
+      </IconButton>
+      <Text size="xs" weight="semibold" color="muted">
+        {spotKicker(spot)}
+      </Text>
+      <Title order={2}>{spot.name}</Title>
+      {spot.text ? <Text size="sm">{spot.text}</Text> : null}
+      {spot.entries?.length ? (
+        <ul className={s.entries}>
+          {spot.entries.map((id) => (
+            <li key={id}>
+              <EntryLink id={id} />
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </section>
   );
 }
