@@ -7,6 +7,7 @@
 | Campaigns, turns, fights, the GM's screen, notes, calendar, weather, regeneration | [docs/agents/campaigns.md](docs/agents/campaigns.md) |
 | Energia/Gniew and other resources, items, ability cards, quests, grants | [docs/agents/character.md](docs/agents/character.md) |
 | Companions, mounts, summons | [docs/agents/companions.md](docs/agents/companions.md) |
+| World map: regions, terrain, names on it | [map-maker skill](.claude/skills/map-maker/SKILL.md) |
 | MCP | [docs/mcp.md](docs/mcp.md) |
 
 These files are rules, not background. Put new detail there and keep this file short.
