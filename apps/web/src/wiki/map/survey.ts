@@ -1,13 +1,9 @@
 /**
  * Why: a region in detail. `surveys/*` hold what was read off the game's chart of a zone, in the chart's own pixels;
- * here it becomes map units and takes the place of what the generator guessed there. A new region needs a new file in
- * `surveys`, the chart's corners (UiMapAssignment) and an entry in CHARTS.
+ * here it becomes map units and takes the place of what the generator guessed there. A new region is a new file in
+ * `surveys` and nothing else; cities with a chart of their own are in `surveys/cities`.
  * Use in: worldMap (borders, places), mapPainter and ground. Keep out: drawing.
  */
-import duskwood from "./surveys/duskwood";
-import elwynn from "./surveys/elwynn";
-import redridge from "./surveys/redridge";
-import westfall from "./surveys/westfall";
 import type { Line } from "./worldMap";
 import type { Place, PlaceKind } from "./worldMapData";
 import { FRAMES } from "./worldMapShapes";
@@ -27,6 +23,7 @@ export type Mark =
   | "spire"
   | "garrison"
   | "gate"
+  | "keep"
   | "inn"
   | "sawmill"
   | "logs"
@@ -56,12 +53,16 @@ type LakeChart = {
 export type Crop = "grain" | "vines" | "pumpkins";
 export type Roof = "slate" | "clay" | "violet" | "umber";
 
-/** A walled city, read off its own chart. Seen only from near: from afar its painted picture stands for it. */
+/** A walled city, read off its own chart. Seen only from near: until then its painted picture stands for it. */
 export type CityChart = {
-  /** The place whose painted picture stands in it, and where its name goes near. */
+  /** The place whose painted picture gives way to the plan, and where its name goes on the plan. */
   place: string;
   label: readonly [number, number];
   chart: Corners;
+  /** All the land the city covers, edge to edge: paved, and nothing wild grows on it. Keep it within the walls. */
+  ground: readonly number[];
+  /** Lawns with planted trees on that ground. */
+  gardens?: readonly (readonly number[])[];
   /** Paved ground packed with houses, but for squares (x, y, radius), streets and water. */
   quarters: readonly {
     roof: Roof;
@@ -74,7 +75,8 @@ export type CityChart = {
   quays: readonly (readonly [number, number, number, number, number])[];
   streets: readonly (readonly number[])[];
   canals: readonly { width: number; points: readonly number[] }[];
-  lakes: readonly LakeChart[];
+  /** `isOutside`: seen without the plan too, where a river of the land runs into it. */
+  lakes: readonly (LakeChart & { isOutside?: boolean })[];
   marks: Partial<Record<Mark, readonly number[]>>;
 };
 
@@ -145,6 +147,9 @@ export type City = {
     ring: Line;
     squares: { x: number; y: number; r: number }[];
   }[];
+  ground: Line;
+  gardens: Line[];
+  streets: Line[];
   walls: Line[];
   quays: { line: Line; width: number }[];
   box: { left: number; top: number; right: number; bottom: number };
@@ -173,7 +178,7 @@ export type Survey = {
   crests: Line[];
   banks: Line[];
   fences: Line[];
-  marks: { kind: Mark; x: number; y: number }[];
+  marks: { kind: Mark; x: number; y: number; isCity: boolean }[];
   woods: { x: number; y: number; w: number; h: number }[];
   fields: {
     x: number;
@@ -186,7 +191,13 @@ export type Survey = {
   replaces: SurveyChart["replaces"];
 };
 
-const CHARTS: readonly SurveyChart[] = [duskwood, elwynn, westfall, redridge];
+/** Every file in `surveys` is a region: several are drawn at once, and a list here would be a conflict each time. */
+const CHARTS = Object.values(
+  import.meta.glob<SurveyChart>("./surveys/*.ts", {
+    eager: true,
+    import: "default",
+  }),
+);
 
 /** A smooth line through all the points (Catmull-Rom). A ring, whose last point is its first, is smooth there too. */
 function rounded(
@@ -237,9 +248,9 @@ function readerOf(chart: Corners) {
       x: X(points[i * 2]!),
       y: Y(points[i * 2 + 1]!),
     }));
-  const marksOf = (marks: SurveyChart["marks"]) =>
+  const marksOf = (marks: SurveyChart["marks"], isCity = false) =>
     Object.entries(marks).flatMap(([kind, points]) =>
-      pairs(points).map((at) => ({ kind: kind as Mark, ...at })),
+      pairs(points).map((at) => ({ kind: kind as Mark, isCity, ...at })),
     );
   const closed = (points: readonly number[]) =>
     rounded(line([...points, points[0]!, points[1]!]));
@@ -255,24 +266,31 @@ function readerOf(chart: Corners) {
 function readCity(city: CityChart) {
   const { X, Y, sx, line, marksOf, closed } = readerOf(city.chart);
   const walls = city.walls.map(line);
-  const box = { left: 1e9, top: 1e9, right: -1e9, bottom: -1e9 };
-  for (const wall of walls)
-    for (let i = 0; i < wall.length; i += 2) {
-      box.left = Math.min(box.left, wall[i]!);
-      box.right = Math.max(box.right, wall[i]!);
-      box.top = Math.min(box.top, wall[i + 1]!);
-      box.bottom = Math.max(box.bottom, wall[i + 1]!);
-    }
   const isCity = true;
+  const ring = (points: readonly number[]) =>
+    line([...points, points[0]!, points[1]!]);
+  const ground = ring(city.ground);
+  const streets = city.streets.map((points) => rounded(line(points)));
+  const box = { left: 1e9, top: 1e9, right: -1e9, bottom: -1e9 };
+  for (const edge of [ground, ...walls])
+    for (let i = 0; i < edge.length; i += 2) {
+      box.left = Math.min(box.left, edge[i]!);
+      box.right = Math.max(box.right, edge[i]!);
+      box.top = Math.min(box.top, edge[i + 1]!);
+      box.bottom = Math.max(box.bottom, edge[i + 1]!);
+    }
   return {
     city: {
       place: city.place,
       label: { x: X(city.label[0]), y: Y(city.label[1]) },
       quarters: city.quarters.map(({ roof, points, squares = [] }) => ({
         roof,
-        ring: line([...points, points[0]!, points[1]!]),
+        ring: ring(points),
         squares: squares.map(([x, y, r]) => ({ x: X(x), y: Y(y), r: r * sx })),
       })),
+      ground,
+      gardens: (city.gardens ?? []).map(closed),
+      streets,
       walls,
       quays: city.quays.map(([x, y, toX, toY, wide]) => ({
         line: line([x, y, toX, toY]),
@@ -280,7 +298,7 @@ function readCity(city: CityChart) {
       })),
       box,
     } satisfies City,
-    streets: city.streets.map((points) => rounded(line(points))),
+    streets,
     canals: city.canals.map(
       ({ width, points }): River => ({
         width,
@@ -289,12 +307,12 @@ function readCity(city: CityChart) {
       }),
     ),
     lakes: city.lakes.map(
-      ({ points, islands = [] }): Lake => ({
+      ({ points, islands = [], isOutside }): Lake => ({
         rings: [points, ...islands].map(closed),
-        isCity,
+        isCity: !isOutside,
       }),
     ),
-    marks: marksOf(city.marks),
+    marks: marksOf(city.marks, isCity),
   };
 }
 

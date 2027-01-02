@@ -18,7 +18,6 @@ import {
 import {
   paintAfloat,
   paintBridges,
-  paintFootprint,
   paintGrounds,
   paintScarps,
   paintSettlements,
@@ -60,7 +59,7 @@ export function pathOf(lines: readonly Line[], isClosed = false): Path2D {
   return path;
 }
 type Piece = { path: Path2D; box: [number, number, number, number] };
-/** Water of a city shows only near, with the city. */
+/** Water of a city shows only with its plan. */
 type WaterPiece = Piece & { isCity: boolean };
 type Pen = OffscreenCanvasRenderingContext2D;
 type Near = (pieces: readonly Piece[], by: number) => Piece[];
@@ -160,9 +159,13 @@ export class MapPainter {
       ...pieceOf()(line),
     }));
   private readonly roads = surveyedRoads(ROADS.map(readLine)).map(pieceOf());
-  private readonly paths = SURVEYS.flatMap(({ trails }) => trails).map(
-    pieceOf(),
-  );
+  private readonly streets = SURVEYS.flatMap(({ cities }) =>
+    cities.flatMap(({ streets }) => streets),
+  ).map(pieceOf());
+  private readonly paths = SURVEYS.flatMap(({ trails, cities }) => {
+    const streets = new Set(cities.flatMap((city) => city.streets));
+    return trails.filter((line) => !streets.has(line));
+  }).map(pieceOf());
   private readonly ships = SHIPS.map(readLine).map(pieceOf());
   private readonly ground: Ground;
   private readonly palette: Palette;
@@ -220,12 +223,13 @@ export class MapPainter {
     return this.ways[(y | 0) * MAP_SIZE.width + (x | 0)] === 2;
   }
 
-  /** `isNear` brings out what belongs to one region: paths, houses, single trees. */
+  /** `isNear` brings out what belongs to one region: paths, houses, single trees; `hasPlan` the insides of cities. */
   paint(
     level: number,
     column: number,
     row: number,
     isNear: boolean,
+    hasPlan = false,
   ): OffscreenCanvas {
     const { palette } = this;
     this.ground.isSurveyed = level >= 3;
@@ -342,19 +346,18 @@ export class MapPainter {
               .map(({ survey }) => survey)
           : [];
       const close = isNear ? here : [];
-      if (!isNear)
-        for (const survey of here) paintFootprint(c, palette, survey);
-      for (const survey of close) paintGrounds(c, palette, survey);
-      this.paintWater(c, level, isNear, near, stroke, px);
+      if (hasPlan)
+        for (const survey of close) paintGrounds(c, palette, survey, view);
+      this.paintWater(c, level, hasPlan, near, stroke, px);
       for (const survey of close) paintScarps(c, palette, survey);
-      this.paintRoads(c, level, isNear, near, stroke, px);
-      for (const survey of close) paintBridges(c, palette, survey);
+      this.paintRoads(c, level, isNear, hasPlan, near, stroke, px);
+      for (const survey of close) paintBridges(c, palette, survey, hasPlan);
       c.restore();
       stroke(shore, px(level < 2 ? 1.5 : 2), palette.ink);
       // Past the edge of the land too: trees and peaks on a shore stand higher than it, quays lead out.
-      for (const survey of close) paintAfloat(c, palette, survey);
+      for (const survey of close) paintAfloat(c, palette, survey, hasPlan);
       for (const survey of close)
-        paintSettlements(c, palette, survey, view, k * this.density);
+        paintSettlements(c, palette, survey, view, k * this.density, hasPlan);
       this.paintGrowth(c, level, left, top, side, isNear);
     }
     c.save();
@@ -386,7 +389,7 @@ export class MapPainter {
   private paintWater(
     c: Pen,
     level: number,
-    isNear: boolean,
+    hasPlan: boolean,
     near: Near,
     stroke: Stroke,
     px: (length: number) => number,
@@ -400,7 +403,7 @@ export class MapPainter {
       stroke(rivers, width, palette.water);
       const broad = (
         near(this.broadRivers, 4) as typeof this.broadRivers
-      ).filter(({ isCity }) => isNear || !isCity);
+      ).filter(({ isCity }) => hasPlan || !isCity);
       const wide = (river: { width: number }) =>
         Math.max(width, river.width * Math.min(1, 0.4 + level * 0.12));
       for (const river of broad)
@@ -414,7 +417,7 @@ export class MapPainter {
       c.globalAlpha = 1;
     }
     for (const { path, isCity } of near(this.lakes, 4) as WaterPiece[]) {
-      if (isCity && !isNear) continue;
+      if (isCity && !hasPlan) continue;
       c.fillStyle = palette.water;
       c.fill(path, "evenodd");
       c.strokeStyle = palette.ink;
@@ -427,6 +430,7 @@ export class MapPainter {
     c: Pen,
     level: number,
     isNear: boolean,
+    hasPlan: boolean,
     near: Near,
     stroke: Stroke,
     px: (length: number) => number,
@@ -442,6 +446,7 @@ export class MapPainter {
       stroke(pieces, width, palette.road);
     };
     if (isNear) draw(near(this.paths, 2), 0.3, 0.08);
+    if (hasPlan) draw(near(this.streets, 2), 0.3, 0.08);
     draw(
       near(this.roads, 4),
       isNear ? 0.56 : px([0, 0, 0, 1.8, 2.6, 3.4, 5][level]!),
@@ -709,7 +714,8 @@ function boxAround(survey: Survey): Piece["box"] {
     ...trails,
     ...roads,
     ...fences,
-    ...cities.flatMap(({ walls, quays }) => [
+    ...cities.flatMap(({ walls, quays, ground }) => [
+      ground,
       ...walls,
       ...quays.map(({ line }) => line),
     ]),

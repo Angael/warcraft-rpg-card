@@ -121,3 +121,30 @@ test("the entire viewport is a map and clicking Duskwood fits the zone @phone", 
     )
     .toBeGreaterThan(fitted * 1.5);
 });
+
+test("a city's picture gives way to its plan and comes back @phone", async ({
+  page,
+}) => {
+  await page.goto("/wiki/mapa?miejsce=stormwind");
+  const canvas = page.locator("canvas[data-view]");
+  await expect(canvas).toBeVisible({ timeout: 15_000 });
+  const { width, height } = page.viewportSize()!;
+  await page.mouse.move(width / 2, height / 2);
+  const scale = async () =>
+    Number((await canvas.getAttribute("data-view"))!.split(" ")[2]);
+  const shown = async (k: number) => {
+    for (let turn = 0; turn < 20; turn++) {
+      const by = -Math.log(k / (await scale())) / 0.0021;
+      if (Math.abs(by) < 8) break;
+      await page.mouse.wheel(0, Math.max(-240, Math.min(240, by)));
+      // The wheel wakes the map only with the next frame.
+      await page.waitForTimeout(60);
+    }
+    // At rest: everything is painted and the one has wholly changed for the other.
+    await expect(canvas).toBeVisible({ timeout: 15_000 });
+    return canvas.getAttribute("data-cities");
+  };
+  const seen: (string | null)[] = [];
+  for (const k of [4, 20, 4]) seen.push(await shown(k));
+  expect(seen).toEqual(["pictures", "plans", "pictures"]);
+});

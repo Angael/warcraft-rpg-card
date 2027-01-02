@@ -255,6 +255,27 @@ export const MARKS: Record<Mark, (c: Pen, ink: Ink) => void> = {
     tower(c, ink, -1, 0.42, 1.75, 0.95);
     tower(c, ink, 1, 0.42, 1.75, 0.95);
   },
+  /** The seat of a city: a great hall between towers, seen over every roof. */
+  keep: (c, ink) => {
+    for (const [x, tall] of [
+      [-1.15, 3.5],
+      [1.15, 3.5],
+      [0, 4.5],
+    ] as const)
+      tower(c, ink, x, 0.52, tall, 1.5);
+    shape(
+      c,
+      ink.paper,
+      "M-1.9 0V-1.9H-1.6V-1.65H-1.2V-1.9H-.8V-1.65H-.4V-1.9H.4V-1.65H.8V-1.9H1.2V-1.65H1.6V-1.9H1.9V0Z",
+    );
+    shade(c, ink, "M-1.9 0V-.55H1.9V0Z", 0.12);
+    shape(c, ink.slate, "M-.85-1.7L0-2.7L.85-1.7Z");
+    dark(c, ink, "M-.42.02V-.72Q0-1.35.42-.72V.02Z");
+    for (const x of [-1.15, 1.15])
+      dark(c, ink, `M${x - 0.1}-.8V-1.25H${x + 0.1}V-.8Z`);
+    tower(c, ink, -2.1, 0.62, 2.6, 1.25);
+    tower(c, ink, 2.1, 0.62, 2.6, 1.25);
+  },
   inn: (c, ink) => {
     shape(c, ink.straw, "M-.95 0V-.95H.95V0Z");
     shade(c, ink, "M.2 0V-.95H.95V0Z");

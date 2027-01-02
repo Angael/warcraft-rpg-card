@@ -7,14 +7,13 @@
 import {
   cityStamps,
   paintCityWalls,
-  paintFootprint,
   paintPaving,
   paintQuays,
 } from "./cityPainter";
 import { crossings } from "./geometry";
 import type { Ink } from "./mapSprites";
 import { MARKS } from "./marks";
-import type { Mark, Survey } from "./survey";
+import { type Mark, SURVEYS, type Survey } from "./survey";
 import type { Line } from "./worldMap";
 
 type Pen = OffscreenCanvasRenderingContext2D;
@@ -178,29 +177,54 @@ function planted(
 }
 
 const spans = new WeakMap<Survey, ReturnType<typeof bridgesOf>>();
-/** Wherever a way crosses running water. */
-function bridgesOf({ roads, trails, rivers }: Survey) {
+/**
+ * Wherever a way of the survey crosses running water, a neighbour's too: the river along a border belongs to one of the
+ * two. A bridge over a canal goes away with the plan of its city.
+ */
+export function bridgesOf({ roads, trails, cities, box }: Survey) {
+  const rivers = SURVEYS.filter(
+    (other) =>
+      other.box.left < box.right &&
+      other.box.right > box.left &&
+      other.box.top < box.bottom &&
+      other.box.bottom > box.top,
+  ).flatMap((other) => other.rivers);
+  const streets = new Set(cities.flatMap((city) => city.streets));
   const ways = [
-    ...roads.map((line) => ({ line, width: 0.92 })),
-    ...trails.map((line) => ({ line, width: 0.58 })),
+    ...roads.map((line) => ({ line, width: 0.92, isStreet: false })),
+    ...trails.map((line) => ({
+      line,
+      width: 0.58,
+      isStreet: streets.has(line),
+    })),
   ];
-  return ways.flatMap(({ line, width }) =>
+  return ways.flatMap(({ line, width, isStreet }) =>
     rivers.flatMap((river) =>
       crossings(line, river.line).map((at) => ({
         ...at,
         width,
         length: river.width + 0.8,
+        isCity: isStreet || river.isCity,
       })),
     ),
   );
 }
-export function paintBridges(c: Pen, ink: Ink, survey: Survey) {
+export function paintBridges(
+  c: Pen,
+  ink: Ink,
+  survey: Survey,
+  hasPlan: boolean,
+) {
   let bridges = spans.get(survey);
   if (!bridges) {
-    bridges = [...bridgesOf(survey), ...survey.decks];
+    bridges = [
+      ...bridgesOf(survey),
+      ...survey.decks.map((deck) => ({ ...deck, isCity: false })),
+    ];
     spans.set(survey, bridges);
   }
-  for (const { x, y, angle, width, length } of bridges) {
+  for (const { x, y, angle, width, length, isCity } of bridges) {
+    if (isCity && !hasPlan) continue;
     c.save();
     c.translate(x, y);
     c.rotate(angle);
@@ -233,16 +257,22 @@ export function paintBridges(c: Pen, ink: Ink, survey: Survey) {
 
 /** Under the water and the roads. */
 export const paintGrounds = paintPaving;
-export { paintFootprint };
 
 /** Ships lie on the sea, past the edge of the land: they are drawn with the quays. */
 const AFLOAT = new Set<Mark>(["ship"]);
-export function paintAfloat(c: Pen, ink: Ink, survey: Survey) {
-  paintQuays(c, ink, survey);
+export function paintAfloat(
+  c: Pen,
+  ink: Ink,
+  survey: Survey,
+  hasPlan: boolean,
+) {
+  if (hasPlan) paintQuays(c, ink, survey);
   paintMarks(
     c,
     ink,
-    survey.marks.filter(({ kind }) => AFLOAT.has(kind)),
+    survey.marks.filter(
+      ({ kind, isCity }) => AFLOAT.has(kind) && (hasPlan || !isCity),
+    ),
   );
 }
 const stampsOf = (c: Pen, ink: Ink, marks: Survey["marks"]) =>
@@ -270,6 +300,7 @@ export function paintSettlements(
   survey: Survey,
   box: readonly [number, number, number, number],
   pixels: number,
+  hasPlan: boolean,
 ) {
   c.save();
   c.strokeStyle = ink.ink;
@@ -305,14 +336,16 @@ export function paintSettlements(
   }
   c.restore();
   c.save();
-  paintCityWalls(c, ink, survey);
+  if (hasPlan) paintCityWalls(c, ink, survey);
   const standing = [
     ...stampsOf(
       c,
       ink,
-      survey.marks.filter(({ kind }) => !AFLOAT.has(kind)),
+      survey.marks.filter(
+        ({ kind, isCity }) => !AFLOAT.has(kind) && (hasPlan || !isCity),
+      ),
     ),
-    ...cityStamps(c, ink, survey, pixels),
+    ...(hasPlan ? cityStamps(c, ink, survey, pixels) : []),
   ]
     .filter(
       ({ x, y }) =>

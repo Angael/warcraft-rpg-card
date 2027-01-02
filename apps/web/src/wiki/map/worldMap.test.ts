@@ -2,13 +2,21 @@
 import { HANDBOOK_ENTRIES } from "@wrpg/handbook";
 import { expect, it } from "vitest";
 import { flight, keepInside, project, unproject, viewOf } from "./camera";
-import { housesOf } from "./cities";
+import { housesOf, plantsOf } from "./cities";
+import {
+  CITY_BOXES,
+  type TileAt,
+  hasCity,
+  isPlanned,
+  plansShown,
+} from "./cityPlans";
 import { isInside, reach } from "./geometry";
 import { EDGE, lieOf } from "./ground";
 import { clearOfWays, plotAt, plotCell } from "./growth";
 import { LANDMARKS } from "./illustrations";
 import { boxesOf, layOut, steps, wetness } from "./labels";
 import { type Mark, SURVEYS, type Survey, surveyedRoads } from "./survey";
+import { bridgesOf } from "./surveyPainter";
 import {
   COAST,
   MAP_PLACES,
@@ -115,6 +123,17 @@ it("keeps places of a survey searchable and in their region", () => {
     }
 });
 
+it("gives every border to one survey, or it would be drawn by whichever comes last", () => {
+  const owners = new Map<string, string[]>();
+  for (const { region, borders } of SURVEYS)
+    for (const pair of new Set(
+      borders.map(({ between }) => [...between].sort().join("|")),
+    ))
+      if (!pair.includes("sea"))
+        owners.set(pair, [...(owners.get(pair) ?? []), region]);
+  expect([...owners].filter(([, by]) => by.length > 1)).toEqual([]);
+});
+
 it("joins every road and path of a survey to the roads around it", () => {
   const generated = ROADS.map(readLine);
   const own = new Set(
@@ -196,13 +215,114 @@ it("shows more only step by step: continents, regions, cities, then a region's o
     // A phone goes from region to its places almost at once.
     if (frame.width > 1000) expect(afar).toContain("place:darkshire:far");
     expect(afar).not.toContain("place:twilight_grove:");
-    const close = at(step.near * 1.6);
+    const close = at(Math.max(step.near * 1.6, step.cities));
     expect(close).toContain("place:twilight_grove:");
     expect(close).toContain("place:darkshire:");
     expect(close).toContain("place:stormwind:");
     expect(close).not.toContain("place:stormwind:far");
     expect(close).not.toContain("region:duskwood");
   }
+});
+
+it("shows a capital by its picture until its plan takes over, and never neither", () => {
+  const planned = new Set(
+    SURVEYS.flatMap(({ cities }) => cities.map(({ place }) => place)),
+  );
+  const capitals = MAP_PLACES.filter(({ kind }) => kind === "capital");
+  for (const frame of [...SCREENS, { width: 3200, height: 1440 }]) {
+    const labels = layOut(frame, measure);
+    const step = steps(frame);
+    expect(step.cities).toBeGreaterThanOrEqual(step.near);
+    for (const { id } of capitals) {
+      const own = labels.filter(({ spot }) => spot?.id === id);
+      const start = Math.min(...own.map(({ from }) => from));
+      for (let k = start; k <= 24; k *= 1.03) {
+        const shown = own.filter(({ from, to }) => k >= from && k < to);
+        expect(shown.length, `${id} at ${k}`).toBe(1);
+        const isPicture = Boolean(shown[0]!.sign);
+        expect(isPicture, `${id} at ${k}`).toBe(
+          !planned.has(id) || k < step.cities,
+        );
+      }
+    }
+    // Parts of a city are named on its plan only.
+    for (const { from, spot } of labels)
+      if (spot?.type === "place" && spot.kind === "district")
+        expect(from, spot.id).toBeGreaterThanOrEqual(step.cities);
+  }
+});
+
+it("covers all quarters and gardens of a city with its ground", () => {
+  for (const { cities } of SURVEYS)
+    for (const { ground, quarters, gardens, place } of cities)
+      for (const ring of [...quarters.map(({ ring }) => ring), ...gardens])
+        for (let i = 0; i < ring.length; i += 2) {
+          const at = { x: ring[i]!, y: ring[i + 1]! };
+          const isCovered =
+            isInside(at, [ground]) || reach(ground, at.x, at.y).d < 0.7;
+          expect(isCovered, `${place} ${at.x}, ${at.y}`).toBe(true);
+        }
+});
+
+it("changes a city's picture for its plan only when all its tiles are painted, both ways", () => {
+  const sideOf = (level: number) => 2048 / 2 ** level;
+  const city = CITY_BOXES[0]!;
+  const level = 6;
+  const side = sideOf(level);
+  const tiles: TileAt[] = [];
+  for (
+    let row = Math.floor(city.top / side);
+    row <= Math.floor(city.bottom / side);
+    row++
+  )
+    for (
+      let column = Math.floor(city.left / side);
+      column <= Math.floor(city.right / side);
+      column++
+    )
+      tiles.push({ level, column, row });
+  expect(tiles.length).toBeGreaterThan(1);
+  expect(tiles.every((tile) => hasCity(tile, sideOf))).toBe(true);
+  const painted = new Set<string>();
+  const key = (tile: object) => JSON.stringify(Object.values(tile));
+  const isPainted = (tile: object) => painted.has(key(tile));
+  const isCovered = (tile: (typeof tiles)[number]) =>
+    isPlanned(tile, isPainted, (at) => hasCity(at, sideOf));
+  const closer = (isShown: boolean) =>
+    plansShown(isShown, true, tiles, isPainted, isCovered);
+
+  for (const tile of tiles) {
+    expect(closer(false)).toBe(false);
+    painted.add(key(tile));
+  }
+  expect(closer(false)).toBe(true);
+  expect(closer(true)).toBe(true);
+  // Away again: the plan stays until the land without it is painted.
+  const away = (isReady: boolean) =>
+    plansShown(true, false, tiles, () => isReady, isCovered);
+  expect(away(false)).toBe(true);
+  expect(away(true)).toBe(false);
+  // Without a plan to show, the picture is back at once.
+  painted.delete(key(tiles[0]!));
+  expect(closer(true)).toBe(false);
+  // A larger tile with the plan will do, and so will all the smaller ones with the city.
+  const [{ column, row }] = tiles as [(typeof tiles)[number]];
+  painted.add(key({ level: 5, column: column >> 1, row: row >> 1 }));
+  expect(closer(true)).toBe(true);
+  // Out of sight there is nothing to wait for.
+  expect(plansShown(false, true, [], isPainted, isCovered)).toBe(true);
+});
+
+it("bridges a neighbour's river where a road crosses it", () => {
+  const owner = SURVEYS.find(({ region }) => region === "duskwood")!;
+  const guest = SURVEYS.find(({ region }) => region === "westfall")!;
+  const { line } = owner.rivers[0]!;
+  const [x, y] = [line[20]!, line[21]!];
+  const roads = [Float32Array.from([x - 3, y - 3, x + 3, y + 3.1])];
+  const trails: Float32Array[] = [];
+  expect(bridgesOf({ ...guest, roads, trails, box: owner.box })).not.toEqual(
+    [],
+  );
 });
 
 it("has a name on the map for every place, if one comes close enough", () => {
@@ -249,13 +369,21 @@ const FOOT: Partial<Record<Mark, number>> = {
   cathedral: 1.3,
   garrison: 1.5,
   gate: 1.1,
+  keep: 2.3,
   inn: 0.8,
   sawmill: 1.1,
 };
 const footOf = (kind: Mark) => FOOT[kind] ?? 0.5;
 /** Belong to the water, or stand where a road leads through. */
 const ON_WATER = new Set<Mark>(["boat", "ship", "falls"]);
-const ON_ROAD = new Set<Mark>(["gate", "statue", "portal", "cave", "mine"]);
+const ON_ROAD = new Set<Mark>([
+  "gate",
+  "statue",
+  "portal",
+  "cave",
+  "mine",
+  "keep",
+]);
 const watersOf = ({ lakes, rivers }: Survey) => ({
   lakes: lakes.map(({ rings }) => rings),
   rivers,
@@ -352,6 +480,13 @@ it.each(SURVEYS.map((survey) => [survey.region, survey] as const))(
           found.push(`${name}: ${other.kind}`);
       }
     }
+    for (const city of survey.cities)
+      for (const plant of plantsOf(city, survey)) {
+        if (depth(survey, plant) > -0.2)
+          found.push(`tree ${place(plant)}: water`);
+        if (way([...roads, ...trails, ...city.walls], plant) < 0.5)
+          found.push(`tree ${place(plant)}: street or wall`);
+      }
     for (const city of survey.cities)
       for (const house of housesOf(city, survey)) {
         if (depth(survey, house) > -0.2)

@@ -16,6 +16,7 @@ import {
   viewOf,
   wholeScale,
 } from "./camera";
+import { type TileAt, hasCity, isPlanned, plansShown } from "./cityPlans";
 import { Illustrations, illustrationFor } from "./illustrations";
 import {
   type Label,
@@ -48,11 +49,19 @@ type Move =
 const FADE_MS = 170;
 const TILE_FADE_MS = 200;
 const TAP_TRAVEL = 6;
-const keyOf = ({ level, column, row, isNear }: TileSpot) =>
-  `${level}/${column}/${row}${isNear ? "/near" : ""}`;
+const keyOf = ({ level, column, row, isNear, hasPlan }: TileSpot) =>
+  `${level}/${column}/${row}${hasPlan ? "/plan" : isNear ? "/near" : ""}`;
+const sideOf = (level: number) => TILE / levelScale(level);
+const isCityTile = (tile: TileAt) => hasCity(tile, sideOf);
 /** Always at hand, to stand in for what is not painted yet. */
 const WHOLE_WORLD: TileSpot[] = [0, 1, 2].flatMap((column) =>
-  [0, 1].map((row) => ({ level: 1, column, row, isNear: false })),
+  [0, 1].map((row) => ({
+    level: 1,
+    column,
+    row,
+    isNear: false,
+    hasPlan: false,
+  })),
 );
 
 /** The tiles a view looks at, from the middle out. */
@@ -61,7 +70,8 @@ function tilesIn(view: View, frame: Size): TileSpot[] {
   const limit = view.k <= wholeScale(frame, MAP_SIZE) * 1.4 ? 2 : LEVELS - 1;
   const level = Math.max(0, Math.min(limit, Math.ceil(closeness)));
   const isNear = level >= 4 && view.k >= steps(frame).near;
-  const side = TILE / levelScale(level);
+  const wantsPlan = isNear && view.k >= steps(frame).cities;
+  const side = sideOf(level);
   const [halfWidth, halfHeight] = [
     frame.width / 2 / view.k,
     frame.height / 2 / view.k,
@@ -73,8 +83,10 @@ function tilesIn(view: View, frame: Size): TileSpot[] {
       let column = Math.floor((view.x - halfWidth) / side);
       column <= Math.floor((view.x + halfWidth) / side);
       column++
-    )
-      spots.push({ level, column, row, isNear });
+    ) {
+      const hasPlan = wantsPlan && isCityTile({ level, column, row });
+      spots.push({ level, column, row, isNear, hasPlan });
+    }
   const far = ({ column, row }: TileSpot) =>
     Math.hypot((column + 0.5) * side - view.x, (row + 0.5) * side - view.y);
   return spots.sort((a, b) => far(a) - far(b));
@@ -130,6 +142,9 @@ export class MapEngine {
   private hasLand = false;
   /** Tiles worth painting, the most needed first. */
   private wanted: TileSpot[] = [];
+  /** Plans of cities instead of their painted pictures, and how far one has given way to the other. */
+  private isPlan = false;
+  private planShare = 0;
   /** Since the last frame, for fading. */
   private elapsed = 0;
   private drawnAt = 0;
@@ -645,6 +660,7 @@ export class MapEngine {
     if (this.frameId || !this.isComplete) delete this.canvas.dataset.view;
     else
       this.canvas.dataset.view = [x, y, k].map((v) => v.toFixed(3)).join(" ");
+    this.canvas.dataset.cities = this.isPlan ? "plans" : "pictures";
   }
   /**
    * The whole map moves by whole pixels: land, names and signs keep their distances, so that names look printed on it.
@@ -670,19 +686,67 @@ export class MapEngine {
         ? [...WHOLE_WORLD, ...ahead, ...seen]
         : [...ahead, ...seen, ...WHOLE_WORLD];
     this.order();
+    this.switchPlans(seen);
     for (const spot of seen) {
-      const tile = this.tiles.get(keyOf(spot));
-      const alpha = tile ? Math.min(1, (now - tile.born) / TILE_FADE_MS) : 0;
-      if (alpha < 1) this.drawStandIn(spot);
-      if (!tile) continue;
-      if (alpha < 1) this.isChanging = true;
-      tile.used = now;
-      c.globalAlpha = Math.max(0, alpha);
-      this.putTile(tile.picture, spot);
-      c.globalAlpha = 1;
+      if (!isCityTile(spot)) this.drawTile(spot, now, 1);
+      else {
+        const far = { ...spot, hasPlan: false };
+        if (this.planShare < 1) this.drawTile(far, now, 1);
+        if (this.planShare > 0)
+          this.drawTile({ ...spot, hasPlan: true }, now, this.planShare);
+      }
     }
     this.isComplete = seen.every((spot) => this.tiles.has(keyOf(spot)));
     this.forgetTiles(seen.length);
+  }
+  /** Picture and plan change places in one go, once all of the plan (or all of the land without it) is painted. */
+  private switchPlans(seen: readonly TileSpot[]) {
+    const { view, frame } = this;
+    const [w, h] = [frame.width / 2 / view.k, frame.height / 2 / view.k];
+    const box = {
+      left: view.x - w,
+      right: view.x + w,
+      top: view.y - h,
+      bottom: view.y + h,
+    };
+    const cityTiles = seen.filter((spot) => hasCity(spot, sideOf, box));
+    const wasPlan = this.isPlan;
+    const isPainted = (at: TileAt) =>
+      this.tiles.has(keyOf({ ...at, isNear: true, hasPlan: true }));
+    const isCovered = (at: TileAt) => isPlanned(at, isPainted, isCityTile);
+    this.isPlan = plansShown(
+      wasPlan,
+      view.k >= steps(frame).cities,
+      cityTiles,
+      (spot) => this.tiles.has(keyOf(spot)),
+      isCovered,
+    );
+    // They fade as one: a tile's own fading would let the meadow through.
+    if (this.isPlan !== wasPlan)
+      for (const spot of cityTiles) {
+        const tile = this.tiles.get(keyOf(spot));
+        if (tile) tile.born = Number.NEGATIVE_INFINITY;
+      }
+    const isGone = !cityTiles.every(isCovered);
+    if (!cityTiles.length || (!this.isPlan && isGone)) {
+      this.planShare = this.isPlan ? 1 : 0;
+      if (this.isPlan) this.shown.set("plan", 1);
+      else this.shown.delete("plan");
+    } else this.planShare = this.fade("plan", this.isPlan);
+  }
+  private drawTile(spot: TileSpot, now: number, strength: number) {
+    const { c } = this;
+    const tile = this.tiles.get(keyOf(spot));
+    const alpha = tile ? Math.min(1, (now - tile.born) / TILE_FADE_MS) : 0;
+    c.globalAlpha = strength;
+    if (alpha < 1) this.drawStandIn(spot);
+    if (tile) {
+      if (alpha < 1) this.isChanging = true;
+      tile.used = now;
+      c.globalAlpha = Math.max(0, alpha) * strength;
+      this.putTile(tile.picture, spot);
+    }
+    c.globalAlpha = 1;
   }
   /** Whole pixels, so that no line shows between neighbours. */
   private cornersOf({ level, column, row }: TileSpot): Rect {
@@ -719,13 +783,16 @@ export class MapEngine {
   }
   /** Until a tile is painted: the same land from further away, and over it from closer, as far as there is any. */
   private drawStandIn(spot: TileSpot) {
-    const { level, column, row, isNear } = spot;
+    const { level, column, row, isNear, hasPlan } = spot;
+    // With a plan only what has it too: its picture is gone already. Otherwise near or not does not matter much.
+    const find = (at: TileAt) =>
+      hasPlan && isCityTile(at)
+        ? this.tiles.get(keyOf({ ...at, isNear: true, hasPlan: true }))
+        : (this.tiles.get(keyOf({ ...at, isNear, hasPlan: false })) ??
+          this.tiles.get(keyOf({ ...at, isNear: !isNear, hasPlan: false })));
     // The same land with other detail is the closest there is.
-    const twin = this.tiles.get(keyOf({ ...spot, isNear: !isNear }));
+    const twin = find({ level, column, row });
     if (twin) return this.putTile(twin.picture, spot);
-    const find = (at: Omit<TileSpot, "isNear">) =>
-      this.tiles.get(keyOf({ ...at, isNear })) ??
-      this.tiles.get(keyOf({ ...at, isNear: !isNear }));
     for (let up = 1; up <= level; up++) {
       const size = 2 ** -up;
       const [parentColumn, parentRow] = [column >> up, row >> up];
@@ -749,9 +816,9 @@ export class MapEngine {
       [1, 1],
     ] as const) {
       const [x, y] = [column * 2 + dx, row * 2 + dy];
-      const child = { level: level + 1, column: x, row: y, isNear };
+      const child = { level: level + 1, column: x, row: y };
       const tile = find(child);
-      if (tile) this.putTile(tile.picture, child);
+      if (tile) this.putTile(tile.picture, { ...child, isNear, hasPlan });
     }
   }
   private forgetTiles(inView: number) {
@@ -901,6 +968,12 @@ export class MapEngine {
     return picture;
   }
 
+  /** By closeness; a city's own picture and name follow what is painted of its plan instead. */
+  private isInStep({ plan, from, to }: Label) {
+    if (plan === "before") return this.view.k >= from && this.planShare < 1;
+    if (plan === "after") return this.planShare > 0;
+    return this.view.k >= from && this.view.k < to;
+  }
   /** Where everything stands was decided in `labels`; here it is only drawn, or fades. */
   private drawNames() {
     const { c, view, frame, density, picked } = this;
@@ -909,7 +982,7 @@ export class MapEngine {
     const focus = picked?.type === "region" ? picked : undefined;
     const onScreen: { label: Label; alpha: number }[] = [];
     const isSoughtShown = this.labels.some(
-      ({ spot, from, to }) => spot === picked && k >= from && k < to,
+      (label) => label.spot === picked && this.isInStep(label),
     );
     const { measure } = this;
     const origin = this.toScreen(0, 0);
@@ -920,11 +993,10 @@ export class MapEngine {
         : undefined;
     const soughtBox = sought && boxesOf(sought, k, measure);
     for (const label of this.labels) {
-      const { id, spot, from, to } = label;
+      const { id, spot, plan } = label;
       const isWanted =
         label === sought ||
-        (k >= from &&
-          k < to &&
+        (this.isInStep(label) &&
           (!focus || (spot?.type === "place" && spot.region === focus)));
       if (!isWanted && !this.shown.has(id)) continue;
       const at = this.toScreen(label.at.x, label.at.y);
@@ -949,7 +1021,15 @@ export class MapEngine {
           name.top >= other.bottom ||
           name.bottom <= other.top;
       }
-      const alpha = this.fade(id, isShown);
+      // Half way between picture and plan both are half there.
+      if (plan && isShown) this.shown.set(id, 1);
+      const share =
+        plan === "after"
+          ? this.planShare
+          : plan === "before"
+            ? 1 - this.planShare
+            : 1;
+      const alpha = this.fade(id, isShown) * share;
       if (alpha) onScreen.push({ label, alpha });
     }
     const boxes = onScreen.map(({ label, alpha }) => ({
@@ -983,7 +1063,7 @@ export class MapEngine {
     c.globalAlpha = 1;
   }
   private drawSign(
-    { stands, sign }: Label,
+    { sign }: Label,
     place: Extract<Spot, { type: "place" }>,
     box: Rect,
     origin: Point,
@@ -997,8 +1077,8 @@ export class MapEngine {
     const painted =
       cell === undefined || side < 34
         ? undefined
-        : this.art?.stamp(cell, (sign?.most ?? side) * density, stands);
-    if (!stands && (isPicked || painted)) {
+        : this.art?.stamp(cell, (sign?.most ?? side) * density);
+    if (isPicked || painted) {
       c.globalAlpha = alpha * (isPicked ? 0.64 : 0.3);
       const x = left + side / 2;
       const y = top + side / 2;

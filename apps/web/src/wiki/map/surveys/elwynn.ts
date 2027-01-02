@@ -1,5 +1,5 @@
 import type { SurveyChart } from "../survey";
-import stormwind from "./stormwind";
+import stormwind from "./cities/stormwind";
 
 /** Elwynn Forest, read off https://wow.zamimg.com/images/wow/maps/enus/original/12.jpg. Format: SurveyChart. */
 const elwynn: SurveyChart = {

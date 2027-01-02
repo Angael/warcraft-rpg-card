@@ -97,6 +97,7 @@ const LARGE_MARKS = new Set<Mark>([
   "cathedral",
   "garrison",
   "gate",
+  "keep",
   "spire",
   "sawmill",
 ]);
@@ -165,6 +166,8 @@ export function lieOf(survey: Survey): Lie {
     ...survey.cities.flatMap(({ quarters }) =>
       quarters.map(({ ring }) => ({ rings: [ring], by: 0.9 })),
     ),
+    // Its trees are planted, not wild, and the hills end at its walls.
+    ...survey.cities.map(({ ground }) => ({ rings: [ground], by: 1.3 })),
   ].map(({ rings, by }) => ({
     rings,
     ...measured(rings[0]!, by, 2, by * 1.5),
