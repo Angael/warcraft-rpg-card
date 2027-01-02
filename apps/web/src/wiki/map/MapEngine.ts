@@ -235,6 +235,9 @@ export class MapEngine {
     };
     this.drawOverview = overview(inset, this.palette);
     forgetStamps();
+    // Terrain and the atlas decode independently. Slow artwork must never delay the first tile.
+    const hands = (navigator.hardwareConcurrency || 2) > 4 ? 2 : 1;
+    for (let i = 0; i < hands; i++) this.painters.push(this.hire());
     // Decode once. The existing ink symbols also work offline if the sheet fails.
     const start = (sheet?: ImageBitmap) => {
       if (this.stop.signal.aborted) {
@@ -243,9 +246,6 @@ export class MapEngine {
       }
       if (sheet) this.art = new Illustrations(sheet);
       this.wake();
-      const hands = (navigator.hardwareConcurrency || 2) > 4 ? 2 : 1;
-      for (let i = 0; i < hands; i++) this.painters.push(this.hire());
-      this.order();
     };
     fetch(sheetUrl, { signal: this.stop.signal })
       .then((response) => response.blob())
@@ -619,7 +619,9 @@ export class MapEngine {
     this.drawLand(now);
     if (!this.pressed?.hasMoved && this.move?.kind !== "fly")
       this.point(this.cursor && this.spotAt(this.cursor));
-    this.hasLand ||= this.isComplete;
+    this.hasLand ||=
+      this.isComplete ||
+      WHOLE_WORLD.every((spot) => this.tiles.has(keyOf(spot)));
     if (this.hasLand) {
       if (this.overlay) {
         this.beginWorldLayer();
@@ -656,7 +658,11 @@ export class MapEngine {
     // On the way somewhere, the destination is painted first: it is what one is about to look at.
     const ahead =
       this.move?.kind === "fly" ? tilesIn(this.move.path.at(1), frame) : [];
-    this.wanted = [...ahead, ...seen, ...WHOLE_WORLD];
+    // When search beats the first paint, cover the world before refining the destination.
+    this.wanted =
+      ahead.length && !this.hasLand
+        ? [...WHOLE_WORLD, ...ahead, ...seen]
+        : [...ahead, ...seen, ...WHOLE_WORLD];
     this.order();
     for (const spot of seen) {
       const tile = this.tiles.get(keyOf(spot));
@@ -838,11 +844,21 @@ export class MapEngine {
   private layOut() {
     if (this.frame.width) this.labels = layOut(this.frame, this.measure);
   }
-  /** A name at a whole size in pixels, a little larger than it will be shown. */
-  private writtenName(text: string, style: NameStyle, size: number) {
+  // Crossing a zoom threshold can reveal dozens of new labels in a single frame.
+  // Limit cold glyph work, reuse one raster per name and let missing names fade in.
+  private writtenName(
+    text: string,
+    style: NameStyle,
+    size: number,
+    deadline: number,
+  ) {
     const key = `${style}:${size}:${text}`;
     let picture = this.written.get(key);
     if (picture) return picture;
+    if (performance.now() >= deadline) {
+      this.isChanging = true;
+      return;
+    }
     picture = document.createElement("canvas");
     const p = picture.getContext("2d")!;
     const font = this.names.font[style](size);
@@ -874,7 +890,7 @@ export class MapEngine {
     p.shadowBlur = 0;
     p.globalAlpha = 1;
     for (const [row, y] of lines) p.fillText(row, x, y);
-    if (this.written.size > 600) this.written.clear();
+
     this.written.set(key, picture);
     return picture;
   }
@@ -936,11 +952,23 @@ export class MapEngine {
       ...boxesOf(label, k, measure),
     }));
     for (const { label, alpha, sign } of boxes)
-      if (sign && label.spot?.type === "place")
-        this.drawSign(label.spot, sign, origin, alpha, label.spot === picked);
+      if (sign && label.sign && label.spot?.type === "place")
+        this.drawSign(
+          label.spot,
+          sign,
+          origin,
+          alpha,
+          label.spot === picked,
+          label.sign.most,
+        );
+    const deadline = performance.now() + 2;
     for (const { label, alpha, name, font } of boxes) {
-      const size = Math.ceil(font);
-      const picture = this.writtenName(label.text, label.style, size);
+      const size = Math.ceil(label.font.most);
+      const picture = this.writtenName(label.text, label.style, size, deadline);
+      if (!picture) {
+        this.shown.delete(label.id);
+        continue;
+      }
       const scale = font / size / density;
       const [width, height] = [picture.width * scale, picture.height * scale];
       c.globalAlpha =
@@ -961,6 +989,7 @@ export class MapEngine {
     origin: Point,
     alpha: number,
     isPicked: boolean,
+    maxSide: number,
   ) {
     const { c, density } = this;
     const side = box.right - box.left;
@@ -969,7 +998,7 @@ export class MapEngine {
     const painted =
       cell === undefined || side < 34
         ? undefined
-        : this.art?.stamp(cell, side * density);
+        : this.art?.stamp(cell, maxSide * density);
     if (isPicked || painted) {
       c.globalAlpha = alpha * (isPicked ? 0.64 : 0.3);
       const x = left + side / 2;

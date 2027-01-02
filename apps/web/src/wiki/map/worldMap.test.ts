@@ -2,6 +2,7 @@
 import { HANDBOOK_ENTRIES } from "@wrpg/handbook";
 import { expect, it } from "vitest";
 import { flight, keepInside, project, unproject, viewOf } from "./camera";
+import { clearOfWays, plotAt, plotCell } from "./growth";
 import { LANDMARKS } from "./illustrations";
 import { boxesOf, layOut, steps } from "./labels";
 import { SURVEYS, surveyedRoads } from "./survey";
@@ -216,5 +217,36 @@ it("keeps world coordinates when a pin moves between screens and zoom levels", (
     const point = unproject(view, frame, pixel.x, pixel.y);
     expect(point.x).toBeCloseTo(2529.7, 6);
     expect(point.y).toBeCloseTo(1359, 6);
+  }
+});
+
+it("keeps rotated plots inside separate cells across tile boundaries", () => {
+  for (let row = 180; row < 210; row++)
+    for (let col = 340; col < 380; col++) {
+      const { x, y, width } = plotAt(col, row);
+      const radius = Math.hypot(0.46 + 0.0225, 0.36 + 0.0225) * width;
+      expect(
+        Math.min(
+          x - col * plotCell,
+          (col + 1) * plotCell - x,
+          y - row * plotCell,
+          (row + 1) * plotCell - y,
+        ),
+      ).toBeGreaterThan(radius);
+    }
+});
+
+it("rejects a tree whose crown or foot touches a river or lake", () => {
+  const mask = new Uint8ClampedArray(16 * 16 * 4);
+  const clear = () => clearOfWays(mask, 16, 16, 20, 8);
+  expect(clear()).toBe(true);
+  for (const [x, y] of [
+    [8, 10],
+    [6, 6],
+    [10, 7],
+  ] as const) {
+    mask.fill(0);
+    mask[(y * 16 + x) * 4 + 3] = 255;
+    expect(clear()).toBe(false);
   }
 });
