@@ -16,81 +16,43 @@ import {
   viewOf,
   wholeScale,
 } from "./camera";
-import { Illustrations, LANDMARKS, illustrationFor } from "./illustrations";
+import { Illustrations, illustrationFor } from "./illustrations";
+import {
+  type Label,
+  type NameStyle,
+  type Box as Rect,
+  boxesOf,
+  layOut,
+  linesOf,
+  steps,
+} from "./labels";
 import { LEVELS, type Palette, TILE, levelScale, pathOf } from "./mapPainter";
-import type { PaintOrder, PaintedTile } from "./mapPainter.worker";
+import type { PaintOrder, PaintedTile, TileSpot } from "./mapPainter.worker";
 import { forgetStamps, signOf } from "./mapSprites";
 import { overview } from "./overview";
 import {
-  MAP_PLACES,
   MAP_REGIONS,
   MAP_SIZE,
-  type MapPlace,
   type Point,
   type Spot,
   regionAt,
   spotBox,
 } from "./worldMap";
-import { CONTINENTS, type PlaceKind, WATERS } from "./worldMapData";
 
 type Tile = { picture: ImageBitmap; born: number; used: number };
-type Rect = { left: number; top: number; right: number; bottom: number };
 type Move =
   | { kind: "fly"; path: ReturnType<typeof flight>; from: number; ms: number }
   /** Towards a closeness, with the map under `at` (from the middle of the frame) staying there. */
   | { kind: "zoom"; k: number; at: Point }
   | { kind: "glide"; vx: number; vy: number };
-type NameStyle =
-  | "continent"
-  | "farContinent"
-  | "region"
-  | "ocean"
-  | "bay"
-  | "capital"
-  | "town"
-  | "small";
-
 const FADE_MS = 170;
 const TILE_FADE_MS = 200;
 const TAP_TRAVEL = 6;
-/** From how close a place shows up (pixels per unit), how big its sign is and how its name is written. */
-const PLACE_LOOK: Record<
-  PlaceKind,
-  { from: number; size: number; style: NameStyle }
-> = {
-  portal: { from: 2.5, size: 23, style: "town" },
-  cemetery: { from: 5, size: 19, style: "small" },
-  grove: { from: 5, size: 16, style: "small" },
-  farm: { from: 5, size: 17, style: "small" },
-  capital: { from: 0, size: 32, style: "capital" },
-  wonder: { from: 0.7, size: 24, style: "town" },
-  town: { from: 0.95, size: 27, style: "town" },
-  port: { from: 1.15, size: 23, style: "town" },
-  fort: { from: 1.35, size: 25, style: "small" },
-  temple: { from: 1.35, size: 25, style: "small" },
-  ruin: { from: 1.5, size: 23, style: "small" },
-  cave: { from: 1.6, size: 22, style: "small" },
-  village: { from: 1.8, size: 26, style: "small" },
-};
-/** Well-known places come first: they show up earlier and their names win. */
-const PLACES_BY_RANK = MAP_PLACES.map((place) => {
-  const look = PLACE_LOOK[place.kind];
-  const local =
-    place.region?.id === "duskwood" &&
-    (place.kind === "ruin" || place.kind === "cave");
-  return {
-    place,
-    ...look,
-    size: local ? 16 : look.size,
-    from: local ? 5.5 : place.text ? look.from * 0.75 : look.from,
-  };
-}).sort((a, b) => a.from - b.from);
-
-type TileSpot = { level: number; column: number; row: number };
-const keyOf = ({ level, column, row }: TileSpot) => `${level}/${column}/${row}`;
+const keyOf = ({ level, column, row, isNear }: TileSpot) =>
+  `${level}/${column}/${row}${isNear ? "/near" : ""}`;
 /** Always at hand, to stand in for what is not painted yet. */
 const WHOLE_WORLD: TileSpot[] = [0, 1, 2].flatMap((column) =>
-  [0, 1].map((row) => ({ level: 1, column, row })),
+  [0, 1].map((row) => ({ level: 1, column, row, isNear: false })),
 );
 
 /** The tiles a view looks at, from the middle out. */
@@ -98,6 +60,7 @@ function tilesIn(view: View, frame: Size): TileSpot[] {
   const closeness = Math.log2(view.k / levelScale(0)) - 0.35;
   const limit = view.k <= wholeScale(frame, MAP_SIZE) * 1.4 ? 2 : LEVELS - 1;
   const level = Math.max(0, Math.min(limit, Math.ceil(closeness)));
+  const isNear = level >= 4 && view.k >= steps(frame).near;
   const side = TILE / levelScale(level);
   const [halfWidth, halfHeight] = [
     frame.width / 2 / view.k,
@@ -111,7 +74,7 @@ function tilesIn(view: View, frame: Size): TileSpot[] {
       column <= Math.floor((view.x + halfWidth) / side);
       column++
     )
-      spots.push({ level, column, row });
+      spots.push({ level, column, row, isNear });
   const far = ({ column, row }: TileSpot) =>
     Math.hypot((column + 0.5) * side - view.x, (row + 0.5) * side - view.y);
   return spots.sort((a, b) => far(a) - far(b));
@@ -139,7 +102,7 @@ export class MapEngine {
   ).matches;
   private readonly palette: Palette;
   private readonly names: {
-    font: Record<NameStyle, string>;
+    font: Record<NameStyle, (size: number) => string>;
     color: Record<NameStyle, string>;
     halo: Record<NameStyle, string>;
     accent: string;
@@ -152,7 +115,7 @@ export class MapEngine {
   private readonly tiles = new Map<string, Tile>();
   private readonly written = new Map<string, HTMLCanvasElement>();
   private readonly shown = new Map<string, number>();
-  private readonly sides = new Map<string, number>();
+  private labels: Label[] = [];
   private readonly stop = new AbortController();
   private readonly resizing: ResizeObserver;
 
@@ -214,6 +177,7 @@ export class MapEngine {
       autumn: color("autumn"),
       magic: color("magic"),
       roof: color("roof"),
+      clay: color("clay"),
       terrain: {
         forest: color("on-forest"),
         pines: color("on-pines"),
@@ -240,18 +204,16 @@ export class MapEngine {
     const paper = color("halo");
     this.names = {
       font: {
-        continent: `800 30px ${display}`,
-        farContinent: `800 15px ${display}`,
-        region: `italic 700 20px ${display}`,
-        ocean: `italic 500 25px ${display}`,
-        bay: `italic 500 18px ${display}`,
-        capital: `800 20px ${display}`,
-        town: `700 16px ${display}`,
-        small: `600 16px ${display}`,
+        continent: (size) => `800 ${size}px ${display}`,
+        region: (size) => `italic 700 ${size}px ${display}`,
+        ocean: (size) => `italic 500 ${size}px ${display}`,
+        bay: (size) => `italic 500 ${size}px ${display}`,
+        capital: (size) => `800 ${size}px ${display}`,
+        town: (size) => `700 ${size}px ${display}`,
+        small: (size) => `700 ${size}px ${display}`,
       },
       color: {
         continent: text,
-        farContinent: text,
         region: color("name-region"),
         ocean: sea,
         bay: sea,
@@ -261,7 +223,6 @@ export class MapEngine {
       },
       halo: {
         continent: paper,
-        farContinent: paper,
         region: paper,
         ocean: onSea,
         bay: onSea,
@@ -281,8 +242,9 @@ export class MapEngine {
         return;
       }
       if (sheet) this.art = new Illustrations(sheet);
+      this.wake();
       const hands = (navigator.hardwareConcurrency || 2) > 4 ? 2 : 1;
-      for (let i = 0; i < hands; i++) this.painters.push(this.hire(sheet));
+      for (let i = 0; i < hands; i++) this.painters.push(this.hire());
       this.order();
     };
     fetch(sheetUrl, { signal: this.stop.signal })
@@ -294,9 +256,11 @@ export class MapEngine {
     this.resizing.observe(canvas);
     // Names written before the typeface arrived are written again.
     document.fonts
-      ?.load(this.names.font.capital)
+      ?.load(this.names.font.capital(20))
       .then(() => {
         this.written.clear();
+        this.widths.clear();
+        this.layOut();
         this.wake();
       })
       .catch(() => {});
@@ -313,13 +277,13 @@ export class MapEngine {
     this.tiles.clear();
   }
 
-  private hire(sheet?: ImageBitmap): Worker {
+  private hire(): Worker {
     const painter = new Worker(
       new URL("./mapPainter.worker.ts", import.meta.url),
       { type: "module" },
     );
     const { palette, density } = this;
-    painter.postMessage({ palette, density, sheet } satisfies PaintOrder);
+    painter.postMessage({ palette, density } satisfies PaintOrder);
     painter.onmessage = ({ data }: MessageEvent<PaintedTile>) => {
       const now = performance.now();
       const key = keyOf(data);
@@ -358,8 +322,19 @@ export class MapEngine {
       this.waiting = { spot, isJump };
       return;
     }
-    const to = viewOf(spotBox(spot), this.frame, MAP_SIZE);
-    this.travel(to, isJump);
+    // The page's bar lies over the top of the map: a region fits into what is left under it.
+    const bar = spot.type === "region" ? this.barHeight() : 0;
+    const { width, height } = this.frame;
+    const to = viewOf(spotBox(spot), { width, height: height - bar }, MAP_SIZE);
+    this.travel({ ...to, y: to.y - bar / 2 / to.k }, isJump);
+  }
+  private barHeight() {
+    const probe = document.createElement("span");
+    probe.style.cssText = "position:absolute;height:var(--map-top,0px)";
+    this.canvas.parentElement!.append(probe);
+    const height = probe.offsetHeight;
+    probe.remove();
+    return height;
   }
   locate(u: number, v: number) {
     if (this.picked) this.onPick?.(undefined);
@@ -440,6 +415,7 @@ export class MapEngine {
       !this.frame.width ||
       this.view.k <= wholeScale(this.frame, MAP_SIZE) * 1.001;
     this.frame = { width, height };
+    this.layOut();
     this.canvas.width = Math.round(width * this.density);
     this.canvas.height = Math.round(height * this.density);
     this.set(wasWhole ? { ...this.view, k: 0 } : this.view);
@@ -583,6 +559,8 @@ export class MapEngine {
       if (event.pointerType !== "touch") this.cursor = pointOf(event);
       if (!pressed.hasMoved) {
         const region = pressed.spot === this.picked ? undefined : pressed.spot;
+        // At once: the next tap may come before the page hands the choice back.
+        this.picked = region;
         this.onPick?.(region);
         if (region) this.show(region);
       } else if (
@@ -660,8 +638,14 @@ export class MapEngine {
     else
       this.canvas.dataset.view = [x, y, k].map((v) => v.toFixed(3)).join(" ");
   }
+  /**
+   * The whole map moves by whole pixels: land, names and signs keep their distances, so that names look printed on it.
+   */
   private toScreen(x: number, y: number): Point {
-    return project(this.view, this.frame, x, y);
+    const { k } = this.view;
+    const origin = project(this.view, this.frame, 0, 0);
+    const snap = (v: number) => Math.round(v * this.density) / this.density;
+    return { x: snap(origin.x) + x * k, y: snap(origin.y) + y * k };
   }
 
   private drawLand(now: number) {
@@ -723,11 +707,21 @@ export class MapEngine {
   }
   /** Until a tile is painted: the same land from further away, and over it from closer, as far as there is any. */
   private drawStandIn(spot: TileSpot) {
-    const { level, column, row } = spot;
+    const { level, column, row, isNear } = spot;
+    // The same land with other detail is the closest there is.
+    const twin = this.tiles.get(keyOf({ ...spot, isNear: !isNear }));
+    if (twin) return this.putTile(twin.picture, spot);
+    const find = (at: Omit<TileSpot, "isNear">) =>
+      this.tiles.get(keyOf({ ...at, isNear })) ??
+      this.tiles.get(keyOf({ ...at, isNear: !isNear }));
     for (let up = 1; up <= level; up++) {
       const size = 2 ** -up;
       const [parentColumn, parentRow] = [column >> up, row >> up];
-      const tile = this.tiles.get(`${level - up}/${parentColumn}/${parentRow}`);
+      const tile = find({
+        level: level - up,
+        column: parentColumn,
+        row: parentRow,
+      });
       if (!tile) continue;
       this.putTile(tile.picture, spot, {
         x: column * size - parentColumn,
@@ -743,9 +737,9 @@ export class MapEngine {
       [1, 1],
     ] as const) {
       const [x, y] = [column * 2 + dx, row * 2 + dy];
-      const tile = this.tiles.get(`${level + 1}/${x}/${y}`);
-      if (tile)
-        this.putTile(tile.picture, { level: level + 1, column: x, row: y });
+      const child = { level: level + 1, column: x, row: y, isNear };
+      const tile = find(child);
+      if (tile) this.putTile(tile.picture, child);
     }
   }
   private forgetTiles(inView: number) {
@@ -773,11 +767,11 @@ export class MapEngine {
     return next;
   }
   private beginWorldLayer() {
-    const { c, view, frame } = this;
+    const { c, view } = this;
     c.save();
-    c.translate(frame.width / 2, frame.height / 2);
+    const origin = this.toScreen(0, 0);
+    c.translate(origin.x, origin.y);
     c.scale(view.k, view.k);
-    c.translate(-view.x, -view.y);
   }
   private drawLit() {
     const { c, view } = this;
@@ -829,21 +823,36 @@ export class MapEngine {
   }
 
   // ---------- Names ----------
-  private writtenName(text: string, style: NameStyle): HTMLCanvasElement {
+  private readonly widths = new Map<string, number>();
+  private readonly pen = document.createElement("canvas").getContext("2d")!;
+  private readonly measure = (text: string, style: NameStyle) => {
     const key = `${style}:${text}`;
+    let width = this.widths.get(key);
+    if (width === undefined) {
+      this.pen.font = this.names.font[style](100);
+      width = this.pen.measureText(text).width / 100;
+      this.widths.set(key, width);
+    }
+    return width;
+  };
+  private layOut() {
+    if (this.frame.width) this.labels = layOut(this.frame, this.measure);
+  }
+  /** A name at a whole size in pixels, a little larger than it will be shown. */
+  private writtenName(text: string, style: NameStyle, size: number) {
+    const key = `${style}:${size}:${text}`;
     let picture = this.written.get(key);
     if (picture) return picture;
     picture = document.createElement("canvas");
     const p = picture.getContext("2d")!;
-    const font = this.names.font[style];
+    const font = this.names.font[style](size);
     p.font = font;
-    const size = Number(font.match(/(\d+)px/)![1]);
-    const edge = size >= 20 ? 4 : 2.5;
-    const rows = text.split("\n");
+    const edge = Math.max(2.2, size * 0.16);
+    const rows = linesOf(text);
     const width = Math.max(...rows.map((row) => p.measureText(row).width));
-    picture.width = Math.ceil((width + edge * 2) * this.density);
+    picture.width = Math.ceil((width + edge * 4) * this.density);
     picture.height = Math.ceil(
-      (size * (rows.length + 0.3) + edge) * this.density,
+      (size * (rows.length * 1.02 + 0.35) + edge * 2) * this.density,
     );
     p.scale(this.density, this.density);
     p.font = font;
@@ -854,297 +863,152 @@ export class MapEngine {
     p.strokeStyle = p.shadowColor = this.names.halo[style];
     p.fillStyle = this.names.color[style];
     const x = picture.width / this.density / 2;
-    rows.forEach((row, i) => {
-      const y =
-        picture.height / this.density / 2 + (i - (rows.length - 1) / 2) * size;
-      p.shadowBlur = 4 * this.density;
-      p.globalAlpha = 0.74;
-      p.strokeText(row, x, y);
-      p.shadowBlur = 0;
-      p.globalAlpha = 1;
-      p.fillText(row, x, y);
-    });
+    const middle = picture.height / this.density / 2;
+    const lines = rows.map(
+      (row, i) =>
+        [row, middle + (i - (rows.length - 1) / 2) * size * 1.02] as const,
+    );
+    p.shadowBlur = edge * 1.6 * this.density;
+    p.globalAlpha = 0.62;
+    for (const [row, y] of lines) p.strokeText(row, x, y);
+    p.shadowBlur = 0;
+    p.globalAlpha = 1;
+    for (const [row, y] of lines) p.fillText(row, x, y);
+    if (this.written.size > 600) this.written.clear();
     this.written.set(key, picture);
     return picture;
   }
 
+  /** Where everything stands was decided in `labels`; here it is only drawn, or fades. */
   private drawNames() {
-    const { c, view, frame, density } = this;
+    const { c, view, frame, density, picked } = this;
     const { k } = view;
-    const taken: Rect[] = [];
-    const isFree = (rect: Rect) =>
-      taken.every(
-        (other) =>
-          rect.left >= other.right ||
-          rect.right <= other.left ||
-          rect.top >= other.bottom ||
-          rect.bottom <= other.top,
-      );
-    const isInView = (rect: Rect) =>
-      rect.right > 0 &&
-      rect.left < frame.width &&
-      rect.bottom > 0 &&
-      rect.top < frame.height;
-    const sizeOf = (picture: HTMLCanvasElement) => ({
-      width: picture.width / density,
-      height: picture.height / density,
-    });
-    const around = (at: Point, { width, height }: Size): Rect => ({
-      left: at.x - width / 2,
-      right: at.x + width / 2,
-      top: at.y - height / 2,
-      bottom: at.y + height / 2,
-    });
-    const put = (picture: HTMLCanvasElement, rect: Rect, alpha: number) => {
-      if (!alpha) return;
-      c.globalAlpha = alpha;
-      c.drawImage(
-        picture,
-        Math.round(rect.left * density) / density,
-        Math.round(rect.top * density) / density,
-        picture.width / density,
-        picture.height / density,
-      );
-      c.globalAlpha = 1;
-    };
-    /** Writes a name where it fits, or lets it fade away. */
-    const write = (
-      id: string,
-      text: string,
-      style: NameStyle,
-      at: Point,
-      isWanted: boolean,
-      weight = 1,
-    ) => {
-      if (!isWanted && !this.shown.has(id)) return;
-      const picture = this.writtenName(text, style);
-      const rect = around(at, sizeOf(picture));
-      if (!isInView(rect)) {
-        this.shown.delete(id);
-        return;
-      }
-      const isShown = isWanted && isFree(rect);
-      if (isShown) taken.push(rect);
-      put(picture, rect, this.fade(id, isShown) * weight);
-    };
-
-    // Decorative ships belong to the ocean chart only. At local scale a
-    // ship denotes an actual port, so fade these out before ports appear.
-    if (this.art && k < 0.9) {
-      const size = Math.min(64, k * 140);
-      const ship = this.art.stamp(10, size * density);
-      c.globalAlpha = Math.min(0.82, (0.9 - k) * 3);
-      for (const [x, y] of [
-        [772, 665],
-        [2280, 1430],
-      ] as const) {
-        const at = this.toScreen(x, y);
-        c.drawImage(ship, at.x - size / 2, at.y - size / 2, size, size);
-      }
-      c.globalAlpha = 1;
-    }
-
-    /** The whole world on a phone. */
-    const isTiny = k < 0.25;
-    const overview = k <= wholeScale(frame, MAP_SIZE) * 1.4;
-    const focus = this.picked?.type === "region" ? this.picked : undefined;
-    const showContinents = k < 0.95 || overview;
-    for (const { id, name, x, y } of CONTINENTS) {
-      const style = isTiny ? "farContinent" : "continent";
-      const at = this.toScreen(x, y);
-      if (isTiny) {
-        const half = sizeOf(this.writtenName(name, style)).width / 2;
-        // Stagger the island chain between the two larger continents.
-        if (id === "strzaskane") at.y -= 7;
-        if (id === "wschodnie") at.y += 8;
-        if (id === "zandalar") {
-          at.x -= 24;
-          at.y += 6;
-        }
-        at.x = Math.min(frame.width - half, Math.max(half, at.x));
-      }
-      write(`continent:${id}`, name, style, at, showContinents, 0.95);
-    }
-
-    // Then signs: other names keep off them.
-    const signs: {
-      place: MapPlace;
-      rect: Rect;
-      alpha: number;
-      style: NameStyle;
-      isLit: boolean;
-      engraved: boolean;
-    }[] = [];
-
-    const small = Math.min(1, 0.45 + k * 0.5);
-    for (const { place, from, size, style } of [
-      ...PLACES_BY_RANK.filter(({ place }) => place === this.picked),
-      ...PLACES_BY_RANK.filter(({ place }) => place !== this.picked),
-    ]) {
-      const id = `sign:${place.id}`;
-      const lit = place === this.picked;
+    this.drawShips();
+    const focus = picked?.type === "region" ? picked : undefined;
+    const onScreen: { label: Label; alpha: number }[] = [];
+    const isSoughtShown = this.labels.some(
+      ({ spot, from, to }) => spot === picked && k >= from && k < to,
+    );
+    const { measure } = this;
+    const origin = this.toScreen(0, 0);
+    /** One who searched for a place sees its name, whatever the closeness. */
+    const sought =
+      picked?.type === "place" && !isSoughtShown
+        ? this.labels.filter(({ spot }) => spot === picked).at(-1)
+        : undefined;
+    const soughtBox = sought && boxesOf(sought, k, measure);
+    for (const label of this.labels) {
+      const { id, spot, from, to } = label;
       const isWanted =
-        place === this.picked ||
+        label === sought ||
         (k >= from &&
-          !isTiny &&
-          !overview &&
-          (!focus || place.region === focus));
+          k < to &&
+          (!focus || (spot?.type === "place" && spot.region === focus)));
       if (!isWanted && !this.shown.has(id)) continue;
-      const at = this.toScreen(place.x, place.y);
-      const landmark = LANDMARKS.has(place.id);
-      const scale = landmark
-        ? Math.min(2.35, 0.62 + k * 0.53)
-        : Math.min(1.58, small + k * 0.13);
-      const engraved =
-        k >= 3.3 &&
-        place.region?.id === "duskwood" &&
-        ["village", "town", "farm", "cemetery"].includes(place.kind);
-      const side = engraved ? k * 3.9 : size * scale;
-      if (engraved && place.id === "raven_hill_cemetery") at.y += k * 5;
-      const rect = around(at, { width: side, height: side });
-      if (!isInView(rect)) {
-        this.shown.delete(id);
+      const at = this.toScreen(label.at.x, label.at.y);
+      // Room for the largest sign and name.
+      if (
+        at.x < -260 ||
+        at.x > frame.width + 260 ||
+        at.y < -160 ||
+        at.y > frame.height + 160
+      ) {
+        if (isWanted) this.shown.set(id, 1);
+        else this.shown.delete(id);
         continue;
       }
-      const isShown = isWanted && isFree(rect);
-      if (isShown) {
-        taken.push(rect);
+      let isShown = isWanted;
+      if (soughtBox && label !== sought && isWanted) {
+        const { name } = boxesOf(label, k, measure);
+        const other = soughtBox.name;
+        isShown =
+          name.left >= other.right ||
+          name.right <= other.left ||
+          name.top >= other.bottom ||
+          name.bottom <= other.top;
       }
       const alpha = this.fade(id, isShown);
-      if (alpha)
-        signs.push({ place, rect, alpha, style, isLit: lit, engraved });
+      if (alpha) onScreen.push({ label, alpha });
     }
-
-    for (const { place, rect, alpha, style, isLit: lit, engraved } of signs) {
-      const side = rect.right - rect.left;
-      if (!engraved) {
-        const cell = illustrationFor(place);
-        const painted =
-          cell !== undefined && this.art && side >= 22
-            ? this.art.stamp(cell, side * density)
-            : undefined;
-        const sign =
-          painted ??
-          signOf(place.kind, Math.round(side * density), this.palette);
-        const pad = painted ? 0 : side * 0.1;
-        c.globalAlpha = alpha;
-        if (lit || painted) {
-          c.globalAlpha = lit ? alpha * 0.64 : alpha * 0.38;
-          const x = rect.left + side / 2;
-          const y = rect.top + side / 2;
-          const glow = c.createRadialGradient(x, y, 0, x, y, side * 0.88);
-          glow.addColorStop(0, this.palette.paper);
-          glow.addColorStop(0.28, this.palette.paper);
-          glow.addColorStop(1, this.names.fade);
-          c.fillStyle = glow;
-          c.fillRect(x - side, y - side, side * 2, side * 2);
-          c.globalAlpha = alpha;
-        }
-        c.drawImage(
-          sign,
-          rect.left - pad,
-          rect.top - pad,
-          side + pad * 2,
-          side + pad * 2,
-        );
-        c.globalAlpha = 1;
-      }
-      if (k > 0.5 || place === this.picked)
-        this.writeBeside(place, rect, style, place === this.picked, alpha, {
-          isFree,
-          taken,
-          sizeOf,
-          put,
-        });
-    }
-    for (const { id, name, label, room } of MAP_REGIONS) {
-      const key = `region:${id}`;
-      const { width, height } = sizeOf(this.writtenName(name, "region"));
-      const at = this.toScreen(label.x, label.y);
-      // A sign may stand in the middle: the name moves up or down, and keeps its line while it can.
-      const line = [this.sides.get(key) ?? 0, 0, -1, 1, -2, 2].find((option) =>
-        isFree(around({ x: at.x, y: at.y + option * 24 }, { width, height })),
-      );
-      if (line !== undefined) this.sides.set(key, line);
-      at.y += (line ?? this.sides.get(key) ?? 0) * 24;
-      write(
-        key,
-        name,
-        "region",
-        at,
-        !overview &&
-          !focus &&
-          k > 0.62 &&
-          room * k > width * 0.8 &&
-          room * k < frame.width * 0.68 &&
-          at.x >= width / 2 &&
-          at.x + width / 2 <= frame.width,
+    const boxes = onScreen.map(({ label, alpha }) => ({
+      label,
+      alpha,
+      ...boxesOf(label, k, measure),
+    }));
+    for (const { label, alpha, sign } of boxes)
+      if (sign && label.spot?.type === "place")
+        this.drawSign(label.spot, sign, origin, alpha, label.spot === picked);
+    for (const { label, alpha, name, font } of boxes) {
+      const size = Math.ceil(font);
+      const picture = this.writtenName(label.text, label.style, size);
+      const scale = font / size / density;
+      const [width, height] = [picture.width * scale, picture.height * scale];
+      c.globalAlpha =
+        alpha * (label.style === "ocean" || label.style === "bay" ? 0.8 : 1);
+      c.drawImage(
+        picture,
+        origin.x + (name.left + name.right - width) / 2,
+        origin.y + (name.top + name.bottom - height) / 2,
+        width,
+        height,
       );
     }
-    for (const { name, x, y, size } of WATERS)
-      write(
-        `water:${name}`,
-        name,
-        size === 1 ? "ocean" : "bay",
-        this.toScreen(x, y),
-        !focus && k > (size === 3 ? 0.9 : 0.25),
-        0.8,
-      );
+    c.globalAlpha = 1;
   }
-
-  /** A place's name goes under its sign, or beside or over it when that is taken; it keeps its side while it can. */
-  private writeBeside(
-    place: MapPlace,
-    sign: Rect,
-    style: NameStyle,
+  private drawSign(
+    place: Extract<Spot, { type: "place" }>,
+    box: Rect,
+    origin: Point,
+    alpha: number,
     isPicked: boolean,
-    weight: number,
-    {
-      isFree,
-      taken,
-      sizeOf,
-      put,
-    }: {
-      isFree: (rect: Rect) => boolean;
-      taken: Rect[];
-      sizeOf: (picture: HTMLCanvasElement) => Size;
-      put: (picture: HTMLCanvasElement, rect: Rect, alpha: number) => void;
-    },
   ) {
-    const id = `name:${place.id}`;
-    const name = place.name.replace(/ (Cemetery|Catacombs|Farmstead)$/, "\n$1");
-    const picture = this.writtenName(name, style);
-    const { width, height } = sizeOf(picture);
-    const [x, y] = [(sign.left + sign.right) / 2, (sign.top + sign.bottom) / 2];
-    const gap = 1;
-    const at = (side: number): Rect => {
-      const [left, top] = [
-        [x - width / 2, sign.bottom + gap],
-        [sign.right + gap, y - height / 2],
-        [sign.left - gap - width, y - height / 2],
-        [x - width / 2, sign.top - gap - height],
-      ][side]! as [number, number];
-      return { left, top, right: left + width, bottom: top + height };
-    };
-    const kept =
-      this.sides.get(place.id) ??
-      (place.kind === "farm" || place.kind === "village" ? 3 : 0);
-    const side = [kept, 0, 1, 2, 3].find((option) => {
-      const rect = at(option);
-      return (
-        rect.left >= 2 &&
-        rect.right <= this.frame.width - 2 &&
-        rect.top >= 0 &&
-        rect.bottom <= this.frame.height &&
-        isFree(rect)
-      );
-    });
-    const isShown = side !== undefined || isPicked;
-    const now = side ?? kept;
-    if (now !== kept) this.sides.set(place.id, now);
-    const rect = at(now);
-    if (isShown) taken.push(rect);
-    put(picture, rect, this.fade(id, isShown) * weight);
+    const { c, density } = this;
+    const side = box.right - box.left;
+    const [left, top] = [origin.x + box.left, origin.y + box.top];
+    const cell = illustrationFor(place);
+    const painted =
+      cell === undefined || side < 34
+        ? undefined
+        : this.art?.stamp(cell, side * density);
+    if (isPicked || painted) {
+      c.globalAlpha = alpha * (isPicked ? 0.64 : 0.3);
+      const x = left + side / 2;
+      const y = top + side / 2;
+      const glow = c.createRadialGradient(x, y, 0, x, y, side * 0.8);
+      glow.addColorStop(0, this.palette.paper);
+      glow.addColorStop(0.28, this.palette.paper);
+      glow.addColorStop(1, this.names.fade);
+      c.fillStyle = glow;
+      c.fillRect(x - side, y - side, side * 2, side * 2);
+    }
+    c.globalAlpha = alpha;
+    const pad = painted ? 0 : side * 0.1;
+    c.drawImage(
+      painted ??
+        signOf(place.kind, Math.round((side * density) / 4) * 4, this.palette),
+      left - pad,
+      top - pad,
+      side + pad * 2,
+      side + pad * 2,
+    );
+    c.globalAlpha = 1;
+  }
+  /** Ships on the open sea, from afar only: closer, a ship means a port. */
+  private drawShips() {
+    const { c, density } = this;
+    const { k } = this.view;
+    if (!this.art || k >= 0.9) return;
+    const size = Math.min(64, k * 140);
+    const ship = this.art.stamp(10, size * density);
+    c.globalAlpha = Math.min(0.82, (0.9 - k) * 3);
+    for (const [x, y] of [
+      [772, 665],
+      [2280, 1430],
+    ] as const) {
+      const at = this.toScreen(x, y);
+      c.drawImage(ship, at.x - size / 2, at.y - size / 2, size, size);
+    }
+    c.globalAlpha = 1;
   }
 }
 

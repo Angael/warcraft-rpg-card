@@ -20,7 +20,8 @@ export type Ink = Record<
   | "ember"
   | "autumn"
   | "magic"
-  | "roof",
+  | "roof"
+  | "clay",
   string
 >;
 
@@ -34,62 +35,11 @@ type Pen = {
 };
 type Drawing = (pen: Pen) => void;
 
-const pine =
-  (snowy: boolean): Drawing =>
-  ({ line, ink }) => {
-    line([50, 100, 50, 84]);
-    const fill = snowy ? ink.snow : ink.pine;
-    line([22, 86, 50, 50, 78, 86, 22, 86], fill);
-    line([28, 62, 50, 30, 72, 62, 28, 62], fill);
-    line([34, 38, 50, 6, 66, 38, 34, 38], fill);
-  };
-const crown =
-  (color: keyof Ink): Drawing =>
-  ({ line, curve, ink, c }) => {
-    line([50, 100, 50, 70], undefined, 7);
-    curve(() => {
-      c.moveTo(28, 76);
-      c.bezierCurveTo(2, 74, 6, 44, 24, 42);
-      c.bezierCurveTo(22, 14, 70, 8, 74, 36);
-      c.bezierCurveTo(98, 40, 96, 74, 72, 76);
-      c.closePath();
-    }, ink[color]);
-    curve(
-      () => {
-        c.moveTo(62, 66);
-        c.bezierCurveTo(80, 64, 82, 52, 76, 46);
-      },
-      undefined,
-      4,
-    );
-  };
-const palm: Drawing = ({ curve, c, ink }) => {
-  curve(
-    () => {
-      c.moveTo(44, 100);
-      c.quadraticCurveTo(44, 70, 54, 42);
-    },
-    undefined,
-    7,
-  );
-  for (const [x, y, bx, by] of [
-    [8, 52, 24, 18],
-    [20, 22, 38, 8],
-    [88, 20, 72, 6],
-    [98, 54, 86, 20],
-    [62, 72, 72, 44],
-  ] as const)
-    curve(() => {
-      c.moveTo(54, 40);
-      c.quadraticCurveTo(bx, by, x, y);
-      c.quadraticCurveTo(bx + 8, by + 18, 54, 44);
-    }, ink.palm);
-};
-const deadTree: Drawing = ({ line }) => {
-  line([48, 100, 50, 60, 44, 30, 48, 8], undefined, 7);
-  line([50, 62, 74, 42, 78, 20], undefined, 5);
-  line([66, 49, 88, 44], undefined, 4);
-  line([47, 46, 24, 32, 20, 14], undefined, 5);
+const pine: Drawing = ({ line, ink }) => {
+  line([50, 100, 50, 84]);
+  line([22, 86, 50, 50, 78, 86, 22, 86], ink.pine);
+  line([28, 62, 50, 30, 72, 62, 28, 62], ink.pine);
+  line([34, 38, 50, 6, 66, 38, 34, 38], ink.pine);
 };
 const reeds: Drawing = ({ line, curve, c }) => {
   line([30, 100, 26, 50]);
@@ -108,11 +58,6 @@ const tuft: Drawing = ({ line }) => {
   line([30, 100, 22, 76], undefined, 5);
   line([48, 100, 50, 66], undefined, 5);
   line([66, 100, 76, 78], undefined, 5);
-};
-const field: Drawing = ({ line, ink }) => {
-  line([20, 62, 96, 54, 82, 92, 2, 100, 20, 62], ink.straw, 5);
-  for (const t of [0.2, 0.4, 0.6, 0.8])
-    line([20 + 76 * t, 62 - 8 * t, 2 + 80 * t, 100 - 8 * t], undefined, 3.5);
 };
 const cactus: Drawing = ({ line }) => {
   line([50, 100, 50, 30], undefined, 11);
@@ -149,53 +94,14 @@ const mesa: Drawing = ({ line, ink }) => {
   line([62, 50, 66, 92], undefined, 4);
   line([48, 54, 48, 78], undefined, 4);
 };
-const cracked: Drawing = ({ line, ink }) => {
-  line([14, 98, 34, 52, 50, 66, 60, 38, 86, 98], ink.ash);
-  line([60, 42, 56, 66, 64, 80, 58, 96], ink.ember, 5);
-};
-const peak =
-  (fill: keyof Ink, capped: boolean, lean: number): Drawing =>
-  ({ line, ink }) => {
-    const top = 50 + lean;
-    line([2, 98, 24, 52, 32, 54, top, 6, 68, 48, 76, 50, 98, 98], ink[fill]);
-    // The lee side.
-    line(
-      [top, 6, 68, 48, 76, 50, 98, 98, 58, 98, 64, 70, 52, 48, top, 6],
-      ink.ash,
-      0,
-    );
-    if (capped)
-      line(
-        [32, 54, top, 6, 66, 44, 58, 38, 50, 52, 42, 42, 32, 54],
-        ink.snow,
-        4,
-      );
-    line([2, 98, 24, 52, 32, 54, top, 6, 68, 48, 76, 50, 98, 98]);
-    line([top, 6, 52, 48, 64, 70, 58, 92], undefined, 3.5);
-  };
-
-/** What can stand on the land. */
-export const DRAWINGS = {
-  tree: crown("leaf"),
-  gold: crown("autumn"),
-  violet: crown("magic"),
-  pine: pine(false),
-  snowPine: pine(true),
-  palm,
-  deadTree,
+/** What stands on the land beside mountains and trees (glyphs). */
+const DRAWINGS = {
   reeds,
   tuft,
-  field,
   cactus,
   dune,
   hill,
   mesa,
-  cracked,
-  peak: peak("rock", false, -4),
-  peakLeft: peak("rock", true, -8),
-  snowPeak: peak("snow", true, 4),
-  redPeak: peak("sand", false, 2),
-  ashPeak: peak("ash", false, -2),
 } satisfies Record<string, Drawing>;
 export type DrawingName = keyof typeof DRAWINGS;
 
@@ -272,7 +178,7 @@ const SIGNS: Record<PlaceKind, Drawing> = {
   },
   farm: (pen) => house(pen, 22, 86, 56),
   grove: (pen) => {
-    pine(false)(pen);
+    pine(pen);
   },
   cemetery: ({ line, ink }) => {
     for (const [x, y] of [

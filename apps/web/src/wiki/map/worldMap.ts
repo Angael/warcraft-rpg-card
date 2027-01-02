@@ -4,7 +4,7 @@ import { foldText } from "@/lib/fuzzy";
  * point, and search over names.
  * Use in: the map page and its painter (mapPainter, MapEngine). Keep out: React and drawing; the data is in worldMapData.
  */
-import { localPlaces } from "./duskwood";
+import { SURVEYS, surveyedBorders } from "./survey";
 import {
   CONTINENTS,
   PLACES,
@@ -38,7 +38,11 @@ export function readLine(packed: string): Line {
   for (let i = 2; i < line.length; i++) line[i]! += line[i - 2];
   return line.map((v) => v / 10);
 }
-const lines = LINES.map(([a, b, packed]) => ({ a, b, line: readLine(packed) }));
+const regionIds = Object.keys(REGION_SHAPES);
+const lines = surveyedBorders(
+  LINES.map(([a, b, packed]) => ({ a, b, line: readLine(packed) })),
+  (id) => regionIds.indexOf(id),
+);
 
 /** Joins lines end to end into closed rings. */
 function joinRings(pieces: readonly Line[]): Line[] {
@@ -80,20 +84,39 @@ export const BORDERS: readonly Line[] = lines
   .filter(({ a }) => a >= 0)
   .map(({ line }) => line);
 
+const boxOf = (rings: readonly Line[]): Box => {
+  const box = {
+    left: Number.POSITIVE_INFINITY,
+    top: Number.POSITIVE_INFINITY,
+    right: Number.NEGATIVE_INFINITY,
+    bottom: Number.NEGATIVE_INFINITY,
+  };
+  for (const ring of rings)
+    for (let i = 0; i < ring.length; i += 2) {
+      box.left = Math.min(box.left, ring[i]!);
+      box.right = Math.max(box.right, ring[i]!);
+      box.top = Math.min(box.top, ring[i + 1]!);
+      box.bottom = Math.max(box.bottom, ring[i + 1]!);
+    }
+  return box;
+};
 const regionData = new Map(REGIONS.map((region) => [region.id, region]));
 /** In the order of REGION_SHAPES, which the numbers in LINES and GROUND use. */
 export const MAP_REGIONS: readonly MapRegion[] = Object.entries(
   REGION_SHAPES,
-).map(([id, [x, y, room, left, top, right, bottom]], index) => ({
-  ...regionData.get(id)!,
-  type: "region",
-  label: { x: x!, y: y! },
-  room: room!,
-  box: { left: left!, top: top!, right: right!, bottom: bottom! },
-  rings: joinRings(
+).map(([id, [x, y, room]], index) => {
+  const rings = joinRings(
     lines.filter(({ a, b }) => a === index || b === index).map((l) => l.line),
-  ),
-}));
+  );
+  return {
+    ...regionData.get(id)!,
+    type: "region",
+    label: { x: x!, y: y! },
+    room: room!,
+    box: boxOf(rings),
+    rings,
+  };
+});
 
 const isInside = ({ x, y }: Point, rings: readonly Line[]) => {
   let inside = false;
@@ -128,14 +151,15 @@ function regionNear(point: Point) {
       if (region) return region;
     }
 }
-export const MAP_PLACES: readonly MapPlace[] = [...PLACES, ...localPlaces].map(
-  (place) => {
-    const [frame, north, west] = place.at;
-    const { scale, left, top } = FRAMES[frame];
-    const at = { x: left - west * scale, y: top - north * scale };
-    return { ...place, ...at, type: "place", region: regionNear(at) };
-  },
-);
+export const MAP_PLACES: readonly MapPlace[] = [
+  ...PLACES,
+  ...SURVEYS.flatMap(({ places }) => places),
+].map((place) => {
+  const [frame, north, west] = place.at;
+  const { scale, left, top } = FRAMES[frame];
+  const at = { x: left - west * scale, y: top - north * scale };
+  return { ...place, ...at, type: "place", region: regionNear(at) };
+});
 
 // ---------- Names ----------
 const PLACE_KIND_LABELS: Record<PlaceKind, string> = {
@@ -200,8 +224,10 @@ export function searchSpots(query: string, limit = 8): Spot[] {
 
 /** What to bring into view to show a spot among its neighbours. */
 export function spotBox(spot: Spot): Box {
-  const by =
-    spot.type === "place" ? (spot.region?.id === "duskwood" ? 20 : 60) : 3;
+  const isSurveyed = SURVEYS.some(
+    ({ region }) => spot.type === "place" && region === spot.region?.id,
+  );
+  const by = spot.type === "place" ? (isSurveyed ? 20 : 60) : 3;
   const { left, top, right, bottom } =
     spot.type === "place"
       ? { left: spot.x, right: spot.x, top: spot.y, bottom: spot.y }

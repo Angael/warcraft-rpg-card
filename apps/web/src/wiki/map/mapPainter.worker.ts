@@ -4,24 +4,24 @@
  */
 import { MapPainter, type Palette } from "./mapPainter";
 
-export type PaintOrder =
-  | { palette: Palette; density: number; sheet?: ImageBitmap }
-  | { level: number; column: number; row: number };
-export type PaintedTile = {
+export type PaintOrder = { palette: Palette; density: number } | TileSpot;
+export type TileSpot = {
   level: number;
   column: number;
   row: number;
-  picture: ImageBitmap;
+  /** With what belongs to one region: paths, houses, single trees. */
+  isNear: boolean;
 };
+export type PaintedTile = TileSpot & { picture: ImageBitmap };
 
 let painter: MapPainter | undefined;
 self.onmessage = ({ data }: MessageEvent<PaintOrder>) => {
   if ("palette" in data) {
-    painter = new MapPainter(data.palette, data.density, data.sheet);
+    painter = new MapPainter(data.palette, data.density);
     return;
   }
   const picture = painter!
-    .paint(data.level, data.column, data.row)
+    .paint(data.level, data.column, data.row, data.isNear)
     .transferToImageBitmap();
   const tile: PaintedTile = { ...data, picture };
   self.postMessage(tile, { transfer: [picture] });

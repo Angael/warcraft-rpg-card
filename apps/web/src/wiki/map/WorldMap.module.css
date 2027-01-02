@@ -46,6 +46,12 @@
   --map-magic: color-mix(in srgb, var(--tone-magic) 46%, var(--map-paper));
   --map-roof: color-mix(in srgb, var(--tone-danger) 62%, var(--map-rock));
 
+  --map-clay: color-mix(
+    in srgb,
+    var(--metal-copper) 34%,
+    color-mix(in srgb, var(--atlas-ochre) 82%, var(--map-ink))
+  );
+
   --map-on-forest: color-mix(in srgb, var(--atlas-olive) 78%, var(--map-land));
   --map-on-pines: color-mix(in srgb, var(--map-pine) 76%, var(--atlas-olive));
   --map-on-jungle: color-mix(in srgb, var(--map-pine) 40%, var(--atlas-olive));

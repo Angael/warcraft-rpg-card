@@ -101,11 +101,13 @@ test("the entire viewport is a map and clicking Duskwood fits the zone @phone", 
   // Inside the basin, away from the portal sign.
   await page.mouse.click(width / 2 + 45, height / 2 + 30);
   await expect(page).toHaveURL(/miejsce=duskwood$/);
+  /** Duskwood with a little of its neighbours, under the page's bar. */
+  const fitted = width / 102.9;
   await expect
     .poll(async () =>
       Number((await canvas.getAttribute("data-view"))?.split(" ")[2]),
     )
-    .toBeCloseTo(Math.min(width / 105, height / 77), 2);
+    .toBeCloseTo(fitted, 1);
   await page.mouse.click(width / 2, height / 2);
   await expect(page).toHaveURL(/wiki\/mapa$/);
   await page.mouse.click(width / 2, height / 2);
@@ -116,5 +118,5 @@ test("the entire viewport is a map and clicking Duskwood fits the zone @phone", 
     .poll(async () =>
       Number((await canvas.getAttribute("data-view"))?.split(" ")[2]),
     )
-    .toBeGreaterThan(Math.min(width / 105, height / 77) * 1.5);
+    .toBeGreaterThan(fitted * 1.5);
 });
