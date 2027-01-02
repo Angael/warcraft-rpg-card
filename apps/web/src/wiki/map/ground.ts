@@ -317,7 +317,9 @@ function knownIn(
 type Shade = [number, number, number];
 /** Any CSS colour as numbers. */
 function shadeOf(color: string): Shade {
-  const c = new OffscreenCanvas(1, 1).getContext("2d")!;
+  const c = new OffscreenCanvas(1, 1).getContext("2d", {
+    willReadFrequently: true,
+  })!;
   c.fillStyle = color;
   c.fillRect(0, 0, 1, 1);
   const [r, g, b] = c.getImageData(0, 0, 1, 1).data;
@@ -549,7 +551,9 @@ export class Ground {
         picture.data[i + 3] = 255;
       }
     const canvas = new OffscreenCanvas(n, n);
-    canvas.getContext("2d")!.putImageData(picture, 0, 0);
+    canvas
+      .getContext("2d", { willReadFrequently: true })!
+      .putImageData(picture, 0, 0);
     c.imageSmoothingQuality = "high";
     c.drawImage(canvas, left - step, top - step, step * n, step * n);
   }
@@ -583,7 +587,7 @@ function wash(
       width,
       (width * MAP_SIZE.height) / MAP_SIZE.width,
     );
-    const c = canvas.getContext("2d")!;
+    const c = canvas.getContext("2d", { willReadFrequently: true })!;
     c.imageSmoothingQuality = "high";
     if (from) c.drawImage(from, 0, 0, canvas.width, canvas.height);
     return { canvas, c };

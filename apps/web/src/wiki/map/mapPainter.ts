@@ -6,6 +6,7 @@
  */
 import { type Rock, type Tree, putPlot, putRock, putTree } from "./glyphs";
 import { Ground, chance } from "./ground";
+import { clearOfWays, plotAt, plotCell } from "./growth";
 import { type DrawingName, type Ink, drawingOf } from "./mapSprites";
 import {
   SURVEYS,
@@ -136,8 +137,6 @@ const PEAK = [10, 14, 19, 27, 36, 50, 70];
 const NEAR_PLANT = 1.75;
 const NEAR_PEAK = 6.4;
 /** How wide a field of the generated lands is, and the square each has to itself. */
-const PLOT = 3.4;
-const PLOT_CELL = PLOT * 1.34;
 
 export class MapPainter {
   private readonly coast = COAST.map(pieceOf(true));
@@ -235,7 +234,12 @@ export class MapPainter {
     const [left, top] = [column * side, row * side];
     const edge = Math.round(TILE * this.density);
     const canvas = new OffscreenCanvas(edge, edge);
-    const c = canvas.getContext("2d", { alpha: false })!;
+    // Worker canvases otherwise share the compositor GPU queue. Keep rasterisation
+    // and its source stamps CPU-backed and transfer only the finished tile.
+    const c = canvas.getContext("2d", {
+      alpha: false,
+      willReadFrequently: true,
+    })!;
     c.scale(canvas.width / side, canvas.width / side);
     c.translate(-left, -top);
     c.lineJoin = c.lineCap = "round";
@@ -261,6 +265,34 @@ export class MapPainter {
 
     c.fillStyle = palette.sea;
     c.fillRect(left, top, side, side);
+    // Current lines share world coordinates, including where they cross a tile edge.
+    c.save();
+    c.scale(1 / k, 1 / k);
+    c.strokeStyle = palette.paper;
+    c.globalAlpha = 0.16;
+    c.lineWidth = 1.25;
+    for (
+      let row = Math.floor((top * k) / 52) - 1;
+      row <= Math.floor((top * k) / 52) + 1 + TILE / 52;
+      row++
+    ) {
+      for (
+        let col = Math.floor((left * k) / 156) - 1;
+        col <= Math.floor((left * k) / 156) + 1 + TILE / 156;
+        col++
+      ) {
+        const x = col * 156 + chance(col, row, 3) * 88;
+        const y = row * 52 + chance(col, row, 4) * 32;
+        const bend = chance(col, row, 5) * 24 - 12;
+        c.beginPath();
+        c.moveTo(x, y);
+        c.bezierCurveTo(x + 32, y - bend, x + 56, y + bend, x + 98, y);
+        c.moveTo(x + 18, y + 5);
+        c.quadraticCurveTo(x + 28, y + 3 - bend / 2, x + 48, y + 5);
+        c.stroke();
+      }
+    }
+    c.restore();
     this.paintRose(c, k);
     const shore = near(this.shore, px(44));
     // Shallows, with the lines engravers put around a shore, fainter the further out. Each line is the edge that is
@@ -327,7 +359,7 @@ export class MapPainter {
     }
     c.save();
     c.globalCompositeOperation = "overlay";
-    c.globalAlpha = 0.43;
+    c.globalAlpha = 0.06;
     c.drawImage(this.grain, left, top, side, side);
     c.restore();
     return canvas;
@@ -486,14 +518,7 @@ export class MapPainter {
         });
       });
     }
-    if (isNear)
-      scatter(PLOT_CELL, PLOT_CELL, PLOT, 300, (x, y) => {
-        const plot = this.plotIn(
-          Math.floor(x / PLOT_CELL),
-          Math.floor(y / PLOT_CELL),
-        );
-        if (plot) putPlot(c, palette, plot.x, plot.y, PLOT, pixels, plot.shape);
-      });
+
     if (level > 1) {
       const plant = isNear ? NEAR_PLANT : PLANT[level]! / k;
       const gap = plant * (isNear ? 0.82 : 0.9);
@@ -517,6 +542,7 @@ export class MapPainter {
         const kind = kinds[Math.floor(luck(4) * kinds.length)]!;
         const size = plant * (0.72 + luck(5) * 0.5);
         if (TREES.has(kind)) {
+          if (!clearOfWays(this.ways, MAP_SIZE.width, x, y, size)) return;
           const shape = luck(6);
           stamps.push({
             y,
@@ -543,46 +569,56 @@ export class MapPainter {
         });
       });
     }
+    if (isNear) {
+      for (
+        let row = Math.floor(top / plotCell);
+        row <= Math.floor((top + side) / plotCell);
+        row++
+      )
+        for (
+          let col = Math.floor(left / plotCell);
+          col <= Math.floor((left + side) / plotCell);
+          col++
+        ) {
+          const plot = this.plotIn(col, row);
+          if (!plot) continue;
+          const { x, y, width, shape } = plot;
+          stamps.push({
+            y,
+            draw: () =>
+              putPlot(c, palette, x, y + width * 0.3, width, pixels, shape),
+          });
+        }
+    }
     stamps.sort((a, b) => a.y - b.y);
     for (const { draw } of stamps) draw();
   }
 
   /** The field of one square, if there is one: it never reaches past the square. */
   private readonly plotIn = (column: number, row: number) => {
-    const luck = (salt: number) => chance(column, row, 400 + salt);
-    if (luck(1) > 0.5) return;
-    const slack = PLOT_CELL - PLOT;
-    const x = (column + 0.5) * PLOT_CELL + (luck(2) - 0.5) * slack;
-    const y = (row + 0.5) * PLOT_CELL + (luck(3) - 0.5) * slack;
     const { ground } = this;
-    const region = ground.regionAt(x, y);
-    if (!region || !GROWTH[region.terrain].includes("field")) return;
-    const half = PLOT / 2;
-    for (const [dx, dy] of [
-      [0, 0],
-      [-half, 0],
-      [half, 0],
-      [0, -half],
-      [0, half],
-    ] as const)
-      if (
-        this.isWay(x + dx, y + dy) ||
-        ground.mountain(x + dx, y + dy) > 0.25 ||
-        ground.open(x + dx, y + dy) > 0.2
-      )
-        return;
-    return { x, y, shape: luck(4) };
+    const plot = plotAt(column, row);
+    const { x, y, width, roll } = plot;
+    if (
+      ground.regionAt(x, y)?.terrain !== "fields" ||
+      roll > ground.woods(x, y, GROWTH.fields[0], 1) * 3 ||
+      ground.mountain(x, y) > 0.32 ||
+      ground.open(x, y) > 0.35 ||
+      !clearOfWays(this.ways, MAP_SIZE.width, x, y + width * 0.3, width)
+    )
+      return;
+    return plot;
   };
   private isOnPlot(x: number, y: number) {
     const plot = this.plotIn(
-      Math.floor(x / PLOT_CELL),
-      Math.floor(y / PLOT_CELL),
+      Math.floor(x / plotCell),
+      Math.floor(y / plotCell),
     );
     return Boolean(
       plot &&
-        Math.abs(plot.x - x) < PLOT * 0.62 &&
-        plot.y - y < PLOT * 0.5 &&
-        y - plot.y < PLOT * 0.75,
+        Math.abs(plot.x - x) < plot.width * 0.62 &&
+        plot.y - y < plot.width * 0.5 &&
+        y - plot.y < plot.width * 0.75,
     );
   }
 
@@ -691,7 +727,7 @@ const ROSE = { x: 980, y: 1330 };
  * The samples wrap at the edges so neighbouring tiles share the same shade. */
 function paperGrain() {
   const tile = new OffscreenCanvas(TILE, TILE);
-  const c = tile.getContext("2d")!;
+  const c = tile.getContext("2d", { willReadFrequently: true })!;
   const pixels = c.createImageData(TILE, TILE);
   const layers = [8, 32, 128, 512].map((n) => {
     const samples = Float32Array.from(
