@@ -13,7 +13,11 @@ import {
 } from "@wrpg/campaign";
 import { expect, it, vi } from "vitest";
 
-const serve = (role: "gm" | "player", start = EMPTY_CAMPAIGN_STATE) => {
+const serve = (
+  role: "gm" | "player",
+  start = EMPTY_CAMPAIGN_STATE,
+  characters: CampaignView["characters"] = [],
+) => {
   const server = { state: start as CampaignState };
   let version = 1;
   const view = (): CampaignView => ({
@@ -24,7 +28,7 @@ const serve = (role: "gm" | "player", start = EMPTY_CAMPAIGN_STATE) => {
     version,
     notesVersion: 0,
     state: role === "gm" ? server.state : stateForPlayers(server.state),
-    characters: [],
+    characters,
   });
   vi.stubGlobal(
     "EventSource",
@@ -85,7 +89,7 @@ it("is turned on, used and turned off by the GM without losing anything", async 
   await user.click(screen.getByRole("button", { name: /^Ikona i kolor/ }));
   await user.click(await screen.findByRole("radio", { name: "Walka" }));
   await user.click(screen.getByRole("radio", { name: "Czerwony" }));
-  await user.click(screen.getByRole("switch", { name: "Widoczne dla graczy" }));
+  // The GM's event is hidden until they show it.
   await user.click(screen.getByRole("button", { name: "Dodaj" }));
   await waitFor(() => expect(server.state.world?.events).toHaveLength(1));
   expect(server.state.world?.events[0]).toMatchObject({
@@ -224,6 +228,79 @@ it("the weather is saved as the GM chooses it, the written name also on closing"
   );
 });
 
+it("the GM draws the weather by their own chances and saves it only with OK", async () => {
+  const server = serve("gm", {
+    ...EMPTY_CAMPAIGN_STATE,
+    world: { ...NEW_WORLD, features: { weather: true } },
+  });
+  const user = await openApp("/campaigns/stol");
+  // Less motion: the result comes at once.
+  const { matchMedia } = window;
+  vi.spyOn(window, "matchMedia").mockImplementation((query) =>
+    query.includes("reduced-motion")
+      ? ({ ...matchMedia(query), matches: true } as MediaQueryList)
+      : matchMedia.call(window, query),
+  );
+  const open = async () => {
+    await user.click(
+      await screen.findByRole("button", { name: "Ustaw pogodę" }),
+    );
+    await user.click(await screen.findByRole("button", { name: "Wylosuj" }));
+    return within(
+      await screen.findByRole("dialog", { name: "Losowanie pogody" }),
+    );
+  };
+  let dialog = await open();
+  await user.click(dialog.getByRole("button", { name: /^Kraina/ }));
+  await user.type(
+    await screen.findByRole("combobox", { name: "Szukaj krainy" }),
+    "duskw",
+  );
+  await waitFor(() =>
+    expect(screen.getAllByRole("option")[0]?.textContent).toBe("Duskwood"),
+  );
+  await user.keyboard("{Enter}");
+  dialog.getByRole("button", { name: "Kraina: Duskwood" });
+  // A picture turns its weather off, and on again with the same chance.
+  const fog = dialog.getByRole("button", { name: "Mgła" });
+  const fogBar = dialog.getByRole("slider", { name: "Szansa: Mgła" });
+  expect(fogBar.getAttribute("aria-valuetext")).toBe("34%");
+  await user.click(fog);
+  expect(fogBar.getAttribute("aria-valuetext")).toBe("0%");
+  await user.click(fog);
+  expect(fogBar.getAttribute("aria-valuetext")).toBe("34%");
+  for (const bar of dialog.getAllByRole("slider"))
+    fireEvent.change(bar, {
+      target: {
+        value: bar.getAttribute("aria-label") === "Szansa: Śnieg" ? 4 : 0,
+      },
+    });
+  await user.click(dialog.getByRole("button", { name: "Losuj" }));
+  await dialog.findByRole("button", { name: "Losuj ponownie" });
+  await user.click(dialog.getByRole("button", { name: "Anuluj" }));
+  expect(server.state.world?.weather).toBeUndefined();
+
+  // The land and its chances are remembered.
+  dialog = await open();
+  dialog.getByRole("button", { name: "Kraina: Duskwood" });
+  await user.click(dialog.getByRole("button", { name: "Losuj" }));
+  await user.click(dialog.getByRole("button", { name: "Losuj ponownie" }));
+  await user.click(dialog.getByRole("button", { name: "OK" }));
+  await waitFor(() =>
+    expect(server.state.world?.weather).toEqual({ kind: "snow" }),
+  );
+  expect(screen.queryByRole("dialog")).toBeNull();
+
+  await user.click(screen.getByRole("button", { name: "Śnieg" }));
+  await user.click(await screen.findByRole("button", { name: "Wylosuj" }));
+  await user.click(await screen.findByRole("button", { name: "Przywróć" }));
+  expect(
+    screen
+      .getByRole("slider", { name: "Szansa: Mgła" })
+      .getAttribute("aria-valuetext"),
+  ).toBe("34%");
+});
+
 it("leads through distant events without moving the calendar by itself", async () => {
   const event = (id: string, day: number, title: string, text?: string) => ({
     id,
@@ -308,4 +385,39 @@ it("the GM writes the hour it will be, whatever way was chosen before", async ()
   expect(server.state.world?.minute).toBe(9 * 60);
   await user.keyboard("{Enter}");
   await waitFor(() => expect(server.state.world?.minute).toBe(19 * 60 + 30));
+});
+
+it("a player plans from the table and finds it in the calendar beside it", async () => {
+  const server = serve(
+    "player",
+    {
+      ...EMPTY_CAMPAIGN_STATE,
+      world: { ...NEW_WORLD, features: { calendar: true } },
+    },
+    [
+      {
+        participantId: "sali",
+        name: "Sali",
+        isMine: true,
+      } as CampaignView["characters"][number],
+    ],
+  );
+  const user = await openApp("/campaigns/stol");
+  const line = within(await screen.findByRole("region", { name: "Oś czasu" }));
+  await user.click(line.getByRole("button", { name: "Dodaj wydarzenie" }));
+  await user.type(await screen.findByLabelText("Co się wydarzy"), "Narada");
+  // No day was picked on the way here.
+  screen.getByRole("group", { name: "Data" });
+  await user.click(screen.getByRole("button", { name: "Dodaj" }));
+  await line.findByRole("button", { name: /^Narada/ });
+  expect(server.state.world?.events).toMatchObject([
+    { title: "Narada", day: NEW_WORLD.day, byId: "sali" },
+  ]);
+
+  await user.click(screen.getByRole("link", { name: "Kalendarz" }));
+  const day = within(
+    await screen.findByRole("region", { name: "Wybrany dzień" }),
+  );
+  await user.click(day.getByRole("button", { name: /^Narada/ }));
+  await screen.findByRole("button", { name: "Edytuj" });
 });

@@ -9,11 +9,12 @@ import { addCreature } from "@/campaign/addCreature";
  * ShownMaterials: a single gallery), with or without a fight: above the order between fights,
  * under it during one. It is the one place for them (battle mode has none); `/campaigns/:id/materials/:noteId` is the
  * same page with that thing open, where the card about something new (NewHandout) leads. The GM gets the
- * board in two parts: "na stole" (the order of play, then the materials the players see) and the "Zasłona Mistrza Gry"
- * (hidden creatures, then hidden materials); materials are dragged between the two (TableBoard, portaled into GmBoard).
- * To the GM that address is their notes (GmNotes). The switch to the players' view is in the top bar (playerView): on the
+ * board in two parts: the order of play and the "Zasłona Mistrza Gry" (hidden creatures, the rules with the handbook's
+ * search, and the GM's tools, GmHelpers). Materials are not there: to the GM that address is their notes (GmNotes), which
+ * also show and hide them. The switch to the players' view is in the top bar (playerView): on the
  * page itself there is nothing the players do not have.
  * With the calendar, the hour or the weather turned on, one line over the table says them (WorldStrip), and the GM passes time there.
+ * With the calendar on, players have it as a second view (PlayerHead) and the line of time with the materials (PlayerTimeline).
  * Use in: App routes. Keep out: turn rules (packages/campaign), the live connection (campaignStore) and what
  * is done once in a while: invites, removing, leaving (CampaignSettingsPage).
  */
@@ -27,26 +28,24 @@ import { AwardXpDialog } from "@/campaign/components/AwardXpDialog";
 import { CopyInviteButton } from "@/campaign/components/CopyInviteButton";
 import { FightBar } from "@/campaign/components/FightBar";
 import { type BoardRowProps, GmBoard } from "@/campaign/components/GmBoard";
+import { GmHelpers } from "@/campaign/components/GmHelpers";
 import { ParticipantRow } from "@/campaign/components/ParticipantRow";
 import {
   PartySheetDialog,
   type PartySheetTab,
 } from "@/campaign/components/PartySheetDialog";
+import { PlayerHead } from "@/campaign/components/PlayerHead";
 import { HandoutViewer } from "@/campaign/notes/components/HandoutViewer";
 import { ShownMaterials } from "@/campaign/notes/components/ShownMaterials";
-import { TableBoard } from "@/campaign/notes/components/TableBoard";
 import { notePath } from "@/campaign/notes/noteActions";
-import {
-  editNotes,
-  shareNote,
-  useCampaignNotes,
-} from "@/campaign/notes/notesStore";
+import { useCampaignNotes } from "@/campaign/notes/notesStore";
 import { useOpenMemberCharacter } from "@/campaign/ownCampaign";
 import { participantName } from "@/campaign/participantName";
 import { usePlayerView } from "@/campaign/playerView";
 import { TimePassedPopover } from "@/campaign/renewal/TimePassed";
 import { timeGains } from "@/campaign/renewal/localTime";
 import { statusView } from "@/campaign/statusEffects";
+import { PlayerTimeline } from "@/campaign/world/components/PlayerTimeline";
 import { WorldStrip } from "@/campaign/world/components/WorldStrip";
 import {
   Button,
@@ -55,7 +54,6 @@ import {
   Group,
   IconButton,
   Text,
-  cx,
 } from "@/ui";
 import {
   type CampaignAction,
@@ -71,7 +69,7 @@ import {
   notesForPlayers,
   viewForPlayer,
 } from "@wrpg/campaign";
-import { Hourglass, Settings, Sparkles, Users } from "lucide-react";
+import { Hourglass, Sparkles, Users } from "lucide-react";
 import {
   type ReactElement,
   type ReactNode,
@@ -96,8 +94,6 @@ const passTime = (id: string, elapsed: Elapsed): Promise<boolean> =>
     () => true,
     () => false,
   );
-
-type TableSlots = { on: HTMLElement | null; under: HTMLElement | null };
 
 type Send = (action: CampaignAction) => Promise<boolean>;
 
@@ -134,13 +130,9 @@ function CampaignContent({
   campaign: LiveCampaign;
   /** The GM looks as a player: everything players see stays where it was in the GM's view. */
   preview?: boolean;
-  /** What lies on the table: beside the order; on a narrow page above it for players between fights, otherwise under it.
-   * The GM's goes into the
-   * board's places (on the table, in the panel under it). */
-  table?: ReactNode | ((slots: TableSlots) => ReactNode);
+  /** What lies on the table, to the players: beside the order; on a narrow page above it between fights, otherwise under it. */
+  table?: ReactNode;
 }) {
-  const [onSlot, setOnSlot] = useState<HTMLDivElement | null>(null);
-  const [underSlot, setUnderSlot] = useState<HTMLDivElement | null>(null);
   const [sheet, setSheet] = useState<{
     id: string;
     tab?: PartySheetTab;
@@ -221,51 +213,46 @@ function CampaignContent({
     );
   };
 
+  const fightBar = (
+    <FightBar
+      className={s.fight}
+      view={view}
+      characters={campaign.characters}
+      onSend={send}
+      tools={
+        isGm && view.characters.length ? (
+          <>
+            {timeMoves
+              ? null
+              : timePanel(
+                  <IconButton size={40} tooltip="Upływ czasu">
+                    <Hourglass size={18} />
+                  </IconButton>,
+                )}
+            <IconButton
+              size={40}
+              tooltip="Przyznaj PD lub PU"
+              onClick={() => setAwarding(true)}
+            >
+              <Sparkles size={18} />
+            </IconButton>
+          </>
+        ) : null
+      }
+    />
+  );
+
   return (
     <>
-      <header className={s.head} data-gm={isGm || preview || undefined}>
-        {/* The GM has the name in the top bar. */}
-        <h1 className={cx(s.title, (isGm || preview) && s.srOnly)}>
-          {view.name}
-        </h1>
-        <FightBar
-          className={s.fight}
-          view={view}
-          characters={campaign.characters}
-          onSend={send}
-          tools={
-            isGm && view.characters.length ? (
-              <>
-                {timeMoves
-                  ? null
-                  : timePanel(
-                      <IconButton size={40} tooltip="Upływ czasu">
-                        <Hourglass size={18} />
-                      </IconButton>,
-                    )}
-                <IconButton
-                  size={40}
-                  tooltip="Przyznaj PD lub PU"
-                  onClick={() => setAwarding(true)}
-                >
-                  <Sparkles size={18} />
-                </IconButton>
-              </>
-            ) : null
-          }
-        />
-        {/* The GM has Ustawienia as a tab in the top bar. */}
-        {isGm || preview ? null : (
-          <IconButton
-            size={40}
-            tooltip="Ustawienia kampanii"
-            component={Link}
-            to={settingsUrl}
-          >
-            <Settings size={18} />
-          </IconButton>
-        )}
-      </header>
+      {isGm || preview ? (
+        <header className={s.head} data-gm>
+          {/* The GM has the name and the settings in the top bar. */}
+          <h1 className={s.srOnly}>{view.name}</h1>
+          {fightBar}
+        </header>
+      ) : (
+        <PlayerHead view={view}>{fightBar}</PlayerHead>
+      )}
 
       <WorldStrip
         view={view}
@@ -323,8 +310,7 @@ function CampaignContent({
             void send({ type: "place", participantId, to, beforeId })
           }
           onAdd={addCreature(view.state, (action) => void send(action))}
-          tableEndRef={typeof table === "function" ? setOnSlot : undefined}
-          benchEndRef={typeof table === "function" ? setUnderSlot : undefined}
+          side={<GmHelpers campaignId={view.id} />}
         />
       ) : (
         // Laid out like the GM's: the creatures, and what the GM has shown beside them.
@@ -336,13 +322,18 @@ function CampaignContent({
               )}
             </ol>
           </div>
-          {typeof table === "function" ? null : table}
+          {table}
+          {hasFeature(world, "calendar") ? (
+            <div className={s.timeline}>
+              <PlayerTimeline
+                view={view}
+                preview={preview}
+                onSend={(action) => void send(action)}
+              />
+            </div>
+          ) : null}
         </div>
       )}
-
-      {typeof table === "function"
-        ? table({ on: onSlot, under: underSlot })
-        : null}
 
       {target && openCharacter ? (
         <PartySheetDialog
@@ -387,46 +378,6 @@ function Handouts({
   );
 }
 
-/** The GM's materials: on the table and, in a strip, under it; dragged between the two to show or hide them. */
-function GmTable({
-  campaignId,
-  notes,
-  slots,
-  openId,
-  onOpen,
-}: {
-  slots: TableSlots;
-  campaignId: string;
-  notes: CampaignNote[];
-  openId: string | null;
-  onOpen: (id: string | null) => void;
-}) {
-  const share = (note: CampaignNote, shared: boolean, drawing?: boolean) =>
-    shareNote(campaignId, note.id, shared, drawing);
-  return (
-    <>
-      <TableBoard
-        campaignId={campaignId}
-        notes={notes}
-        slots={slots}
-        onOpen={({ id }) => onOpen(id)}
-        onShare={share}
-      />
-      <HandoutViewer
-        campaignId={campaignId}
-        notes={notes.filter(({ kind }) => kind !== "folder")}
-        openId={openId}
-        onOpen={onOpen}
-        onShare={(note, shared) => share(note, shared)}
-        onDraw={({ id }, drawing) =>
-          editNotes(campaignId, { type: "draw", id, drawing })
-        }
-        onMap={({ id }, map) => editNotes(campaignId, { type: "map", id, map })}
-      />
-    </>
-  );
-}
-
 function CampaignScreen({
   view,
   campaign,
@@ -460,17 +411,7 @@ function CampaignScreen({
         view={preview ? viewForPlayer(view) : view}
         campaign={campaign}
         table={
-          !notes ? null : isGm && !preview ? (
-            (slots: TableSlots) => (
-              <GmTable
-                slots={slots}
-                campaignId={view.id}
-                notes={notes}
-                openId={previewNoteId}
-                onOpen={setPreviewNoteId}
-              />
-            )
-          ) : (
+          !notes || (isGm && !preview) ? null : (
             <Handouts
               campaignId={view.id}
               notes={isGm ? notesForPlayers(notes) : notes}

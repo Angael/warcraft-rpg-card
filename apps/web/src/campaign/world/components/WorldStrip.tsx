@@ -2,17 +2,17 @@
  * Why: where the story is now, in one line at the top of the campaign: the date, the hour, the weather and what comes next. It has
  * only the parts the GM has turned on, and is not there at all without any.
  * The date and the next event lead to the calendar. The GM's hour opens the one panel of time (`timePanel`: passing it and
- * correcting the clock), their weather its editor; players only read.
+ * correcting the clock), their weather its editor, which also leads to the draw (WeatherDraw); players only read.
  * Use in: CampaignPage. Keep out: passing time (renewal/TimePassed) and the calendar itself (CampaignCalendarPage).
  */
-import { IconButton, PlainButton, Popover, cx } from "@/ui";
+import { Button, Group, IconButton, PlainButton, Popover, cx } from "@/ui";
 import {
   type CampaignAction,
   type CampaignView,
   hasFeature,
 } from "@wrpg/campaign";
-import { CalendarDays, CloudSun, Hourglass } from "lucide-react";
-import type { ReactElement, ReactNode } from "react";
+import { CalendarDays, CloudSun, Dices, Hourglass } from "lucide-react";
+import { type ReactElement, type ReactNode, useId, useState } from "react";
 import { Link } from "react-router";
 import { calendarPath } from "../calendarPath";
 import {
@@ -25,6 +25,7 @@ import {
   weatherName,
   weekday,
 } from "../worldText";
+import { WeatherDraw } from "./WeatherDraw";
 import { WeatherForm } from "./WeatherForm";
 import { WeatherScene } from "./WeatherScene";
 import { MarkSign, PartOfDayIcon } from "./WorldIcons";
@@ -45,6 +46,8 @@ export function WorldStrip({
   /** The GM's panel of time, opened from this button. */
   timePanel?: (trigger: ReactElement) => ReactNode;
 }) {
+  const [isDrawing, setIsDrawing] = useState(false);
+  const weatherButton = useId();
   const { world } = view.state;
   const isGm = view.role === "gm";
   if (!world) return null;
@@ -114,9 +117,28 @@ export function WorldStrip({
       {!showsWeather ? null : isGm ? (
         <Popover
           title="Pogoda"
+          header={(close) => (
+            <Group justify="space-between" gap="sm">
+              <strong>Pogoda</strong>
+              <Button
+                size="sm"
+                variant="light"
+                leftSection={<Dices size={16} />}
+                onClick={() => {
+                  close();
+                  setIsDrawing(true);
+                }}
+              >
+                Wylosuj
+              </Button>
+            </Group>
+          )}
           width={620}
           trigger={
-            <PlainButton className={cx(s.item, s.link, s.sky)}>
+            <PlainButton
+              id={weatherButton}
+              className={cx(s.item, s.link, s.sky)}
+            >
               {sky}
             </PlainButton>
           }
@@ -133,6 +155,18 @@ export function WorldStrip({
       ) : (
         <span className={cx(s.item, s.sky)}>{sky}</span>
       )}
+      {isGm && showsWeather && isDrawing ? (
+        <WeatherDraw
+          campaignId={view.id}
+          isNight={isNight}
+          onSet={(to) => onSend({ type: "setWeather", weather: to })}
+          onClose={() => {
+            setIsDrawing(false);
+            // The button that opened it is gone with its popover.
+            setTimeout(() => document.getElementById(weatherButton)?.focus());
+          }}
+        />
+      ) : null}
       {next ? (
         <Link
           className={cx(s.item, s.link, s.next)}

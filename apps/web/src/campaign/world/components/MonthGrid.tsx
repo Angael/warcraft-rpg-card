@@ -15,7 +15,7 @@ import {
   weekdayOf,
 } from "@wrpg/campaign";
 import { CalendarCheck2, NotebookText, PartyPopper, Plus } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { type CSSProperties, type ReactNode, useState } from "react";
 import { feastsOn } from "../feasts";
 import {
   MONTHS,
@@ -33,16 +33,27 @@ const SHOWN = 3;
 function Line({
   icon,
   text,
+  color,
+  isHidden,
   aside,
   onOpen,
 }: {
   icon: ReactNode;
   text: string;
+  /** An event's own; a note has none. */
+  color?: string;
+  /** The players do not see it, so it has no background. */
+  isHidden?: boolean;
   aside: ReactNode;
   onOpen: () => void;
 }) {
   return (
-    <PlainButton className={s.line} onClick={onOpen}>
+    <PlainButton
+      className={s.line}
+      data-tinted={(color && !isHidden) || undefined}
+      style={{ "--mark": color } as CSSProperties}
+      onClick={onOpen}
+    >
       {icon}
       <span>{text}</span>
       {aside}
@@ -93,6 +104,7 @@ function Day({
     ...events.map((event) => ({
       key: event.id,
       color: MARK_TONES[event.color],
+      isHidden: event.secret,
       icon: <MarkSign mark={event} size={13} />,
       text: event.title,
       aside: (
@@ -106,6 +118,7 @@ function Day({
     ...notes.map((note) => ({
       key: note.id,
       color: undefined,
+      isHidden: false,
       icon: <NotebookText size={13} aria-hidden />,
       text: note.title || "Bez tytułu",
       aside: null,
@@ -177,8 +190,12 @@ function Day({
         ) : null}
       </span>
       <span className={s.marks}>
-        {lines.slice(0, 4).map(({ key, color }) => (
-          <i key={key} style={{ background: color }} />
+        {lines.slice(0, 4).map(({ key, color, isHidden }) => (
+          <i
+            key={key}
+            data-hidden={isHidden || undefined}
+            style={{ "--mark": color } as CSSProperties}
+          />
         ))}
       </span>
     </div>

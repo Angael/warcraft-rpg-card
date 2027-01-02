@@ -1,0 +1,83 @@
+/* On the board of the GM's screen: the results are printed on it, an opened entry lies on it as paper. */
+.search {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0 8px;
+}
+.field {
+  flex: 1;
+}
+.clear {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+.clear:hover {
+  color: var(--text);
+}
+.area {
+  flex: 1;
+  margin-inline: -14px;
+}
+
+.list {
+  padding: 0 6px 14px;
+}
+.hit {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 8px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.hit[aria-selected="true"] {
+  background: var(--bg-hover);
+}
+.name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+.name mark {
+  background: none;
+  color: var(--accent-3);
+}
+.kind {
+  flex: 1 100 0;
+  min-width: 30%;
+  overflow: hidden;
+  font-size: var(--fs-xs);
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+.note {
+  margin: 0;
+  padding: 2px 14px 6px;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.paper {
+  margin: 0 10px 14px;
+  padding: 10px 12px 12px;
+  border-radius: var(--r-md);
+  background: var(--bg-field);
+  box-shadow: 0 1px 2px rgba(52, 38, 16, 0.4);
+}

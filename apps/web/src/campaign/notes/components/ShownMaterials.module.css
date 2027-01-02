@@ -24,6 +24,7 @@
 }
 
 .picture,
+.paper,
 .tile {
   display: flex;
   flex-direction: column;
@@ -33,6 +34,7 @@
   text-align: left;
 }
 .picture:focus-visible,
+.paper:focus-visible,
 .tile:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
@@ -54,43 +56,68 @@
 .picture .name {
   font-size: var(--fs-xl);
 }
-.name:hover,
 .picture:hover .name,
+.paper:hover .name,
 .tile:hover .caption {
   color: var(--text-link);
 }
 
 /* A sheet of paper on the table. */
 .paper {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
   padding: 18px 20px 20px;
   border: 1px solid var(--border-strong);
   border-radius: 10px;
   background: var(--bg-float);
   box-shadow: var(--shadow-sm);
 }
-.paper .name:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 4px;
-  border-radius: var(--r-sm);
+.paper:hover {
+  border-color: var(--text-muted);
 }
 .kind {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-top: 8px;
   color: var(--text-muted);
   font: 600 var(--fs-sm) / 1.4 var(--font-sans, inherit);
 }
-.reading {
-  display: flex;
-  flex-direction: column;
-  max-height: min(56dvh, 560px);
+/* Three lines of whatever Markdown it is: every block is laid as plain lines, because the clamp counts only those. */
+.excerpt {
+  display: -webkit-box;
+  max-height: 3lh;
+  overflow: hidden;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
-.text {
-  line-height: 1.6;
+.excerpt :is(p, ul, ol, li, blockquote, pre, h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  padding-block: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+.excerpt :is(hr, thead) {
+  display: none;
+}
+.excerpt :is(div, table, tbody, tr) {
+  display: block;
+  margin: 0;
+  overflow: visible;
+  font-size: inherit;
+}
+.excerpt li > input[type="checkbox"] {
+  width: 1em;
+  height: 1em;
+  margin: 0 0.4em 0 -1.4em;
+}
+.excerpt pre {
+  overflow: visible;
+  white-space: pre-wrap;
+}
+.excerpt td {
+  display: inline;
+  padding: 0 0.6em 0 0;
+  border: 0;
 }
 
 .face {
@@ -117,13 +144,9 @@
 }
 .glance {
   place-self: start stretch;
-  height: 92px;
-  padding: 9px 10px;
-  overflow: hidden;
-  color: var(--text-secondary);
+  margin: 9px 10px;
   font-size: var(--fs-xs);
   line-height: 1.4;
-  mask-image: linear-gradient(black 55%, transparent);
 }
 .caption {
   display: -webkit-box;

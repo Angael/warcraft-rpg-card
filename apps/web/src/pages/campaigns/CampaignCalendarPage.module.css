@@ -1,9 +1,9 @@
+/* As wide as the table (campaigns.module.css): the players' header stays in place between the two views. */
 .page {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  width: min(100%, 1480px);
-  margin: 0 auto;
+  width: 100%;
   padding-bottom: 32px;
 }
 .head {

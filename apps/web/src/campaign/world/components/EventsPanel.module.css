@@ -8,9 +8,27 @@
   background: var(--bg-solid);
   box-shadow: var(--shadow-card);
 }
-.title {
+.panel[data-fits] {
+  height: auto;
+  max-height: 380px;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
   padding: 14px 16px 10px;
+}
+.title {
   font-size: 1.1rem;
+}
+/* A panel like the materials above it. */
+.panel[data-fits] .head {
+  padding: 14px 14px 8px;
+}
+.panel[data-fits] .title {
+  font-size: var(--fs-xl);
 }
 .scroll {
   flex: 1;

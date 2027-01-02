@@ -1,7 +1,7 @@
 /**
  * Why: an event opened from anywhere in the calendar: when it is, who added it and its details, to read. Opening it does not
  * move the calendar; a button leads to its day, another one to the editor.
- * Use in: CampaignCalendarPage. Keep out: changing it (EventDialog) and who may do that (the page).
+ * Use in: useEventDialogs. Keep out: changing it (EventDialog) and who may do that (useEventDialogs).
  */
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import { Button, Group, Stack, Text } from "@/ui";

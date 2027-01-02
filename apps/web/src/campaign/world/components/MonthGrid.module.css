@@ -115,7 +115,7 @@
 .lines {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
   margin-inline: -3px;
   /* Between the lines one still picks the day. */
   pointer-events: none;
@@ -135,6 +135,13 @@
 }
 .line:hover {
   background: color-mix(in srgb, var(--tone-accent) 16%, transparent);
+}
+/* What the players see is a strip in its own colour; what is hidden from them is bare. */
+.line[data-tinted] {
+  background: color-mix(in srgb, var(--mark) 24%, transparent);
+}
+.line[data-tinted]:hover {
+  background: color-mix(in srgb, var(--mark) 38%, transparent);
 }
 .line:focus-visible {
   outline: 2px solid var(--focus-ring);
@@ -194,6 +201,10 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--text-muted);
+    background: var(--mark, var(--text-muted));
+  }
+  .marks i[data-hidden] {
+    border: 1.5px solid var(--mark);
+    background: none;
   }
 }

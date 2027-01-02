@@ -1,5 +1,5 @@
 /**
- * Why: keep quick arithmetic parsing and display local to the sum helper.
+ * Why: quick arithmetic at the table: the whole field or only what is selected in it (helperMath counts).
  * Use from: HelpersButton.
  * Keep out: parentheses, decimals, multiplication, division, percentages, and panel shell behavior.
  */
@@ -7,25 +7,7 @@ import { Button, Text, Textarea } from "@/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { HelperSection } from "./HelperSection";
 import s from "./Helpers.module.css";
-
-type SumOutcome = {
-  total: number;
-};
-
-const calculateSum = (rawExpression: string): SumOutcome | null => {
-  const expression = rawExpression.replaceAll(/\s+/g, "").replace(/[+-]+$/, "");
-  if (!expression) return null;
-  if (!/^[+\-\d]+$/.test(expression)) return null;
-
-  const terms = expression.match(/[+-]?\d+/g);
-  if (!terms || terms.join("") !== expression) {
-    return null;
-  }
-
-  return {
-    total: terms.reduce((sum, term) => sum + Number(term), 0),
-  };
-};
+import { sumOf } from "./helperMath";
 
 export function QuickSumHelper() {
   const [sumExpression, setSumExpression] = useState("70 + 5 - 10");
@@ -35,9 +17,9 @@ export function QuickSumHelper() {
     selectionRange.start === selectionRange.end
       ? sumExpression
       : sumExpression.slice(selectionRange.start, selectionRange.end);
-  const sumOutcome = calculateSum(selectedExpression);
+  const sum = sumOf(selectedExpression);
   const hasSumExpression = selectedExpression.trim().length > 0;
-  const sumError = hasSumExpression && !sumOutcome;
+  const sumError = hasSumExpression && sum === null;
 
   // Bail out when nothing changed: the autosize textarea fires `selectionchange` on every render, and a
   // fresh object each time made an endless update loop that starved route transitions (sheet stuck loading).
@@ -91,7 +73,7 @@ export function QuickSumHelper() {
           </Text>
         ) : (
           <Text as="span" weight="black">
-            = {sumOutcome ? sumOutcome.total : "–"}
+            = {sum ?? "–"}
           </Text>
         )
       }

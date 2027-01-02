@@ -19,6 +19,13 @@
   color: var(--text-muted);
   box-shadow: inset 0 -2px 0 transparent;
 }
+/* The search stands first, as a glass: with a word the names would not fit in one line. */
+.glass {
+  display: grid;
+  place-items: center;
+  padding-inline: 4px;
+  margin-left: -4px;
+}
 .name:hover {
   color: var(--text);
 }

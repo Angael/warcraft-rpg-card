@@ -83,7 +83,7 @@ test("a GM runs a fight for two players @phone", async ({
   await expectOrder(table(player), [sali, zhaara, "Ork"]);
   // Between fights there is no initiative.
   await expect(gm.getByLabel("Inicjatywa: Ork")).toHaveCount(0);
-  await button(gm, "Zacznij walkę").click();
+  await button(gm, "Ustal inicjatywę").click();
   await gm.getByLabel("Inicjatywa: Ork").fill("12");
   await gm.getByLabel("Inicjatywa: Ork").press("Enter");
   await gm.getByLabel(`Inicjatywa: ${zhaara}`).fill("4");
@@ -389,7 +389,7 @@ test("the app counts a character's renewal and asks what it cannot know", async 
   };
 
   // The day's question comes with the call for initiative.
-  await button(gm, "Zacznij walkę").click();
+  await button(gm, "Ustal inicjatywę").click();
   await answer(
     "Czy twoja postać jest najedzona?",
     "Tak Energia +1 przez 4 tury",
@@ -639,7 +639,7 @@ test("the fight bar starts, passes and ends a fight", async ({
     page.getByRole("region", { name: "Przebieg walki" });
   await expect(bar(player)).toHaveCount(0);
   // Called off: back to peace.
-  await button(bar(gm), "Zacznij walkę").click();
+  await button(bar(gm), "Ustal inicjatywę").click();
   await expect(bar(player)).toContainText("Inicjatywa");
   await gm.waitForTimeout(400);
   await button(bar(gm), "Jednak bez walki").click();

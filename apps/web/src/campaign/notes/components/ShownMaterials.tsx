@@ -1,10 +1,10 @@
 /**
- * Why: what the GM has shown. The newest thing is what the table talks about now, so it is big and can be read right here,
- * formatted; the older ones are small tiles under it. On the same sheet as the GM's own materials (MaterialsPanel).
+ * Why: what the GM has shown. The newest thing is what the table talks about now, so it is big; the older
+ * ones are small tiles under it. Of a text only the first three lines show: a click anywhere on it opens the whole. On the same sheet as the GM's own materials (MaterialsPanel).
  * Use in: the players' Kampania page and the GM's preview of it. Beside the creatures on a wide page, where its place stays
  * also when nothing lies there, so nothing moves when the first thing is shown; on a narrow one it is absent then.
  */
-import { PlainButton, ScrollShade, Text, Title, cx } from "@/ui";
+import { PlainButton, Text, Title, cx } from "@/ui";
 import type { CampaignNote } from "@wrpg/campaign";
 import { noteThumbUrl } from "../notesApi";
 import { HandoutArt } from "./HandoutArt";
@@ -44,26 +44,21 @@ function Newest({ campaignId, note, onOpen }: ThingProps) {
       </PlainButton>
     );
   return (
-    <article className={s.paper}>
-      {/* The name opens it; the text itself can be read, scrolled and its links followed. */}
-      <PlainButton
-        className={s.name}
-        aria-label={title}
-        onClick={() => onOpen(note)}
-      >
-        {title}
-        {note.kind === "file" ? (
-          <span className={s.kind}>
-            <NoteKindIcon note={note} size={20} /> {kindLabel(note)}
-          </span>
-        ) : null}
-      </PlainButton>
-      {note.text ? (
-        <ScrollShade className={s.reading}>
-          <NoteText className={s.text} text={note.text} />
-        </ScrollShade>
+    <PlainButton
+      className={s.paper}
+      aria-label={title}
+      onClick={() => onOpen(note)}
+    >
+      <span className={s.name}>{title}</span>
+      {note.kind === "file" ? (
+        <span className={s.kind}>
+          <NoteKindIcon note={note} size={20} /> {kindLabel(note)}
+        </span>
       ) : null}
-    </article>
+      {note.text ? (
+        <NoteText className={s.excerpt} text={note.text} excerpt />
+      ) : null}
+    </PlainButton>
   );
 }
 
@@ -83,7 +78,11 @@ function Older({ campaignId, note, onOpen }: ThingProps) {
             draggable={false}
           />
         ) : note.kind === "note" && note.text ? (
-          <NoteText className={s.glance} text={note.text} excerpt />
+          <NoteText
+            className={cx(s.excerpt, s.glance)}
+            text={note.text}
+            excerpt
+          />
         ) : (
           <NoteKindIcon note={note} size={28} />
         )}

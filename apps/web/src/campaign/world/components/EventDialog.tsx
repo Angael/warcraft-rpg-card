@@ -1,7 +1,7 @@
 /**
  * Why: writing down something planned, with a picture and a colour of its own, and changing it later, for the GM and players alike.
- * Everybody sees it; only the GM can hide an event of their own from the players.
- * Use in: CampaignCalendarPage. Keep out: sending (callers pass `onSave`) and who may edit (the page asks packages/campaign's rule).
+ * Everybody sees a player's event; the GM's own stays hidden from the players until the GM shows it.
+ * Use in: useEventDialogs. Keep out: sending (callers pass `onSave`) and who may edit (useEventDialogs).
  */
 import { ResponsiveDialog } from "@/components/shared/ResponsiveDialog";
 import {
@@ -36,6 +36,7 @@ export type EventDraft = Omit<WorldEvent, "byId">;
 export function EventDialog({
   day: startDay,
   event,
+  asksDay = false,
   canHide,
   onSave,
   onRemove,
@@ -45,6 +46,8 @@ export function EventDialog({
   day: number;
   /** The one being changed; absent: a new one. */
   event?: WorldEvent;
+  /** A new one added from where there is no day to pick: the date is chosen here. */
+  asksDay?: boolean;
   /** The GM's own event: it may be secret. */
   canHide: boolean;
   onSave: (event: EventDraft) => void;
@@ -58,7 +61,7 @@ export function EventDialog({
     color: event?.color ?? "blue",
   });
   const [text, setText] = useState(event?.text ?? "");
-  const [isShown, setIsShown] = useState(!event?.secret);
+  const [isShown, setIsShown] = useState(!!event && !event.secret);
 
   const save = (submitted: FormEvent) => {
     submitted.preventDefault();
@@ -78,7 +81,13 @@ export function EventDialog({
       opened
       onClose={onClose}
       size="md"
-      title={event ? "Wydarzenie" : `Nowe wydarzenie: ${dayAndMonth(day)}`}
+      title={
+        event
+          ? "Wydarzenie"
+          : asksDay
+            ? "Nowe wydarzenie"
+            : `Nowe wydarzenie: ${dayAndMonth(day)}`
+      }
     >
       <form onSubmit={save}>
         <Stack gap="md">
@@ -109,7 +118,7 @@ export function EventDialog({
             />
           </div>
           {/* A new one goes where it was added; here it can be put off. */}
-          {event ? (
+          {event || asksDay ? (
             <DateField label="Data" day={day} onChange={setDay} />
           ) : null}
           <Textarea

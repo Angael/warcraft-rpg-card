@@ -19,18 +19,13 @@ import {
 import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { bodyText } from "../lib/entryText";
+import { findEntries } from "../lib/findEntries";
 import { type HandbookIndex, entryContext, entryTitle } from "../lib/handbook";
 import { handbook } from "../lib/handbookIndex";
 import { KIND_SINGULAR, entryHref } from "../lib/kinds";
 import { stripMarkup } from "../lib/linkify";
 import { type PageTarget, searchPages } from "../lib/pageTargets";
-import { readRecentEntries } from "../lib/recentEntries";
-import {
-  type SearchDoc,
-  type SearchHit,
-  buildSearchDocs,
-  search,
-} from "../lib/search";
+import type { SearchHit } from "../lib/search";
 import { EntryPreview } from "./Entry";
 import { Highlighted } from "./Highlighted";
 import { KindMarker, PageMarker } from "./KindMarker";
@@ -81,12 +76,6 @@ function snippet(entry: HandbookEntry): string {
   return t.length > 120 ? `${t.slice(0, 119).trimEnd()}…` : t;
 }
 
-let docsCache: SearchDoc[] | undefined;
-function searchDocs(): SearchDoc[] {
-  docsCache ??= buildSearchDocs(handbook.entries, handbook.aliases);
-  return docsCache;
-}
-
 const MAX_TITLE = 64;
 function shortTitle(hb: HandbookIndex, entry: HandbookEntry): string {
   const t = entryTitle(hb, entry);
@@ -130,16 +119,10 @@ export default function QuickFindDialog({
 
   const [quip] = useState(() => Math.random());
 
-  const items = useMemo<SearchHit[]>(() => {
-    const q = query.trim();
-    if (!q)
-      return readRecentEntries()
-        .map((r) => handbook.byId.get(r.id))
-        .filter((e): e is HandbookEntry => Boolean(e))
-        .slice(0, MAX_RECENT)
-        .map((entry) => ({ entry, score: 0 }));
-    return search(searchDocs(), q, { limit: 40 });
-  }, [query]);
+  const items = useMemo(
+    () => findEntries(query, { limit: 40, recent: MAX_RECENT }),
+    [query],
+  );
 
   // Section/app pages ("Przedmioty", "Karta postaci — Ekwipunek") sit above entry hits; they need no handbook.
   const pages = useMemo(() => searchPages(query), [query]);

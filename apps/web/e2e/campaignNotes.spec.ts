@@ -299,7 +299,7 @@ test("files are dropped on a note and pasted anywhere", async ({
   await expect(textOf(gm)).toContainText("Wklejony plan");
 });
 
-test("the GM drags things onto the table and off it, and players read Markdown", async ({
+test("the GM shows things and hides them again, and players read Markdown", async ({
   campaign: { gm, player },
 }) => {
   await openNotes(gm);
@@ -323,36 +323,10 @@ test("the GM drags things onto the table and off it, and players read Markdown",
     MAP_TITLE,
   );
 
-  // The table page: both lie under the table; the map is dragged onto it.
-  await gm.goto(gm.url().split("/materials")[0]);
-  const under = gm.getByRole("list", { name: "Materiały za zasłoną" });
-  const onTable = gm.getByRole("region", { name: "Materiały na stole" });
-  await expect(under.getByRole("listitem")).toHaveCount(2);
-  const dragOver = async (name: string, target: Locator) => {
-    const tile = gm
-      .getByRole("list", { name: /^Materiały (na stole|za zasłoną)$/ })
-      .getByRole("listitem")
-      .filter({ has: gm.getByRole("button", { name, exact: true }) });
-    // Both in sight: the table's strip lies above the GM screen.
-    await onTable.evaluate((zone) => zone.scrollIntoView({ block: "start" }));
-    await tile.scrollIntoViewIfNeeded();
-    const from = await tile.boundingBox();
-    const to = await target.boundingBox();
-    if (!from || !to) throw new Error("not laid out");
-    const [x, y] = [from.x + from.width / 2, from.y + from.height / 2];
-    await gm.mouse.move(x, y);
-    await gm.mouse.down();
-    await gm.mouse.move(x + 10, y + 10, { steps: 3 });
-    await gm.mouse.move(to.x + to.width / 2, to.y + 60, { steps: 8 });
-    await gm.mouse.up();
-  };
-  await dragOver(MAP_TITLE, onTable);
-  await expect(
-    gm.getByRole("list", { name: "Materiały na stole" }).getByRole("listitem"),
-  ).toHaveCount(1);
+  await button(gm, "Pokaż graczom").click();
   await expect(player.getByText("Marek pokazuje")).toBeVisible();
-
-  await dragOver("Pułapka", onTable);
+  await item(gm, "Pułapka").click();
+  await button(gm, "Pokaż graczom").click();
   await player.getByRole("link", { name: "Kampania", exact: true }).click();
   const gallery = player.getByRole("list", {
     name: "Udostępnione materiały",
@@ -367,11 +341,8 @@ test("the GM drags things onto the table and off it, and players read Markdown",
   await expect(letter.locator("b")).toHaveCount(0);
   await closeWithEscape(player, letter);
 
-  // Off the table again: hidden from the players.
-  await dragOver(
-    MAP_TITLE,
-    gm.getByRole("heading", { name: /^Zasłona Mistrza Gry/ }),
-  );
+  await item(gm, MAP_TITLE).click();
+  await button(gm, "Schowaj przed graczami").click();
   await expect(gallery.getByRole("listitem")).toHaveCount(1);
   await expect(button(player, "Pułapka")).toBeVisible();
 });

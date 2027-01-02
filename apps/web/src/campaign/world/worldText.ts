@@ -131,6 +131,20 @@ export const WEATHER_NAMES: Record<WeatherKind, string> = {
   sandstorm: "Burza piaskowa",
 };
 
+/** Said under the weather that was drawn. */
+export const WEATHER_QUIPS: Record<WeatherKind, string> = {
+  clear: "Ani jednej chmurki. Podejrzane.",
+  clouds: "Słońce wzięło sobie wolne.",
+  fog: "Widać czubek własnego nosa. Trollom trochę dalej.",
+  rain: "Zapach mokrego worgena w cenie.",
+  storm: "Zbroja płytowa to dziś odważny wybór.",
+  wind: "Gnomy proszone są o trzymanie się czegoś ciężkiego.",
+  snow: "Żaden łotrzyk nie ukryje dziś śladów.",
+  frost: "Zamarzło nawet piwo. Krasnoludy w żałobie.",
+  heat: "Taureni żałują, że mają futro.",
+  sandstorm: "Piasek będzie wszędzie. Naprawdę wszędzie.",
+};
+
 export const weatherName = (weather: Weather): string =>
   weather.kind === "custom"
     ? weather.name || "Niezwykła pogoda"

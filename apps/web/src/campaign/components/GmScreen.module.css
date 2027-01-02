@@ -256,8 +256,14 @@
       transparent 12px
     ), color-mix(in srgb, white 5%, var(--bg-board));
 }
+/* What lies on the leaf is as high as the leaf, or higher. */
+.filled,
+.filled > div,
 .side {
-  padding: 14px 16px;
+  display: grid;
+}
+.side {
+  padding: 12px 16px 14px;
 }
 
 /* What the players see of it: one picture printed over both covers, in the colours of the board, inside a thin frame.
@@ -492,6 +498,8 @@
   }
   .right,
   .screen:not([data-open]) .right {
+    /* Under the stacks, which stay at the top. */
+    z-index: 0;
     transform: none !important;
     transition: none;
   }
