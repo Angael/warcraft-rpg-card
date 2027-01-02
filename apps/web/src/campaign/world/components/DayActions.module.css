@@ -1,0 +1,14 @@
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* Straight on the page, so nothing of the map shows through. */
+.notes {
+  display: flex;
+  border-radius: var(--r-md);
+  background: var(--bg-solid);
+}
+.notes > :first-child {
+  flex: 1;
+}

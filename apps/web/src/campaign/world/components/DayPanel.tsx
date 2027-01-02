@@ -1,19 +1,13 @@
 /**
  * Why: everything about the day picked in the calendar: how far it is, what is planned, the feast and the notes
- * pinned to it. Here the GM makes it today, and writes a note or finds one to add. Players see the events and the notes they were shown.
+ * pinned to it. Players see the events and the notes they were shown.
  * Use in: CampaignCalendarPage, beside the month (under it on a narrow page).
- * Keep out: an event in full (EventDetails), what comes later (UpcomingEvents), the editors themselves (EventDialog, FindNoteDialog) and sending.
+ * Keep out: an event in full (EventDetails), the other days (EventsPanel) and adding to it (DayActions).
  */
-import { Button, PlainButton, SplitButton, Text, Title } from "@/ui";
+import { PlainButton, Text, Title } from "@/ui";
 import { entryHref } from "@/wiki/lib/kinds";
 import type { CampaignNote, WorldEvent } from "@wrpg/campaign";
-import {
-  CalendarCheck2,
-  CalendarPlus,
-  NotebookPen,
-  PartyPopper,
-  Search,
-} from "lucide-react";
+import { PartyPopper } from "lucide-react";
 import { Link } from "react-router";
 import { NoteKindIcon } from "../../notes/components/NoteKindIcon";
 import { FEASTS_TABLE, feastsOn } from "../feasts";
@@ -27,10 +21,9 @@ export function DayPanel({
   events,
   notes,
   authorOf,
-  onAdd,
   onOpenEvent,
   onOpenNote,
-  gm,
+  isGm,
 }: {
   day: number;
   today: number;
@@ -39,39 +32,20 @@ export function DayPanel({
   notes: readonly CampaignNote[];
   /** Who added it, when it was a player. */
   authorOf: (event: WorldEvent) => string | undefined;
-  /** Absent: the user may not add any. */
-  onAdd?: () => void;
   onOpenEvent: (event: WorldEvent) => void;
   onOpenNote: (note: CampaignNote) => void;
-  /** What only the GM does here. */
-  gm?: {
-    onMakeToday: () => void;
-    onAddNote: () => void;
-    onFindNote: () => void;
-  };
+  isGm: boolean;
 }) {
   const feasts = feastsOn(day);
   return (
     <section className={s.panel} aria-label="Wybrany dzień">
-      <header className={s.head}>
-        <div>
-          <Title order={2} className={s.title}>
-            {weekday(day)}, {dayAndMonth(day)}
-          </Title>
-          <Text size="sm" color="muted">
-            {relativeDay(day, today)}
-          </Text>
-        </div>
-        {gm && day !== today ? (
-          <Button
-            size="compact-md"
-            variant="light"
-            leftSection={<CalendarCheck2 size={15} />}
-            onClick={gm.onMakeToday}
-          >
-            Ustaw jako dziś
-          </Button>
-        ) : null}
+      <header>
+        <Title order={2} className={s.title}>
+          {weekday(day)}, {dayAndMonth(day)}
+        </Title>
+        <Text size="sm" color="muted">
+          {relativeDay(day, today)}
+        </Text>
       </header>
 
       {feasts.map(({ name, when }) => (
@@ -91,7 +65,7 @@ export function DayPanel({
               <EventRow
                 event={event}
                 author={authorOf(event)}
-                isGm={!!gm}
+                isGm={isGm}
                 onOpen={onOpenEvent}
               />
             </li>
@@ -115,36 +89,6 @@ export function DayPanel({
           ))}
         </ul>
       ) : null}
-
-      <div className={s.actions}>
-        {onAdd ? (
-          <Button
-            fullWidth
-            leftSection={<CalendarPlus size={16} />}
-            onClick={onAdd}
-          >
-            Dodaj wydarzenie
-          </Button>
-        ) : null}
-        {gm ? (
-          <SplitButton
-            quiet
-            className={s.pair}
-            actions={[
-              {
-                label: "Dodaj notatkę",
-                icon: <NotebookPen size={16} />,
-                onClick: gm.onAddNote,
-              },
-              {
-                label: "Znajdź",
-                icon: <Search size={16} />,
-                onClick: gm.onFindNote,
-              },
-            ]}
-          />
-        ) : null}
-      </div>
     </section>
   );
 }

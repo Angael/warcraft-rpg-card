@@ -16,6 +16,8 @@ const meta = {
     onSelect: () => {},
     onOpenEvent: () => {},
     onOpenNote: () => {},
+    onAddEvent: () => {},
+    onMakeToday: () => {},
   },
 } satisfies Meta<typeof MonthGrid>;
 export default meta;

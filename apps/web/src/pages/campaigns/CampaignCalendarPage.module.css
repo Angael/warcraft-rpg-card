@@ -28,8 +28,8 @@
   .columns {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* Under the month a tapped day answers first. */
-  .side > :first-child {
-    order: 1;
+  /* Under the month a tapped day answers first, before the line of time. */
+  .side > :last-child {
+    order: -1;
   }
 }

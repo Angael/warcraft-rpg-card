@@ -1,0 +1,20 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 380px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--bg-solid);
+  box-shadow: var(--shadow-card);
+}
+.title {
+  padding: 14px 16px 10px;
+  font-size: 1.1rem;
+}
+.scroll {
+  flex: 1;
+}
+.inside {
+  padding: 4px 16px 10px;
+}

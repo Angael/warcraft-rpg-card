@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 /** The GM turns the calendar on, plans a secret, then turns it off; a player sees only what is on and not hidden. */
 import { mockApi, openApp } from "@/test/renderApp";
-import { screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import {
   type CampaignAction,
   type CampaignState,
@@ -110,12 +110,36 @@ it("is turned on, used and turned off by the GM without losing anything", async 
     expect(stateForPlayers(server.state).world?.events).toHaveLength(1),
   );
 
+  // A day under the mouse is planned or made today without being picked.
+  // `fireEvent`: the simulated mouse would leave the day on its way to the button.
+  await user.hover(screen.getByRole("button", { name: /^20 stycznia/ }));
+  fireEvent.click(
+    screen.getByRole("button", { name: "Dodaj wydarzenie: 20 stycznia" }),
+  );
+  await user.type(await screen.findByLabelText("Co się wydarzy"), "Narada");
+  await user.click(screen.getByRole("button", { name: "Dodaj" }));
+  await waitFor(() =>
+    expect(server.state.world?.events.map(({ day }) => day)).toEqual([
+      NEW_WORLD.day + 16,
+      NEW_WORLD.day + 19,
+    ]),
+  );
+  await user.hover(screen.getByRole("button", { name: /^20 stycznia/ }));
+  fireEvent.click(
+    screen.getByRole("button", { name: "Ustaw jako dziś: 20 stycznia" }),
+  );
+  await waitFor(() => expect(server.state.world?.day).toBe(NEW_WORLD.day + 19));
+  // The 17th is still the picked one; once it is today, there is nothing to set.
+  await user.click(screen.getByRole("button", { name: "Ustaw jako dziś" }));
+  await waitFor(() => expect(server.state.world?.day).toBe(NEW_WORLD.day + 16));
+  expect(screen.queryByRole("button", { name: "Ustaw jako dziś" })).toBeNull();
+
   await user.click(screen.getAllByRole("link", { name: "Ustawienia" })[0]);
   await user.click(await screen.findByRole("switch", { name: "Kalendarz" }));
   await waitFor(() =>
     expect(screen.queryByRole("link", { name: "Kalendarz" })).toBeNull(),
   );
-  expect(server.state.world?.events).toHaveLength(1);
+  expect(server.state.world?.events).toHaveLength(2);
 });
 
 it("tells a player that the campaign has no calendar while it is off", async () => {
@@ -228,7 +252,6 @@ it("leads through distant events without moving the calendar by itself", async (
   await user.keyboard("{Escape}");
   screen.getByLabelText("Styczeń 33");
 
-  await user.click(screen.getByRole("button", { name: "Wszystkie (2)" }));
   await user.click(await screen.findByRole("button", { name: "Dawna bitwa" }));
   await user.click(
     await screen.findByRole("button", { name: "Pokaż w kalendarzu" }),

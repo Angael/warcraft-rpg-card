@@ -1,17 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { MOCK_TODAY, MOCK_WORLD } from "../mockWorld";
-import { UpcomingEvents } from "./UpcomingEvents";
+import { EventsPanel } from "./EventsPanel";
 
 const meta = {
-  title: "Composites/Campaign/World/UpcomingEvents",
-  component: UpcomingEvents,
+  title: "Composites/Campaign/World/EventsPanel",
+  component: EventsPanel,
   args: {
     events: MOCK_WORLD.events,
     today: MOCK_TODAY,
     isGm: true,
     onOpen: () => {},
-    isAllOpen: false,
-    onAllOpen: () => {},
   },
   decorators: [
     (Story) => (
@@ -20,10 +18,12 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof UpcomingEvents>;
+} satisfies Meta<typeof EventsPanel>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** Opens at the nearest event. */
 export const Nearest: Story = {};
-export const All: Story = { args: { isAllOpen: true } };
+/** Nothing more is coming: it opens at the last one. */
+export const OnlyPast: Story = { args: { today: MOCK_TODAY + 2000 } };
 export const Nothing: Story = { args: { events: [] } };

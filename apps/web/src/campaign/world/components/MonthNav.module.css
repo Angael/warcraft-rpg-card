@@ -11,6 +11,10 @@
   border-radius: var(--r-md);
   background: var(--bg-solid);
 }
+.turn {
+  width: 40px;
+  height: 40px;
+}
 .value {
   display: flex;
   align-items: center;
@@ -90,9 +94,12 @@
   .nav {
     gap: 6px;
   }
+  .turn {
+    width: 30px;
+  }
   .value {
     gap: 3px;
-    padding-inline: 8px;
+    padding-inline: 6px;
     font-size: 1.1rem;
   }
   .month {

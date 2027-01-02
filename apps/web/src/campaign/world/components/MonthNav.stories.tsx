@@ -18,4 +18,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Near: Story = {};
+/** The GM picked another day. */
+export const OtherDay: Story = { args: { onMakeToday: () => {} } };
 export const BeforePortal: Story = { args: { year: -10_000, month: 10 } };

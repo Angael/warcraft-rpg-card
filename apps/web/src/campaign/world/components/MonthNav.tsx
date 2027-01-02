@@ -1,7 +1,7 @@
 /**
- * Why: says which month the calendar shows and turns it: arrows around the month, the month picked from twelve, the year picked
- * separately (near ones with a click, any other typed). Months and years with events are marked, because most are empty.
- * Use in: CampaignCalendarPage. Keep out: which day is picked, which this never changes.
+ * Why: says which month the calendar shows and turns it: arrows around the month and the year, the month picked from twelve,
+ * the year from the near ones or typed. Here the GM also makes the picked day today. Months and years with events are marked, because most are empty.
+ * Use in: CampaignCalendarPage. Keep out: which day is picked, which turning never changes.
  */
 import { plural } from "@/lib/plural";
 import {
@@ -21,7 +21,12 @@ import {
   dateOf,
   dayOf,
 } from "@wrpg/campaign";
-import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  CalendarCheck2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { useState } from "react";
 import { MONTHS, shortYear, yearMeaning } from "../worldText";
 import s from "./MonthNav.module.css";
@@ -147,11 +152,14 @@ export function MonthNav({
   events,
   onShow,
   onToday,
+  onMakeToday,
 }: ShownMonth & {
   today: number;
   events: readonly WorldEvent[];
   onShow: (shown: ShownMonth) => void;
   onToday: () => void;
+  /** Absent: not the GM, or the picked day is today already. */
+  onMakeToday?: () => void;
 }) {
   const now = dateOf(today);
   const dates = events.map(({ day }) => dateOf(day));
@@ -163,7 +171,7 @@ export function MonthNav({
     <div className={s.nav}>
       <div className={s.box}>
         <IconButton
-          size={40}
+          className={s.turn}
           tooltip="Poprzedni miesiąc"
           disabled={year === MIN_YEAR && month === 1}
           onClick={() => turn(-1)}
@@ -206,7 +214,7 @@ export function MonthNav({
           )}
         </Popover>
         <IconButton
-          size={40}
+          className={s.turn}
           tooltip="Następny miesiąc"
           disabled={year === MAX_YEAR && month === 12}
           onClick={() => turn(1)}
@@ -215,6 +223,14 @@ export function MonthNav({
         </IconButton>
       </div>
       <div className={s.box}>
+        <IconButton
+          className={s.turn}
+          tooltip="Poprzedni rok"
+          disabled={year <= MIN_YEAR}
+          onClick={() => onShow({ year: year - 1, month })}
+        >
+          <ChevronLeft size={20} />
+        </IconButton>
         <Popover
           title="Rok"
           width={340}
@@ -241,10 +257,27 @@ export function MonthNav({
             />
           )}
         </Popover>
+        <IconButton
+          className={s.turn}
+          tooltip="Następny rok"
+          disabled={year >= MAX_YEAR}
+          onClick={() => onShow({ year: year + 1, month })}
+        >
+          <ChevronRight size={20} />
+        </IconButton>
       </div>
       <Button variant="default" onClick={onToday}>
         Dziś
       </Button>
+      {onMakeToday ? (
+        <Button
+          variant="default"
+          leftSection={<CalendarCheck2 size={16} />}
+          onClick={onMakeToday}
+        >
+          Ustaw jako dziś
+        </Button>
+      ) : null}
     </div>
   );
 }

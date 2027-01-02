@@ -48,6 +48,9 @@
 .day[data-feast] {
   background: color-mix(in srgb, var(--tone-accent) 7%, transparent);
 }
+.day[data-feast][data-other]:not(:hover) {
+  background: color-mix(in srgb, var(--tone-accent) 4%, transparent);
+}
 .day[data-feast]:hover {
   background: color-mix(in srgb, var(--tone-accent) 13%, transparent);
 }
@@ -64,7 +67,7 @@
 }
 .day[data-past] .lines,
 .day[data-past] .marks,
-.day[data-other] {
+.day[data-other] > :not(.tools, .pick) {
   opacity: 0.55;
 }
 
@@ -95,6 +98,18 @@
 }
 .feast {
   color: var(--text-link);
+}
+
+/* In the corner of the feast's sign, which gives way: a day is too narrow for both. */
+.tools {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 2px;
+}
+.day[data-tools] .feast {
+  visibility: hidden;
 }
 
 .lines {
@@ -159,12 +174,16 @@
   .top {
     position: relative;
   }
+  .day[data-tools] .feast {
+    visibility: visible;
+  }
   .feast {
     position: absolute;
     left: 100%;
     width: 11px;
   }
-  .lines {
+  .lines,
+  .tools {
     display: none;
   }
   .marks {

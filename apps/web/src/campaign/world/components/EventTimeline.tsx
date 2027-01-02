@@ -1,8 +1,8 @@
 /**
- * Why: the campaign's events on one line of time, from today or through everything: a campaign may have three of them in two
+ * Why: the campaign's events on one line of time: a campaign may have three of them in two
  * years, and turning the months to find them is no way. The wait between two days is the space between them, dashed when it
  * is longer than two months.
- * Use in: UpcomingEvents (the nearest ones, and all of them in a dialog). Keep out: picking which events to show.
+ * Use in: EventsPanel. Keep out: picking which events to show, and scrolling.
  */
 import { type WorldEvent, dateOf } from "@wrpg/campaign";
 import type { CSSProperties, Ref } from "react";
@@ -19,14 +19,17 @@ export function EventTimeline({
   today,
   isGm,
   onOpen,
-  todayRef,
+  focusDay,
+  focusRef,
 }: {
   /** From the earliest. */
   events: readonly WorldEvent[];
   today: number;
   isGm: boolean;
   onOpen: (event: WorldEvent) => void;
-  todayRef?: Ref<HTMLLIElement>;
+  /** The day whose row the caller leads to, through `focusRef`. */
+  focusDay?: number;
+  focusRef?: Ref<HTMLLIElement>;
 }) {
   // Today is always on the line, also with nothing planned.
   const days = [...new Set([...events.map(({ day }) => day), today])].sort(
@@ -40,7 +43,7 @@ export function EventTimeline({
         return (
           <li
             key={day}
-            ref={day === today ? todayRef : undefined}
+            ref={day === focusDay ? focusRef : undefined}
             className={s.day}
             data-today={day === today || undefined}
             data-past={day < today || undefined}
