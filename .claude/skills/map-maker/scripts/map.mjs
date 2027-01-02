@@ -7,7 +7,7 @@
  *   node .claude/skills/map-maker/scripts/map.mjs chart <region> "<English zone name>"
  *   node .claude/skills/map-maker/scripts/map.mjs grid <region> [x,y,w,h]
  *   node .claude/skills/map-maker/scripts/map.mjs lines <region> [x,y,w,h] [--generated]
- *   node .claude/skills/map-maker/scripts/map.mjs shots <region>
+ *   node .claude/skills/map-maker/scripts/map.mjs shots <region> [x,y,w,h]
  *   node .claude/skills/map-maker/scripts/map.mjs compare <region> [x,y,w,h]
  *
  * Boxes are in pixels of the chart, like everything in a survey. --url=http://localhost:5173 picks the server.
@@ -242,7 +242,7 @@ function readMap(page, isGenerated) {
   return page.evaluate(
     async ({ region, chart, isGenerated }) => {
       const load = (name) => import(`/src/wiki/map/${name}.ts`);
-      const [map, shapes, { SURVEYS, surveyedRoads, keptRivers }] =
+      const [map, shapes, { SURVEYS, surveyedRoads, keptRivers, keptLakes }] =
         await Promise.all(["worldMap", "worldMapShapes", "survey"].map(load));
       const inside = map.MAP_PLACES.find(
         (place) => place.region?.id === region,
@@ -306,10 +306,15 @@ function readMap(page, isGenerated) {
       (isGenerated ? roads : surveyedRoads(roads)).forEach((line, i) =>
         add("#fff", `d${i}`, line),
       );
-      read(shapes.LAKES).forEach((line, i) => add("#0ff", `l${i}`, line));
+      const lakes = read(shapes.LAKES);
+      (isGenerated ? lakes : keptLakes(lakes)).forEach((line, i) =>
+        add("#0ff", `l${i}`, line),
+      );
       if (!isGenerated)
         for (const survey of SURVEYS) {
           for (const { line } of survey.rivers) add("#4bf", "", line);
+          for (const { rings } of survey.lakes)
+            for (const line of rings) add("#0ff", "", line);
           for (const line of survey.trails) add("#fc6", "", line);
           for (const line of survey.banks) add("#6f6", "", line);
           for (const line of survey.crests)
@@ -360,8 +365,12 @@ async function zoomTo(page, { x, y, k: wanted }) {
   );
   const k = Math.min(CLOSEST, wanted);
   const frame = await page.locator("section > canvas").first().boundingBox();
+  let before;
   for (let turn = 0; turn < 60; turn++) {
     const view = await rest(page);
+    // At the edge of the world the map stays where it is.
+    const isStuck =
+      before && Math.hypot(view.x - before.x, view.y - before.y) * view.k < 1;
     const at = [
       (x - view.x) * view.k + frame.width / 2,
       (y - view.y) * view.k + frame.height / 2,
@@ -369,7 +378,8 @@ async function zoomTo(page, { x, y, k: wanted }) {
     const isClose = Math.abs(Math.log(k / view.k)) < 0.06;
     const isCentred =
       Math.hypot(at[0] - frame.width / 2, at[1] - frame.height / 2) < 12;
-    if (isClose && isCentred) return view;
+    if (isClose && (isCentred || isStuck)) return view;
+    before = isClose ? view : undefined;
     if (isClose) {
       // Drag the spot to the middle, in steps that stay on the page.
       const by = [frame.width / 2 - at[0], frame.height / 2 - at[1]];
@@ -403,6 +413,7 @@ async function zoomTo(page, { x, y, k: wanted }) {
 }
 
 async function shots() {
+  if (extra) return closeUp();
   /** Name, screen, and how much closer than the whole region; none is the whole world. */
   const views = [
     ["1-world", 1400, 900],
@@ -425,6 +436,24 @@ async function shots() {
       console.log(`${OUT}shot-${name}.png`, `k ${view.k.toFixed(2)}`);
     }),
   );
+}
+
+/** One part of the region, as large as the screen shows it. */
+async function closeUp() {
+  const [part] = parts(known());
+  await withPage(async (page) => {
+    await page.goto(`${url}/wiki/mapa?miejsce=${region}`);
+    await rest(page);
+    const { origin } = await readMap(page, false);
+    const view = await zoomTo(page, {
+      x: origin.x + (part.x + part.w / 2) * origin.sx,
+      y: origin.y + (part.y + part.h / 2) * origin.sy,
+      k: Math.min(1400 / (part.w * origin.sx), 900 / (part.h * origin.sy)),
+    });
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: `${OUT}shot-${part.name}.png` });
+    console.log(`${OUT}shot-${part.name}.png`, `k ${view.k.toFixed(2)}`);
+  });
 }
 
 /** The chart on the left, the same land on our map on the right. */
