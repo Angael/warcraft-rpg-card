@@ -1,0 +1,265 @@
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: clip;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-card);
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--tone-info) 24%, var(--bg-solid)),
+    color-mix(in srgb, var(--tone-info) 40%, var(--bg-solid))
+  );
+}
+/* A finger on the whole map scrolls the page; two fingers or the buttons zoom. */
+.stage[data-whole] {
+  touch-action: pan-y;
+}
+.stage[data-pointing] {
+  cursor: pointer;
+}
+.stage:active {
+  cursor: grabbing;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.svg[data-motion="quick"] .moving {
+  transition: transform 160ms var(--ease-out);
+}
+.svg[data-motion="glide"] .moving {
+  transition: transform 420ms var(--ease-out);
+}
+
+/* Land. */
+.shelf {
+  fill: none;
+  stroke: var(--bg-solid);
+  stroke-linejoin: round;
+  opacity: 0.16;
+}
+.shelf[data-depth="far"] {
+  stroke-width: 44;
+}
+.shelf[data-depth="near"] {
+  stroke-width: 20;
+  opacity: 0.28;
+}
+.coast {
+  fill: none;
+  stroke: color-mix(in srgb, var(--tone-resource-umber) 65%, var(--text));
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.region {
+  --land: var(--tone-success);
+  fill: color-mix(in srgb, var(--land) 34%, var(--bg-solid));
+}
+.region[data-terrain="plains"] {
+  --land: color-mix(in srgb, var(--tone-success) 35%, var(--metal-gold));
+}
+.region[data-terrain="jungle"] {
+  --land: var(--tone-resource-teal);
+  fill: color-mix(in srgb, var(--land) 46%, var(--bg-solid));
+}
+.region[data-terrain="desert"] {
+  --land: var(--metal-copper);
+}
+.region[data-terrain="snow"] {
+  --land: var(--tone-info);
+  fill: color-mix(in srgb, var(--land) 7%, var(--bg-solid));
+}
+.region[data-terrain="mountains"] {
+  --land: var(--tone-resource-umber);
+  fill: color-mix(in srgb, var(--land) 44%, var(--bg-solid));
+}
+.region[data-terrain="blight"] {
+  --land: var(--tone-neutral);
+  fill: color-mix(in srgb, var(--land) 42%, var(--bg-solid));
+}
+.region[data-terrain="magic"] {
+  --land: var(--tone-magic);
+  fill: color-mix(in srgb, var(--land) 28%, var(--bg-solid));
+}
+.grid {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 0.5;
+  opacity: 0.1;
+}
+.borders {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  opacity: 0.5;
+}
+.whirl {
+  fill: none;
+  stroke: var(--bg-solid);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+/* Under the pointer, and picked. */
+.lit {
+  fill: color-mix(in srgb, var(--tone-accent) 26%, transparent);
+  stroke: var(--tone-accent);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  animation: light 140ms var(--ease-out);
+}
+.lit[data-selected] {
+  stroke-width: 4px;
+}
+
+/* Names: one size on the screen, a paper halo instead of a box. */
+.regionName,
+.placeName,
+.continentName {
+  fill: var(--text);
+  stroke: var(--bg-solid);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  text-anchor: middle;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-med) ease;
+}
+.regionName[data-shown],
+.placeName[data-shown],
+.continentName[data-shown],
+.place[data-shown] {
+  opacity: 1;
+}
+.regionName {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 500;
+  fill: var(--text-secondary);
+}
+.placeName {
+  font-size: 12px;
+  font-weight: 600;
+}
+.continentName {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  stroke-width: 5px;
+}
+.continentName[data-small] {
+  font-size: 12px;
+  stroke-width: 3px;
+}
+
+.place {
+  opacity: 0;
+  transition: opacity var(--dur-med) ease;
+}
+.marker {
+  fill: var(--bg-solid);
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.markerCore {
+  fill: var(--text);
+}
+.place[data-lit] .marker {
+  fill: var(--tone-accent);
+}
+.place[data-lit] .placeName {
+  font-size: 14px;
+}
+
+.card {
+  position: absolute;
+  z-index: 1;
+  width: max-content;
+  padding: 10px 14px 12px;
+  pointer-events: none;
+}
+.controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  border-radius: var(--r-md);
+  background: var(--bg-art-scrim);
+}
+
+/* The way to the map from the wiki home. */
+.teaser {
+  position: relative;
+  display: block;
+  height: 190px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-card);
+  color: var(--text);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--tone-info) 32%, var(--bg-solid));
+  box-shadow: var(--shadow-card);
+}
+.teaserMap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 600ms var(--ease-out);
+}
+.teaser:hover .teaserMap {
+  transform: scale(1.04);
+}
+.teaser:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.teaserText {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: grid;
+  gap: 2px;
+  max-width: calc(100% - 28px);
+  box-sizing: border-box;
+  padding: 10px 16px 12px;
+  border-radius: 12px;
+  background: var(--bg-float);
+  box-shadow: var(--shadow-card);
+}
+.teaserTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+}
+
+@keyframes light {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svg .moving,
+  .teaserMap {
+    transition: none !important;
+  }
+  .lit {
+    animation: none;
+  }
+}

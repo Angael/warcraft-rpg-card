@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 /** Mounts wiki routes on the eager handbook data and checks what each page shows. */
-import { within } from "@testing-library/react";
+import { fireEvent, within } from "@testing-library/react";
 import { Profiler, act } from "react";
 import { type Root, createRoot } from "react-dom/client";
 import {
@@ -257,4 +257,20 @@ it("a school shows recipe cards from crafting", async () => {
   expect(
     within(card).getByRole("link", { name: "Mikstura Prawdziwego Spokoju" }),
   ).toBeTruthy();
+});
+
+it("the map opens a linked place and picks others from the list", async () => {
+  await open("/mapa?miejsce=gilneas");
+  expect(heading("Gilneas")).not.toBeNull();
+  const search = page().getByRole<HTMLInputElement>("searchbox");
+  await act(async () =>
+    fireEvent.change(search, { target: { value: "orgr" } }),
+  );
+  await act(async () =>
+    page()
+      .getByRole("button", { name: /^Orgrimmar/ })
+      .click(),
+  );
+  expect(heading("Orgrimmar")).not.toBeNull();
+  expect(page().getByRole("link", { name: /Hordy/ })).toBeTruthy();
 });

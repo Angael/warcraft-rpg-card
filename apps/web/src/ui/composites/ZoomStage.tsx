@@ -77,10 +77,13 @@ export function ZoomStage({
 export function ZoomControls({
   zoom,
   className,
+  canTurn = true,
   children,
 }: {
   zoom: Zoom;
   className?: string;
+  /** False for what has one right way up (the world map). */
+  canTurn?: boolean;
   /** More `ZoomButton`s at the end. */
   children?: ReactNode;
 }) {
@@ -111,9 +114,11 @@ export function ZoomControls({
           <Plus size={18} />
         </ZoomButton>
       </div>
-      <ZoomButton label="Obróć" onClick={zoom.turn}>
-        <RotateCw size={17} />
-      </ZoomButton>
+      {canTurn ? (
+        <ZoomButton label="Obróć" onClick={zoom.turn}>
+          <RotateCw size={17} />
+        </ZoomButton>
+      ) : null}
       {children}
     </div>
   );

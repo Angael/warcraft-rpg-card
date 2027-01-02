@@ -111,6 +111,10 @@ export const BROWSE_KINDS: EntryKind[] = [
 export const MOUNTS_SLUG = "wierzchowce";
 export const MOUNTS_HREF = `${WIKI_ROOT}/${MOUNTS_SLUG}`;
 
+/** The world map, also a page of its own. */
+export const MAP_SLUG = "mapa";
+export const MAP_HREF = `${WIKI_ROOT}/${MAP_SLUG}`;
+
 export const kindHref = (kind: EntryKind) => `${WIKI_ROOT}/${KIND_SLUGS[kind]}`;
 
 /** Entry ids contain ":" so they are URI-encoded. Path levels open their path page at that level. */
