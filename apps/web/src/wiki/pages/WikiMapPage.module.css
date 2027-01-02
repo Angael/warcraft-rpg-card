@@ -6,6 +6,11 @@ html:has(.frame) {
   position: fixed;
   inset: 0;
   display: grid;
+  /* What floats over the map keeps to the edges of the top bar, also on a screen wider than the bar. */
+  --map-side: max(
+    var(--page-pad, 16px),
+    calc((100vw - var(--shell-width, 100vw)) / 2)
+  );
   --map-top: var(--app-sticky-top, 16px);
   --map-bottom: calc(
     max(16px, env(safe-area-inset-bottom)) +
@@ -17,14 +22,14 @@ html:has(.frame) {
   position: absolute;
   z-index: 3;
   top: var(--map-top);
-  left: 16px;
-  width: min(340px, calc(100% - 32px));
+  left: var(--map-side);
+  width: min(340px, calc(100% - 2 * var(--map-side)));
 }
 .spot {
   position: absolute;
   z-index: 2;
   bottom: var(--map-bottom);
-  left: 16px;
+  left: var(--map-side);
   display: grid;
   gap: 4px;
   box-sizing: border-box;
@@ -59,5 +64,10 @@ html:has(.frame) {
 @media (prefers-reduced-motion: reduce) {
   .spot {
     animation: none;
+  }
+}
+@media (max-width: 640px) {
+  .search {
+    width: calc(100% - 2 * var(--map-side));
   }
 }

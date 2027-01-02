@@ -1,7 +1,8 @@
+import mapArt from "@/assets/world-map-teaser.webp";
 import { INGREDIENT_ICONS, SECTION_ART } from "@/components/shared/handbookArt";
 /**
  * Why: the handbook's sections on `/` as a picture-led grid: the big sections get a tile with their best
- * illustration, the rest a table-of-contents strip, so the home page shows what the book holds instead of a list of
+ * illustration, the world map a strip across the grid, the rest a table-of-contents strip, so the home page shows what the book holds instead of a list of
  * words; the head links the PDF. A quick-access bar above the grid opens the quick find and lists the entries opened
  * last, so returning players jump straight back. Counts are left out on purpose: they need the 3 MB handbook, which this page must not load.
  * Use in: HomePage.
@@ -10,7 +11,7 @@ import { INGREDIENT_ICONS, SECTION_ART } from "@/components/shared/handbookArt";
 import { Button, cx } from "@/ui";
 import { KindIcon, kindGroup } from "@/wiki/components/KindMarker";
 import { QuickFindTrigger } from "@/wiki/components/QuickFind";
-import { KIND_LABELS, entryHref, kindHref } from "@/wiki/lib/kinds";
+import { KIND_LABELS, MAP_HREF, entryHref, kindHref } from "@/wiki/lib/kinds";
 import { readRecentEntries } from "@/wiki/lib/recentEntries";
 import type { EntryKind } from "@wrpg/handbook";
 import { ArrowRight, ArrowUpRight, Download, History } from "lucide-react";
@@ -144,6 +145,24 @@ export function HandbookBento() {
             <ArrowUpRight className={s.arrow} size={18} aria-hidden="true" />
           </Link>
         ))}
+        <Link
+          to={MAP_HREF}
+          className={cx(s.tile, s.wide)}
+          style={{ gridArea: "map", "--i": 5 } as CSSProperties}
+        >
+          <img
+            className={s.img}
+            src={mapArt}
+            alt=""
+            loading="eager"
+            decoding="async"
+          />
+          <span className={s.label}>
+            <span className={s.name}>Mapa świata</span>
+            <span className={s.blurb}>Kontynenty, krainy i miasta Azeroth</span>
+          </span>
+          <ArrowUpRight className={s.arrow} size={18} aria-hidden="true" />
+        </Link>
         <Link
           to={kindHref("ingredient")}
           className={`${s.tile} ${s.herbs}`}
