@@ -53,11 +53,13 @@ export function editDistance(a: string, b: string, max: number): number {
 /**
  * Does `token` (folded) match `word` (folded) within its typo budget, as the whole word or as its start
  * ("kual" → "kula", "ognai" → "ognia", "fierbal" → "fireball")? Exact/prefix hits are the caller's business.
+ * Tokens under 5 letters only match whole words: as a prefix "pech" would hit "pochodzenia", "mechanika", "technik".
  */
 export function typoMatch(token: string, word: string): boolean {
   const max = typoBudget(token.length);
   if (!max || word.length < 3) return false;
   if (editDistance(token, word, max) <= max) return true;
+  if (token.length < 5) return false;
   // Prefix of a longer word: compare against word starts of nearby lengths.
   for (let len = token.length - max; len <= token.length + max; len++) {
     if (len < 3 || len >= word.length) continue;
