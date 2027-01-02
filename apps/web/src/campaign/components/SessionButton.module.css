@@ -1,0 +1,27 @@
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+/* It stands on the campaign's picture, so it has a ground of its own. */
+.done {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding-inline: 14px;
+  border-radius: var(--r-md);
+  background: var(--bg-board);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.done svg {
+  color: var(--tone-success);
+}
+/* The bar has no room for words there; the button keeps its name for a screen reader. */
+@media (max-width: 700px) {
+  .words {
+    display: none;
+  }
+}

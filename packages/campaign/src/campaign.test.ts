@@ -12,6 +12,7 @@ import {
   isAllowed,
   newNpcId,
   parseAction,
+  sessionStart,
   startedTurn,
   stateForPlayers,
   syncCharacters,
@@ -634,6 +635,21 @@ test("passing time is remembered past a fight's end, and never comes from a requ
   assert.equal(state.combat, started.combat);
   assert.deepEqual(run(state, { type: "endCombat" }).lastTimePassed, passed);
   assert.equal(parseAction({ type: "timePassed", ...passed }), null);
+});
+
+test("the start of a session is remembered after more time passes", () => {
+  const begun = { minutes: 0, newDay: false, newSession: true, at: 1_000 };
+  const state = run(started, { type: "timePassed", ...begun });
+  assert.equal(sessionStart(state), 1_000);
+  const later = { minutes: 60, newDay: false, at: 2_000 };
+  assert.equal(
+    sessionStart(run(state, { type: "timePassed", ...later })),
+    1_000,
+  );
+  assert.equal(sessionStart(started), undefined);
+  // A campaign saved before the start had its own field.
+  assert.equal(sessionStart({ lastTimePassed: begun }), 1_000);
+  assert.equal(sessionStart({ lastTimePassed: later }), undefined);
 });
 
 test("only the owner answers a rule that asks; the day's answer lasts until the next day", () => {

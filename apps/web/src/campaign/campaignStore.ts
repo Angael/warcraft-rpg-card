@@ -412,11 +412,17 @@ export const awardCampaignXp = async (id: string, award: XpAward) => {
 };
 
 /** The GM passes time: the API renews every character's save and remembers it (`lastTimePassed`). */
-export const passCampaignTime = async (id: string, elapsed: Elapsed) => {
+const passCampaignTime = async (id: string, elapsed: Elapsed) => {
   const view = await campaignApi.passTime(id, elapsed);
   applyView(view);
   void loadCharacters(view);
 };
+/** The same, with false instead of an error. */
+export const passTime = (id: string, elapsed: Elapsed): Promise<boolean> =>
+  passCampaignTime(id, elapsed).then(
+    () => true,
+    () => false,
+  );
 
 export const replaceCampaignInvite = async (id: string) =>
   applyView(await campaignApi.replaceInvite(id));

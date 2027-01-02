@@ -1,7 +1,6 @@
 import { Card } from "@/ui";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { Elapsed } from "@wrpg/campaign";
-import { MOCK_WORLD } from "../world/mockWorld";
 import type { TimeGain } from "./TimeGains";
 import { TimePassedForm } from "./TimePassed";
 
@@ -30,11 +29,6 @@ type Story = StoryObj<typeof meta>;
 
 /** On a player's own sheet. */
 export const Player: Story = {};
-
-/** The GM's, with the calendar and the clock on: how long, or until which hour, and what comes. */
-export const WithClock: Story = {
-  args: { world: MOCK_WORLD, onMove: () => {} },
-};
 
 export const Sending: Story = {
   args: { sending: true },

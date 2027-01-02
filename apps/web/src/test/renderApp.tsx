@@ -46,7 +46,17 @@ export async function openApp(path: string) {
   return userEvent.setup({ delay: null });
 }
 
+/**
+ * What is under the stub of a test. A delayed save may still go out after its test has ended: with the real `fetch` it
+ * would reach for the network, and its error would fail whichever test runs next.
+ */
+const noNetwork = () => {
+  globalThis.fetch = async () => new Response(null, { status: 204 });
+};
+noNetwork();
+
 beforeEach(() => {
+  noNetwork();
   localStorage.clear();
   sessionStorage.clear();
   api = () => undefined;
