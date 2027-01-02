@@ -423,3 +423,11 @@ export const replaceCampaignInvite = async (id: string) =>
 
 export const renameCampaign = async (id: string, name: string) =>
   applyView(await campaignApi.rename(id, name));
+
+/** The campaign's picture (see prepareCover); null takes it away. */
+export const setCampaignCover = async (id: string, picture: Blob | null) =>
+  applyView(
+    await (picture
+      ? campaignApi.setCover(id, picture)
+      : campaignApi.removeCover(id)),
+  );

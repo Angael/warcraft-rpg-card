@@ -1,7 +1,8 @@
 /**
  * Why: the page at `/campaigns/:id/settings`: what is done once in a while, so it does not clutter the table.
- * The GM renames the campaign, invites players, turns the optional parts on and off (calendar, hour, weather), sets who is away, removes characters and deletes the
- * campaign; a player sees who runs it and can leave.
+ * On top is the campaign's picture and name (CampaignBanner), which the GM changes there. Under it the GM has the party with the
+ * invite link (who is away, removing characters) beside the optional parts (calendar, hour, weather) and deleting the campaign;
+ * a player sees who runs it and can leave.
  * Use in: App route. Keep out: anything needed during play (CampaignPage).
  */
 import { campaignApi } from "@/campaign/campaignApi";
@@ -11,7 +12,9 @@ import {
   renameCampaign,
   replaceCampaignInvite,
   sendCampaignAction,
+  setCampaignCover,
 } from "@/campaign/campaignStore";
+import { CampaignBanner } from "@/campaign/components/CampaignBanner";
 import { ConfirmDialog } from "@/campaign/components/ConfirmDialog";
 import {
   CopyInviteButton,
@@ -20,75 +23,31 @@ import {
 import { CharacterPortrait } from "@/campaign/components/Portrait";
 import { FeatureSwitches } from "@/campaign/world/components/FeatureSwitches";
 import { characterSubtitle } from "@/components/characters/CharacterRow";
-import {
-  Button,
-  Group,
-  IconButton,
-  Stack,
-  Switch,
-  Text,
-  TextInput,
-  Title,
-} from "@/ui";
-import {
-  type CampaignCharacter,
-  type CampaignView,
-  MAX_NAME,
-} from "@wrpg/campaign";
-import { ArrowLeft, RefreshCw } from "lucide-react";
+import { Button, Card, IconButton, Switch, TextInput, cx } from "@/ui";
+import type { CampaignCharacter, CampaignView } from "@wrpg/campaign";
+import { ArrowLeft, LogOut, RefreshCw, Trash2, UserMinus } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { CampaignProblems, LiveCampaignGate } from "./CampaignGate";
-import s from "./campaigns.module.css";
+import s from "./CampaignSettingsPage.module.css";
+import page from "./campaigns.module.css";
 
 /** Runs a request and shows the page's error when it fails. */
 type Run = (request: () => Promise<unknown>) => Promise<boolean>;
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({
+  title,
+  about,
+  children,
+}: { title: string; about?: ReactNode; children: ReactNode }) {
   return (
-    <Stack component="section" gap="xs">
-      <Title order={3}>{title}</Title>
+    <Card component="section" padding="lg" className={s.section}>
+      <div>
+        <h2 className={s.title}>{title}</h2>
+        {about ? <p className={s.about}>{about}</p> : null}
+      </div>
       {children}
-    </Stack>
-  );
-}
-
-function NameForm({ view, run }: { view: CampaignView; run: Run }) {
-  const [draft, setDraft] = useState(view.name);
-  const [saving, setSaving] = useState(false);
-  const name = draft.trim();
-  return (
-    <form
-      onSubmit={async (event) => {
-        event.preventDefault();
-        if (!name || name === view.name || saving) return;
-        setSaving(true);
-        await run(async () => {
-          await renameCampaign(view.id, name);
-          await refreshCampaignList();
-        });
-        setSaving(false);
-      }}
-    >
-      <Group gap="sm" align="flex-end">
-        <TextInput
-          className={s.grow}
-          label="Nazwa kampanii"
-          maxLength={MAX_NAME}
-          value={draft}
-          onChange={(event) => setDraft(event.currentTarget.value)}
-        />
-        <Button
-          type="submit"
-          size="md"
-          variant="light"
-          loading={saving}
-          disabled={!name || name === view.name}
-        >
-          Zapisz
-        </Button>
-      </Group>
-    </form>
+    </Card>
   );
 }
 
@@ -99,11 +58,12 @@ function Invite({
 }: { view: CampaignView; code: string; run: Run }) {
   const [replacing, setReplacing] = useState(false);
   return (
-    <Section title="Zaproszenie">
-      <Text size="sm" color="secondary">
+    <div className={s.invite}>
+      <h3 className={s.inviteTitle}>Zaproś graczy</h3>
+      <p className={s.about}>
         Każdy, kto ma ten link, może dołączyć ze swoją postacią.
-      </Text>
-      <Group gap="sm">
+      </p>
+      <div className={s.inviteLink}>
         <TextInput
           className={s.grow}
           aria-label="Link z zaproszeniem"
@@ -119,7 +79,7 @@ function Invite({
         >
           Nowy link
         </Button>
-      </Group>
+      </div>
       {replacing ? (
         <ConfirmDialog
           title="Utworzyć nowy link?"
@@ -131,11 +91,12 @@ function Invite({
           zostają.
         </ConfirmDialog>
       ) : null}
-    </Section>
+    </div>
   );
 }
 
-function SettingsContent({
+/** The page without its loading: also for stories. */
+export function SettingsContent({
   view,
   campaign,
 }: { view: CampaignView; campaign: LiveCampaign }) {
@@ -173,16 +134,19 @@ function SettingsContent({
   const member = (entry: CampaignCharacter) => {
     const { participantId, name, ownerName } = entry;
     const character = campaign.characters[participantId]?.character;
-    const inCombat = view.state.participants.find(
-      (p) => p.id === participantId,
-    )?.inCombat;
+    const inCombat =
+      view.state.participants.find((p) => p.id === participantId)?.inCombat ??
+      true;
     return (
       <li key={participantId} className={s.member} aria-label={name}>
-        <div className={s.memberIdentity}>
+        <div
+          className={s.identity}
+          data-away={(isGm && !inCombat) || undefined}
+        >
           <CharacterPortrait name={name} character={character} />
-          <div>
-            <Text weight="bold">{name}</Text>
-            <Text size="sm" color="secondary">
+          <div className={s.names}>
+            <p className={s.name}>{name}</p>
+            <p className={s.about}>
               {[
                 isGm ? `Gra ${ownerName}` : null,
                 character &&
@@ -191,113 +155,144 @@ function SettingsContent({
               ]
                 .filter(Boolean)
                 .join(" · ")}
-            </Text>
+            </p>
           </div>
         </div>
         {isGm ? (
-          <Switch
-            label="Gra w walce"
-            aria-label={`Gra w walce: ${name}`}
-            checked={inCombat ?? true}
-            onChange={(event) => {
-              const { checked } = event.currentTarget;
-              void sendCampaignAction(view.id, {
-                type: "setInCombat",
-                participantId,
-                inCombat: checked,
-              }).then((ok) => setFailed(!ok));
-            }}
-          />
-        ) : null}
-        <Button
-          size="compact-md"
-          variant="subtle"
-          tone="danger"
-          aria-label={`${isGm ? "Usuń z kampanii" : "Opuść kampanię"}: ${name}`}
-          onClick={() => setRemoving(entry)}
-        >
-          {isGm ? "Usuń z kampanii" : "Opuść kampanię"}
-        </Button>
+          <>
+            <Switch
+              label="Gra w walce"
+              aria-label={`Gra w walce: ${name}`}
+              checked={inCombat}
+              onChange={(event) => {
+                const { checked } = event.currentTarget;
+                void sendCampaignAction(view.id, {
+                  type: "setInCombat",
+                  participantId,
+                  inCombat: checked,
+                }).then((ok) => setFailed(!ok));
+              }}
+            />
+            <IconButton
+              className={s.remove}
+              size={40}
+              tooltip="Usuń z kampanii"
+              aria-label={`Usuń z kampanii: ${name}`}
+              onClick={() => setRemoving(entry)}
+            >
+              <UserMinus size={18} />
+            </IconButton>
+          </>
+        ) : (
+          <Button
+            variant="light"
+            tone="danger"
+            leftSection={<LogOut size={16} />}
+            aria-label={`Opuść kampanię: ${name}`}
+            onClick={() => setRemoving(entry)}
+          >
+            Opuść kampanię
+          </Button>
+        )}
       </li>
     );
   };
 
   return (
-    <main className={`${s.page} ${s.settings}`}>
-      <header className={s.head}>
-        {/* The GM has the campaign's tabs (Stół, Materiały, Ustawienia) in the top bar. */}
-        {isGm ? null : (
-          <IconButton
-            className={s.back}
-            size={40}
-            tooltip="Wróć do kampanii"
-            component={Link}
-            to={`/campaigns/${view.id}`}
-          >
-            <ArrowLeft size={18} />
-          </IconButton>
-        )}
-        <h1 className={s.title}>Ustawienia kampanii</h1>
-      </header>
+    <main className={cx(page.page, s.page)} data-player={!isGm || undefined}>
+      <CampaignBanner
+        name={view.name}
+        coverUrl={view.coverUrl}
+        {...(isGm
+          ? {
+              about: "Prowadzisz tę kampanię",
+              onRename: (name: string) =>
+                run(async () => {
+                  await renameCampaign(view.id, name);
+                  void refreshCampaignList();
+                }),
+              onCover: (picture: Blob | null) =>
+                run(async () => {
+                  await setCampaignCover(view.id, picture);
+                  void refreshCampaignList();
+                }),
+            }
+          : {
+              about: `Prowadzi ${view.gmName}`,
+              // The GM has the campaign's tabs (Stół, Materiały, Ustawienia) in the top bar.
+              leading: (
+                <Button
+                  component={Link}
+                  to={`/campaigns/${view.id}`}
+                  variant="default"
+                  leftSection={<ArrowLeft size={16} />}
+                >
+                  Wróć do kampanii
+                </Button>
+              ),
+            })}
+      />
 
       <CampaignProblems offline={campaign.offline} failed={failed} />
 
-      {isGm ? (
-        <NameForm view={view} run={run} />
-      ) : (
-        <Text>Kampanię prowadzi {view.gmName}.</Text>
-      )}
-      {view.inviteCode ? (
-        <Invite view={view} code={view.inviteCode} run={run} />
-      ) : null}
-
-      {members.length ? (
-        <Section title={isGm ? "Gracze" : "Twoje postacie"}>
-          {isGm ? (
-            <Text size="sm" color="secondary">
-              Wyłącz „Gra w walce”, gdy gracza nie ma: kolejka pominie jego
-              postać.
-            </Text>
-          ) : null}
-          <ul className={s.members}>{members.map(member)}</ul>
-        </Section>
-      ) : null}
-
-      {isGm ? (
-        <Section title="Dodatki">
-          <Text size="sm" color="secondary">
-            Włącz to, czego potrzebuje wasz stół. Wyłączone znika u wszystkich,
-            a po włączeniu wraca bez zmian.
-          </Text>
-          <FeatureSwitches
-            campaignId={view.id}
-            world={view.state.world}
-            onChange={(feature, on) =>
-              void sendCampaignAction(view.id, {
-                type: "setFeature",
-                feature,
-                on,
-              }).then((ok) => setFailed(!ok))
+      <div className={s.columns}>
+        {isGm || members.length ? (
+          <Section
+            title={isGm ? "Gracze" : "Twoje postacie"}
+            about={
+              !isGm
+                ? null
+                : members.length
+                  ? "Wyłącz „Gra w walce”, gdy gracza nie ma: kolejka pominie jego postać."
+                  : "Nikt jeszcze nie dołączył. Wyślij graczom link z zaproszeniem."
             }
-          />
-        </Section>
-      ) : null}
-
-      {isGm ? (
-        <Section title="Usunięcie kampanii">
-          <Text size="sm" color="secondary">
-            Karty postaci zostają na kontach graczy.
-          </Text>
-          <Button
-            variant="outline"
-            tone="danger"
-            style={{ alignSelf: "flex-start" }}
-            onClick={() => setDeleting(true)}
           >
-            Usuń kampanię
-          </Button>
-        </Section>
-      ) : null}
+            {members.length ? (
+              <ul className={s.members}>{members.map(member)}</ul>
+            ) : null}
+            {view.inviteCode ? (
+              <Invite view={view} code={view.inviteCode} run={run} />
+            ) : null}
+          </Section>
+        ) : null}
+
+        {isGm ? (
+          <div className={s.side}>
+            <Section
+              title="Dodatki"
+              about="Włącz to, czego potrzebuje wasz stół. Wyłączone znika u wszystkich, a po włączeniu wraca bez zmian."
+            >
+              <FeatureSwitches
+                campaignId={view.id}
+                world={view.state.world}
+                onChange={(feature, on) =>
+                  void sendCampaignAction(view.id, {
+                    type: "setFeature",
+                    feature,
+                    on,
+                  }).then((ok) => setFailed(!ok))
+                }
+              />
+            </Section>
+            <Card component="section" padding="lg" className={s.delete}>
+              <div className={s.grow}>
+                <h2 className={s.inviteTitle}>Usunięcie kampanii</h2>
+                <p className={s.about}>
+                  Karty postaci zostają na kontach graczy.
+                </p>
+              </div>
+              <Button
+                variant="outline"
+                tone="danger"
+                leftSection={<Trash2 size={16} />}
+                onClick={() => setDeleting(true)}
+              >
+                Usuń kampanię
+              </Button>
+            </Card>
+          </div>
+        ) : null}
+      </div>
 
       {removing ? (
         <ConfirmDialog

@@ -106,44 +106,6 @@
   list-style: none;
 }
 
-/* What the GM has shown lies under the party. */
-.settings {
-  width: min(100%, 760px);
-  gap: 24px;
-}
-
-.back {
-  margin-left: -11px;
-}
-
-.members {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.member {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 20px;
-  padding-block: 10px;
-  border-top: 1px solid var(--border);
-}
-.member:first-child {
-  border-top: 0;
-}
-.memberIdentity {
-  flex: 1 1 260px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.grow {
-  flex: 1 1 200px;
-}
-
 .onArtError {
   color: var(--accent-3);
   font-weight: 700;
