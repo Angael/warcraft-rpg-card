@@ -25,7 +25,7 @@ function stampOf(key: string, size: number, draw: (c: Pen) => void) {
   let canvas = cache.get(id);
   if (canvas) return canvas;
   canvas = new OffscreenCanvas(size * 2, size * 2);
-  const c = canvas.getContext("2d")!;
+  const c = canvas.getContext("2d", { willReadFrequently: true })!;
   c.scale(size, size);
   c.translate(1, 1.5);
   c.lineJoin = c.lineCap = "round";

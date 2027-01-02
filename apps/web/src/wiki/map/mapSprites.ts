@@ -292,7 +292,7 @@ function stamp(key: string, draw: Drawing, size: number, ink: Ink) {
   if (picture) return picture;
   const side = Math.ceil(size * 1.2);
   picture = new OffscreenCanvas(side, side);
-  const c = picture.getContext("2d")!;
+  const c = picture.getContext("2d", { willReadFrequently: true })!;
   c.scale(size / 100, size / 100);
   c.translate(10, 10);
   c.lineJoin = c.lineCap = "round";

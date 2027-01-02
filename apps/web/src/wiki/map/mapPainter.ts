@@ -187,8 +187,11 @@ export class MapPainter {
     const [left, top] = [column * side, row * side];
     const edge = Math.round(TILE * this.density);
     const canvas = new OffscreenCanvas(edge, edge);
+    // Worker canvases otherwise share the compositor GPU queue. Keep rasterisation
+    // and its source stamps CPU-backed and transfer only the finished tile.
     const c = canvas.getContext("2d", {
       alpha: false,
+      willReadFrequently: true,
     })!;
     c.scale(canvas.width / side, canvas.width / side);
     c.translate(-left, -top);
@@ -614,7 +617,7 @@ const ROSE = { x: 980, y: 1330 };
  * The samples wrap at the edges so neighbouring tiles share the same shade. */
 function paperGrain() {
   const tile = new OffscreenCanvas(TILE, TILE);
-  const c = tile.getContext("2d")!;
+  const c = tile.getContext("2d", { willReadFrequently: true })!;
   const pixels = c.createImageData(TILE, TILE);
   const layers = [8, 32, 128, 512].map((n) => {
     const samples = Float32Array.from(
