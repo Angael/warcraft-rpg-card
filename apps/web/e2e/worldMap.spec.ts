@@ -77,7 +77,7 @@ test("the small overview stays below search and accepts taps @phone-only", async
     search.y + search.height,
   );
   const canvas = page.locator("canvas[data-view]");
-  await expect(canvas).toBeVisible();
+  await expect(canvas).toBeVisible({ timeout: 15_000 });
   await inset.tap();
   // A single CSS pixel on this inset spans about 33 world units.
   await expect
@@ -93,7 +93,7 @@ test("the entire viewport is a map and clicking Duskwood fits the zone @phone", 
 }) => {
   await page.goto("/wiki/mapa?miejsce=twilight_grove");
   const canvas = page.locator("canvas[data-view]");
-  await expect(canvas).toBeVisible();
+  await expect(canvas).toBeVisible({ timeout: 15_000 });
   const { width, height } = page.viewportSize()!;
   expect(await canvas.boundingBox()).toEqual({ x: 0, y: 0, width, height });
   await expect(

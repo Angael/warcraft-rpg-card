@@ -26,7 +26,7 @@ function stampOf(key: string, size: number, draw: (c: Pen) => void) {
   let canvas = cache.get(id);
   if (canvas) return canvas;
   canvas = new OffscreenCanvas(size * 2, size * 2);
-  const c = canvas.getContext("2d")!;
+  const c = canvas.getContext("2d", { willReadFrequently: true })!;
   c.scale(size, size);
   c.translate(1, 1.5);
   c.lineJoin = c.lineCap = "round";
@@ -259,7 +259,14 @@ function rock(c: Pen, ink: Ink, kind: Rock, variant: number) {
     c.quadraticCurveTo(x + length * 0.5, y * 0.2, x + length, y);
     c.stroke();
   }
+  // Fade the whole stamp, including ink and hatching, into the underlying relief.
   c.globalAlpha = 1;
+  c.globalCompositeOperation = "destination-in";
+  const fade = c.createLinearGradient(0, -0.14, 0, 0.07);
+  fade.addColorStop(0, ink.ink);
+  fade.addColorStop(1, "transparent");
+  c.fillStyle = fade;
+  c.fillRect(-1, -1.5, 2, 2);
 }
 
 const LEAVES: Record<Tree, keyof Ink> = {
