@@ -10,10 +10,10 @@ test("cities stay passive, regions focus and navigation clears focus", async ({
   await expect(card("Stormwind")).toBeVisible();
 
   const map = page.getByRole("region", { name: /^Mapa\./ });
-  const canvas = map.locator(":scope > canvas");
+  // Match and read in one browser operation. A new frame can clear data-view after a separate assertion.
+  const canvas = map.locator(":scope > canvas[data-view]");
   /** Where the map came to rest: the middle and the scale. */
   const view = async () => {
-    await expect(canvas).toHaveAttribute("data-view", /./);
     const [x, y, k] = (await canvas.getAttribute("data-view"))!
       .split(" ")
       .map(Number);
