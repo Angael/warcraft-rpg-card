@@ -74,7 +74,7 @@ const voldun: SurveyChart = {
     ],
     ["goldtusk_inn", "Goldtusk Inn", "village", 1660, 1590, [1700, 1530]],
     ["atulaman", "Atul’Aman", "temple", 1812, 1745, [1940, 1620]],
-    ["cracked_coast", "The Cracked Coast", "grove", 985, 1735, [1085, 1700]],
+    ["cracked_coast", "The Cracked Coast", "grove", 985, 1735, [1135, 1700]],
     ["withering_gulch", "Withering Gulch", "grove", 2066, 1700, [2110, 1630]],
     ["zulahjin", "Zul’Ahjin", "ruin", 1874, 1905, [2050, 1790]],
     [
@@ -96,7 +96,7 @@ const voldun: SurveyChart = {
     vorrik: [1815, 870],
     akunda: [2060, 2390],
     tortaka: [2420, 480],
-    sethraliss: [1020, 1290],
+    sethraliss: [1190, 1235],
   },
   replaces: {
     junctions: [],
