@@ -31,7 +31,7 @@ const PREFIX =
   /^((?:[ \t]*>[ ]?)*)([ \t]*)(?:(#{1,6})(?:[ \t]+|$)|([-*+]|\d+[.)])(?:[ \t]+(\[[ xX]\])(?:[ \t]+|$)|[ \t]+|$))?/;
 const CALLOUT = /^\[!(\w+)\][+-]?[ \t]*/;
 
-const prefixOf = (text: string) => {
+export const prefixOf = (text: string) => {
   const [whole = "", quote = "", indent = "", hashes, bullet, box] =
     PREFIX.exec(text) ?? [];
   return {
@@ -138,6 +138,55 @@ function spaceBeforeMarks({ doc }: EditorState, kind: Inline, at: number) {
 /** Texts in which a word has just been marked: the same button once more takes the marks off. */
 const justMarked = new WeakSet<Text>();
 
+/** "***words*|**": out of the italics, still in the bold; until something is written the tree sees both. */
+const justLeft = new WeakMap<Text, { kind: Inline; at: number }>();
+const isJustLeft = (doc: Text, kind: Inline, at: number) => {
+  const left = justLeft.get(doc);
+  return left?.kind === kind && left.at === at;
+};
+
+/** Closes one mark at the end of its words. The marks that end there too stay open, so this one must be the inner one. */
+function leaveRun(
+  state: EditorState,
+  kind: Inline,
+  run: SyntaxNode,
+  head: number,
+): { changes?: ChangeSpec; at: number; isInside: boolean } {
+  const { mark } = INLINE[kind];
+  const others = (Object.keys(INLINE) as Inline[])
+    .filter((other) => other !== kind)
+    .flatMap((other) => {
+      const around = runAround(state, other, head, head);
+      const isEnding =
+        around && /^[*~`]*$/.test(state.doc.sliceString(head, around.to));
+      return isEnding ? [{ run: around, mark: INLINE[other].mark }] : [];
+    })
+    .sort((a, b) => a.run.from - b.run.from);
+  const sizes = others.reduce((sum, other) => sum + other.mark.length, 0);
+  const from = Math.min(run.from, ...others.map((other) => other.run.from));
+  const start = Math.max(
+    run.from + mark.length,
+    ...others.map((other) => other.run.from + other.mark.length),
+  );
+  const end = Math.max(run.to, ...others.map((other) => other.run.to));
+  // Only marks standing together can change places.
+  if (
+    !others.length ||
+    start - from !== sizes + mark.length ||
+    end - head !== sizes + mark.length
+  )
+    return { at: run.to, isInside: false };
+  const outer = others.map((other) => other.mark);
+  return {
+    changes: [
+      { from, to: start, insert: outer.join("") + mark },
+      { from: head, to: end, insert: mark + outer.reverse().join("") },
+    ],
+    at: head + mark.length,
+    isInside: true,
+  };
+}
+
 export const toggleInline =
   (kind: Inline): Command =>
   (view) => {
@@ -145,6 +194,7 @@ export const toggleInline =
     const { mark, node } = INLINE[kind];
     const size = mark.length;
     let hasMarkedWord = false;
+    let left: number | null = null;
     const change = state.changeByRange((range) => {
       const { from, to, head } = range;
       const moved = (changes: ChangeSpec[], start = from, end = to) => {
@@ -164,10 +214,14 @@ export const toggleInline =
         const run = runAround(state, kind, head, head);
         if (run) {
           const rest = state.doc.sliceString(head, run.to);
-          // At the end of the marked words: what comes next is plain.
-          return /^[*~`]+$/.test(rest) && !justMarked.has(state.doc)
-            ? { range: EditorSelection.cursor(run.to) }
-            : moved(unmark(run, size));
+          const isLeft = isJustLeft(state.doc, kind, head);
+          if (isLeft) return { range: EditorSelection.cursor(head - size) };
+          if (!/^[*~`]+$/.test(rest) || justMarked.has(state.doc))
+            return moved(unmark(run, size));
+          // At the end of the marked words: what comes next is without this mark, and keeps the others.
+          const { changes, at, isInside } = leaveRun(state, kind, run, head);
+          if (isInside) left = at;
+          return { changes, range: EditorSelection.cursor(at) };
         }
         if (isInEmptyMarks(state, kind, head))
           return moved([
@@ -233,6 +287,8 @@ export const toggleInline =
       scrollIntoView: true,
     });
     if (hasMarkedWord) justMarked.add(transaction.newDoc);
+    if (left !== null) justLeft.set(transaction.newDoc, { kind, at: left });
+    else justLeft.delete(transaction.newDoc);
     view.dispatch(transaction);
     return true;
   };
@@ -347,37 +403,6 @@ export const setLines =
     });
     return true;
   };
-
-/**
- * Enter in an empty item or an empty quoted line: out of the list or the box. An empty line is left behind, because without
- * it the next words would still belong to what has just been left.
- */
-export const leaveBlock: Command = (view) => {
-  const { state } = view;
-  const { head, empty } = state.selection.main;
-  const line = state.doc.lineAt(head);
-  const { length, quote, indent, list } = prefixOf(line.text);
-  if (
-    !empty ||
-    line.text.length !== length ||
-    head !== line.to ||
-    (!quote && !list) ||
-    // An item inside another only moves out by one.
-    indent
-  )
-    return false;
-  const outer = list ? quote : quote.replace(/>\s*$/, "");
-  const above = textOfLine(state, line.number - 1);
-  const isApart = above.trim() === outer.trim();
-  const insert = `${isApart ? "" : `${outer.trimEnd()}\n`}${outer}`;
-  view.dispatch({
-    changes: { from: line.from, to: line.to, insert },
-    selection: { anchor: line.from + insert.length },
-    userEvent: "input",
-    scrollIntoView: true,
-  });
-  return true;
-};
 
 /* ---------- Quotes and callouts ---------- */
 
@@ -616,6 +641,31 @@ export const insertLink: Command = (view) => {
   return true;
 };
 
+/**
+ * Enter and Tab while a link is written: from its words to its address, and from the address out of the link. Enter then also
+ * starts the new line it stands for.
+ */
+export const leaveLink =
+  (key: "Enter" | "Tab"): Command =>
+  (view) => {
+    const { from, to } = view.state.selection.main;
+    const link = linkAt(view.state);
+    const url = link?.getChild("URL");
+    const label = link?.getChildren("LinkMark")[1];
+    if (!link || !url || !label || from <= link.from || to >= link.to)
+      return false;
+    const isInAddress = from >= url.from;
+    // Enter in the middle of the words breaks them, as anywhere.
+    if (!isInAddress && key === "Enter" && from !== label.from) return false;
+    view.dispatch({
+      selection: isInAddress
+        ? { anchor: link.to }
+        : { anchor: url.from, head: url.to },
+      scrollIntoView: true,
+    });
+    return !isInAddress || key === "Tab";
+  };
+
 /* ---------- What is on at the caret ---------- */
 
 export type Format = Record<Inline, boolean> & {
@@ -634,9 +684,10 @@ export function formatOf(state: EditorState): Format {
   const words = empty ? [] : wordsIn(state, from, to);
   const isOn = (kind: Inline) =>
     empty
-      ? Boolean(runAround(state, kind, head, head)) ||
-        isInEmptyMarks(state, kind, head) ||
-        spaceBeforeMarks(state, kind, head) > 0
+      ? !isJustLeft(state.doc, kind, head) &&
+        (Boolean(runAround(state, kind, head, head)) ||
+          isInEmptyMarks(state, kind, head) ||
+          spaceBeforeMarks(state, kind, head) > 0)
       : words.length > 0 &&
         words.every((part) => runAround(state, kind, part.from, part.to));
   const lines = chosenLines(state).map(({ text }) => prefixOf(text));

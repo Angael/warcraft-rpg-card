@@ -5,7 +5,8 @@ import { EditorState } from "@codemirror/state";
 import { type Command, EditorView } from "@codemirror/view";
 import { describe, expect, it } from "vitest";
 import { ACTIONS, formatKeys, keyLabel } from "./actions";
-import { formatOf, leaveBlock, toggleBox } from "./format";
+import { formatOf, leaveLink, toggleBox } from "./format";
+import { leaveBlock, moveItems } from "./lists";
 import {
   addColumn,
   addRow,
@@ -78,7 +79,7 @@ describe("marks inside a line", () => {
     // Line by line, past the bullets.
     ["‹- raz\n- dwa›", "‹- **raz**\n- **dwa›**"],
     ["‹- **raz**\n- **dwa**›", "‹- raz\n- dwa›"],
-  ])("bold: %j → %j", (from, to) => {
+  ])("bold: %j to %j", (from, to) => {
     expect(edited(from, bold.run)).toBe(to);
   });
 
@@ -143,9 +144,57 @@ it.each([
   ["> a\n> |", "> a\n\n|"],
   ["> - a\n> - |", "> - a\n>\n> |"],
   ["- [ ] a\n\n- [ ] |", "- [ ] a\n\n|"],
+  ["1. a\n   1. b\n   2. |", "1. a\n   1. b\n2. |"],
 ])("Enter leaves an empty item or quoted line: %j", (from, to) => {
   expect(edited(from, leaveBlock)).toBe(to);
 });
+
+it.each<[string, Command, string]>([
+  ["1. a\n2. b|", moveItems(1), "1. a\n   1. b|"],
+  ["1. a\n2. b|\n3. c", moveItems(1), "1. a\n   1. b|\n2. c"],
+  [
+    "1. a\n   1. b\n   2. c|\n2. d",
+    moveItems(-1),
+    "1. a\n   1. b\n2. c|\n3. d",
+  ],
+  ["- a\n- ‹b\n- c›", moveItems(1), "- a\n  - ‹b\n  - c›"],
+  ["- a\n- b|\n  - c\n- d", moveItems(1), "- a\n  - b|\n    - c\n- d"],
+  ["- a|", moveItems(1), "- a|"],
+  ["3. a\n4. b|", moveItems(-1), "3. a\n4. b|"],
+  ["> 1. a\n> 2. b|", moveItems(1), "> 1. a\n>    1. b|"],
+])("Tab and Shift+Tab move items: %j", (from, run, to) => {
+  expect(edited(from, run)).toBe(to);
+});
+
+it("leaves a link with Tab and Enter", () => {
+  const link = "[a|](https://)";
+  expect(edited(link, leaveLink("Tab"))).toBe("[a](‹https://›)");
+  expect(edited(link, leaveLink("Enter"))).toBe("[a](‹https://›)");
+  expect(edited("[a](https://b.pl|)", leaveLink("Tab"))).toBe(
+    "[a](https://b.pl)|",
+  );
+  expect(leaveLink("Enter")(open("[a](https://b.pl|)"))).toBe(false);
+  expect(leaveLink("Tab")(open("a|"))).toBe(false);
+});
+
+it.each<[string, Command, string, string]>([
+  ["***pies|***", italic.run, "***pies*| tu**", "bold"],
+  ["***pies|***", bold.run, "***pies**| tu*", "italic"],
+  ["**~~pies|~~**", bold.run, "~~**pies**| tu~~", "strike"],
+])(
+  "turning one mark off at the end keeps the other: %j",
+  (from, run, to, kept) => {
+    const view = open(from);
+    run(view);
+    const on = formatOf(view.state);
+    expect(["bold", "italic", "strike"].filter((k) => on[k as "bold"])).toEqual(
+      [kept],
+    );
+    const { head } = view.state.selection.main;
+    view.dispatch({ changes: { from: head, insert: " tu" } });
+    expect(read(view)).toBe(to);
+  },
+);
 
 describe("blocks and links", () => {
   it.each<[string, Command, string]>([

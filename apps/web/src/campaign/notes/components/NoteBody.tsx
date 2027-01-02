@@ -9,14 +9,11 @@ import {
   defaultKeymap,
   history,
   historyKeymap,
-  indentLess,
-  indentMore,
+  redo,
 } from "@codemirror/commands";
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
-import { syntaxTree } from "@codemirror/language";
 import { Annotation, EditorState, Prec, Transaction } from "@codemirror/state";
 import {
-  type Command,
   EditorView,
   keymap,
   placeholder as placeholderText,
@@ -24,7 +21,8 @@ import {
 import { MAX_NOTE_TEXT } from "@wrpg/campaign";
 import { useEffect, useRef, useState } from "react";
 import { formatKeys } from "../editor/actions";
-import { type Format, formatOf, leaveBlock } from "../editor/format";
+import { type Format, formatOf, leaveLink } from "../editor/format";
+import { leaveBlock, moveItems } from "../editor/lists";
 import { liveMarkdown } from "../editor/liveMarkdown";
 import { moveCell, nextRow } from "../editor/table";
 import { FormatBar } from "./FormatBar";
@@ -45,21 +43,6 @@ const theme = EditorView.theme({
   ".cm-placeholder": { color: "var(--text-faint)" },
 });
 
-/** Tab moves a list item deeper; anywhere else it leaves the text, as in any field. */
-const inList =
-  (command: Command): Command =>
-  (view) => {
-    const { state } = view;
-    const { from } = state.doc.lineAt(state.selection.main.head);
-    const text = state.doc.lineAt(from).text;
-    let node = syntaxTree(state).resolveInner(
-      from + (text.length - text.trimStart().length),
-      1,
-    );
-    while (node.name !== "ListItem" && node.parent) node = node.parent;
-    return node.name === "ListItem" && command(view);
-  };
-
 const hasFiles = (data: DataTransfer | null) => Boolean(data?.files.length);
 
 const extensionsOf = (label: string, placeholder: string) => [
@@ -69,6 +52,17 @@ const extensionsOf = (label: string, placeholder: string) => [
   theme,
   EditorView.lineWrapping,
   placeholderText(placeholder),
+  // The caret stays clear of what covers the page: NoteBody.module.css says how much.
+  EditorView.scrollMargins.of(({ dom }) => {
+    if (!dom.parentElement) return null;
+    const { scrollMarginTop, scrollMarginBottom } = getComputedStyle(
+      dom.parentElement,
+    );
+    return {
+      top: Number.parseFloat(scrollMarginTop) || 0,
+      bottom: Number.parseFloat(scrollMarginBottom) || 0,
+    };
+  }),
   EditorView.contentAttributes.of({
     "aria-label": label,
     "data-note-body": "",
@@ -80,15 +74,16 @@ const extensionsOf = (label: string, placeholder: string) => [
     keymap.of([
       { key: "Tab", run: moveCell(1), shift: moveCell(-1) },
       { key: "Enter", run: nextRow, shift: nextRow },
+      { key: "Tab", run: leaveLink("Tab") },
+      { key: "Tab", run: moveItems(1), shift: moveItems(-1) },
+      { key: "Enter", run: leaveLink("Enter") },
       { key: "Enter", run: leaveBlock },
+      // The history has it on Linux and Mac only.
+      { key: "Mod-Shift-z", run: redo, preventDefault: true },
       ...formatKeys,
     ]),
   ),
-  keymap.of([
-    { key: "Tab", run: inList(indentMore), shift: inList(indentLess) },
-    ...historyKeymap,
-    ...defaultKeymap,
-  ]),
+  keymap.of([...historyKeymap, ...defaultKeymap]),
   // The API refuses a longer text.
   EditorState.changeFilter.of(
     (tr) =>

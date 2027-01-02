@@ -1,5 +1,8 @@
 .body {
   cursor: text;
+  /* Under the top bar with the format bar, and over a phone's tabs. */
+  scroll-margin: calc(var(--app-sticky-top, 80px) + 64px) 0
+    calc(var(--tabbar-space, env(safe-area-inset-bottom)) + 16px);
 }
 .withBar {
   display: flex;

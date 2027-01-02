@@ -466,3 +466,22 @@ test("the format bar writes what the players then see @phone", async ({
     "https://example.com",
   );
 });
+
+test("the line being written stays above the phone's tabs @phone-only", async ({
+  campaign: { gm },
+}) => {
+  await openNotes(gm);
+  await addNote(gm, "Pokoje");
+  for (let room = 1; room <= 30; room++) {
+    await gm.keyboard.type(`Pokój ${room}`);
+    await gm.keyboard.press("Enter");
+  }
+  await gm.keyboard.type("Smok");
+  const line = await gm.getByText("Smok").boundingBox();
+  const tabs = await gm
+    .getByRole("link", { name: "Ustawienia" })
+    .last()
+    .boundingBox();
+  if (!line || !tabs) throw new Error("Not on the page");
+  expect(line.y + line.height).toBeLessThan(tabs.y);
+});

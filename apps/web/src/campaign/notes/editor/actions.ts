@@ -110,12 +110,19 @@ export const formatKeys: KeyBinding[] = Object.values<Action>(OWN).flatMap(
 
 const isMac = /Mac|iP(hone|ad)/.test(navigator.platform);
 
-/** "Mod-Shift-x" as people know it: "Ctrl+Shift+X", on a Mac "⌘⇧X". */
-export const keyLabel = (key: string) => {
-  const parts = key.split("-").map((part) => part.toUpperCase());
-  return isMac
-    ? parts.map((p) => ({ MOD: "⌘", SHIFT: "⇧", ALT: "⌥" })[p] ?? p).join("")
-    : parts
-        .map((p) => ({ MOD: "Ctrl", SHIFT: "Shift", ALT: "Alt" })[p] ?? p)
-        .join("+");
-};
+/** "Mod-Shift-x" as people know it: "Ctrl+Shift+X", on a Mac "Cmd+Shift+X". */
+export const keyLabel = (key: string) =>
+  key
+    .split("-")
+    .map((part) =>
+      part === "Mod"
+        ? isMac
+          ? "Cmd"
+          : "Ctrl"
+        : part === "Alt" && isMac
+          ? "Option"
+          : part.length === 1
+            ? part.toUpperCase()
+            : part,
+    )
+    .join("+");
