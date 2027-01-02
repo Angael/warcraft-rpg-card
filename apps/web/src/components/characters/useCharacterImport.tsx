@@ -1,15 +1,15 @@
 /**
  * Why: the one "import a character from a JSON file" flow: file picker, reading the file and opening the sheet
- * afterwards. An imported file is always a new character: its first cloud save picks its own slug, so it never
+ * afterwards, or the campaign invite the character was brought for. An imported file is always a new character: its first cloud save picks its own slug, so it never
  * overwrites another character (no name comparisons here).
  * Use in: the home "Twoje gry" section and the character creation wizard. Render `element` once; call `pick`
  * from any button.
  * Keep out: parsing/migrating saves (characterStore.importJSON) and file helpers (characterFile).
  */
 import { analytics } from "@/analytics";
+import { useLeaveWithNewCharacter } from "@/campaign/pendingInvite";
 import { useCharacterStore } from "@/store/characterStore";
 import { type ChangeEvent, type ReactNode, useRef, useState } from "react";
-import { useNavigate } from "react-router";
 import { readTextFile } from "./characterFile";
 
 export interface CharacterImport {
@@ -21,7 +21,7 @@ export interface CharacterImport {
 }
 
 export function useCharacterImport(): CharacterImport {
-  const navigate = useNavigate();
+  const leave = useLeaveWithNewCharacter();
   const importJSON = useCharacterStore((state) => state.importJSON);
   const inputRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
@@ -44,7 +44,7 @@ export function useCharacterImport(): CharacterImport {
       return;
     }
     analytics.track("character_loaded", { source: "file" });
-    navigate("/info");
+    leave();
   };
 
   const element = (
