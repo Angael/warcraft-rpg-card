@@ -197,7 +197,7 @@ function bridgesOf({ roads, trails, rivers }: Survey) {
 export function paintBridges(c: Pen, ink: Ink, survey: Survey) {
   let bridges = spans.get(survey);
   if (!bridges) {
-    bridges = bridgesOf(survey);
+    bridges = [...bridgesOf(survey), ...survey.decks];
     spans.set(survey, bridges);
   }
   for (const { x, y, angle, width, length } of bridges) {

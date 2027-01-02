@@ -273,6 +273,22 @@ function depth(survey: Survey, at: Spot) {
     ),
   );
 }
+it("lays timber decks over water with at least one end on land", () => {
+  for (const survey of SURVEYS)
+    for (const deck of survey.decks) {
+      const { x, y, length, angle } = deck;
+      const dx = (Math.cos(angle) * length) / 2;
+      const dy = (Math.sin(angle) * length) / 2;
+      expect(depth(survey, deck)).toBeGreaterThan(0);
+      expect(
+        Math.min(
+          depth(survey, { x: x - dx, y: y - dy }),
+          depth(survey, { x: x + dx, y: y + dy }),
+        ),
+      ).toBeLessThan(0);
+    }
+});
+
 const way = (lines: readonly Float32Array[], at: Spot) =>
   Math.min(...lines.map((line) => reach(line, at.x, at.y).d));
 const around = (at: Spot, r: number): Spot[] =>
