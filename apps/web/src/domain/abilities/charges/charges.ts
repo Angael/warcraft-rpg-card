@@ -504,8 +504,13 @@ export const chargesAt = (
       });
   }
   if (now.fight !== undefined && !isSameFight)
-    next = counted(next, ({ start }, _id, current) =>
-      start === undefined ? 0 : start - current,
+    // Also without a fight before: one added by hand in between is not carried into this one.
+    next = counted(next, ({ start, until }, _id, current) =>
+      start !== undefined
+        ? start - current
+        : until === "fight"
+          ? Number.NEGATIVE_INFINITY
+          : 0,
     );
   return {
     ...next,
