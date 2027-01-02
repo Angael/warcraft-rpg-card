@@ -1,8 +1,8 @@
 /**
  * Why: the GM's screen ("Zasłona Mistrza Gry"), the folding card that stands on a real table: three leaves of painted
- * board at the bottom of the page, with what the players do not see yet lying on it as paper cards. Left leaf: stacks of
- * blank creatures pinned to its top, one click takes one off, and under them the rules and the search (RuleCrib). Middle
- * leaf: the hidden creatures. Right leaf: the GM's tools (`side`: GmHelpers).
+ * board at the bottom of the page, with what the players do not see yet lying on it as paper cards. Left leaf: the rules
+ * and the search (RuleCrib). Middle leaf: stacks of blank creatures pinned to its top, one click takes one off and lays
+ * it on the list under them, the hidden creatures. Right leaf: the GM's tools (`side`: GmHelpers).
  * The side leaves are each half of the middle one, so folded they meet and show the picture on the players' side. The tab
  * cut out of the top edge folds the screen; pulled, it and the whole top edge set
  * how much of the page the screen covers (screenResize). Both are remembered in this browser.
@@ -230,25 +230,25 @@ export function GmScreen({
             <div className={s.fold}>
               <div className={cx(s.leaf, s.left)} data-turn="1">
                 <div className={s.face}>
-                  <section
-                    className={s.stacks}
-                    aria-label="Dodaj istoty"
-                    data-surface="day"
-                  >
-                    {KINDS.map((kind) => (
-                      <Stack
-                        key={kind}
-                        kind={kind}
-                        onAdd={onAdd && (() => onAdd(kind))}
-                      />
-                    ))}
-                  </section>
                   <RuleCrib scrollerClassName={s.part} />
                 </div>
                 <span className={s.cover} aria-hidden />
                 {edge}
               </div>
               <div className={cx(s.leaf, s.middle)}>
+                <section
+                  className={s.stacks}
+                  aria-label="Dodaj istoty"
+                  data-surface="day"
+                >
+                  {KINDS.map((kind) => (
+                    <Stack
+                      key={kind}
+                      kind={kind}
+                      onAdd={onAdd && (() => onAdd(kind))}
+                    />
+                  ))}
+                </section>
                 <ScrollShade className={s.list} scrollerClassName={s.part}>
                   <div className={s.order}>{children}</div>
                 </ScrollShade>
