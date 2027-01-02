@@ -2,10 +2,13 @@
 import { HANDBOOK_ENTRIES } from "@wrpg/handbook";
 import { expect, it } from "vitest";
 import { flight, keepInside, project, unproject, viewOf } from "./camera";
+import { housesOf } from "./cities";
+import { isInside, reach } from "./geometry";
+import { EDGE, lieOf } from "./ground";
 import { clearOfWays, plotAt, plotCell } from "./growth";
 import { LANDMARKS } from "./illustrations";
-import { boxesOf, layOut, steps } from "./labels";
-import { SURVEYS, surveyedRoads } from "./survey";
+import { boxesOf, layOut, steps, wetness } from "./labels";
+import { type Mark, SURVEYS, type Survey, surveyedRoads } from "./survey";
 import {
   COAST,
   MAP_PLACES,
@@ -189,13 +192,15 @@ it("shows more only step by step: continents, regions, cities, then a region's o
     expect(kinds(step.regions * 1.3).has("continent")).toBe(false);
     expect(kinds(step.regions * 1.3).has("region")).toBe(true);
     const afar = at(step.near * 0.98);
-    expect(afar).toContain("place:stormwind:");
+    expect(afar).toContain("place:orgrimmar:");
     // A phone goes from region to its places almost at once.
     if (frame.width > 1000) expect(afar).toContain("place:darkshire:far");
     expect(afar).not.toContain("place:twilight_grove:");
     const close = at(step.near * 1.6);
     expect(close).toContain("place:twilight_grove:");
     expect(close).toContain("place:darkshire:");
+    expect(close).toContain("place:stormwind:");
+    expect(close).not.toContain("place:stormwind:far");
     expect(close).not.toContain("region:duskwood");
   }
 });
@@ -220,6 +225,175 @@ it("keeps world coordinates when a pin moves between screens and zoom levels", (
   }
 });
 
+it("prints no region's name on a lake", () => {
+  // On a phone a name is as wide as its region: there it takes the driest spot there is.
+  const wet = SCREENS.slice(0, 2).flatMap((frame) =>
+    layOut(frame, measure)
+      .filter(({ style }) => style === "region")
+      .filter((label) => wetness(label, measure) > 0)
+      .map(({ text }) => text),
+  );
+  expect([...new Set(wet)]).toEqual([]);
+});
+
+// ---------- Nothing lies on anything else, in any survey ----------
+type Spot = { x: number; y: number };
+/** Half the width of a sign where it stands. Others are about as wide as a house. */
+const FOOT: Partial<Record<Mark, number>> = {
+  cross: 0.2,
+  stone: 0.25,
+  menhir: 0.3,
+  stump: 0.25,
+  tent: 0.5,
+  abbey: 1.6,
+  cathedral: 1.3,
+  garrison: 1.5,
+  gate: 1.1,
+  inn: 0.8,
+  sawmill: 1.1,
+};
+const footOf = (kind: Mark) => FOOT[kind] ?? 0.5;
+/** Belong to the water, or stand where a road leads through. */
+const ON_WATER = new Set<Mark>(["boat", "ship", "falls"]);
+const ON_ROAD = new Set<Mark>(["gate", "statue", "portal", "cave", "mine"]);
+const watersOf = ({ lakes, rivers }: Survey) => ({
+  lakes: lakes.map(({ rings }) => rings),
+  rivers,
+});
+/** How deep a spot lies in the water; below 0 on land. */
+function depth(survey: Survey, at: Spot) {
+  const { lakes, rivers } = watersOf(survey);
+  return Math.max(
+    Number.NEGATIVE_INFINITY,
+    ...rivers.map(({ line, width }) => width / 2 - reach(line, at.x, at.y).d),
+    ...lakes.map(
+      (rings) =>
+        Math.min(...rings.map((ring) => reach(ring, at.x, at.y).d)) *
+        (isInside(at, rings) ? 1 : -1),
+    ),
+  );
+}
+it("lays timber decks over water with at least one end on land", () => {
+  for (const survey of SURVEYS)
+    for (const deck of survey.decks) {
+      const { x, y, length, angle } = deck;
+      const dx = (Math.cos(angle) * length) / 2;
+      const dy = (Math.sin(angle) * length) / 2;
+      expect(depth(survey, deck)).toBeGreaterThan(0);
+      expect(
+        Math.min(
+          depth(survey, { x: x - dx, y: y - dy }),
+          depth(survey, { x: x + dx, y: y + dy }),
+        ),
+      ).toBeLessThan(0);
+    }
+});
+
+const way = (lines: readonly Float32Array[], at: Spot) =>
+  Math.min(...lines.map((line) => reach(line, at.x, at.y).d));
+const around = (at: Spot, r: number): Spot[] =>
+  [0, 1, 2, 3].map((i) => ({
+    x: at.x + r * Math.cos((i * Math.PI) / 2),
+    y: at.y + r * 0.5 * Math.sin((i * Math.PI) / 2),
+  }));
+/** A grid of points over a field, edges included. */
+const over = ({ x, y, w, h, turn }: Survey["fields"][number]) =>
+  Array.from({ length: 49 }, (_, i): Spot => {
+    const [u, v] = [((i % 7) / 6 - 0.5) * w, (Math.floor(i / 7) / 6 - 0.5) * h];
+    return {
+      x: x + u * Math.cos(turn) - v * Math.sin(turn),
+      y: y + u * Math.sin(turn) + v * Math.cos(turn),
+    };
+  });
+const covers = (field: Survey["fields"][number], at: Spot) => {
+  const [dx, dy] = [at.x - field.x, at.y - field.y];
+  const u = dx * Math.cos(field.turn) + dy * Math.sin(field.turn);
+  const v = dy * Math.cos(field.turn) - dx * Math.sin(field.turn);
+  return Math.abs(u) < field.w / 2 - 0.05 && Math.abs(v) < field.h / 2 - 0.05;
+};
+
+it.each(SURVEYS.map((survey) => [survey.region, survey] as const))(
+  "keeps fields and signs of %s off each other, roads and water",
+  (_, survey) => {
+    const { fields, marks, roads, trails } = survey;
+    const found: string[] = [];
+    const place = ({ x, y }: Spot) => `${x.toFixed(1)}, ${y.toFixed(1)}`;
+    for (const [i, field] of fields.entries()) {
+      const points = over(field);
+      const name = `field at ${place(field)}`;
+      if (
+        fields
+          .slice(i + 1)
+          .some((other) => points.some((p) => covers(other, p)))
+      )
+        found.push(`${name}: on a field`);
+      if (points.some((p) => way(roads, p) < 0.4)) found.push(`${name}: road`);
+      if (points.some((p) => depth(survey, p) > 0))
+        found.push(`${name}: water`);
+    }
+    for (const [i, mark] of marks.entries()) {
+      const r = footOf(mark.kind);
+      const points = [mark, ...around(mark, r)];
+      const name = `${mark.kind} at ${place(mark)}`;
+      if (!ON_WATER.has(mark.kind)) {
+        if (points.some((p) => depth(survey, p) > 0))
+          found.push(`${name}: water`);
+        if (fields.some((field) => points.some((p) => covers(field, p))))
+          found.push(`${name}: field`);
+        if (!ON_ROAD.has(mark.kind) && way(roads, mark) < 0.28 + r * 0.8)
+          found.push(`${name}: road`);
+      }
+      for (const other of marks.slice(i + 1)) {
+        const gap = (r + footOf(other.kind)) * 0.9;
+        if (
+          Math.abs(mark.x - other.x) < gap &&
+          Math.abs(mark.y - other.y) < 0.55
+        )
+          found.push(`${name}: ${other.kind}`);
+      }
+    }
+    for (const city of survey.cities)
+      for (const house of housesOf(city, survey)) {
+        if (depth(survey, house) > -0.2)
+          found.push(`town house at ${place(house)}: water`);
+        if (way([...roads, ...trails], house) < 0.4)
+          found.push(`town house at ${place(house)}: street`);
+        if (way(city.walls, house) < 0.4)
+          found.push(`town house at ${place(house)}: wall`);
+      }
+    expect(found).toEqual([]);
+  },
+);
+
+it.each(SURVEYS.map((survey) => [survey.region, survey] as const))(
+  "lets nothing grow on the water, roads, fields and signs of %s",
+  (_, survey) => {
+    const { region, open } = lieOf(survey);
+    const roomAt = ({ x, y }: Spot) => {
+      const column = Math.round((x - open.left) / open.cell - 0.5);
+      const row = Math.round((y - open.top) / open.cell - 0.5);
+      const isHere =
+        column >= 0 && row >= 0 && column < open.columns && row < open.rows;
+      return isHere ? open.data[row * open.columns + column]! : 1;
+    };
+    const { box } = region;
+    const grown: Spot[] = [];
+    for (let y = box.top - EDGE; y < box.bottom + EDGE; y += 0.7)
+      for (let x = box.left - EDGE; x < box.right + EDGE; x += 0.7)
+        if (depth(survey, { x, y }) > 0.1 && roomAt({ x, y }) < 0.36)
+          grown.push({ x, y });
+    for (const line of survey.roads)
+      for (let i = 0; i < line.length; i += 2)
+        grown.push(
+          ...[{ x: line[i]!, y: line[i + 1]! }].filter(
+            (at) => roomAt(at) < 0.36,
+          ),
+        );
+    for (const at of [...survey.fields.flatMap(over), ...survey.marks])
+      if (roomAt(at) < 0.36) grown.push(at);
+    expect(grown).toEqual([]);
+  },
+);
 it("keeps rotated plots inside separate cells across tile boundaries", () => {
   for (let row = 180; row < 210; row++)
     for (let col = 340; col < 380; col++) {
@@ -237,8 +411,8 @@ it("keeps rotated plots inside separate cells across tile boundaries", () => {
 });
 
 it("rejects a tree whose crown or foot touches a river or lake", () => {
-  const mask = new Uint8ClampedArray(16 * 16 * 4);
-  const clear = () => clearOfWays(mask, 16, 16, 20, 8);
+  const mask = new Uint8Array(32 * 32);
+  const clear = () => clearOfWays(mask, 32, 16, 20, 8);
   expect(clear()).toBe(true);
   for (const [x, y] of [
     [8, 10],
@@ -246,7 +420,7 @@ it("rejects a tree whose crown or foot touches a river or lake", () => {
     [10, 7],
   ] as const) {
     mask.fill(0);
-    mask[(y * 16 + x) * 4 + 3] = 255;
+    mask[2 * y * 32 + 2 * x] = 255;
     expect(clear()).toBe(false);
   }
 });

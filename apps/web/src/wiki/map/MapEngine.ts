@@ -178,6 +178,11 @@ export class MapEngine {
       magic: color("magic"),
       roof: color("roof"),
       clay: color("clay"),
+      fresh: color("fresh"),
+      slate: color("slate"),
+      plum: color("plum"),
+      umber: color("umber"),
+      pumpkin: color("pumpkin"),
       terrain: {
         forest: color("on-forest"),
         pines: color("on-pines"),
@@ -194,6 +199,7 @@ export class MapEngine {
         blight: color("on-blight"),
         autumn: color("on-autumn"),
         magic: color("on-magic"),
+        meadows: color("on-meadows"),
       },
     };
     const [text, sea, onSea] = ["name", "name-sea", "halo-sea"].map(color) as [
@@ -952,15 +958,8 @@ export class MapEngine {
       ...boxesOf(label, k, measure),
     }));
     for (const { label, alpha, sign } of boxes)
-      if (sign && label.sign && label.spot?.type === "place")
-        this.drawSign(
-          label.spot,
-          sign,
-          origin,
-          alpha,
-          label.spot === picked,
-          label.sign.most,
-        );
+      if (sign && label.spot?.type === "place")
+        this.drawSign(label, label.spot, sign, origin, alpha);
     const deadline = performance.now() + 2;
     for (const { label, alpha, name, font } of boxes) {
       const size = Math.ceil(label.font.most);
@@ -984,22 +983,22 @@ export class MapEngine {
     c.globalAlpha = 1;
   }
   private drawSign(
+    { stands, sign }: Label,
     place: Extract<Spot, { type: "place" }>,
     box: Rect,
     origin: Point,
     alpha: number,
-    isPicked: boolean,
-    maxSide: number,
   ) {
     const { c, density } = this;
+    const isPicked = place === this.picked;
     const side = box.right - box.left;
     const [left, top] = [origin.x + box.left, origin.y + box.top];
     const cell = illustrationFor(place);
     const painted =
       cell === undefined || side < 34
         ? undefined
-        : this.art?.stamp(cell, maxSide * density);
-    if (isPicked || painted) {
+        : this.art?.stamp(cell, (sign?.most ?? side) * density, stands);
+    if (!stands && (isPicked || painted)) {
       c.globalAlpha = alpha * (isPicked ? 0.64 : 0.3);
       const x = left + side / 2;
       const y = top + side / 2;

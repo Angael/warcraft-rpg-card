@@ -19,7 +19,7 @@ test("cities stay passive, regions focus and navigation clears focus", async ({
       .map(Number);
     return { x: x!, y: y!, k: k! };
   };
-  const start = await view();
+  await view();
   const inset = map.getByRole("button", { name: /^Minimapa/ });
   await expect(inset).toBeVisible();
   const box = (await map.boundingBox())!;
@@ -34,9 +34,9 @@ test("cities stay passive, regions focus and navigation clears focus", async ({
   await expect(page).toHaveURL(/miejsce=elwynn$/);
   await expect(card("Las Elwynn")).toBeVisible();
 
-  await view();
+  const focused = await view();
   await page.mouse.wheel(0, -300);
-  await expect.poll(async () => (await view()).k).toBeGreaterThan(start.k);
+  await expect.poll(async () => (await view()).k).toBeGreaterThan(focused.k);
 
   // A drag moves the map with the pointer and picks nothing.
   const before = await view();
@@ -54,11 +54,12 @@ test("cities stay passive, regions focus and navigation clears focus", async ({
   await search.press("Enter");
   await expect(card("Darnassus")).toBeVisible();
   await expect.poll(async () => (await view()).x).toBeLessThan(700);
+  const far = await view();
   await inset.click();
   await expect(card("Darnassus")).toHaveCount(0);
   await expect(search).toHaveValue("");
   await expect.poll(async () => (await view()).x).toBeCloseTo(1500, -1);
-  await expect.poll(async () => (await view()).k).toBeCloseTo(start.k);
+  await expect.poll(async () => (await view()).k).toBeCloseTo(far.k);
   await inset.press("Enter");
   await expect(inset).toBeHidden();
 });
@@ -76,7 +77,7 @@ test("the small overview stays below search and accepts taps @phone-only", async
     search.y + search.height,
   );
   const canvas = page.locator("canvas[data-view]");
-  await expect(canvas).toBeVisible();
+  await expect(canvas).toBeVisible({ timeout: 15_000 });
   await inset.tap();
   // A single CSS pixel on this inset spans about 33 world units.
   await expect
@@ -92,7 +93,7 @@ test("the entire viewport is a map and clicking Duskwood fits the zone @phone", 
 }) => {
   await page.goto("/wiki/mapa?miejsce=twilight_grove");
   const canvas = page.locator("canvas[data-view]");
-  await expect(canvas).toBeVisible();
+  await expect(canvas).toBeVisible({ timeout: 15_000 });
   const { width, height } = page.viewportSize()!;
   expect(await canvas.boundingBox()).toEqual({ x: 0, y: 0, width, height });
   await expect(

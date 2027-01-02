@@ -1,0 +1,390 @@
+/**
+ * Why: the signs of a surveyed region, each a small ink drawing that stands on its foot at (0, 0). Sizes are in map
+ * units; a house is about one and a half wide. Any region may use any of them: name it in the survey's `marks`.
+ * Use in: surveyPainter. Keep out: where they stand (surveys) and things counted in hundreds (glyphs, cityPainter).
+ */
+import type { Ink } from "./mapSprites";
+import type { Mark } from "./survey";
+
+type Pen = OffscreenCanvasRenderingContext2D;
+
+/** Filled and outlined. */
+function shape(c: Pen, fill: string, path: string) {
+  const line = new Path2D(path);
+  c.fillStyle = fill;
+  c.fill(line);
+  c.stroke(line);
+}
+/** The side away from the light. */
+function shade(c: Pen, ink: Ink, path: string, strength = 0.24) {
+  c.globalAlpha = strength;
+  c.fillStyle = ink.ink;
+  c.fill(new Path2D(path));
+  c.globalAlpha = 1;
+}
+function dark(c: Pen, ink: Ink, path: string) {
+  c.fillStyle = ink.ink;
+  c.fill(new Path2D(path));
+}
+function cross(c: Pen, ink: Ink, x: number, y: number) {
+  c.fillStyle = ink.ink;
+  c.fillRect(x - 0.05, y - 0.5, 0.1, 0.5);
+  c.fillRect(x - 0.17, y - 0.38, 0.34, 0.1);
+}
+function pennant(c: Pen, ink: Ink, x: number, y: number) {
+  c.stroke(new Path2D(`M${x} ${y}V${y - 0.55}`));
+  shape(c, ink.slate, `M${x} ${y - 0.55}l.5 .14l-.5 .14Z`);
+}
+/** A round tower with a pointed roof, or a crown of merlons. */
+function tower(
+  c: Pen,
+  ink: Ink,
+  x: number,
+  half: number,
+  tall: number,
+  roof: number,
+) {
+  c.save();
+  c.translate(x, 0);
+  const w = half;
+  shape(c, ink.paper, `M${-w} 0V${-tall}H${w}V0Z`);
+  shade(c, ink, `M${w * 0.15} 0V${-tall}H${w}V0Z`);
+  const e = w * 1.28;
+  if (roof)
+    shape(c, ink.slate, `M${-e} ${-tall}L0 ${-tall - roof}L${e} ${-tall}Z`);
+  else {
+    const step = (e * 2) / 5;
+    let top = `M${-e} ${-tall + 0.12}V${-tall - 0.34}`;
+    for (let i = 0; i < 5; i++)
+      top += `h${step}${i < 4 ? `v${i % 2 ? -0.2 : 0.2}` : ""}`;
+    shape(c, ink.paper, `${top}V${-tall + 0.12}Z`);
+  }
+  if (roof) shade(c, ink, `M0 ${-tall - roof}L${e} ${-tall}H${w * 0.15}Z`);
+  c.restore();
+}
+
+export function house(
+  c: Pen,
+  ink: Ink,
+  width: number,
+  wall: number,
+  cover = ink.clay,
+) {
+  const half = width / 2;
+  c.fillStyle = ink.straw;
+  c.fillRect(-half * 0.78, -wall, width * 0.78, wall);
+  c.globalAlpha = 0.25;
+  c.fillStyle = ink.ink;
+  c.fillRect(0.05, -wall, half * 0.72, wall);
+  c.globalAlpha = 1;
+  c.strokeRect(-half * 0.78, -wall, width * 0.78, wall);
+  c.fillRect(-0.16, -wall * 0.72, 0.32, wall * 0.72);
+  const roof = new Path2D();
+  roof.moveTo(-half * 1.12, -wall * 0.88);
+  roof.quadraticCurveTo(-half * 0.4, -wall - 0.2, 0, -wall - 0.72);
+  roof.quadraticCurveTo(half * 0.4, -wall - 0.2, half * 1.12, -wall * 0.88);
+  roof.closePath();
+  c.fillStyle = cover;
+  c.fill(roof);
+  c.stroke(roof);
+}
+
+export const MARKS: Record<Mark, (c: Pen, ink: Ink) => void> = {
+  house: (c, ink) => house(c, ink, 1.35, 0.62),
+  chapel: (c, ink) => {
+    house(c, ink, 1.75, 0.9);
+    c.fillStyle = ink.ink;
+    c.fillRect(-0.26, -2.05, 0.52, 0.75);
+    dark(c, ink, "M-.38-1.98L0-2.6L.38-1.98Z");
+    cross(c, ink, 0, -2.55);
+  },
+  tower: (c, ink) => {
+    c.fillStyle = ink.straw;
+    const body = new Path2D(
+      "M-.55 0L-.48-1.9L-.72-1.9L-.72-2.6L-.42-2.6L-.42-2.3L-.16-2.3L-.16-2.6L.16-2.6L.16-2.3L.42-2.3L.42-2.6L.72-2.6L.72-1.9L.48-1.9L.55 0Z",
+    );
+    c.fill(body);
+    c.globalAlpha = 0.28;
+    c.fillStyle = ink.ink;
+    c.fillRect(0.08, -1.95, 0.42, 1.95);
+    c.globalAlpha = 1;
+    c.stroke(body);
+    c.fillRect(-0.15, -0.6, 0.3, 0.6);
+    c.fillRect(-0.09, -1.6, 0.18, 0.4);
+  },
+  portal: (c, ink) => {
+    c.fillStyle = ink.straw;
+    for (const side of [-1, 1]) {
+      c.fillRect(side * 1.75 - 0.28, -1.5, 0.56, 1.5);
+      c.strokeRect(side * 1.75 - 0.28, -1.5, 0.56, 1.5);
+      c.fillStyle = ink.ink;
+      c.fillRect(side * 1.75 - 0.42, -1.72, 0.84, 0.24);
+      c.fillStyle = ink.straw;
+    }
+    const steps = new Path2D("M-1.3.25L-.75-.95L.75-.95L1.3.25Z");
+    c.fill(steps);
+    c.stroke(steps);
+    for (const y of [-0.62, -0.32, -0.03]) {
+      const half = 0.75 + ((y + 0.95) / 1.2) * 0.55;
+      c.beginPath();
+      c.moveTo(-half, y);
+      c.lineTo(half, y);
+      c.stroke();
+    }
+    c.beginPath();
+    c.arc(0, -1.75, 1.02, 0, 7);
+    c.fillStyle = ink.straw;
+    c.fill();
+    c.stroke();
+    c.beginPath();
+    c.arc(0, -1.75, 0.66, 0, 7);
+    c.fillStyle = ink.leaf;
+    c.fill();
+    c.stroke();
+  },
+  cave: (c, ink) => {
+    shape(c, ink.rock, "M-1.3.1Q-1.15-.9-.7-1.15Q-.2-1.75.35-1.4Q1-1.1 1.3.1Z");
+    dark(c, ink, "M-.5.1Q-.55-.9 0-.95Q.55-.9.5.1Z");
+    c.globalAlpha = 0.6;
+    c.stroke(
+      new Path2D("M-.75-.1Q-.85-.9-.45-1.2M.75-.1Q.85-.8.5-1.15M.95 0L.85-.5"),
+    );
+    c.globalAlpha = 1;
+  },
+  /** A cave shored up with timber, and the rails out of it. */
+  mine: (c, ink) => {
+    shape(
+      c,
+      ink.rock,
+      "M-1.55.1Q-1.4-.95-.85-1.25Q-.3-1.95.4-1.6Q1.2-1.25 1.55.1Z",
+    );
+    shade(c, ink, "M.55.1V-1.5Q1.2-1.2 1.55.1Z");
+    dark(c, ink, "M-.56.1V-.95H.56V.1Z");
+    shape(c, ink.straw, "M-.74.1V-1H-.5V.1ZM.5.1V-1H.74V.1Z");
+    shape(c, ink.straw, "M-.92-.95V-1.22H.92V-.95Z");
+    c.save();
+    c.lineWidth = 0.07;
+    c.stroke(new Path2D("M-.2.05L-.42.85M.2.05L.42.85M-.32.3H.32M-.42.58H.42"));
+    c.restore();
+  },
+  tent: (c, ink) => {
+    shape(c, ink.straw, "M-.75 0L0-1.15L.75 0Z");
+    dark(c, ink, "M-.22 0L0-.75L.22 0Z");
+    c.stroke(new Path2D("M0-1.15L-.14-1.38M0-1.15L.14-1.38"));
+  },
+  cross: (c, ink) => {
+    c.fillStyle = ink.ink;
+    c.fillRect(-0.09, -1.15, 0.18, 1.15);
+    c.fillRect(-0.36, -0.86, 0.72, 0.17);
+    c.fillRect(-0.26, -0.1, 0.52, 0.14);
+  },
+  stone: (c, ink) => {
+    shape(c, ink.straw, "M-.32 0L-.32-.55Q-.3-.88 0-.88Q.3-.88.32-.55L.32 0Z");
+    c.fillStyle = ink.ink;
+    c.fillRect(-0.045, -0.68, 0.09, 0.42);
+    c.fillRect(-0.15, -0.58, 0.3, 0.08);
+  },
+  menhir: (c, ink) => {
+    shape(c, ink.ash, "M-.34.05L-.3-.7Q-.2-1.15.06-1.05Q.34-.9.36.05Z");
+    shade(c, ink, "M.08.05L.1-1.02Q.34-.9.36.05Z", 0.3);
+  },
+  abbey: (c, ink) => {
+    // The nave, side on, with buttresses between its windows
+    shape(c, ink.paper, "M-.5 0V-1.15H2.1V0Z");
+    shape(c, ink.slate, "M-.6-1.1L-.25-1.95H1.85L2.25-1.1Z");
+    for (const x of [0.25, 0.85, 1.45])
+      dark(c, ink, `M${x} -.25V-.7Q${x + 0.14}-.95 ${x + 0.28}-.7V-.25Z`);
+    shape(c, ink.paper, "M1.9 0V-.75H2.55V0Z");
+    shape(c, ink.slate, "M1.8-.72L2.2-1.2L2.66-.72Z");
+    // The bell tower
+    shape(c, ink.paper, "M-1.5 0V-2.25H-.45V0Z");
+    shade(c, ink, "M-.9 0V-2.25H-.45V0Z");
+    shape(c, ink.slate, "M-1.68-2.2L-.97-3.75L-.27-2.2Z");
+    shade(c, ink, "M-.97-3.75L-.27-2.2H-.9Z");
+    dark(c, ink, "M-1.2 0V-.45Q-.97-.75-.75-.45V0Z");
+    dark(c, ink, "M-1.14-1.3V-1.75Q-.97-1.98-.81-1.75V-1.3Z");
+    cross(c, ink, -0.97, -3.68);
+  },
+  cathedral: (c, ink) => {
+    shape(c, ink.paper, "M-.9 0V-1.9L0-2.75L.9-1.9V0Z");
+    shape(c, ink.slate, "M-1.02-1.8L0-2.95L1.02-1.8L.9-1.66L0-2.62L-.9-1.66Z");
+    shade(c, ink, "M.12 0V-2.45L.9-1.75V0Z", 0.14);
+    tower(c, ink, -1.12, 0.38, 2.5, 1.45);
+    tower(c, ink, 1.12, 0.38, 2.5, 1.45);
+    c.beginPath();
+    c.arc(0, -1.62, 0.34, 0, 7);
+    c.fillStyle = ink.slate;
+    c.fill();
+    c.stroke();
+    dark(c, ink, "M-.32 0V-.62Q0-1.15.32-.62V0Z");
+    for (const x of [-1.12, 1.12])
+      dark(c, ink, `M${x - 0.1}-1.3V-1.8H${x + 0.1}V-1.3Z`);
+    cross(c, ink, 0, -2.9);
+  },
+  /** A wizard's tower: slim, leaning outward under its roof. */
+  spire: (c, ink) => {
+    shape(c, ink.paper, "M-.62 0L-.4-2L-.66-2.3V-2.75H.66V-2.3L.4-2L.62 0Z");
+    shade(c, ink, "M.1 0L.1-2.75H.66V-2.3L.4-2L.62 0Z");
+    shape(c, ink.slate, "M-.86-2.7Q-.25-3.1 0-4.15Q.25-3.1.86-2.7Z");
+    shade(c, ink, "M0-4.15Q.25-3.1.86-2.7H.1Z");
+    dark(c, ink, "M-.2 0V-.5Q0-.78.2-.5V0Z");
+    c.fillStyle = ink.ink;
+    c.fillRect(-0.09, -1.6, 0.18, 0.4);
+    c.fillRect(-0.38, -2.58, 0.16, 0.2);
+    c.fillRect(-0.06, -2.58, 0.16, 0.2);
+  },
+  garrison: (c, ink) => {
+    shape(
+      c,
+      ink.paper,
+      "M-1.1 0V-1.15H-.8V-.95H-.45V-1.15H-.1V-.95H.1V-1.15H.45V-.95H.8V-1.15H1.1V0Z",
+    );
+    shade(c, ink, "M-1.1 0V-.5H1.1V0Z", 0.12);
+    dark(c, ink, "M-.34 0V-.45Q0-.92.34-.45V0Z");
+    tower(c, ink, -1.35, 0.46, 1.6, 0);
+    tower(c, ink, 1.35, 0.46, 1.6, 0);
+    dark(c, ink, "M-1.43-.8V-1.2H-1.27V-.8ZM1.19-.8V-1.2H1.35V-.8Z");
+    pennant(c, ink, -1.35, -1.9);
+    pennant(c, ink, 1.35, -1.9);
+  },
+  gate: (c, ink) => {
+    shape(c, ink.paper, "M-.8 0V-1.35H.8V0Z");
+    shade(c, ink, "M-.8 0V-.4H.8V0Z", 0.1);
+    dark(c, ink, "M-.42.05V-.62Q0-1.2.42-.62V.05Z");
+    shape(c, ink.slate, "M-.92-1.3L-.6-1.75H.6L.92-1.3Z");
+    tower(c, ink, -1, 0.42, 1.75, 0.95);
+    tower(c, ink, 1, 0.42, 1.75, 0.95);
+  },
+  inn: (c, ink) => {
+    shape(c, ink.straw, "M-.95 0V-.95H.95V0Z");
+    shade(c, ink, "M.2 0V-.95H.95V0Z");
+    shape(c, ink.slate, "M-1.15-.88L-.72-1.75H.72L1.15-.88Z");
+    shade(c, ink, "M.3-.88L.72-1.75L1.15-.88Z");
+    shape(c, ink.straw, "M-.36-.85V-1.35L0-1.72L.36-1.35V-.85Z");
+    dark(c, ink, "M-.2 0V-.55H.2V0ZM-.12-.98V-1.28H.12V-.98Z");
+    dark(c, ink, "M-.72-.35V-.62H-.46V-.35ZM.46-.35V-.62H.72V-.35Z");
+    shape(c, ink.paper, "M.5-1.72V-2.15H.74V-1.55Z");
+  },
+  /** An open shed with a saw as tall as a man, and planks beside it. */
+  sawmill: (c, ink) => {
+    shape(c, ink.straw, "M-1.2 0V-.85H1.05V0Z");
+    shade(c, ink, "M-1.2 0V-.85H1.05V0Z", 0.3);
+    c.beginPath();
+    c.arc(0.1, -0.3, 0.5, 0, 7);
+    c.fillStyle = ink.paper;
+    c.fill();
+    c.stroke();
+    const teeth = new Path2D();
+    for (let i = 0; i < 12; i++) {
+      const a = (i * Math.PI) / 6;
+      teeth.moveTo(0.1 + Math.cos(a) * 0.5, -0.3 + Math.sin(a) * 0.5);
+      teeth.lineTo(
+        0.1 + Math.cos(a + 0.2) * 0.64,
+        -0.3 + Math.sin(a + 0.2) * 0.64,
+      );
+    }
+    c.stroke(teeth);
+    shape(c, ink.rock, "M-1.55.05V-.22H1.35V.05Z");
+    shape(c, ink.clay, "M-1.45-.78L-.95-1.55H.85L1.3-.78Z");
+    shade(c, ink, "M.2-.78L.5-1.55H.85L1.3-.78Z");
+    for (const x of [-1.2, 1.05]) c.stroke(new Path2D(`M${x} 0V-.8`));
+  },
+  logs: (c, ink) => {
+    for (const [x, y] of [
+      [-0.5, 0],
+      [0, 0],
+      [0.5, 0],
+      [-0.25, -0.36],
+      [0.25, -0.36],
+      [0, -0.7],
+    ] as const) {
+      shape(
+        c,
+        ink.rock,
+        `M${x} ${y - 0.42}l.55-.22a.2.2 0 0 1 .12.38l-.55.22Z`,
+      );
+      c.beginPath();
+      c.arc(x, y - 0.22, 0.21, 0, 7);
+      c.fillStyle = ink.straw;
+      c.fill();
+      c.stroke();
+    }
+  },
+  stump: (c, ink) => {
+    shape(c, ink.rock, "M-.24-.26L-.32.04Q0 .16.32.04L.24-.26Z");
+    c.beginPath();
+    c.ellipse(0, -0.27, 0.24, 0.11, 0, 0, 7);
+    c.fillStyle = ink.straw;
+    c.fill();
+    c.stroke();
+  },
+  /** Water over a step in the rock: a dark ledge, white streaks down from it and foam where they land. */
+  falls: (c, ink) => {
+    for (const side of [-1, 1]) {
+      c.save();
+      c.scale(side, 1);
+      shape(c, ink.rock, "M.5-1Q.7-1.5 1.05-1.15Q1.6-1.1 1.75.02Q1.1.3.62.2Z");
+      c.globalAlpha = 0.5;
+      c.stroke(new Path2D("M.8-1Q1-.5.9.0M1.2-.85L1.3-.2"));
+      c.restore();
+    }
+    c.fillStyle = ink.paper;
+    c.fill(new Path2D("M-.6-1.05Q0-1.25.6-1.05L.72.2H-.72Z"));
+    c.save();
+    c.strokeStyle = ink.water;
+    c.lineWidth = 0.13;
+    c.stroke(
+      new Path2D("M-.4-1L-.46.05M-.14-1.1L-.16-.1M.14-1L.17.1M.4-1.05L.47-.05"),
+    );
+    c.restore();
+    c.lineWidth = 0.14;
+    c.stroke(new Path2D("M-.62-1.05Q0-1.28.62-1.05"));
+    c.fillStyle = ink.paper;
+    for (const [x, y, r] of [
+      [-0.62, 0.18, 0.2],
+      [-0.3, 0.3, 0.24],
+      [0.06, 0.28, 0.24],
+      [0.38, 0.3, 0.22],
+      [0.66, 0.16, 0.18],
+    ] as const) {
+      c.beginPath();
+      c.arc(x, y, r, 0, 7);
+      c.fill();
+    }
+  },
+  well: (c, ink) => {
+    shape(c, ink.paper, "M-.42 0V-.42H.42V0Z");
+    c.stroke(new Path2D("M-.36-.42V-1M.36-.42V-1"));
+    shape(c, ink.clay, "M-.58-.92L0-1.4L.58-.92Z");
+  },
+  statue: (c, ink) => {
+    shape(c, ink.paper, "M-.4.05V-.4H.4V.05Z");
+    shape(c, ink.ash, "M-.2-.4L-.24-1Q0-1.25.24-1L.2-.4Z");
+    c.beginPath();
+    c.arc(0, -1.3, 0.15, 0, 7);
+    c.fillStyle = ink.ash;
+    c.fill();
+    c.stroke();
+    c.stroke(new Path2D("M.24-.95L.52-1.6"));
+  },
+  boat: (c, ink) => {
+    shape(c, ink.clay, "M-.75-.3Q0-.1.75-.3Q.55.16 0 .16Q-.55.16-.75-.3Z");
+    c.stroke(new Path2D("M-.2-.14L-.55.3M.25-.14L.6.28"));
+  },
+  ship: (c, ink) => {
+    c.stroke(new Path2D("M-.45-.3V-2.1M.35-.3V-2.4"));
+    shape(c, ink.paper, "M-.95-.75Q-.45-.95.0-.72V-1.7Q-.45-1.9-.85-1.7Z");
+    shape(c, ink.paper, "M-.05-.8Q.4-1 1-.75L.85-1.95Q.4-2.15.02-1.95Z");
+    shade(c, ink, "M.45-.88Q.7-.9 1-.75L.85-1.95Q.65-2.06.45-2.06Z", 0.16);
+    shape(
+      c,
+      ink.clay,
+      "M-1.2-.5Q0-.28 1.35-.62Q1.1.12.7.14H-.75Q-1.1.1-1.2-.5Z",
+    );
+    shape(c, ink.slate, "M.35-2.4l.5.12l-.5.14Z");
+    c.save();
+    c.globalAlpha = 0.45;
+    c.stroke(new Path2D("M-1.5.3Q-1.1.18-.7.3T.1.3T.9.3T1.6.28"));
+    c.restore();
+  },
+};

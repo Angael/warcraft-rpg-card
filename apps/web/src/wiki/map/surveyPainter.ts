@@ -1,9 +1,19 @@
 /**
- * Why: prints what people and water made of a surveyed region: hatched scarps, fields, graves, houses. Sizes are in map
+ * Why: prints what people and water made of a surveyed region: hatched scarps, fields, bridges, houses. Sizes are in map
  * units, so the drawing grows with the map like ink on paper.
- * Use in: mapPainter. Keep out: data (surveys), mountains and trees (glyphs).
+ * Use in: mapPainter. Keep out: data (surveys), the signs themselves (marks), cities (cityPainter), mountains and trees
+ * (glyphs).
  */
+import {
+  cityStamps,
+  paintCityWalls,
+  paintFootprint,
+  paintPaving,
+  paintQuays,
+} from "./cityPainter";
+import { crossings } from "./geometry";
 import type { Ink } from "./mapSprites";
+import { MARKS } from "./marks";
 import type { Mark, Survey } from "./survey";
 import type { Line } from "./worldMap";
 
@@ -72,145 +82,17 @@ function hatch(c: Pen, ink: Ink, bank: Line) {
   c.globalAlpha = 1;
 }
 
-/** Each on a foot at (0, 0), about one and a half units wide. */
-const MARKS: Record<Mark, (c: Pen, ink: Ink) => void> = {
-  house: (c, ink) => house(c, ink, 1.35, 0.62),
-  chapel: (c, ink) => {
-    house(c, ink, 1.75, 0.9);
-    c.fillStyle = ink.ink;
-    c.fillRect(-0.26, -2.05, 0.52, 0.75);
-    c.beginPath();
-    c.moveTo(-0.38, -1.98);
-    c.lineTo(0, -2.6);
-    c.lineTo(0.38, -1.98);
-    c.fill();
-    c.fillRect(-0.05, -3.05, 0.1, 0.5);
-    c.fillRect(-0.19, -2.9, 0.38, 0.1);
-  },
-  tower: (c, ink) => {
-    c.fillStyle = ink.straw;
-    const body = new Path2D(
-      "M-.55 0L-.48-1.9L-.72-1.9L-.72-2.6L-.42-2.6L-.42-2.3L-.16-2.3L-.16-2.6L.16-2.6L.16-2.3L.42-2.3L.42-2.6L.72-2.6L.72-1.9L.48-1.9L.55 0Z",
-    );
-    c.fill(body);
-    c.globalAlpha = 0.28;
-    c.fillStyle = ink.ink;
-    c.fillRect(0.08, -1.95, 0.42, 1.95);
-    c.globalAlpha = 1;
-    c.stroke(body);
-    c.fillRect(-0.15, -0.6, 0.3, 0.6);
-    c.fillRect(-0.09, -1.6, 0.18, 0.4);
-  },
-  portal: (c, ink) => {
-    c.fillStyle = ink.straw;
-    for (const side of [-1, 1]) {
-      c.fillRect(side * 1.75 - 0.28, -1.5, 0.56, 1.5);
-      c.strokeRect(side * 1.75 - 0.28, -1.5, 0.56, 1.5);
-      c.fillStyle = ink.ink;
-      c.fillRect(side * 1.75 - 0.42, -1.72, 0.84, 0.24);
-      c.fillStyle = ink.straw;
-    }
-    const steps = new Path2D("M-1.3.25L-.75-.95L.75-.95L1.3.25Z");
-    c.fill(steps);
-    c.stroke(steps);
-    for (const y of [-0.62, -0.32, -0.03]) {
-      const half = 0.75 + ((y + 0.95) / 1.2) * 0.55;
-      c.beginPath();
-      c.moveTo(-half, y);
-      c.lineTo(half, y);
-      c.stroke();
-    }
-    c.beginPath();
-    c.arc(0, -1.75, 1.02, 0, 7);
-    c.fillStyle = ink.straw;
-    c.fill();
-    c.stroke();
-    c.beginPath();
-    c.arc(0, -1.75, 0.66, 0, 7);
-    c.fillStyle = ink.leaf;
-    c.fill();
-    c.stroke();
-  },
-  cave: (c, ink) => {
-    const mound = new Path2D(
-      "M-1.3.1Q-1.15-.9-.7-1.15Q-.2-1.75.35-1.4Q1-1.1 1.3.1Z",
-    );
-    c.fillStyle = ink.rock;
-    c.fill(mound);
-    c.stroke(mound);
-    c.fillStyle = ink.ink;
-    c.fill(new Path2D("M-.5.1Q-.55-.9 0-.95Q.55-.9.5.1Z"));
-    c.globalAlpha = 0.6;
-    c.stroke(
-      new Path2D("M-.75-.1Q-.85-.9-.45-1.2M.75-.1Q.85-.8.5-1.15M.95 0L.85-.5"),
-    );
-    c.globalAlpha = 1;
-  },
-  tent: (c, ink) => {
-    const tent = new Path2D("M-.75 0L0-1.15L.75 0Z");
-    c.fillStyle = ink.straw;
-    c.fill(tent);
-    c.stroke(tent);
-    c.fillStyle = ink.ink;
-    c.fill(new Path2D("M-.22 0L0-.75L.22 0Z"));
-    c.stroke(new Path2D("M0-1.15L-.14-1.38M0-1.15L.14-1.38"));
-  },
-  cross: (c, ink) => {
-    c.fillStyle = ink.ink;
-    c.fillRect(-0.09, -1.15, 0.18, 1.15);
-    c.fillRect(-0.36, -0.86, 0.72, 0.17);
-    c.fillRect(-0.26, -0.1, 0.52, 0.14);
-  },
-  stone: (c, ink) => {
-    const slab = new Path2D(
-      "M-.32 0L-.32-.55Q-.3-.88 0-.88Q.3-.88.32-.55L.32 0Z",
-    );
-    c.fillStyle = ink.straw;
-    c.fill(slab);
-    c.stroke(slab);
-    c.fillStyle = ink.ink;
-    c.fillRect(-0.045, -0.68, 0.09, 0.42);
-    c.fillRect(-0.15, -0.58, 0.3, 0.08);
-  },
-};
-
-function house(c: Pen, ink: Ink, width: number, wall: number) {
-  const half = width / 2;
-  c.fillStyle = ink.straw;
-  c.fillRect(-half * 0.78, -wall, width * 0.78, wall);
-  c.globalAlpha = 0.25;
-  c.fillStyle = ink.ink;
-  c.fillRect(0.05, -wall, half * 0.72, wall);
-  c.globalAlpha = 1;
-  c.strokeRect(-half * 0.78, -wall, width * 0.78, wall);
-  c.fillRect(-0.16, -wall * 0.72, 0.32, wall * 0.72);
-  const roof = new Path2D();
-  roof.moveTo(-half * 1.12, -wall * 0.88);
-  roof.quadraticCurveTo(-half * 0.4, -wall - 0.2, 0, -wall - 0.72);
-  roof.quadraticCurveTo(half * 0.4, -wall - 0.2, half * 1.12, -wall * 0.88);
-  roof.closePath();
-  c.fillStyle = ink.clay;
-  c.fill(roof);
-  c.stroke(roof);
-}
-
 export function paintScarps(c: Pen, ink: Ink, { banks }: Survey) {
   for (const bank of banks) hatch(c, ink, bank);
 }
 
-export function paintSettlements(c: Pen, ink: Ink, survey: Survey) {
-  c.save();
-  c.strokeStyle = ink.ink;
-  for (const { x, y, w, h, turn } of survey.fields) {
-    c.save();
-    c.translate(x, y);
-    c.rotate(turn);
-    const plot = new Path2D();
-    plot.rect(-w / 2, -h / 2, w, h);
+type Field = Survey["fields"][number];
+/** What grows in a field, clipped to it. The middle of the field is at (0, 0). */
+const CROPS: Record<Field["crop"], (c: Pen, ink: Ink, field: Field) => void> = {
+  grain: (c, ink, { x, y, w, h }) => {
     c.globalAlpha = 0.72;
     c.fillStyle = ink.straw;
-    c.fill(plot);
-    c.clip(plot);
+    c.fillRect(-w / 2, -h / 2, w, h);
     // Furrows, a little crooked.
     c.globalAlpha = 0.62;
     c.lineWidth = 0.13;
@@ -227,10 +109,181 @@ export function paintSettlements(c: Pen, ink: Ink, survey: Survey) {
       );
     }
     c.stroke();
+  },
+  vines: (c, ink, field) => {
+    bed(c, ink, field, ink.sand);
+    planted(field, 0.72, 0.36, (x, y, luck) => {
+      c.globalAlpha = 1;
+      c.fillStyle = luck < 0.5 ? ink.fresh : ink.leaf;
+      c.lineWidth = 0.05;
+      c.beginPath();
+      c.ellipse(x, y, 0.23, 0.19 + luck * 0.05, 0, 0, 7);
+      c.fill();
+      c.globalAlpha = 0.8;
+      c.stroke();
+    });
+  },
+  pumpkins: (c, ink, field) => {
+    bed(c, ink, field, ink.fresh);
+    planted(field, 0.74, 0.62, (x, y, luck) => {
+      c.globalAlpha = 0.9;
+      c.strokeStyle = ink.pine;
+      c.lineWidth = 0.12;
+      c.beginPath();
+      c.moveTo(x - 0.4, y + 0.06);
+      c.quadraticCurveTo(x, y - 0.2 + luck * 0.3, x + 0.36, y + 0.1);
+      c.stroke();
+      c.strokeStyle = ink.ink;
+      if (luck < 0.1) return;
+      const r = 0.19 + luck * 0.08;
+      c.globalAlpha = 1;
+      c.fillStyle = ink.pumpkin;
+      c.lineWidth = 0.055;
+      c.beginPath();
+      c.ellipse(x, y, r * 1.18, r, 0, 0, 7);
+      c.fill();
+      c.stroke();
+      c.beginPath();
+      c.ellipse(x, y, r * 0.45, r, 0, 0, 7);
+      c.moveTo(x, y - r);
+      c.lineTo(x + 0.06, y - r - 0.12);
+      c.stroke();
+    });
+  },
+};
+function bed(c: Pen, ink: Ink, { w, h }: Field, color: string) {
+  c.globalAlpha = 0.72;
+  c.fillStyle = color;
+  c.fillRect(-w / 2, -h / 2, w, h);
+  c.strokeStyle = ink.ink;
+}
+/** In rows, each plant a little off. */
+function planted(
+  { x, y, w, h }: Field,
+  row: number,
+  gap: number,
+  plant: (x: number, y: number, luck: number) => void,
+) {
+  const rows = Math.max(1, Math.round((h - 0.3) / row));
+  const count = Math.max(1, Math.round((w - 0.3) / gap));
+  for (let i = 0; i < rows; i++)
+    for (let j = 0; j < count; j++) {
+      const luck = (salt: number) => wobble(i * 7.3 + j * 3.1 + x + y + salt);
+      plant(
+        ((j + 0.5) / count - 0.5) * (w - 0.3) + (luck(1) - 0.5) * gap * 0.3,
+        ((i + 0.5) / rows - 0.5) * (h - 0.3) + (luck(2) - 0.5) * row * 0.18,
+        luck(3),
+      );
+    }
+}
+
+const spans = new WeakMap<Survey, ReturnType<typeof bridgesOf>>();
+/** Wherever a way crosses running water. */
+function bridgesOf({ roads, trails, rivers }: Survey) {
+  const ways = [
+    ...roads.map((line) => ({ line, width: 0.92 })),
+    ...trails.map((line) => ({ line, width: 0.58 })),
+  ];
+  return ways.flatMap(({ line, width }) =>
+    rivers.flatMap((river) =>
+      crossings(line, river.line).map((at) => ({
+        ...at,
+        width,
+        length: river.width + 0.8,
+      })),
+    ),
+  );
+}
+export function paintBridges(c: Pen, ink: Ink, survey: Survey) {
+  let bridges = spans.get(survey);
+  if (!bridges) {
+    bridges = [...bridgesOf(survey), ...survey.decks];
+    spans.set(survey, bridges);
+  }
+  for (const { x, y, angle, width, length } of bridges) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(angle);
+    c.fillStyle = ink.ink;
+    c.globalAlpha = 0.25;
+    c.fillRect(-length / 2, -width / 2 + 0.16, length, width);
+    c.globalAlpha = 1;
+    c.fillStyle = ink.straw;
+    c.fillRect(-length / 2, -width / 2, length, width);
+    c.strokeStyle = ink.ink;
+    c.lineWidth = 0.05;
+    c.globalAlpha = 0.5;
+    c.beginPath();
+    for (let at = -length / 2 + 0.22; at < length / 2; at += 0.24) {
+      c.moveTo(at, -width / 2);
+      c.lineTo(at, width / 2);
+    }
+    c.stroke();
+    c.globalAlpha = 1;
+    c.lineWidth = 0.15;
+    c.beginPath();
+    for (const side of [-1, 1]) {
+      c.moveTo(-length / 2, (side * width) / 2);
+      c.lineTo(length / 2, (side * width) / 2);
+    }
+    c.stroke();
     c.restore();
+  }
+}
+
+/** Under the water and the roads. */
+export const paintGrounds = paintPaving;
+export { paintFootprint };
+
+/** Ships lie on the sea, past the edge of the land: they are drawn with the quays. */
+const AFLOAT = new Set<Mark>(["ship"]);
+export function paintAfloat(c: Pen, ink: Ink, survey: Survey) {
+  paintQuays(c, ink, survey);
+  paintMarks(
+    c,
+    ink,
+    survey.marks.filter(({ kind }) => AFLOAT.has(kind)),
+  );
+}
+const stampsOf = (c: Pen, ink: Ink, marks: Survey["marks"]) =>
+  marks.map(({ kind, x, y }) => ({
+    x,
+    y,
+    draw: () => {
+      c.save();
+      c.strokeStyle = ink.ink;
+      c.lineWidth = 0.1;
+      c.lineJoin = c.lineCap = "round";
+      c.translate(x, y + 0.5);
+      MARKS[kind](c, ink);
+      c.restore();
+    },
+  }));
+function paintMarks(c: Pen, ink: Ink, marks: Survey["marks"]) {
+  for (const { draw } of stampsOf(c, ink, marks)) draw();
+}
+
+/** `box` is the part of the map on this sheet, `pixels` device pixels per map unit. */
+export function paintSettlements(
+  c: Pen,
+  ink: Ink,
+  survey: Survey,
+  box: readonly [number, number, number, number],
+  pixels: number,
+) {
+  c.save();
+  c.strokeStyle = ink.ink;
+  for (const field of survey.fields) {
+    const { x, y, w, h, turn } = field;
     c.save();
     c.translate(x, y);
     c.rotate(turn);
+    c.save();
+    const plot = new Path2D();
+    plot.rect(-w / 2, -h / 2, w, h);
+    c.clip(plot);
+    CROPS[field.crop](c, ink, field);
+    c.restore();
     c.globalAlpha = 0.85;
     c.lineWidth = 0.13;
     c.strokeRect(-w / 2, -h / 2, w, h);
@@ -250,14 +303,22 @@ export function paintSettlements(c: Pen, ink: Ink, survey: Survey) {
       c.stroke();
     }
   }
-  c.globalAlpha = 1;
-  c.strokeStyle = ink.ink;
-  c.lineWidth = 0.1;
-  for (const { kind, x, y } of [...survey.marks].sort((a, b) => a.y - b.y)) {
-    c.save();
-    c.translate(x, y + 0.5);
-    MARKS[kind](c, ink);
-    c.restore();
-  }
+  c.restore();
+  c.save();
+  paintCityWalls(c, ink, survey);
+  const standing = [
+    ...stampsOf(
+      c,
+      ink,
+      survey.marks.filter(({ kind }) => !AFLOAT.has(kind)),
+    ),
+    ...cityStamps(c, ink, survey, pixels),
+  ]
+    .filter(
+      ({ x, y }) =>
+        x > box[0] - 4 && x < box[2] + 4 && y > box[1] - 4 && y < box[3] + 6,
+    )
+    .sort((a, b) => a.y - b.y);
+  for (const { draw } of standing) draw();
   c.restore();
 }

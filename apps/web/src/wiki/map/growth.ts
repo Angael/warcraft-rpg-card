@@ -18,24 +18,20 @@ export function plotAt(column: number, row: number) {
   };
 }
 
-/** The mask is RGBA at half map resolution. Include the crown and the foot. */
+/** The mask is one byte per world unit. Include the crown and the foot. */
 export function clearOfWays(
-  mask: Uint8ClampedArray,
+  mask: Uint8Array,
   stride: number,
   x: number,
   y: number,
   size: number,
 ) {
-  for (
-    let j = Math.floor((y - 1.3 * size) / 2);
-    j <= Math.floor((y + 0.2 * size) / 2);
-    j++
-  )
+  for (let j = Math.floor(y - 1.3 * size); j <= Math.floor(y + 0.2 * size); j++)
     for (
-      let i = Math.floor((x - 0.7 * size) / 2);
-      i <= Math.floor((x + 0.7 * size) / 2);
+      let i = Math.floor(x - 0.7 * size);
+      i <= Math.floor(x + 0.7 * size);
       i++
     )
-      if (mask[(j * stride + i) * 4 + 3]) return false;
+      if (mask[j * stride + i]) return false;
   return true;
 }

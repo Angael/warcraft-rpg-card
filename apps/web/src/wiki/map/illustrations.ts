@@ -44,12 +44,13 @@ export class Illustrations {
     this.sheet.close();
     this.cache.clear();
   }
-  stamp(cell: number, pixels: number) {
+  /** `isStanding`: among ink drawings, so nearer to their colours. */
+  stamp(cell: number, pixels: number, isStanding = false) {
     const size = Math.min(
       this.sheet.width / 6,
       Math.max(8, Math.round(pixels / 8) * 8),
     );
-    const key = cell * 1024 + size;
+    const key = (cell * 1024 + size) * (isStanding ? -1 : 1);
     const known = this.cache.get(key);
     if (known) return known;
     const picture = new OffscreenCanvas(size, size);
@@ -57,7 +58,9 @@ export class Illustrations {
     c.imageSmoothingQuality = "high";
     const side = this.sheet.width / 6;
     // A little of the paper in the paint, so that cities sit on the map rather than over it.
-    c.filter = "saturate(0.8) sepia(0.16)";
+    c.filter = isStanding
+      ? "saturate(0.72) sepia(0.3) brightness(0.97)"
+      : "saturate(0.8) sepia(0.16)";
     c.drawImage(
       this.sheet,
       (cell % 6) * side,

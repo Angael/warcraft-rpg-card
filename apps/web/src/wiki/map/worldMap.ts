@@ -4,6 +4,7 @@ import { foldText } from "@/lib/fuzzy";
  * point, and search over names.
  * Use in: the map page and its painter (mapPainter, MapEngine). Keep out: React and drawing; the data is in worldMapData.
  */
+import { isInside } from "./geometry";
 import { SURVEYS, surveyedBorders } from "./survey";
 import {
   CONTINENTS,
@@ -118,16 +119,6 @@ export const MAP_REGIONS: readonly MapRegion[] = Object.entries(
   };
 });
 
-const isInside = ({ x, y }: Point, rings: readonly Line[]) => {
-  let inside = false;
-  for (const ring of rings)
-    for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) {
-      const [ax, ay, bx, by] = [ring[i]!, ring[i + 1]!, ring[j]!, ring[j + 1]!];
-      if (ay > y !== by > y && x < ax + ((y - ay) / (by - ay)) * (bx - ax))
-        inside = !inside;
-    }
-  return inside;
-};
 export const regionAt = (point: Point) =>
   MAP_REGIONS.find(
     ({ box, rings }) =>
@@ -167,6 +158,10 @@ const PLACE_KIND_LABELS: Record<PlaceKind, string> = {
   grove: "Okolica",
   portal: "Portal",
   cemetery: "Cmentarz",
+  tower: "Wieża",
+  mine: "Kopalnia",
+  lake: "Wody",
+  district: "Dzielnica",
   capital: "Stolica",
   town: "Miasto",
   village: "Osada",
@@ -224,14 +219,25 @@ export function searchSpots(query: string, limit = 8): Spot[] {
 
 /** What to bring into view to show a spot among its neighbours. */
 export function spotBox(spot: Spot): Box {
-  const isSurveyed = SURVEYS.some(
-    ({ region }) => spot.type === "place" && region === spot.region?.id,
+  const survey = SURVEYS.find(
+    ({ region }) =>
+      region === (spot.type === "place" ? spot.region?.id : spot.id),
   );
-  const by = spot.type === "place" ? (isSurveyed ? 20 : 60) : 3;
-  const { left, top, right, bottom } =
-    spot.type === "place"
+  const city = survey?.cities.find(({ place }) => place === spot.id);
+  const by = spot.type === "region" || city ? 3 : survey ? 20 : 60;
+  const { left, top, right, bottom } = city
+    ? city.box
+    : spot.type === "place"
       ? { left: spot.x, right: spot.x, top: spot.y, bottom: spot.y }
-      : spot.box;
+      : survey
+        ? // Land beyond the chart is there, but there is nothing to see in it.
+          {
+            left: Math.max(spot.box.left, survey.box.left),
+            right: Math.min(spot.box.right, survey.box.right),
+            top: Math.max(spot.box.top, survey.box.top),
+            bottom: Math.min(spot.box.bottom, survey.box.bottom),
+          }
+        : spot.box;
   return {
     left: left - by,
     top: top - by,

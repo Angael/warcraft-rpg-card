@@ -22,7 +22,8 @@ export type Terrain =
   | "ash"
   | "blight"
   | "autumn"
-  | "magic";
+  | "magic"
+  | "meadows";
 
 export type Continent = { id: string; name: string; x: number; y: number };
 
@@ -49,6 +50,10 @@ export type PlaceKind =
   | "grove"
   | "portal"
   | "cemetery"
+  | "tower"
+  | "mine"
+  | "lake"
+  | "district"
   | "wonder";
 
 export type Place = {
@@ -389,7 +394,7 @@ export const REGIONS: readonly Region[] = [
     {
       id: "elwynn",
       name: "Las Elwynn",
-      terrain: "forest",
+      terrain: "meadows",
       text: "Spokojne lasy i farmy pod murami Stormwind.",
       entries: ["origin:ludzie:krolestwo_stormwind"],
     },
@@ -806,7 +811,7 @@ export const PLACES: readonly Place[] = [
     id: "stormwind",
     name: "Stormwind",
     kind: "capital",
-    at: ["wschodnie", -8833, 623],
+    at: ["wschodnie", -8340, 300],
     text: "Największe miasto ludzi i serce Przymierza.",
     entries: ["origin:ludzie:krolestwo_stormwind"],
   },
