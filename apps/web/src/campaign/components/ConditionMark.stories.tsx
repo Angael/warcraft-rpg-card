@@ -12,7 +12,7 @@ type Story = StoryObj<typeof meta>;
 
 export const One: Story = {};
 
-/** Every step the API sends, from full health to down. Hover for the word. */
+/** Every step the API sends, from full health to down. */
 export const Scale: Story = {
   render: () => (
     <Stack gap="md">

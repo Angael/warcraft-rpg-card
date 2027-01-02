@@ -1,5 +1,5 @@
 /**
- * Why: body of the quick-find dialog: ARIA combobox over the whole handbook with v2 ranking (lib/search),
+ * Why: body of the quick-find dialog: ARIA combobox over the whole handbook with v2 ranking (lib/quickFind),
  * fixed-width kind markers, context subtitles + text snippets, ↑/↓/Enter keyboard navigation and a live preview pane.
  * Empty query lists recently opened entries. Lazy chunk (code only): loaded on first open.
  * Use in: QuickFindPanel only (it owns the eager input and passes the query + a key-handler slot here).
@@ -19,12 +19,13 @@ import {
 import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { bodyText } from "../lib/entryText";
-import { findEntries } from "../lib/findEntries";
+import { recentEntries, searchDocs } from "../lib/findEntries";
 import { type HandbookIndex, entryContext, entryTitle } from "../lib/handbook";
 import { handbook } from "../lib/handbookIndex";
 import { KIND_SINGULAR, entryHref } from "../lib/kinds";
 import { stripMarkup } from "../lib/linkify";
-import { type PageTarget, searchPages } from "../lib/pageTargets";
+import type { PageTarget } from "../lib/pageTargets";
+import { type QuickFindResults, quickFind } from "../lib/quickFind";
 import type { SearchHit } from "../lib/search";
 import { EntryPreview } from "./Entry";
 import { Highlighted } from "./Highlighted";
@@ -119,18 +120,22 @@ export default function QuickFindDialog({
 
   const [quip] = useState(() => Math.random());
 
-  const items = useMemo(
-    () => findEntries(query, { limit: 40, recent: MAX_RECENT }),
+  const { best, pages, entries } = useMemo<QuickFindResults>(
+    () =>
+      query.trim()
+        ? quickFind(searchDocs(), query.trim())
+        : { best: [], pages: [], entries: recentEntries(MAX_RECENT) },
     [query],
   );
 
-  // Section/app pages ("Przedmioty", "Karta postaci — Ekwipunek") sit above entry hits; they need no handbook.
-  const pages = useMemo(() => searchPages(query), [query]);
-  const total = pages.length + items.length;
+  // Rows are numbered across the groups in the order they are shown: best entries, pages, other entries.
+  const pagesStart = best.length;
+  const entriesStart = pagesStart + pages.length;
+  const total = entriesStart + entries.length;
   const activeIndex = Math.min(active, Math.max(total - 1, 0));
-  const activePage: PageTarget | undefined = pages[activeIndex];
+  const activePage: PageTarget | undefined = pages[activeIndex - pagesStart];
   const activeItem: SearchHit | undefined =
-    activeIndex >= pages.length ? items[activeIndex - pages.length] : undefined;
+    best[activeIndex] ?? entries[activeIndex - entriesStart];
 
   useEffect(() => {
     listRef.current
@@ -174,9 +179,44 @@ export default function QuickFindDialog({
   );
 
   const hasQuery = query.trim().length > 0;
-  const showRecentLabel = !hasQuery && items.length > 0;
+  const showRecentLabel = !hasQuery && entries.length > 0;
   const quips = hasQuery ? NO_HIT_QUIPS : IDLE_QUIPS;
   const q = quips[Math.floor(quip * quips.length)]!;
+
+  const entryRow = (item: SearchHit, i: number) => {
+    const isActive = i === activeIndex;
+    const text = snippet(item.entry);
+    return (
+      <li key={item.entry.id} role="presentation">
+        {/* biome-ignore lint/a11y/useKeyWithClickEvents: keyboard is handled by the combobox input (aria-activedescendant) */}
+        <div
+          id={`qf-${i}`}
+          // biome-ignore lint/a11y/useSemanticElements: listbox option inside an ARIA combobox, not a <select>
+          role="option"
+          tabIndex={-1}
+          aria-selected={isActive}
+          className={[s.item, isActive ? s.itemActive : ""].join(" ")}
+          onPointerMove={() => setActive(i)}
+          onClick={() => {
+            onClose();
+            navigate(entryHref(item.entry.id));
+          }}
+        >
+          <KindMarker kind={item.entry.kind} />
+          <span className={s.name} title={KIND_SINGULAR[item.entry.kind]}>
+            <Highlighted
+              text={shortTitle(handbook, item.entry)}
+              query={query}
+            />
+          </span>
+          <span className={s.meta}>
+            {subtitle(handbook, item)}
+            {text ? <span className={s.snippet}> — {text}</span> : null}
+          </span>
+        </div>
+      </li>
+    );
+  };
 
   return (
     <div className={s.body}>
@@ -189,71 +229,44 @@ export default function QuickFindDialog({
         {showRecentLabel ? (
           <li className={s.groupLabel}>Ostatnio otwierane</li>
         ) : null}
-        {pages.length > 0 ? <li className={s.groupLabel}>Strony</li> : null}
-        {pages.map((page, i) => (
-          <li key={page.id} role="presentation">
-            {/* biome-ignore lint/a11y/useKeyWithClickEvents: keyboard is handled by the combobox input (aria-activedescendant) */}
-            <div
-              id={`qf-${i}`}
-              // biome-ignore lint/a11y/useSemanticElements: listbox option inside an ARIA combobox, not a <select>
-              role="option"
-              tabIndex={-1}
-              aria-selected={i === activeIndex}
-              className={[s.item, i === activeIndex ? s.itemActive : ""].join(
-                " ",
-              )}
-              onPointerMove={() => setActive(i)}
-              onClick={() => {
-                onClose();
-                navigate(page.href);
-              }}
-            >
-              {page.kind ? <KindMarker kind={page.kind} /> : <PageMarker />}
-              <span className={s.name}>
-                <Highlighted text={page.label} query={query} />
-              </span>
-              <span className={s.meta}>{page.hint}</span>
-            </div>
-          </li>
-        ))}
-        {pages.length > 0 && items.length > 0 ? (
-          <li className={s.groupLabel}>Wpisy</li>
+        {best.length > 0 ? (
+          <li className={s.groupLabel}>Najlepsze trafienia</li>
         ) : null}
-        {items.map((item, j) => {
-          const i = j + pages.length;
-          const isActive = i === activeIndex;
-          const text = snippet(item.entry);
+        {best.map(entryRow)}
+        {pages.length > 0 ? <li className={s.groupLabel}>Strony</li> : null}
+        {pages.map((page, j) => {
+          const i = pagesStart + j;
           return (
-            <li key={item.entry.id} role="presentation">
+            <li key={page.id} role="presentation">
               {/* biome-ignore lint/a11y/useKeyWithClickEvents: keyboard is handled by the combobox input (aria-activedescendant) */}
               <div
                 id={`qf-${i}`}
                 // biome-ignore lint/a11y/useSemanticElements: listbox option inside an ARIA combobox, not a <select>
                 role="option"
                 tabIndex={-1}
-                aria-selected={isActive}
-                className={[s.item, isActive ? s.itemActive : ""].join(" ")}
+                aria-selected={i === activeIndex}
+                className={[s.item, i === activeIndex ? s.itemActive : ""].join(
+                  " ",
+                )}
                 onPointerMove={() => setActive(i)}
                 onClick={() => {
                   onClose();
-                  navigate(entryHref(item.entry.id));
+                  navigate(page.href);
                 }}
               >
-                <KindMarker kind={item.entry.kind} />
-                <span className={s.name} title={KIND_SINGULAR[item.entry.kind]}>
-                  <Highlighted
-                    text={shortTitle(handbook, item.entry)}
-                    query={query}
-                  />
+                {page.kind ? <KindMarker kind={page.kind} /> : <PageMarker />}
+                <span className={s.name}>
+                  <Highlighted text={page.label} query={query} />
                 </span>
-                <span className={s.meta}>
-                  {subtitle(handbook, item)}
-                  {text ? <span className={s.snippet}> — {text}</span> : null}
-                </span>
+                <span className={s.meta}>{page.hint}</span>
               </div>
             </li>
           );
         })}
+        {pages.length > 0 && entries.length > 0 ? (
+          <li className={s.groupLabel}>Wpisy</li>
+        ) : null}
+        {entries.map((item, j) => entryRow(item, entriesStart + j))}
         {hasQuery && total === 0 ? (
           <li className={s.note}>Brak wyników dla „{query.trim()}”.</li>
         ) : null}
