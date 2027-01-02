@@ -81,13 +81,30 @@
 .cell[data-marked][aria-pressed="true"]::after {
   background: currentColor;
 }
+/* Out to the edges of the panel: its scrollbar and shades belong there. */
 .years {
-  display: flex;
-  align-items: center;
+  height: min(312px, 45dvh);
+  margin: -12px -14px -14px;
+}
+.allYears {
+  position: relative;
+}
+/* A row is 48px (ROW in MonthNav.tsx): the cell and the gap under it. */
+.yearRows {
+  position: absolute;
+  inset-inline: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
+  padding: 2px 14px;
 }
 .typed {
+  display: flex;
+  gap: 8px;
+}
+.typedYear {
   flex: 1;
+  min-width: 0;
 }
 /* One row on a phone, also beside a player's way back. */
 @media (max-width: 480px) {

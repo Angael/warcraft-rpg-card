@@ -7,7 +7,6 @@ import {
   partOfDay,
   relativeDay,
   roughlyAway,
-  yearMeaning,
 } from "./worldText";
 
 const day = (year: number, month: number, date: number) =>
@@ -53,9 +52,6 @@ describe("the handbook's feasts", () => {
 describe("words about time", () => {
   it("name days and years", () => {
     expect(fullDate(day(33, 3, 14))).toBe("14 marca 33");
-    expect(yearMeaning(33)).toBe("33 lata po otwarciu Mrocznego Portalu");
-    expect(yearMeaning(-1)).toBe("1 rok przed otwarciem Mrocznego Portalu");
-    expect(yearMeaning(0)).toBe("Rok otwarcia Mrocznego Portalu");
     expect([0, 1, -1, 3, -22].map((by) => relativeDay(50 + by, 50))).toEqual([
       "Dziś",
       "Jutro",

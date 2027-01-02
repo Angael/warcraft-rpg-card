@@ -267,6 +267,16 @@ it("leads through distant events without moving the calendar by itself", async (
     await screen.findByRole("button", { name: "Marzec, 1 wydarzenie" }),
   );
   await screen.findByLabelText("Marzec 35");
+
+  // The list goes to the typed year, Enter shows it.
+  await user.click(screen.getByRole("button", { name: "Rok: 35" }));
+  const years = within(await screen.findByRole("dialog", { name: "Rok" }));
+  await user.click(years.getByRole("textbox", { name: "Rok" }));
+  await user.keyboard("-10000");
+  await years.findByRole("button", { name: /^10\s000 przed Portalem$/ });
+  await user.keyboard("{Enter}");
+  await screen.findByRole("button", { name: /^Rok: 10\s000 przed Portalem$/ });
+  expect(screen.queryByRole("dialog", { name: "Rok" })).toBeNull();
 });
 
 it("the GM writes the hour it will be, whatever way was chosen before", async () => {

@@ -42,6 +42,8 @@ export type PopoverProps = {
   trigger: ReactElement;
   /** Header text; also the panel's accessible name. */
   title: ReactNode;
+  /** Stands in the header instead of the title, which then only names the panel: a field that leads the whole panel. */
+  header?: ReactNode | ((close: () => void) => ReactNode);
   /** Right side of the header, before ✕ (the value being edited). */
   aside?: ReactNode;
   /** Panel width in px (never wider than the screen). */
@@ -58,6 +60,7 @@ export type PopoverProps = {
 export function Popover({
   trigger,
   title,
+  header,
   aside,
   width = 320,
   placement = "bottom",
@@ -141,9 +144,20 @@ export function Popover({
               style={{ ...floatingStyles, width }}
             >
               <header className={s.header}>
-                <h3 id={titleId} className={s.title}>
+                <h3
+                  id={titleId}
+                  className={s.title}
+                  hidden={header !== undefined}
+                >
                   {title}
                 </h3>
+                {header !== undefined ? (
+                  <div className={s.lead}>
+                    {typeof header === "function"
+                      ? header(() => setOpen(false))
+                      : header}
+                  </div>
+                ) : null}
                 {aside !== undefined ? (
                   <span className={s.aside}>{aside}</span>
                 ) : null}

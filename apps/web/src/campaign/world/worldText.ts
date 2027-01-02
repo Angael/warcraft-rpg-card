@@ -61,15 +61,6 @@ const plain = (year: number) => Math.abs(year).toLocaleString("pl-PL");
 export const shortYear = (year: number): string =>
   year < 0 ? `${plain(year)} przed Portalem` : plain(year);
 
-/** What the year is counted from: "33 lata po otwarciu Mrocznego Portalu". */
-export const yearMeaning = (year: number): string => {
-  if (year === 0) return "Rok otwarcia Mrocznego Portalu";
-  const count = Math.abs(year);
-  return `${plain(year)} ${plural(count, "rok", "lata", "lat")} ${
-    year > 0 ? "po otwarciu" : "przed otwarciem"
-  } Mrocznego Portalu`;
-};
-
 /** "14 marca". */
 export const dayAndMonth = (day: number): string => {
   const { month, date } = dateOf(day);

@@ -30,3 +30,12 @@ export const Form: Story = {
     ),
   },
 };
+
+/** `header`: a field leads the panel, the title only names it. */
+export const FieldInHeader: Story = {
+  args: {
+    title: "Szukaj",
+    aside: undefined,
+    header: <TextInput aria-label="Szukaj" size="sm" />,
+  },
+};
