@@ -1,0 +1,120 @@
+.helpers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- A test: two numbers, what they make, and the same on a ruler ---------- */
+.test {
+  --tone: var(--tone-danger);
+  flex: none;
+  display: grid;
+  grid-template-columns: 72px 72px minmax(0, 1fr);
+  gap: 10px 8px;
+  align-items: end;
+}
+.test[data-success] {
+  --tone: var(--tone-success);
+}
+.number {
+  gap: 2px;
+}
+.number label {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.number input {
+  height: 44px;
+  padding: 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: center;
+}
+.outcome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 44px;
+  padding-left: 8px;
+}
+.degrees {
+  font-family: var(--font-display);
+  font-size: 2.9rem;
+  font-weight: 800;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  color: var(--tone);
+}
+.words {
+  font-size: var(--fs-sm);
+  line-height: 1.25;
+  color: var(--text-secondary);
+}
+.words b {
+  color: var(--tone);
+}
+
+/* ---------- A sum ---------- */
+.sum {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.terms {
+  flex: 1;
+}
+.terms input {
+  font-variant-numeric: tabular-nums;
+}
+.total {
+  flex: none;
+  min-width: 72px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  color: var(--text);
+}
+.total[data-wrong] {
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+/* ---------- Notes: a ruled sheet, its lines move with the text ---------- */
+.paper {
+  --line: 24px;
+  flex: 1;
+  display: flex;
+  min-height: 88px;
+  border-radius: var(--r-md);
+  background: var(--bg-field);
+  box-shadow: 0 1px 2px rgba(52, 38, 16, 0.4);
+  overflow: hidden;
+}
+.paper:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+.paper > * {
+  flex: 1;
+}
+.paper textarea {
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 6px 12px;
+  overflow-y: auto;
+  font-size: var(--fs-sm);
+  line-height: var(--line);
+  background: repeating-linear-gradient(
+      transparent 0 calc(var(--line) - 1px),
+      var(--border) calc(var(--line) - 1px) var(--line)
+    )
+    0 4px local;
+  scrollbar-width: thin;
+}

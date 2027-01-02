@@ -4,24 +4,54 @@
   gap: 8px;
   min-height: 0;
 }
+/* Out to the card's edge, so the shade and the scrollbar are at it. */
+.scroll {
+  container-type: inline-size;
+  margin-inline: -10px;
+}
+.scroller {
+  padding-inline: 10px;
+}
+/* As high as all its rows; only those on screen are in it (useVisibleRows). */
 .list {
-  display: flex;
-  flex-direction: column;
+  position: relative;
 }
 
 .row {
-  --indent: calc(var(--depth) * 16px);
-  position: relative;
+  /* One level: a line down from the arrow of what it is in. */
+  /* Very deep trees get narrower levels: names always keep more than half of the row. */
+  --level: 12px;
+  --step: min(var(--level), 38cqw / var(--deepest));
+  /* Where in a level its line is: under the arrow. */
+  --line: 0.62;
+  --indent: calc(var(--depth) * var(--step));
+  position: absolute;
+  right: 0;
+  left: 0;
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 36px;
-  padding-left: calc(var(--indent) + 2px);
+  gap: 6px;
+  height: var(--row);
+  padding-right: 2px;
+  padding-left: var(--indent);
   border-radius: var(--r-md);
   color: var(--text);
   cursor: pointer;
   user-select: none;
   -webkit-touch-callout: none;
+}
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--indent);
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0 calc(var(--step) * var(--line) - 0.5px),
+    var(--border) 0 calc(var(--step) * var(--line) + 0.5px),
+    transparent 0 var(--step)
+  );
+  pointer-events: none;
 }
 .row:hover {
   background: var(--bg-hover);
@@ -51,7 +81,7 @@
   position: absolute;
   z-index: 1;
   right: 0;
-  left: calc(var(--indent) + 24px);
+  left: calc(var(--indent) + 18px);
   height: 2px;
   border-radius: 1px;
   background: var(--tone-accent);
@@ -63,16 +93,16 @@
   bottom: -1px;
 }
 .row[data-drop="after"][aria-expanded="true"]::after {
-  left: calc(var(--indent) + 40px);
+  left: calc(var(--indent) + 30px);
 }
 
 .fold {
   display: grid;
   place-items: center;
   flex: none;
-  width: 20px;
-  height: 36px;
-  margin-right: -4px;
+  width: 16px;
+  height: 100%;
+  margin-right: -3px;
   color: var(--text-muted);
 }
 .fold svg {
@@ -84,8 +114,8 @@
 .icon,
 .thumb {
   flex: none;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
 }
 .icon {
   display: grid;
@@ -106,7 +136,8 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.row[aria-selected="true"] .title {
+.row[aria-selected="true"] .title,
+.row[aria-current] .title {
   font-weight: 700;
 }
 .title small {
@@ -121,56 +152,42 @@
   color: var(--text-muted);
 }
 
-.eye {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--r-md);
-  color: var(--text-muted);
-}
-.eye:hover {
-  color: var(--text);
-}
-.eye[aria-pressed="true"] {
-  color: var(--tone-accent);
-}
 .icon[data-kind="folder"] {
   color: var(--tone-accent);
 }
 
-.menuHolder {
-  display: contents;
-}
+/* The eye ends the row; the "…" comes in before it, so the eye never moves. */
+.eye,
 .more {
   display: grid;
   place-items: center;
   flex: none;
   width: 28px;
-  height: 34px;
-  margin-left: -6px;
+  height: 100%;
   border-radius: var(--r-md);
   color: var(--text-muted);
 }
+.more {
+  margin-right: -6px;
+}
+.more:last-child {
+  margin-right: 0;
+}
+.eye:hover,
 .more:hover {
   color: var(--text);
 }
-/* A folder has no eye: its menu takes the eye's place at the end of the row. */
-.row:not(:has(.eye)) .more {
-  margin-left: 34px;
+.eye[aria-pressed="true"] {
+  color: var(--tone-accent);
 }
+/* Until the row is pointed at, the name has their place. */
 @media (hover: hover) {
-  .eye[aria-pressed="false"],
-  .more {
+  .row:not(:hover, :focus-visible, [data-menu]) .eye[aria-pressed="false"],
+  .row:not(:hover, :focus-visible, [data-menu]) .more {
+    width: 0;
+    margin: 0 0 0 -6px;
+    overflow: hidden;
     opacity: 0;
-  }
-  .row:hover .eye,
-  .row:focus-visible .eye,
-  .row:hover .more,
-  .row:focus-visible .more,
-  .row[data-menu] .more {
-    opacity: 1;
   }
 }
 
@@ -193,73 +210,23 @@
   font-size: var(--fs-sm);
 }
 
-.uploads {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.uploads li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 36px;
-  padding: 4px 4px 4px 12px;
-  border-radius: var(--r-md);
-  background: var(--bg-inset);
-}
-.uploads progress {
-  width: 72px;
-  height: 4px;
-  margin-right: 8px;
-  accent-color: var(--tone-accent);
-}
-.uploads li[data-failed] .title {
-  white-space: normal;
-}
-.problem {
-  display: block;
-  color: var(--tone-danger);
-  font-size: var(--fs-xs);
-}
-.uploadButton {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--r-md);
-}
-.uploadButton:hover {
-  background: var(--bg-hover);
-}
-
 /* Fingers need more than a cursor. */
 @media (pointer: coarse) {
-  .row {
-    min-height: 46px;
-  }
-  .fold,
-  .eye {
-    width: 40px;
-    height: 46px;
-  }
-  .fold {
-    width: 30px;
-  }
+  .eye,
   .more {
     width: 36px;
-    height: 46px;
   }
-  .row:not(:has(.eye)) .more {
-    margin-left: 40px;
+  .fold {
+    width: 26px;
+  }
+  .row {
+    --level: 14px;
+    --line: 0.9;
   }
   .icon,
   .thumb {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
   }
   .title {
     font-size: var(--fs-md);
@@ -269,8 +236,9 @@
 .rename {
   flex: 1;
   min-width: 0;
-  height: 28px;
-  padding: 0 6px;
+  height: 26px;
+  margin-left: -5px;
+  padding: 0 4px;
   border: 1px solid var(--focus-ring);
   border-radius: var(--r-sm);
   background: var(--bg-solid);
@@ -307,4 +275,11 @@
   color: var(--bg-solid);
   font-size: var(--fs-xs);
   font-weight: 700;
+}
+
+/* On a phone the page scrolls, not the tree. */
+@media (max-width: 992px) {
+  .tree .scroller {
+    overflow: visible;
+  }
 }

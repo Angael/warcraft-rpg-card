@@ -5,6 +5,7 @@
  * Use in: the API's notes routes and the web app's notes store. Keep out: file contents and storage.
  */
 import { type NoteMap, type Shape, parseDrawing, parseMap } from "./drawing.ts";
+import { isWorldDay } from "./world.ts";
 
 export const MAX_NOTES = 1000;
 export const MAX_NOTE_TITLE = 120;
@@ -64,6 +65,8 @@ export interface CampaignNote {
   sharedAt: string | null;
   /** A handout for the owner of this campaign character only. Never sent to players. */
   recipient?: string;
+  /** The day of the campaign's calendar it is pinned to (world.ts). Players get it with a shared note. */
+  day?: number;
   /** Of a picture or a file. */
   file?: NoteFile;
   /** Pictures only: it is a map. */
@@ -96,6 +99,8 @@ export type NoteEdit =
   | { type: "share"; id: string; shared: boolean; drawing?: boolean }
   /** Shown to the owner of this campaign character only. */
   | { type: "deliver"; id: string; recipient: string }
+  /** Pins it to a day of the campaign's calendar; null = to none. */
+  | { type: "pin"; id: string; day: number | null }
   /** Pictures only; null = not a map any more. */
   | { type: "map"; id: string; map: NoteMap | null }
   /** Pictures only: the whole drawing, so sending it twice is the same as once. */
@@ -195,6 +200,10 @@ export const parseNoteEdit = (
       return typeof shared === "boolean" &&
         (drawing === undefined || typeof drawing === "boolean")
         ? { type, id, shared, ...(drawing === undefined ? {} : { drawing }) }
+        : null;
+    case "pin":
+      return input.day === null || isWorldDay(input.day)
+        ? { type, id, day: input.day }
         : null;
     case "map": {
       if (map === null) return { type, id, map };
@@ -303,6 +312,12 @@ export const applyNoteEdit = (
         ...(edit.shared && recipient ? { recipient } : {}),
         ...(hidden ? { drawingHidden: true } : {}),
       });
+    }
+    case "pin": {
+      if (note.kind === "folder" || edit.day === (note.day ?? null))
+        return notes;
+      const { day: _, ...rest } = note;
+      return replace(edit.day === null ? rest : { ...rest, day: edit.day });
     }
     case "map": {
       if (note.kind !== "image") return notes;

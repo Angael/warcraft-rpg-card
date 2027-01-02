@@ -371,6 +371,10 @@
 .initiative[data-shown] {
   opacity: 1;
 }
+.initiative[data-missing] {
+  border-style: dashed;
+  color: var(--text-muted);
+}
 .break {
   display: flex;
   align-items: center;
@@ -471,13 +475,13 @@
   transition: translate var(--dur-med) var(--ease-out), rotate 260ms
     cubic-bezier(0.3, 1.6, 0.5, 1);
 }
-/* In peace it is only a way out of it: not the loudest thing on the page. */
-.bar[data-mood="peace"] .main {
+/* In peace, and while rolls are missing, pressing it is not what the GM does next: not the loudest thing on the page. */
+.main[data-quiet] {
   --key: color-mix(in srgb, var(--bg-board) 70%, black);
   background: color-mix(in srgb, var(--bg-board) 88%, white);
   color: var(--text);
 }
-.bar[data-mood="peace"] .main:hover:enabled {
+.main[data-quiet]:hover:enabled {
   background: color-mix(in srgb, var(--bg-board) 78%, white);
 }
 .main:hover .arrow {

@@ -13,7 +13,7 @@ import { PLAYER_VIEW, usePlayerView } from "@/campaign/playerView";
  * Why: the one top bar for every route, mounted once in App so it never remounts between sections. It shows the
  * place you are in and nothing of the others: on the sheet its tabs, in the handbook and in campaigns only their
  * name. A character's campaign is a tab of its sheet ("Kampania"), so there is never a campaign to pick; its GM sees the
- * campaign's name with its own tabs instead (the table, the materials, the settings). The app's icon leads to `/`, the portrait on the right opens the menu with every other place (AppMenu).
+ * campaign's name with its own tabs instead (the table, the materials, the calendar when it is on, the settings). The app's icon leads to `/`, the portrait on the right opens the menu with every other place (AppMenu).
  * Away from the sheet a player with a character gets one link back to it; during a fight it says when their turn
  * comes and leads to battle mode. A GM who has gone to look something up gets the same link back to their table.
  * It also says who the user is now, a GM or a character (gmPlace), and on the GM's table it holds the switch to the
@@ -38,8 +38,9 @@ import { useUiStore } from "@/store/uiStore";
 import { useAuthStore } from "@/store/useAuthStore";
 import { IconButton, Tooltip, cx } from "@/ui";
 import { QuickFindTrigger } from "@/wiki/components/QuickFind";
-import type { CampaignSummary } from "@wrpg/campaign";
+import { type CampaignSummary, hasFeature } from "@wrpg/campaign";
 import {
+  CalendarDays,
   Crown,
   Eye,
   EyeOff,
@@ -179,6 +180,7 @@ export function AppTopBar() {
   const onSheet = isCreated && SHEET_PATHS.includes(pathname);
   const shownCampaign = list?.find(({ id }) => pathname.split("/")[2] === id);
   const runsThis = shownCampaign?.role === "gm";
+  const ranView = useCampaign(runsThis ? shownCampaign.id : null)?.view;
   // The open character's campaign is one more page of its sheet, also when the user runs it. There a GM leaves the
   // sheet: the same address is their table, with its own tabs.
   const partyPath = ownCampaign ? `/campaigns/${ownCampaign.id}` : null;
@@ -219,6 +221,15 @@ export function AppTopBar() {
             label: "Materiały",
             icon: NotebookText,
           },
+          ...(hasFeature(ranView?.state.world, "calendar")
+            ? [
+                {
+                  path: `/campaigns/${shownCampaign.id}/calendar`,
+                  label: "Kalendarz",
+                  icon: CalendarDays,
+                },
+              ]
+            : []),
           {
             path: `/campaigns/${shownCampaign.id}/settings`,
             label: "Ustawienia",

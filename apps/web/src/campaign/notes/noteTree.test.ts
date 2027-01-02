@@ -5,6 +5,7 @@ import {
   dropPart,
   formatBytes,
   moveTargets,
+  newFolderTitle,
   pathOf,
   placeAt,
   placeByKey,
@@ -51,6 +52,18 @@ describe("noteTree", () => {
       "miasto",
       "wątek",
     ]);
+  });
+
+  it("names a new folder apart from the ones beside it", () => {
+    expect(newFolderTitle(NOTES, null)).toBe("Nowy folder");
+    const notes = [
+      ...NOTES,
+      note("Nowy folder"),
+      note("Nowy folder (2)"),
+      note("Nowy folder (3)", "miasto"),
+    ];
+    expect(newFolderTitle(notes, null)).toBe("Nowy folder (3)");
+    expect(newFolderTitle(notes, "miasto")).toBe("Nowy folder");
   });
 
   it("drops a row before, inside and after another", () => {

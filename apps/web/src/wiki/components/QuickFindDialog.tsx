@@ -19,14 +19,14 @@ import {
 import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { bodyText } from "../lib/entryText";
+import { recentEntries, searchDocs } from "../lib/findEntries";
 import { type HandbookIndex, entryContext, entryTitle } from "../lib/handbook";
 import { handbook } from "../lib/handbookIndex";
 import { KIND_SINGULAR, entryHref } from "../lib/kinds";
 import { stripMarkup } from "../lib/linkify";
 import type { PageTarget } from "../lib/pageTargets";
 import { type QuickFindResults, quickFind } from "../lib/quickFind";
-import { readRecentEntries } from "../lib/recentEntries";
-import { type SearchDoc, type SearchHit, buildSearchDocs } from "../lib/search";
+import type { SearchHit } from "../lib/search";
 import { EntryPreview } from "./Entry";
 import { Highlighted } from "./Highlighted";
 import { KindMarker, PageMarker } from "./KindMarker";
@@ -77,12 +77,6 @@ function snippet(entry: HandbookEntry): string {
   return t.length > 120 ? `${t.slice(0, 119).trimEnd()}…` : t;
 }
 
-let docsCache: SearchDoc[] | undefined;
-function searchDocs(): SearchDoc[] {
-  docsCache ??= buildSearchDocs(handbook.entries, handbook.aliases);
-  return docsCache;
-}
-
 const MAX_TITLE = 64;
 function shortTitle(hb: HandbookIndex, entry: HandbookEntry): string {
   const t = entryTitle(hb, entry);
@@ -126,16 +120,13 @@ export default function QuickFindDialog({
 
   const [quip] = useState(() => Math.random());
 
-  const { best, pages, entries } = useMemo<QuickFindResults>(() => {
-    const q = query.trim();
-    if (q) return quickFind(searchDocs(), q);
-    const recent = readRecentEntries()
-      .map((r) => handbook.byId.get(r.id))
-      .filter((e): e is HandbookEntry => Boolean(e))
-      .slice(0, MAX_RECENT)
-      .map((entry) => ({ entry, score: 0 }));
-    return { best: [], pages: [], entries: recent };
-  }, [query]);
+  const { best, pages, entries } = useMemo<QuickFindResults>(
+    () =>
+      query.trim()
+        ? quickFind(searchDocs(), query.trim())
+        : { best: [], pages: [], entries: recentEntries(MAX_RECENT) },
+    [query],
+  );
 
   // Rows are numbered across the groups in the order they are shown: best entries, pages, other entries.
   const pagesStart = best.length;

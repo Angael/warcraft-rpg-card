@@ -1,8 +1,8 @@
 /**
- * Why: whatever the GM holds, a creature or a material, says the same way what letting go would do: an eye on its corner,
+ * Why: the creature the GM holds says what letting go would do: an eye on its corner,
  * open (the players will see it) or crossed out (hidden from them). It shows only over the other side of the screen.
  * An element, not a component: a held row lives outside React (rowDrag).
- * Use in: rowDrag, TableBoard. Keep out: the light on the table and on the screen (GmScreen, `data-target`).
+ * Use in: rowDrag. Keep out: the light on the table and on the screen (GmScreen, `data-target`).
  */
 import s from "./heldMark.module.css";
 

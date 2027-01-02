@@ -29,6 +29,11 @@ export type SplitButtonProps = {
   menuLabel?: string;
   menuWidth?: number;
   tone?: Tone;
+  /** All parts alike and unfilled, where another button is the main one. */
+  quiet?: boolean;
+  disabled?: boolean;
+  /** At work: a press does nothing, but the pressed part keeps the focus (`disabled` would lose it). */
+  busy?: boolean;
   className?: string;
 };
 
@@ -38,17 +43,27 @@ export function SplitButton({
   menuLabel = "Więcej",
   menuWidth = 220,
   tone = "accent",
+  quiet = false,
+  disabled,
+  busy = false,
   className,
 }: SplitButtonProps) {
   const [opened, setOpened] = useState(false);
+  const state = { disabled, "aria-disabled": busy || undefined };
+  const press = (action: SplitAction) => () => {
+    if (!busy) action.onClick();
+  };
+  const side = quiet ? "default" : "light";
   return (
     // biome-ignore lint/a11y/useSemanticElements: a group of buttons, not a fieldset of inputs
-    <div className={cx(s.split, className)} role="group">
+    <div className={cx(s.split, quiet && s.quiet, className)} role="group">
       <Button
+        variant={quiet ? "default" : "filled"}
         tone={tone}
         className={s.part}
         leftSection={main.icon}
-        onClick={main.onClick}
+        {...state}
+        onClick={press(main)}
       >
         {main.label}
       </Button>
@@ -57,11 +72,12 @@ export function SplitButton({
           <IconButton
             key={action.label}
             tone={tone}
-            variant="light"
+            variant={side}
             size="md"
             className={cx(s.part, s.square)}
             tooltip={action.label}
-            onClick={action.onClick}
+            {...state}
+            onClick={press(action)}
           >
             {action.icon}
           </IconButton>
@@ -69,10 +85,11 @@ export function SplitButton({
           <Button
             key={action.label}
             tone={tone}
-            variant="light"
+            variant={side}
             className={s.part}
             leftSection={action.icon}
-            onClick={action.onClick}
+            {...state}
+            onClick={press(action)}
           >
             {action.label}
           </Button>
@@ -87,7 +104,7 @@ export function SplitButton({
           trigger={
             <IconButton
               tone={tone}
-              variant="light"
+              variant={side}
               size="md"
               className={cx(s.part, s.caret)}
               tooltip={menuLabel}

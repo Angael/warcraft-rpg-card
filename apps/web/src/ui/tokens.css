@@ -194,6 +194,27 @@
   --condition-dying: var(--palette-red-8);
   --condition-down: #0d0907;
 
+  /* Painted skies (campaign weather pictures): the same by day and night surfaces. What is drawn on them: cloud, sun… */
+  --sky-clear: linear-gradient(#3f97d3, #bfe4f3);
+  --sky-clouds: linear-gradient(#7f99ad, #cdd8de);
+  --sky-fog: linear-gradient(#93a0a5, #d3d8d4);
+  --sky-rain: linear-gradient(#3f5468, #8297a7);
+  --sky-storm: linear-gradient(#23263f, #5d6285);
+  --sky-wind: linear-gradient(#4f93a5, #c4ded9);
+  --sky-snow: linear-gradient(#7691b5, #dbe5f0);
+  --sky-frost: linear-gradient(#3f7fbd, #cfeaf8);
+  --sky-heat: linear-gradient(#e0662a, #ffd37d);
+  --sky-sandstorm: linear-gradient(#9c6330, #deb475);
+  --sky-night: linear-gradient(rgba(8, 11, 40, 0.84), rgba(26, 30, 74, 0.58));
+  --sky-cloud: #fdfdfb;
+  --sky-cloud-dark: #3a4558;
+  --sky-sun: #ffdc5e;
+  --sky-moon: #f5f0da;
+  --sky-bolt: #ffe46b;
+  --sky-water: #d3e8f7;
+  --sky-sand: #7d4b1e;
+  --sky-land: rgba(22, 33, 38, 0.5);
+
   /* ---------- Scales ---------- */
   /* Type */
   --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI",

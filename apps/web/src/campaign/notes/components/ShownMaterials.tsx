@@ -1,15 +1,96 @@
 /**
- * Why: what the GM has shown, newest first, on the same sheet as the GM's own materials (MaterialsPanel).
+ * Why: what the GM has shown. The newest thing is what the table talks about now, so it is big; the older
+ * ones are small tiles under it. Of a text only the first three lines show: a click anywhere on it opens the whole. On the same sheet as the GM's own materials (MaterialsPanel).
  * Use in: the players' Kampania page and the GM's preview of it. Beside the creatures on a wide page, where its place stays
  * also when nothing lies there, so nothing moves when the first thing is shown; on a narrow one it is absent then.
  */
 import { PlainButton, Text, Title, cx } from "@/ui";
 import type { CampaignNote } from "@wrpg/campaign";
-import { plainText } from "../markdown/plainText";
+import { noteThumbUrl } from "../notesApi";
 import { HandoutArt } from "./HandoutArt";
 import panel from "./MaterialsPanel.module.css";
 import { NoteKindIcon, kindLabel } from "./NoteKindIcon";
+import { NoteText } from "./NoteText";
 import s from "./ShownMaterials.module.css";
+
+interface ThingProps {
+  campaignId: string;
+  note: CampaignNote;
+  onOpen: (note: CampaignNote) => void;
+}
+const titleOf = ({ title }: CampaignNote) => title || "Bez tytułu";
+
+function Newest({ campaignId, note, onOpen }: ThingProps) {
+  const title = titleOf(note);
+  if (note.kind === "image")
+    return (
+      <PlainButton
+        className={s.picture}
+        aria-label={title}
+        onClick={() => onOpen(note)}
+      >
+        <span
+          className={s.frame}
+          style={{
+            aspectRatio:
+              note.file?.width && note.file.height
+                ? String(note.file.width / note.file.height)
+                : "4/3",
+          }}
+        >
+          <HandoutArt campaignId={campaignId} note={note} />
+        </span>
+        <span className={s.name}>{title}</span>
+      </PlainButton>
+    );
+  return (
+    <PlainButton
+      className={s.paper}
+      aria-label={title}
+      onClick={() => onOpen(note)}
+    >
+      <span className={s.name}>{title}</span>
+      {note.kind === "file" ? (
+        <span className={s.kind}>
+          <NoteKindIcon note={note} size={20} /> {kindLabel(note)}
+        </span>
+      ) : null}
+      {note.text ? (
+        <NoteText className={s.excerpt} text={note.text} excerpt />
+      ) : null}
+    </PlainButton>
+  );
+}
+
+function Older({ campaignId, note, onOpen }: ThingProps) {
+  const title = titleOf(note);
+  return (
+    <PlainButton
+      className={s.tile}
+      aria-label={title}
+      onClick={() => onOpen(note)}
+    >
+      <span className={s.face} data-kind={note.kind}>
+        {note.kind === "image" ? (
+          <img
+            src={noteThumbUrl(campaignId, note.id)}
+            alt=""
+            draggable={false}
+          />
+        ) : note.kind === "note" && note.text ? (
+          <NoteText
+            className={cx(s.excerpt, s.glance)}
+            text={note.text}
+            excerpt
+          />
+        ) : (
+          <NoteKindIcon note={note} size={28} />
+        )}
+      </span>
+      <span className={s.caption}>{title}</span>
+    </PlainButton>
+  );
+}
 
 export function ShownMaterials({
   campaignId,
@@ -17,7 +98,7 @@ export function ShownMaterials({
   onOpen,
 }: {
   campaignId: string;
-  gmName: string;
+  /** Newest first. */
   notes: readonly CampaignNote[];
   onOpen: (note: CampaignNote) => void;
 }) {
@@ -32,42 +113,11 @@ export function ShownMaterials({
       </Title>
       {notes.length ? (
         <ul className={s.shelf} aria-label="Udostępnione materiały">
-          {notes.map((note) => {
-            const title = note.title || "Bez tytułu";
+          {notes.map((note, i) => {
+            const Thing = i ? Older : Newest;
             return (
-              <li key={note.id}>
-                <PlainButton
-                  className={s.item}
-                  aria-label={title}
-                  onClick={() => onOpen(note)}
-                >
-                  {note.kind === "image" ? (
-                    <span
-                      className={s.frame}
-                      style={{
-                        aspectRatio:
-                          note.file?.width && note.file.height
-                            ? String(note.file.width / note.file.height)
-                            : "4/3",
-                      }}
-                    >
-                      <HandoutArt campaignId={campaignId} note={note} />
-                    </span>
-                  ) : null}
-                  <span className={s.caption}>
-                    <NoteKindIcon note={note} size={18} />
-                    <span>{title}</span>
-                  </span>
-                  {note.kind === "file" ? (
-                    <Text as="span" size="sm" color="muted">
-                      {kindLabel(note)}
-                    </Text>
-                  ) : note.text ? (
-                    <Text as="span" size="sm" color="secondary">
-                      {plainText(note.text)}
-                    </Text>
-                  ) : null}
-                </PlainButton>
+              <li key={note.id} className={i ? undefined : s.newest}>
+                <Thing campaignId={campaignId} note={note} onOpen={onOpen} />
               </li>
             );
           })}

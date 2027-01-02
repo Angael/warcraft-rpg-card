@@ -1,12 +1,15 @@
+import { Database } from "bun:sqlite";
 import { expect, test } from "bun:test";
 import { existsSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import {
+  type CampaignNote,
   type CampaignNotes,
   type NoteEdit,
   type Shape,
   newNoteId,
 } from "@wrpg/campaign";
+import { campaignNotesQueries } from "./campaignNotesDb.ts";
 import { table } from "./testTable.ts";
 
 const PNG = Buffer.from("\x89PNG\r\n\x1a\n0000 a map", "latin1");
@@ -108,6 +111,23 @@ test("order and nesting survive, a repeated edit does nothing", async () => {
   await edit({ type: "place", id: a, parentId: b, beforeId: null });
   await edit({ type: "remove", id: b });
   expect(await titles()).toEqual(["C"]);
+});
+
+test("a note's day is stored and reaches players only with the note", async () => {
+  const { gm, ala, read, edit, add } = await notesTable();
+  const plan = await add("Plan");
+  await edit({ type: "pin", id: plan, day: 12_126 });
+  await edit({ type: "update", id: plan, text: "Nowa treść" });
+  expect((await read(gm)).notes[0].day).toBe(12_126);
+  expect((await read(ala)).notes).toEqual([]);
+  expect(
+    (await edit({ type: "pin", id: plan, day: 1 }, ala)).status,
+  ).toBeGreaterThanOrEqual(400);
+
+  await edit({ type: "share", id: plan, shared: true });
+  expect((await read(ala)).notes[0].day).toBe(12_126);
+  await edit({ type: "pin", id: plan, day: null });
+  expect((await read(gm)).notes[0].day).toBeUndefined();
 });
 
 test("a picture is private until shared and its type comes from its bytes", async () => {
@@ -400,4 +420,28 @@ test("a picture without a small version has the identity of the original", async
   );
   expect(Buffer.from(await thumb.arrayBuffer())).toEqual(PNG);
   expect(thumb.headers.get("etag")).toBe(file.headers.get("etag"));
+});
+
+test("old wiki links in notes become Markdown links when the API starts", async () => {
+  const db = new Database(":memory:");
+  db.run("CREATE TABLE campaigns (id TEXT PRIMARY KEY)");
+  db.run("INSERT INTO campaigns VALUES ('c')");
+  const note = (text: string): CampaignNote => ({
+    id: "note-0001",
+    parentId: null,
+    kind: "note",
+    title: "",
+    text,
+    sharedAt: null,
+  });
+  campaignNotesQueries(db).updateNotes("c", () => [
+    note(
+      "[[Pancerz|keyword:pancerz]], [[Ork|pathLevel:wojownik_x:3]] i [[nic]]",
+    ),
+  ]);
+  const read = () => campaignNotesQueries(db).notes("c")[0]?.text;
+  const linked =
+    "[Pancerz](/wiki/wpis/keyword%3Apancerz), [Ork](/wiki/wpis/classPath%3Awojownik_x#poziom-3) i [[nic]]";
+  expect(read()).toBe(linked);
+  expect(read()).toBe(linked);
 });

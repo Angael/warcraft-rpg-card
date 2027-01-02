@@ -33,6 +33,10 @@
     font-weight: 700;
     line-height: 1.25;
   }
+  .lead {
+    flex: 1;
+    min-width: 0;
+  }
   .aside {
     flex: none;
     display: inline-flex;

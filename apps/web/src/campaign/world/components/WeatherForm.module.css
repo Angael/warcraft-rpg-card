@@ -1,0 +1,71 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--bg-field);
+  cursor: pointer;
+}
+/* The native radio covers the whole tile, invisible. */
+.tile input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.sky,
+.none {
+  height: 60px;
+}
+.none {
+  display: grid;
+  place-items: center;
+  background: var(--bg-inset);
+  color: var(--text-muted);
+}
+.name {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 30px;
+  padding: 3px 4px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+.tile:hover {
+  border-color: var(--tone-accent);
+}
+.tile:has(:checked) {
+  border-color: var(--tone-accent);
+  box-shadow: 0 0 0 2px var(--tone-accent);
+}
+.tile:has(:checked) .name {
+  background: color-mix(in srgb, var(--tone-accent) 14%, transparent);
+}
+.tile:has(:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

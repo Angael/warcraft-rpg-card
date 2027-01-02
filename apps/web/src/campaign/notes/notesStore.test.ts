@@ -16,6 +16,7 @@ import {
   editNotes,
   useCampaignNotes,
 } from "./notesStore";
+import { getUploads, removeUploads } from "./uploads";
 
 const ID = "note-0001";
 const start: CampaignNote = {
@@ -68,6 +69,7 @@ beforeEach(async () => {
 });
 afterEach(async () => {
   await act(async () => root.unmount());
+  removeUploads(new Set(getUploads().map(({ id }) => id)));
   vi.useRealTimers();
   vi.restoreAllMocks();
 });
@@ -142,7 +144,21 @@ it("makes a folder with its files out of a dropped folder", async () => {
     text: "Mgła",
     parentId: find("chapters")?.id,
   });
-  expect(state.uploads).toEqual([]);
+  expect(getUploads().map(({ status }) => status)).toEqual(["done", "done"]);
+});
+
+it("does not call a text sent before the API has it", async () => {
+  failWith = new TypeError("unreachable");
+  await act(async () => void addItems(id, [new File(["x"], "plan.md")], null));
+  await wait(100);
+  expect(getUploads()).toMatchObject([{ status: "sending" }]);
+  failWith = new CampaignApiError(409);
+  await wait(4_000);
+  expect(getUploads()).toMatchObject([
+    { status: "failed", error: "Kampania ma już za dużo notatek." },
+  ]);
+  expect(state.notes).toEqual([start]);
+  expect(state.refused).toBe(false);
 });
 
 it("says when a file cannot be read and goes on with the next one", async () => {
@@ -154,8 +170,13 @@ it("says when a file cannot be read and goes on with the next one", async () => 
     async () =>
       void (await addItems(id, [broken, new File(["x"], "ok.md")], null)),
   );
-  expect(state.uploads).toMatchObject([
-    { title: "chapters", error: "Nie udało się odczytać pliku." },
+  expect(getUploads()).toMatchObject([
+    {
+      fileName: "chapters",
+      status: "failed",
+      error: "Nie udało się odczytać pliku.",
+    },
+    { fileName: "ok.md", status: "done" },
   ]);
   expect(state.notes?.map(({ title }) => title)).toContain("ok");
 });

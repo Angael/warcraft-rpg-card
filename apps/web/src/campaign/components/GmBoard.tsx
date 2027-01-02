@@ -5,8 +5,7 @@
  * it, slides the rows to their new places (OrderMotion).
  * `onAdd` adds a creature at the end of the screen's list; it is scrolled into view but not focused, so the same
  * button can be pressed again.
- * `tableEndRef` is a place at the end of the table (beside the rows on a wide screen) and `benchEndRef` one on the screen, for what else lies there
- * (TableBoard portals the GM's materials in).
+ * `side` is what lies on the right leaf of the screen.
  * Use in: CampaignPage for the GM. Players get a plain list, without any of this.
  * Keep out: what a row shows (ParticipantRow) and sending the action (callers pass `onPlace`, `onAdd`).
  */
@@ -118,11 +117,9 @@ export function GmBoard({
   renderRow,
   onPlace,
   onAdd,
-  tableEndRef,
-  benchEndRef,
+  side,
 }: {
-  tableEndRef?: Ref<HTMLDivElement>;
-  benchEndRef?: Ref<HTMLDivElement>;
+  side?: ReactNode;
   table: Participant[];
   bench: Participant[];
   nameOf: (participant: Participant) => string;
@@ -142,16 +139,10 @@ export function GmBoard({
   const screen = useRef<HTMLDivElement>(null);
   const tableList = useRef<HTMLOListElement>(null);
   const tableSlot = useRef<HTMLDivElement>(null);
-  const tableTail = useRef<HTMLDivElement>(null);
   const benchList = useRef<HTMLOListElement>(null);
   const benchSlot = useRef<HTMLDivElement>(null);
   const spoken = useRef<HTMLOutputElement>(null);
 
-  /** What lies on the table, when it is under the rows and moves with their end. On a wide screen it is beside them. */
-  const tailUnder = () => {
-    const tail = tableTail.current;
-    return tail && getComputedStyle(tail).position !== "sticky" ? tail : null;
-  };
   const find = (id: string) => [...table, ...bench].find((p) => p.id === id);
 
   /** What a drag works on, read when it starts. */
@@ -162,12 +153,8 @@ export function GmBoard({
     benchSlot.current &&
     screen.current && {
       lanes: {
-        table: {
-          list: tableList.current,
-          slot: tableSlot.current,
-          tail: tailUnder(),
-        },
-        bench: { list: benchList.current, slot: benchSlot.current, tail: null },
+        table: { list: tableList.current, slot: tableSlot.current },
+        bench: { list: benchList.current, slot: benchSlot.current },
       },
       scroller: scrollerOf(benchList.current),
       screen: screen.current,
@@ -199,7 +186,6 @@ export function GmBoard({
   const see = () =>
     seeRows(
       [tableList.current, benchList.current].filter((list) => list !== null),
-      tailUnder(),
     );
   const onDrawn = (before: SeenRows) => {
     const held = drag.release();
@@ -259,11 +245,6 @@ export function GmBoard({
             {rows(table, false)}
           </Lane>
         </div>
-        <div ref={tableTail} className={s.tail}>
-          {tableEndRef ? (
-            <div ref={tableEndRef} className={s.tableEnd} />
-          ) : null}
-        </div>
         <p id={instructions} hidden>
           {INSTRUCTIONS}
         </p>
@@ -275,7 +256,7 @@ export function GmBoard({
         board={board}
         screenRef={screen}
         onAdd={onAdd}
-        side={benchEndRef ? <div ref={benchEndRef} /> : undefined}
+        side={side}
       >
         <Lane label="Za zasłoną" listRef={benchList} slotRef={benchSlot}>
           {rows(bench, true)}

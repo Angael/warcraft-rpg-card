@@ -1,0 +1,54 @@
+.dock {
+  position: relative;
+  z-index: 120;
+  width: 340px;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg-float);
+  box-shadow: var(--shadow-float);
+  color: var(--text);
+  transition: opacity 0.3s, transform 0.3s var(--ease-out);
+  animation: arrive 0.4s var(--ease-out);
+}
+.dock[data-leaving] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 12px;
+  color: var(--text-muted);
+}
+.what {
+  flex: 1;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.window {
+  height: 120px;
+}
+@media (max-width: 640px) {
+  .dock {
+    width: 264px;
+  }
+  .window {
+    height: 92px;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock {
+    animation: none;
+    transition: none;
+  }
+}

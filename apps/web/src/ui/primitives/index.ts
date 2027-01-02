@@ -19,6 +19,8 @@ export * from "./Spinner";
 export * from "./IconMark";
 export * from "./Table";
 export * from "./NumberInput";
+export * from "./ClockInput";
+export { clockOf } from "./clockText";
 export * from "./Popover";
 export * from "./ConfirmTip";
 export * from "./Progress";

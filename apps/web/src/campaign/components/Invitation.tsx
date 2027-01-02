@@ -4,18 +4,12 @@
  * is the background. Choosing another character in the picker moves it into the seat.
  * Use in: JoinCampaignPage. Keep out: sign-in, saving, joining (the page passes the action).
  */
-import { HERO_ART, RACE_ART } from "@/components/shared/handbookArt";
+import { campaignArt } from "@/campaign/campaignArt";
+import { RACE_ART } from "@/components/shared/handbookArt";
 import { isRaceId } from "@/types/enums";
 import type { CampaignInvite, InviteCharacter } from "@wrpg/campaign";
 import type { ReactNode } from "react";
 import s from "./Invitation.module.css";
-
-const artOf = (name: string) => {
-  // The same campaign always gets the same picture.
-  let sum = 0;
-  for (const char of name) sum += char.codePointAt(0) ?? 0;
-  return HERO_ART[sum % HERO_ART.length];
-};
 
 function Face({ name, raceId, characterImageUrl }: InviteCharacter) {
   const src =
@@ -46,7 +40,7 @@ export function Invitation({
     <section className={s.invitation} aria-labelledby="invite-title">
       <img
         className={s.art}
-        src={invite.coverUrl ?? artOf(invite.name)}
+        src={invite.coverUrl ?? campaignArt(invite.name)}
         alt=""
       />
       <div className={s.scrim} />

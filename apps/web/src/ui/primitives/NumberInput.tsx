@@ -1,7 +1,8 @@
 /**
  * Why: the app's number field. The typed text is kept while the field has focus,
  * so an empty field, "1," or a lone "-" don't jump to 0 mid-typing; `onChange` always gets a number inside
- * min/max. Accepts a decimal comma. Arrow up/down step. Focus selects the value. No wheel changes.
+ * min/max. Accepts a decimal comma. Arrow up/down step. Focus selects the value. The wheel changes
+ * nothing unless `wheel` is set: only for a field in a small panel, where nobody scrolls past it.
  * Variants:
  * - `default`: a normal form field, optional `label`.
  * - `inline`: looks like the text around it (inherits its type) with a dotted underline on hover; the box is as
@@ -14,12 +15,14 @@ import {
   type CSSProperties,
   type InputHTMLAttributes,
   type ReactNode,
+  useRef,
   useState,
 } from "react";
 import { Field } from "./Field";
 import s from "./NumberInput.module.css";
 import { IconButton } from "./Surface";
 import { type Tone, toneVar } from "./styleProps";
+import { useWheelStep } from "./useWheelStep";
 
 type NativeProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -34,6 +37,8 @@ export type NumberInputProps = NativeProps & {
   step?: number;
   /** Decimal places kept; 0 (default) floors to whole numbers. */
   decimals?: number;
+  /** The wheel over the field steps the value. */
+  wheel?: boolean;
   label?: ReactNode;
   variant?: "default" | "inline";
   size?: "sm" | "md";
@@ -56,6 +61,7 @@ export function NumberInput({
   max = Number.POSITIVE_INFINITY,
   step = 1,
   decimals = 0,
+  wheel = false,
   label,
   variant = "default",
   size = "md",
@@ -74,10 +80,17 @@ export function NumberInput({
     if (limited !== value) onChange(limited);
     return limited;
   };
+  const stepBy = (by: 1 | -1) => {
+    emit(value + by * step);
+    setDraft(null);
+  };
+  const ref = useRef<HTMLInputElement>(null);
+  useWheelStep(ref, stepBy, wheel);
 
   const input = (fieldId?: string) => (
     <input
       {...rest}
+      ref={ref}
       id={fieldId}
       type="text"
       inputMode={decimals > 0 ? "decimal" : "numeric"}
@@ -102,8 +115,7 @@ export function NumberInput({
       onKeyDown={(event) => {
         if (event.key === "ArrowUp" || event.key === "ArrowDown") {
           event.preventDefault();
-          emit(value + (event.key === "ArrowUp" ? step : -step));
-          setDraft(null);
+          stepBy(event.key === "ArrowUp" ? 1 : -1);
         }
         onKeyDown?.(event);
       }}

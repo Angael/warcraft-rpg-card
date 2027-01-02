@@ -1,5 +1,5 @@
-/* The sheet the materials lie on, the same for the GM (TableBoard) and the players (ShownMaterials): beside the creatures on
- * a wide page (GmBoard and the campaign page place it), under or over them on a narrow one. */
+/* The sheet the materials lie on, in the players' view (ShownMaterials): beside the creatures on
+ * a wide page (the campaign page places it), under or over them on a narrow one. */
 .panel {
   min-width: 0;
   padding: 14px;

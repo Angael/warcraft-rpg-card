@@ -50,11 +50,13 @@
   text-align: center;
   color: var(--text);
 }
-/* Not rolled yet: a slot to fill, not a stray line. */
+/* Not rolled yet: a slot to fill, the first thing to do on the page before a fight. */
 .initiative input:placeholder-shown {
-  width: 36px;
+  width: 38px;
+  min-height: 34px;
   border-radius: 6px;
-  box-shadow: inset 0 -1px 0 var(--border-strong);
+  background: color-mix(in srgb, var(--tone-accent) 14%, var(--bg-solid));
+  box-shadow: inset 0 0 0 1.5px var(--tone-accent);
   font-size: var(--fs-md);
   font-weight: 500;
   text-decoration: none;

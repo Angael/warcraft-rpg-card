@@ -12,7 +12,6 @@ const meta = {
   component: ShownMaterials,
   args: {
     campaignId: "mock",
-    gmName: "Marek",
     notes: shown,
     onOpen: () => {},
   },

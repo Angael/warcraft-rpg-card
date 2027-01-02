@@ -1,0 +1,292 @@
+.dock {
+  position: relative;
+  z-index: 120;
+  width: 340px;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg-float);
+  box-shadow: var(--shadow-float);
+  color: var(--text);
+  transition: opacity 0.26s, transform 0.26s var(--ease-out);
+  animation: arrive 0.36s var(--ease-out);
+}
+.dock[data-closing] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+/* On a phone the keyboard and this card would leave no room for the name being written in the tree. */
+@media (max-width: 992px) {
+  body:has([data-naming]) .dock {
+    visibility: hidden;
+  }
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 8px 10px 12px;
+}
+.sign {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  color: var(--tone);
+  overflow: hidden;
+  animation: pop 0.36s var(--ease-out);
+}
+.dock {
+  --tone: var(--tone-accent);
+}
+.dock[data-state="done"] {
+  --tone: var(--tone-success);
+}
+.dock[data-state="partly"] {
+  --tone: var(--tone-warning);
+}
+.dock[data-state="failed"] {
+  --tone: var(--tone-danger);
+}
+.dock[data-state="running"] .sign svg {
+  animation: lift 1.3s var(--ease-out) infinite;
+}
+.words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding-left: 8px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.words strong {
+  font-size: var(--fs-sm);
+}
+.words span {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+.words .bad {
+  color: var(--tone-danger);
+}
+.turn {
+  transition: rotate var(--dur-med) var(--ease-out);
+}
+.up {
+  rotate: 180deg;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.bar {
+  height: 3px;
+  background: var(--bg-inset);
+}
+.bar span {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  background: var(--tone);
+  transform: scaleX(var(--share));
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out), background 0.3s;
+}
+.dock[data-state="running"] .bar span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--bg-solid) 70%, transparent),
+    transparent
+  );
+  animation: shine 1.3s linear infinite;
+}
+
+.body {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--dur-med) var(--ease-out);
+}
+.body[data-folded] {
+  grid-template-rows: 0fr;
+}
+.body > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.body ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.body .rows {
+  padding-block: 6px;
+}
+
+/* Comes and goes by the same height in the same time, so the card stands still while files pass through it. */
+.going {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  padding: 0 14px 0 12px;
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  animation: unfold 0.26s var(--ease-out);
+}
+.going[data-leaving] {
+  animation: fold 0.26s var(--ease-out) forwards;
+}
+.going[data-status="waiting"] {
+  color: var(--text-muted);
+}
+.mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: var(--bg-solid);
+}
+.going[data-status="waiting"] .mark {
+  border: 2px solid var(--border);
+}
+.going[data-status="sending"] .mark {
+  border: 2px solid color-mix(in srgb, var(--tone-accent) 25%, transparent);
+  border-top-color: var(--tone-accent);
+  animation: turn 0.8s linear infinite;
+}
+.going[data-status="done"] .mark {
+  background: var(--tone-success);
+  animation: pop 0.3s var(--ease-out);
+}
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.size {
+  flex: none;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 36px;
+  padding: 0 6px 4px 12px;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+.foot > :first-child {
+  flex: 1;
+}
+.failed {
+  border-top: 1px solid var(--border);
+}
+.failed .foot {
+  padding-block: 4px 0;
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+.reasons {
+  max-height: min(240px, 34dvh);
+  padding: 0 6px 10px 12px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.reasons p {
+  margin: 4px 0 2px;
+  color: var(--tone-danger);
+  font-size: var(--fs-xs);
+  text-wrap: pretty;
+}
+.reasons li {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  font-size: var(--fs-sm);
+  content-visibility: auto;
+  contain-intrinsic-height: 28px;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes lift {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  35%,
+  65% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes shine {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes unfold {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+}
+@keyframes fold {
+  to {
+    height: 0;
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock,
+  .dock *,
+  .dock *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

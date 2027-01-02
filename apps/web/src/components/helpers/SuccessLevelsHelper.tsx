@@ -7,30 +7,12 @@ import { NumberInput, Text } from "@/ui";
 import { useState } from "react";
 import { HelperSection } from "./HelperSection";
 import s from "./Helpers.module.css";
-
-type TestOutcome = {
-  label: "Sukces" | "Porażka";
-  degrees: number;
-};
-
-const calculateOutcome = (roll: number, target: number): TestOutcome => {
-  if (roll <= target) {
-    return {
-      label: "Sukces",
-      degrees: Math.floor((target - roll) / 10) + 1,
-    };
-  }
-
-  return {
-    label: "Porażka",
-    degrees: Math.floor((roll - target - 1) / 10) + 1,
-  };
-};
+import { testOutcome } from "./helperMath";
 
 export function SuccessLevelsHelper() {
   const [roll, setRoll] = useState(40);
   const [target, setTarget] = useState(55);
-  const outcome = calculateOutcome(roll, target);
+  const outcome = testOutcome(roll, target);
 
   return (
     <HelperSection
@@ -39,9 +21,9 @@ export function SuccessLevelsHelper() {
         <Text
           as="span"
           weight="black"
-          color={outcome.label === "Sukces" ? "success" : "danger"}
+          color={outcome.isSuccess ? "success" : "danger"}
         >
-          {outcome.label}: {outcome.degrees}
+          {outcome.isSuccess ? "Sukces" : "Porażka"}: {outcome.degrees}
         </Text>
       }
     >
