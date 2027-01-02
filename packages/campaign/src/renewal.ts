@@ -449,6 +449,13 @@ export interface Elapsed {
   newSession?: boolean;
 }
 
+/** A session begins and no time passes in the story. */
+export const NEW_SESSION: Elapsed = {
+  minutes: 0,
+  newDay: false,
+  newSession: true,
+};
+
 export function parseTimePassed(body: unknown): Elapsed | null {
   const {
     minutes,

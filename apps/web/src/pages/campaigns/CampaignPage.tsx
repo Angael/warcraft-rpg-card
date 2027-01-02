@@ -13,7 +13,8 @@ import { addCreature } from "@/campaign/addCreature";
  * search, and the GM's tools, GmHelpers). Materials are not there: to the GM that address is their notes (GmNotes), which
  * also show and hide them. The switch to the players' view is in the top bar (playerView): on the
  * page itself there is nothing the players do not have.
- * With the calendar, the hour or the weather turned on, one line over the table says them (WorldStrip), and the GM passes time there.
+ * With the calendar, the hour or the weather turned on, one line over the table says them (WorldStrip), and the GM passes time there (PassTime).
+ * An evening opens with one button on the fight bar (SessionButton), gone once it is pressed.
  * With the calendar on, players have it as a second view (PlayerHead) and the line of time with the materials (PlayerTimeline).
  * Use in: App routes. Keep out: turn rules (packages/campaign), the live connection (campaignStore) and what
  * is done once in a while: invites, removing, leaving (CampaignSettingsPage).
@@ -21,7 +22,7 @@ import { addCreature } from "@/campaign/addCreature";
 import {
   type LiveCampaign,
   editCampaignResources,
-  passCampaignTime,
+  passTime,
   sendCampaignAction,
 } from "@/campaign/campaignStore";
 import { AwardXpDialog } from "@/campaign/components/AwardXpDialog";
@@ -35,6 +36,7 @@ import {
   type PartySheetTab,
 } from "@/campaign/components/PartySheetDialog";
 import { PlayerHead } from "@/campaign/components/PlayerHead";
+import { SessionButton } from "@/campaign/components/SessionButton";
 import { HandoutViewer } from "@/campaign/notes/components/HandoutViewer";
 import { ShownMaterials } from "@/campaign/notes/components/ShownMaterials";
 import { notePath } from "@/campaign/notes/noteActions";
@@ -42,7 +44,7 @@ import { useCampaignNotes } from "@/campaign/notes/notesStore";
 import { useOpenMemberCharacter } from "@/campaign/ownCampaign";
 import { participantName } from "@/campaign/participantName";
 import { usePlayerView } from "@/campaign/playerView";
-import { TimePassedPopover } from "@/campaign/renewal/TimePassed";
+import { PassTimePopover } from "@/campaign/renewal/PassTime";
 import { timeGains } from "@/campaign/renewal/localTime";
 import { statusView } from "@/campaign/statusEffects";
 import { PlayerTimeline } from "@/campaign/world/components/PlayerTimeline";
@@ -59,8 +61,8 @@ import {
   type CampaignAction,
   type CampaignNote,
   type CampaignView,
-  type Elapsed,
   MAX_NPCS,
+  NEW_SESSION,
   type Participant,
   type ResourceValues,
   countNpcs,
@@ -87,13 +89,6 @@ const loadGmNotes = () => import("./GmNotes");
 const GmNotes = lazy(() =>
   loadGmNotes().then(({ GmNotes }) => ({ default: GmNotes })),
 );
-
-/** The GM passes time for the whole party; the panel has already said what it gives. */
-const passTime = (id: string, elapsed: Elapsed): Promise<boolean> =>
-  passCampaignTime(id, elapsed).then(
-    () => true,
-    () => false,
-  );
 
 type Send = (action: CampaignAction) => Promise<boolean>;
 
@@ -164,11 +159,11 @@ function CampaignContent({
   const timeMoves = hasFeature(world, "calendar") || hasFeature(world, "time");
   /** Beside what it moves: the date and the hour when they are on, otherwise among the GM's rare buttons. */
   const timePanel = (trigger: ReactElement) => (
-    <TimePassedPopover
+    <PassTimePopover
       world={world}
       settingsUrl={world ? undefined : settingsUrl}
       onPass={(elapsed) => passTime(view.id, elapsed)}
-      onMove={(to) => void send({ type: "setWorldTime", ...to })}
+      onFix={(to) => void send({ type: "setWorldTime", ...to })}
       gainsOf={(elapsed) =>
         timeGains(
           Object.values(campaign.characters).map(({ character }) => character),
@@ -222,6 +217,10 @@ function CampaignContent({
       tools={
         isGm && view.characters.length ? (
           <>
+            <SessionButton
+              state={view.state}
+              onStart={() => report(passTime(view.id, NEW_SESSION))}
+            />
             {timeMoves
               ? null
               : timePanel(
