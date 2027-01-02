@@ -2,7 +2,7 @@ packages:
   - apps/*
   - packages/*
 
-onlyBuiltDependencies:
-  - '@biomejs/biome'
-  - bun
-  - esbuild
+allowBuilds:
+  '@biomejs/biome': true
+  bun: true
+  esbuild: true
