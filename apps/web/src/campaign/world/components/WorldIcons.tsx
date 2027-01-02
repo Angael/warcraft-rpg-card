@@ -8,11 +8,13 @@ import {
   Anchor,
   Beer,
   Bell,
+  Bug,
   Castle,
   Coins,
   Compass,
   Crown,
   Droplets,
+  Eclipse,
   Eye,
   EyeOff,
   Flag,
@@ -33,6 +35,7 @@ import {
   Music,
   Orbit,
   PawPrint,
+  Rainbow,
   Scroll,
   Shield,
   Ship,
@@ -47,6 +50,7 @@ import {
   Swords,
   Target,
   Tent,
+  Tornado,
   Zap,
 } from "lucide-react";
 import type { PartOfDay } from "../worldText";
@@ -95,6 +99,10 @@ const MARKS: Record<MarkIcon, LucideIcon> = {
   droplets: Droplets,
   leaf: Leaf,
   paw: PawPrint,
+  tornado: Tornado,
+  rainbow: Rainbow,
+  eclipse: Eclipse,
+  bug: Bug,
 };
 /** The saved colour as the theme's own. */
 export const MARK_TONES: Record<MarkColor, string> = {

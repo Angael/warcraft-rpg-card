@@ -6,7 +6,7 @@ const meta = {
   title: "Composites/Campaign/World/WeatherForm",
   component: WeatherForm,
   args: {
-    weather: { kind: "storm", note: "Ślady zmywa deszcz" },
+    weather: { kind: "storm" },
     onSet: () => {},
   },
   decorators: [
@@ -29,7 +29,6 @@ export const Own: Story = {
       name: "Deszcz popiołu",
       icon: "flame",
       color: "red",
-      note: "Kaszel i zła widoczność",
     },
   },
 };

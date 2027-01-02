@@ -3,7 +3,7 @@
  * Use in: EventDialog (in a popover) and WeatherForm. Keep out: the lists themselves (packages/campaign › world.ts).
  */
 import { cx } from "@/ui";
-import { MARK_COLORS, MARK_ICONS, type Mark } from "@wrpg/campaign";
+import { MARK_COLORS, type Mark, type MarkIcon } from "@wrpg/campaign";
 import { useId } from "react";
 import { MARK_COLOR_NAMES, MARK_ICON_NAMES } from "../worldText";
 import s from "./MarkPicker.module.css";
@@ -11,8 +11,13 @@ import { MARK_TONES, MarkPicture } from "./WorldIcons";
 
 export function MarkPicker({
   mark,
+  icons,
   onChange,
-}: { mark: Mark; onChange: (mark: Mark) => void }) {
+}: {
+  mark: Mark;
+  icons: readonly MarkIcon[];
+  onChange: (mark: Mark) => void;
+}) {
   const name = useId();
   return (
     <div
@@ -37,7 +42,7 @@ export function MarkPicker({
         ))}
       </div>
       <div className={s.icons} role="radiogroup" aria-label="Ikona">
-        {MARK_ICONS.map((icon) => (
+        {icons.map((icon) => (
           <label key={icon} className={cx(s.part, s.icon)}>
             <input
               type="radio"

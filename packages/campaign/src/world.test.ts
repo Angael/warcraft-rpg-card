@@ -210,13 +210,19 @@ test("the GM's own weather has a name and a look", () => {
   } as const;
   const action = parseAction({
     type: "setWeather",
-    weather: { ...weather, name: " Deszcz popiołu ", note: " ", extra: 1 },
+    weather: { ...weather, name: " Deszcz popiołu ", extra: 1 },
   });
   assert.deepEqual(action, { type: "setWeather", weather });
   assert.deepEqual(
     applyWorldAction(on("weather"), action as WorldAction).weather,
     weather,
   );
+  // The look is saved before the GM has written the name.
+  const nameless = { ...weather, name: "" };
+  assert.deepEqual(parseAction({ type: "setWeather", weather: nameless }), {
+    type: "setWeather",
+    weather: nameless,
+  });
   // A ready kind has no name or look of its own.
   assert.deepEqual(
     parseAction({ type: "setWeather", weather: { ...weather, kind: "rain" } }),
@@ -242,7 +248,7 @@ test("only valid world actions are read, without anything else in them", () => {
     { type: "putEvent", participantId: null, event: { ...event, title: " " } },
     {
       type: "setWeather",
-      weather: { kind: "custom", name: " ", icon: "flame", color: "red" },
+      weather: { kind: "custom", name: "Żaby", icon: "frog", color: "red" },
     },
     { type: "setWeather", weather: { kind: "custom", name: "Popiół" } },
     {

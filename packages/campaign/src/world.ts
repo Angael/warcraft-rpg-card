@@ -24,7 +24,7 @@ export const WEATHER_KINDS = [
 export type WeatherKind = (typeof WEATHER_KINDS)[number];
 
 /** The pictures and colours to choose from for an event or the GM's own weather. They are saved: never rename one. */
-export const MARK_ICONS = [
+export const EVENT_ICONS = [
   "star",
   "flag",
   "handshake",
@@ -62,7 +62,24 @@ export const MARK_ICONS = [
   "leaf",
   "paw",
 ] as const;
-export type MarkIcon = (typeof MARK_ICONS)[number];
+/** Only what can hang over a land in Azeroth: few, so the choice is quick. */
+export const WEATHER_ICONS = [
+  "sparkles",
+  "flame",
+  "zap",
+  "tornado",
+  "droplets",
+  "snowflake",
+  "rainbow",
+  "moon",
+  "eclipse",
+  "skull",
+  "bug",
+  "leaf",
+] as const;
+export type MarkIcon =
+  | (typeof EVENT_ICONS)[number]
+  | (typeof WEATHER_ICONS)[number];
 export const MARK_COLORS = [
   "blue",
   "indigo",
@@ -81,14 +98,10 @@ export interface Mark {
   color: MarkColor;
 }
 
-/** One of the ready kinds, or the GM's own: its name and its look. */
-export type WeatherLook =
+/** One of the ready kinds, or the GM's own: its look and its name, empty until the GM writes it. */
+export type Weather =
   | { kind: WeatherKind }
   | ({ kind: "custom"; name: string } & Mark);
-export type Weather = WeatherLook & {
-  /** What it does to the heroes, in the GM's words; players read it. Absent when empty. */
-  note?: string;
-};
 
 export interface WorldEvent extends Mark {
   /** Made by the sender (`newEventId`). */
@@ -122,7 +135,6 @@ const MAX_EVENTS = 500;
 export const MAX_EVENT_TEXT = 4000;
 export const MAX_EVENT_TITLE = 80;
 export const MAX_WEATHER_NAME = 40;
-export const MAX_WEATHER_NOTE = 120;
 
 const DAY_MS = 86_400_000;
 const msOf = (year: number, month: number, date: number) => {
@@ -217,20 +229,18 @@ const isEventId = (value: unknown): value is string =>
   typeof value === "string" && /^[\w-]{8,64}$/.test(value);
 
 const parseMark = ({ icon, color }: Json): Mark | null =>
-  oneOf(MARK_ICONS, icon) && oneOf(MARK_COLORS, color) ? { icon, color } : null;
+  (oneOf(EVENT_ICONS, icon) || oneOf(WEATHER_ICONS, icon)) &&
+  oneOf(MARK_COLORS, color)
+    ? { icon, color }
+    : null;
 
 const parseWeather = (value: unknown): Weather | null => {
   if (!isObject(value)) return null;
-  const { kind, name, note = "" } = value;
-  if (!text(note, MAX_WEATHER_NOTE)) return null;
-  const words = note.trim() ? { note: note.trim() } : {};
-  if (oneOf(WEATHER_KINDS, kind)) return { kind, ...words };
+  const { kind, name } = value;
+  if (oneOf(WEATHER_KINDS, kind)) return { kind };
   const mark = parseMark(value);
-  return kind === "custom" &&
-    mark &&
-    text(name, MAX_WEATHER_NAME) &&
-    name.trim()
-    ? { kind, name: name.trim(), ...mark, ...words }
+  return kind === "custom" && mark && text(name, MAX_WEATHER_NAME)
+    ? { kind, name: name.trim(), ...mark }
     : null;
 };
 

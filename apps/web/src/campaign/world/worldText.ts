@@ -130,7 +130,9 @@ export const WEATHER_NAMES: Record<WeatherKind, string> = {
 };
 
 export const weatherName = (weather: Weather): string =>
-  weather.kind === "custom" ? weather.name : WEATHER_NAMES[weather.kind];
+  weather.kind === "custom"
+    ? weather.name || "Niezwykła pogoda"
+    : WEATHER_NAMES[weather.kind];
 
 /** Read out in the picker, and its hints. */
 export const MARK_ICON_NAMES: Record<MarkIcon, string> = {
@@ -170,6 +172,10 @@ export const MARK_ICON_NAMES: Record<MarkIcon, string> = {
   droplets: "Krople",
   leaf: "Liść",
   paw: "Łapa",
+  tornado: "Trąba powietrzna",
+  rainbow: "Tęcza",
+  eclipse: "Zaćmienie",
+  bug: "Plaga owadów",
 };
 export const MARK_COLOR_NAMES: Record<MarkColor, string> = {
   blue: "Niebieski",

@@ -1,22 +1,26 @@
 /**
- * Why: the GM picks the weather by its picture, or makes their own (a name, an icon, a colour), and may say what it does.
+ * Why: the GM picks the weather by its picture, or makes their own (a name, an icon, a colour).
+ * Every choice is saved at once and the name while it is written, so there is no button.
  * Use in: WorldStrip, in the popover of the weather. Keep out: sending (callers pass `onSet`) and any effect on numbers.
  */
-import { Button, TextInput } from "@/ui";
+import { TextInput } from "@/ui";
 import {
   MAX_WEATHER_NAME,
-  MAX_WEATHER_NOTE,
   type Mark,
+  WEATHER_ICONS,
   WEATHER_KINDS,
   type Weather,
   type WeatherKind,
 } from "@wrpg/campaign";
 import { Ban } from "lucide-react";
-import { type FormEvent, type ReactNode, useId, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { WEATHER_NAMES } from "../worldText";
 import { MarkPicker } from "./MarkPicker";
 import s from "./WeatherForm.module.css";
 import { WeatherScene } from "./WeatherScene";
+
+/** The name is saved this long after the last letter. */
+const NAME_PAUSE_MS = 500;
 
 type Choice = WeatherKind | "custom" | "none";
 
@@ -38,18 +42,27 @@ export function WeatherForm({
       ? { icon: own.icon, color: own.color }
       : { icon: "sparkles", color: "purple" },
   );
-  const [note, setNote] = useState(weather?.note ?? "");
-  const isNameless = choice === "custom" && !name.trim();
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  /** The weather with the name being written. */
+  const unsaved = useRef<Weather>(undefined);
+  const send = useRef(onSet);
+  send.current = onSet;
 
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    if (choice === "none") return onSet(null);
-    if (isNameless) return;
-    const words = note.trim() ? { note: note.trim() } : {};
+  const flush = () => {
+    clearTimeout(timer.current);
+    if (unsaved.current) send.current(unsaved.current);
+    unsaved.current = undefined;
+  };
+  // Closed in the middle of a word: the name is kept.
+  const flushOnClose = useRef(flush);
+  useEffect(() => () => flushOnClose.current(), []);
+
+  const save = (to: Choice, look = mark) => {
+    clearTimeout(timer.current);
+    unsaved.current = undefined;
+    if (to === "none") return onSet(null);
     onSet(
-      choice === "custom"
-        ? { kind: choice, name: name.trim(), ...mark, ...words }
-        : { kind: choice, ...words },
+      to === "custom" ? { kind: to, name: name.trim(), ...look } : { kind: to },
     );
   };
   const tile = (value: Choice, label: string, picture: ReactNode) => (
@@ -58,14 +71,17 @@ export function WeatherForm({
         type="radio"
         name={group}
         checked={choice === value}
-        onChange={() => setChoice(value)}
+        onChange={() => {
+          setChoice(value);
+          save(value);
+        }}
       />
       {picture}
       <span className={s.name}>{label}</span>
     </label>
   );
   return (
-    <form className={s.form} onSubmit={submit}>
+    <div className={s.form}>
       <div className={s.tiles} role="radiogroup" aria-label="Pogoda">
         {WEATHER_KINDS.map((kind) =>
           tile(
@@ -101,23 +117,23 @@ export function WeatherForm({
             placeholder="np. Deszcz popiołu"
             maxLength={MAX_WEATHER_NAME}
             value={name}
-            onChange={({ currentTarget }) => setName(currentTarget.value)}
+            onChange={({ currentTarget: { value } }) => {
+              setName(value);
+              unsaved.current = { kind: "custom", name: value.trim(), ...mark };
+              clearTimeout(timer.current);
+              timer.current = setTimeout(flush, NAME_PAUSE_MS);
+            }}
           />
-          <MarkPicker mark={mark} onChange={setMark} />
+          <MarkPicker
+            mark={mark}
+            icons={WEATHER_ICONS}
+            onChange={(to) => {
+              setMark(to);
+              save("custom", to);
+            }}
+          />
         </>
       ) : null}
-      {choice === "none" ? null : (
-        <TextInput
-          label="Skutki"
-          placeholder="np. ślady zmywa deszcz"
-          maxLength={MAX_WEATHER_NOTE}
-          value={note}
-          onChange={({ currentTarget }) => setNote(currentTarget.value)}
-        />
-      )}
-      <Button type="submit" fullWidth disabled={isNameless}>
-        {choice === "none" ? "Zostaw bez pogody" : "Ustaw pogodę"}
-      </Button>
-    </form>
+    </div>
   );
 }

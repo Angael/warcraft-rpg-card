@@ -73,12 +73,7 @@ export function WorldStrip({
   const sky = weather ? (
     <>
       <WeatherScene look={weather} isNight={isNight} className={s.scene} />
-      <span>
-        <strong>{weatherName(weather)}</strong>
-        {weather.note ? (
-          <span className={s.soft}> · {weather.note}</span>
-        ) : null}
-      </span>
+      <strong>{weatherName(weather)}</strong>
     </>
   ) : (
     <>
@@ -126,16 +121,11 @@ export function WorldStrip({
             </PlainButton>
           }
         >
-          {(close) => (
-            <WeatherForm
-              weather={weather}
-              isNight={isNight}
-              onSet={(to) => {
-                onSend({ type: "setWeather", weather: to });
-                close();
-              }}
-            />
-          )}
+          <WeatherForm
+            weather={weather}
+            isNight={isNight}
+            onSet={(to) => onSend({ type: "setWeather", weather: to })}
+          />
         </Popover>
       ) : (
         <span className={cx(s.item, s.sky)}>{sky}</span>

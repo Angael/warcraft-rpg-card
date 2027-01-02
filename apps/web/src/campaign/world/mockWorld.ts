@@ -27,7 +27,7 @@ export const MOCK_WORLD: CampaignWorld = {
   features: { calendar: true, time: true, weather: true },
   day: MOCK_TODAY,
   minute: 20 * 60 + 30,
-  weather: { kind: "storm", note: "Ślady zmywa deszcz" },
+  weather: { kind: "storm" },
   events: [
     event("event-ship", -2, "Statek wypływa z Theramore"),
     event("event-council", 3, "Narada z Jainą Proudmoore", {

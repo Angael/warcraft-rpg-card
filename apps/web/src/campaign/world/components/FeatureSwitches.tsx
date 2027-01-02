@@ -26,7 +26,7 @@ const ABOUT: Record<WorldFeature, { name: string; text: string }> = {
   },
   weather: {
     name: "Pogoda",
-    text: "Ustawiasz ją nad stołem: gotową albo własną, także z opisem skutków dla graczy.",
+    text: "Ustawiasz ją nad stołem: gotową albo własną.",
   },
 };
 

@@ -4,7 +4,7 @@
  * Use in: WeatherForm (tiles) and WorldStrip (small). The parent gives the size. Keep out: names (worldText).
  */
 import { cx } from "@/ui";
-import type { WeatherKind, WeatherLook } from "@wrpg/campaign";
+import type { Weather, WeatherKind } from "@wrpg/campaign";
 import type { CSSProperties, ReactNode } from "react";
 import s from "./WeatherScene.module.css";
 import { MARK_TONES, MarkPicture } from "./WorldIcons";
@@ -133,7 +133,7 @@ export function WeatherScene({
   look,
   isNight = false,
   className,
-}: { look: WeatherLook; isNight?: boolean; className?: string }) {
+}: { look: Weather; isNight?: boolean; className?: string }) {
   const sky =
     look.kind === "custom"
       ? `linear-gradient(${MARK_TONES[look.color]}, color-mix(in srgb, ${MARK_TONES[look.color]} 45%, var(--sky-cloud)))`

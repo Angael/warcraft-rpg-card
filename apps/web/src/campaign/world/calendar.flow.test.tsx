@@ -147,3 +147,30 @@ it("the GM moves the clock without renewing anything, also back", async () => {
   });
   expect(server.state.clock ?? 0).toBe(0);
 });
+
+it("the weather is saved as the GM chooses it, the written name also on closing", async () => {
+  const server = serve("gm", {
+    ...EMPTY_CAMPAIGN_STATE,
+    world: { ...NEW_WORLD, features: { weather: true } },
+  });
+  const user = await openApp("/campaigns/stol");
+  await user.click(await screen.findByRole("button", { name: "Ustaw pogodę" }));
+  const panel = within(await screen.findByRole("dialog", { name: "Pogoda" }));
+  await user.click(panel.getByRole("radio", { name: "Deszcz" }));
+  await waitFor(() =>
+    expect(server.state.world?.weather).toEqual({ kind: "rain" }),
+  );
+  await user.click(panel.getByRole("radio", { name: "Własna" }));
+  await user.click(panel.getByRole("radio", { name: "Ogień" }));
+  await user.type(panel.getByLabelText("Nazwa"), "Deszcz popiołu");
+  await user.keyboard("{Escape}");
+  await screen.findByRole("button", { name: "Deszcz popiołu" });
+  await waitFor(() =>
+    expect(server.state.world?.weather).toEqual({
+      kind: "custom",
+      name: "Deszcz popiołu",
+      icon: "flame",
+      color: "purple",
+    }),
+  );
+});

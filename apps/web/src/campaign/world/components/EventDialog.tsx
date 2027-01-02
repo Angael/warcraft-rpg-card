@@ -16,6 +16,7 @@ import {
   Textarea,
 } from "@/ui";
 import {
+  EVENT_ICONS,
   MAX_EVENT_TEXT,
   MAX_EVENT_TITLE,
   type Mark,
@@ -97,7 +98,7 @@ export function EventDialog({
                 </PlainButton>
               }
             >
-              <MarkPicker mark={mark} onChange={setMark} />
+              <MarkPicker mark={mark} icons={EVENT_ICONS} onChange={setMark} />
             </Popover>
             <TextInput
               label="Co się wydarzy"
