@@ -91,7 +91,9 @@ export function XpAwardMoment({
       <canvas ref={canvas} className={s.canvas} aria-hidden />
       <div className={s.stage}>
         <div ref={ring} className={s.ring}>
-          <span className={s.levelLabel}>Poziom</span>
+          <span className={s.levelLabel}>
+            {level > gain.fromLevel ? "Nowy poziom" : "Poziom"}
+          </span>
           <span
             key={level}
             className={s.level}
@@ -100,15 +102,6 @@ export function XpAwardMoment({
             {level}
           </span>
         </div>
-        {leveled ? (
-          // Holds its place from the start, so the XP below does not jump when the level comes.
-          <h2
-            className={s.title}
-            data-shown={level > gain.fromLevel || undefined}
-          >
-            Nowy poziom
-          </h2>
-        ) : null}
         <p className={s.gain}>
           <span className={s.plus}>+</span>
           <span ref={counter} className={s.count}>
@@ -116,23 +109,8 @@ export function XpAwardMoment({
           </span>
           <span className={s.unit}>PD</span>
         </p>
-        {gain.coefficient !== 100 ? (
-          <p className={s.detail}>
-            {formatXp(gain.raw)} × {gain.coefficient}%
-          </p>
-        ) : null}
+        <p className={s.detail}>Mnożnik {gain.coefficient}%</p>
         <div className={s.after} data-shown={settled || undefined}>
-          <p className={s.next}>
-            {gain.toNeeded
-              ? `${formatXp(gain.toXP)} / ${gain.toNeeded} PD`
-              : "Najwyższy poziom"}
-            {leveled ? (
-              <>
-                <br />
-                Nowe wybory w zakładce Klasa
-              </>
-            ) : null}
-          </p>
           <Button
             ref={button}
             size="lg"
