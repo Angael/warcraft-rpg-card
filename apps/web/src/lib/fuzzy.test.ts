@@ -22,6 +22,12 @@ describe("fuzzy", () => {
     expect(typoMatch("kul", "kot")).toBe(false);
   });
 
+  it("matches short tokens with a typo only as whole words", () => {
+    expect(typoMatch("kual", "kula")).toBe(true);
+    expect(typoMatch("pech", "pochodzenia")).toBe(false);
+    expect(typoMatch("pech", "mechanika")).toBe(false);
+  });
+
   it("forgives diacritics, partial words, initials and typos", () => {
     expect(find("zelazny")).toEqual(["Żelazny Pancerz"]);
     expect(find("kul og")[0]).toBe("Kula Ognia");
